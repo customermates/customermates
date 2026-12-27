@@ -1,4 +1,5 @@
 import type { AuthService } from "../auth.service";
+import type { PendingSignup } from "../pending-signup-codec";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,7 +9,7 @@ import { ResendVerificationEmailInteractor } from "../resend-verification-email.
 
 function buildInteractor(
   session: { email: string; emailVerified?: boolean } | null,
-  pendingEmail: string | null = null,
+  signup: PendingSignup | null = null,
 ) {
   const sendVerificationCode = vi.fn().mockResolvedValue("sent");
   const sendPendingSignupCode = vi.fn().mockResolvedValue("sent");
@@ -21,7 +22,7 @@ function buildInteractor(
     getInteractiveSession,
     sendVerificationCode,
     sendPendingSignupCode,
-    pendingSignupEmail: vi.fn().mockResolvedValue(pendingEmail),
+    pendingSignup: vi.fn().mockResolvedValue(signup),
   } as unknown as AuthService);
 
   return { interactor, sendVerificationCode, sendPendingSignupCode };
@@ -48,10 +49,11 @@ describe("ResendVerificationEmailInteractor", () => {
   });
 
   it("sends a new code for the address this browser signed up with, before any session exists", async () => {
-    const { interactor, sendPendingSignupCode } = buildInteractor(null, "new@example.com");
+    const signup: PendingSignup = { email: "new@example.com", authUserId: "new-user" };
+    const { interactor, sendPendingSignupCode } = buildInteractor(null, signup);
 
     await expect(interactor.invoke()).resolves.toEqual({ ok: true });
-    expect(sendPendingSignupCode).toHaveBeenCalledExactlyOnceWith("new@example.com");
+    expect(sendPendingSignupCode).toHaveBeenCalledExactlyOnceWith(signup);
   });
 
   it("sends nothing to an address that is already confirmed", async () => {

@@ -62,7 +62,10 @@ export class SignUpWithEmailInteractor {
   constructor(
     private authService: AuthService,
     private onboardingIntentService: OnboardingIntentService,
-    private signupAttribution?: Pick<RegisterUserRepo, "recordSignupAttributionUnscoped">,
+    private logins: Pick<
+      RegisterUserRepo,
+      "deleteUnconfirmedPasswordLoginUnscoped" | "recordSignupAttributionUnscoped"
+    >,
   ) {}
 
   async invoke(data: EmailSignUpData): Promise<Awaited<Validated<EmailSignUpData>> | Redirect> {
@@ -91,6 +94,8 @@ export class SignUpWithEmailInteractor {
       };
     }
 
+    if (this.authService.writesCodesToTheLog()) await this.logins.deleteUnconfirmedPasswordLoginUnscoped(data.email);
+
     const res = await this.authService.registerWithEmail({
       email: data.email,
       name: data.email,
@@ -110,7 +115,11 @@ export class SignUpWithEmailInteractor {
     if (await this.authService.authUserExists(res.user.id)) await this.recordAttribution(res.user.id, data);
     else await this.sendSignInLinkToExistingAccount(data);
 
-    await this.authService.rememberPendingSignup(data.email);
+    await this.authService.rememberPendingSignup({
+      email: data.email,
+      authUserId: res.user.id,
+      callbackURL: data.callbackURL,
+    });
     const onboardingIntent = onboardingIntentFromPath(data.callbackURL);
     return redirectTo(
       onboardingIntent.status === "valid"
@@ -120,9 +129,9 @@ export class SignUpWithEmailInteractor {
   }
 
   private async recordAttribution(authUserId: string, data: EmailSignUpData) {
-    if ((!data.signupLastPage && !data.signupCampaign) || !this.signupAttribution) return;
+    if (!data.signupLastPage && !data.signupCampaign) return;
     try {
-      await this.signupAttribution.recordSignupAttributionUnscoped(authUserId, {
+      await this.logins.recordSignupAttributionUnscoped(authUserId, {
         lastPage: data.signupLastPage,
         campaign: data.signupCampaign,
       });

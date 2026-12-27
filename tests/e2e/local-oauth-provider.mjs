@@ -75,6 +75,7 @@ function idToken(provider, clientId, identity) {
     ...(provider === "microsoft" && identity.emailVerified !== false
       ? { verified_primary_email: [identity.email] }
       : {}),
+    ...identity.claims,
   };
   return `${base64url({ alg: "RS256", kid: "e2e-local", typ: "JWT" })}.${base64url(claims)}.${base64url("e2e-local-unsigned")}`;
 }

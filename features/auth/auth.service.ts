@@ -2,6 +2,7 @@ import type { EmailService } from "@/features/email/email.service";
 import type { Redirect } from "@/core/auth/auth-outcome";
 import type { MagicLinkSignup } from "./magic-link-signup";
 import type { McpCodeBinding } from "./mcp-authorization-code";
+import type { PendingSignup } from "./pending-signup-codec";
 
 import { createHash } from "node:crypto";
 
@@ -12,6 +13,8 @@ import { API_KEY_ERROR_CODES } from "@better-auth/api-key";
 import { nanoid } from "nanoid";
 import { cookies, headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
+
+import * as ErrorReporter from "@/core/observability/server";
 
 import AccountAccessRevoked from "@/components/emails/account-access-revoked";
 import ResetPassword from "@/components/emails/reset-password";
@@ -24,6 +27,7 @@ import {
   auth,
   bindApiKeyToCompany,
   countApiKeyRequest,
+  deleteApiKeyUnscoped,
   deleteApiKeysForIdentities,
   issueExpiringApiKey,
   revokeApiKeysNamed,
@@ -36,6 +40,7 @@ import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { redirectTo } from "@/core/auth/auth-outcome";
 import {
   approveMcpAuthorizationCodeValue,
+  mcpAuthorizationCodeOwnerField,
   mcpAuthorizationCodeWorkspaceIdentifier,
   parseMcpCodeBinding,
   mcpResourceWorkspaceOf,
@@ -46,7 +51,7 @@ import { SESSION_HINT_COOKIE_NAME } from "./session-hint";
 import {
   forgetPendingSignup,
   PENDING_SIGNUP_MAX_AGE_SECONDS,
-  pendingSignupEmail,
+  pendingSignup,
   rememberPendingSignup,
 } from "./pending-signup";
 import { currentMcpWorkspace } from "./mcp-workspace-context";
@@ -166,6 +171,12 @@ export class AuthService {
   async revokeOauthConsents(userId: string): Promise<number> {
     const consents = await prisma.oauthConsent.deleteMany({ where: { userId } });
     return consents.count;
+  }
+
+  async revokeMcpAuthorizationCodes(userId: string): Promise<void> {
+    await prisma.authVerification.deleteMany({
+      where: { value: { contains: mcpAuthorizationCodeOwnerField(userId) } },
+    });
   }
 
   async revokeOauthClientAccess(args: { authUserId: string; clientId: string }): Promise<number> {
@@ -562,15 +573,27 @@ export class AuthService {
     return authUser !== null;
   }
 
-  async sendPendingSignupCode(email: string): Promise<"sent" | "rateLimited"> {
-    if (await this.isFreshPendingSignup(email)) return this.sendVerificationCode(email);
-    return (await this.recordVerificationCodeSent(email)) ? "sent" : "rateLimited";
+  async sendPendingSignupCode(signup: PendingSignup): Promise<"sent" | "rateLimited"> {
+    if (await this.isFreshPendingSignup(signup)) return this.sendVerificationCode(signup.email);
+    if (!(await this.recordVerificationCodeSent(signup.email))) return "rateLimited";
+
+    try {
+      await this.requestMagicLink({
+        email: signup.email,
+        callbackURL: signup.callbackURL,
+        errorCallbackURL: "/auth/signin",
+      });
+    } catch (error) {
+      ErrorReporter.captureException(error);
+    }
+    return "sent";
   }
 
-  async isFreshPendingSignup(email: string, now = new Date()): Promise<boolean> {
+  async isFreshPendingSignup({ email, authUserId }: PendingSignup, now = new Date()): Promise<boolean> {
     const authUser = await runWithoutTenant(() =>
       prisma.authUser.findFirst({
         where: {
+          id: authUserId,
           email: email.toLowerCase(),
           emailVerified: false,
           createdAt: { gt: new Date(now.getTime() - PENDING_SIGNUP_MAX_AGE_SECONDS * 1000) },
@@ -581,12 +604,19 @@ export class AuthService {
     return authUser !== null;
   }
 
-  rememberPendingSignup(email: string): Promise<void> {
-    return rememberPendingSignup(email);
+  async rememberPendingSignup(signup: PendingSignup): Promise<void> {
+    const email = signup.email.trim().toLowerCase();
+    const remembered = await pendingSignup();
+    const authUserId =
+      remembered?.email === email && (await this.isFreshPendingSignup(remembered))
+        ? remembered.authUserId
+        : signup.authUserId;
+
+    await rememberPendingSignup({ ...signup, email, authUserId });
   }
 
-  pendingSignupEmail(): Promise<string | null> {
-    return pendingSignupEmail();
+  pendingSignup(): Promise<PendingSignup | null> {
+    return pendingSignup();
   }
 
   forgetPendingSignup(): Promise<void> {
@@ -749,14 +779,14 @@ export class AuthService {
   async createApiKey(args: { name: string; expiresIn?: number; companyId: string }): Promise<CreateApiKeyResult> {
     const { companyId, ...body } = args;
     try {
-      const requestHeaders = await headers();
       const data = await auth.api.createApiKey({
         body,
-        headers: requestHeaders,
+        headers: await headers(),
       });
 
-      if (!(await bindApiKeyToCompany(data.id, data.referenceId, companyId))) {
-        await auth.api.deleteApiKey({ body: { keyId: data.id }, headers: requestHeaders });
+      const bound = await bindApiKeyToCompany(data.id, data.referenceId, companyId);
+      if (!bound || !(await this.getSession())) {
+        await deleteApiKeyUnscoped(data.id);
         throw new Error("API key could not be bound to its workspace");
       }
 
@@ -893,6 +923,7 @@ export class AuthService {
         id: crypto.randomUUID(),
         identifier: mcpAuthorizationCodeWorkspaceIdentifier(code),
         value: JSON.stringify({
+          userId: value.userId,
           companyId: args.companyId,
           accountWide: args.accountWide,
           ...(args.visitorSessionId ? { visitorSessionId: args.visitorSessionId } : {}),

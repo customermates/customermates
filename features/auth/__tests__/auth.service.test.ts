@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   send: vi.fn(),
   createApiKey: vi.fn(),
   bindApiKeyToCompany: vi.fn().mockResolvedValue(true),
-  deleteApiKey: vi.fn(),
+  deleteApiKeyUnscoped: vi.fn(),
   signInEmail: vi.fn(),
   signInSocial: vi.fn(),
   signUpEmail: vi.fn(),
@@ -36,6 +36,7 @@ vi.mock("next-intl/server", () => ({
 }));
 vi.mock("@/features/auth/better-auth", () => ({
   bindApiKeyToCompany: mocks.bindApiKeyToCompany,
+  deleteApiKeyUnscoped: mocks.deleteApiKeyUnscoped,
   auth: {
     api: {
       signInEmail: mocks.signInEmail,
@@ -43,7 +44,6 @@ vi.mock("@/features/auth/better-auth", () => ({
       signUpEmail: mocks.signUpEmail,
       signOut: mocks.signOut,
       createApiKey: mocks.createApiKey,
-      deleteApiKey: mocks.deleteApiKey,
       verifyEmailOTP: mocks.verifyEmailOTP,
       sendVerificationOTP: mocks.sendVerificationOTP,
       requestPasswordReset: mocks.requestPasswordReset,
@@ -89,6 +89,7 @@ describe("AuthService", () => {
       url: "https://accounts.example.com",
     });
     mocks.createApiKey.mockResolvedValue({ id: "key-id", key: "one-time-secret" });
+    vi.spyOn(service, "getSession").mockResolvedValue({ session: {}, user: {} } as never);
   });
 
   it("drops the session hint with the session, so a cached marketing page stops asking for the account", async () => {
@@ -432,7 +433,16 @@ describe("AuthService", () => {
     await expect(service.createApiKey({ name: "Synthetic integration", companyId: "company-1" })).rejects.toThrow(
       "API key could not be bound to its workspace",
     );
-    expect(mocks.deleteApiKey).toHaveBeenCalledWith({ body: { keyId: "key-id" }, headers: expect.any(Headers) });
+    expect(mocks.deleteApiKeyUnscoped).toHaveBeenCalledWith("key-id");
+  });
+
+  it("removes a new key whose session ended while it was written", async () => {
+    vi.spyOn(service, "getSession").mockResolvedValueOnce(null);
+
+    await expect(service.createApiKey({ name: "Synthetic integration", companyId: "company-1" })).rejects.toThrow(
+      "API key could not be bound to its workspace",
+    );
+    expect(mocks.deleteApiKeyUnscoped).toHaveBeenCalledWith("key-id");
   });
 
   it.each([

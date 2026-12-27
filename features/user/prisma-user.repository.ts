@@ -148,6 +148,21 @@ export class PrismaUserRepo
   }
 
   @BypassTenantGuard
+  async deleteUnconfirmedPasswordLoginUnscoped(email: string): Promise<void> {
+    const address = email.trim().toLowerCase();
+    if (await this.findAnyMembershipUnscoped(address)) return;
+
+    await this.prisma.authUser.deleteMany({
+      where: {
+        email: address,
+        emailVerified: false,
+        authaccounts: { every: { providerId: "credential" } },
+        authsessions: { none: { expiresAt: { gt: new Date() } } },
+      },
+    });
+  }
+
+  @BypassTenantGuard
   async detachAuthIdentitiesFromCompanyUnscoped(companyId: string): Promise<number> {
     const cleared = await this.prisma.authUser.updateMany({
       where: { companyId },

@@ -5,6 +5,7 @@ import {
   authorizationCodeFromTokenRequest,
   consentCodeFromAuthorizeRedirect,
   isApprovedMcpAuthorizationCodeValue,
+  mcpAuthorizationCodeOwnerField,
   mcpResourceWorkspaceOf,
   parseMcpCodeBinding,
   resourceFromTokenRequest,
@@ -53,6 +54,18 @@ describe("MCP authorization code approval", () => {
     expect(mcpResourceWorkspaceOf(pending)).toBeNull();
     expect(mcpResourceWorkspaceOf({ customermatesResourceWorkspaceId: "" })).toBeNull();
     expect(mcpResourceWorkspaceOf({ customermatesResourceWorkspaceId: 42 })).toBeNull();
+  });
+
+  it("names the login a stored code belongs to, before and after the approval", () => {
+    const pending = { clientId: "client", userId: "user", requireConsent: true };
+
+    for (const value of [
+      pending,
+      withMcpResourceWorkspace(pending, "workspace-b"),
+      approveMcpAuthorizationCodeValue(pending),
+    ])
+      expect(JSON.stringify(value)).toContain(mcpAuthorizationCodeOwnerField("user"));
+    expect(JSON.stringify(pending)).not.toContain(mcpAuthorizationCodeOwnerField("use"));
   });
 
   it("reads the consent code only from a redirect to the consent page", () => {

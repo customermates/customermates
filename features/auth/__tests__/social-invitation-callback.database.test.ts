@@ -246,4 +246,30 @@ describeDatabase("Google sign-in from an invitation link on PostgreSQL", { timeo
     );
     expect(accounts.rows).toEqual([{ accountId: newSub }]);
   });
+
+  it("gives no session to a Google sign-in whose account is removed while it is under way", async () => {
+    const { auth } = await import("@/features/auth/better-auth");
+    const { internalAdapter } = await auth.$context;
+    const identity = { sub: newSub, email: newEmail, name: "Lea Brandt" };
+    const createSession = internalAdapter.createSession.bind(internalAdapter);
+    const signingIn = vi.spyOn(internalAdapter, "createSession").mockImplementationOnce(async (...args) => {
+      await client.query('DELETE FROM "AuthAccount" WHERE "userId"=$1', [args[0]]);
+      await client.query('DELETE FROM "AuthSession" WHERE "userId"=$1', [args[0]]);
+      return createSession(...args);
+    });
+
+    try {
+      const signedIn = await socialSignIn(identity);
+      expect(signingIn).toHaveBeenCalledOnce();
+      expect(await invitationCardFor(signedIn.cookie as string)).toEqual({ email: null, card: "signup" });
+    } finally {
+      signingIn.mockRestore();
+    }
+
+    const sessions = await client.query<{ count: number }>(
+      'SELECT COUNT(*)::int AS count FROM "AuthSession" s JOIN "AuthUser" u ON u.id=s."userId" WHERE u.email=$1',
+      [newEmail],
+    );
+    expect(sessions.rows[0].count).toBe(0);
+  });
 });

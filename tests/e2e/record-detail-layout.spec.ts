@@ -271,6 +271,11 @@ test("shows pinned fields as a chip row under the title that pins, edits the dra
 
   await expect(drawer.locator("[data-entity-detail-summary], [data-summary-cell]")).toHaveCount(0);
   await drawer.getByRole("button", { name: "Pin or unpin fields", exact: true }).click();
+  const ids = serverActionIds(
+    "app/[locale]/(protected)/w/[workspace]/records/actions.ts",
+    "saveRecordDetailLayoutAction",
+  );
+  const pinSaved = page.waitForResponse((response) => invokesServerAction(response.request(), ids));
   await page.getByRole("menuitemcheckbox", { name: "Last name", exact: true }).click();
   await expect(page.getByRole("menuitemcheckbox", { name: "Last name", exact: true })).toHaveAttribute(
     "aria-checked",
@@ -293,6 +298,7 @@ test("shows pinned fields as a chip row under the title that pins, edits the dra
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
 
+  await pinSaved;
   await page.reload();
   await openRecordDetails(page, `${firstName} Pinned`);
   await expect(lastName).toContainText("Pinned");

@@ -19,13 +19,14 @@ export class VerifyEmailCodeInteractor {
 
     const session = await this.authService.getInteractiveSession();
     if (session?.user.emailVerified) return { ok: true };
-    const email = session?.user.email ?? (await this.authService.pendingSignupEmail());
+    const signup = session ? null : await this.authService.pendingSignup();
+    const email = session?.user.email ?? signup?.email;
     if (!email) return { ok: false, error: "signedOut" };
     if (!EMAIL_CODE_PATTERN.test(code)) return { ok: false, error: "invalid" };
-    if (!session && !(await this.authService.isFreshPendingSignup(email))) return { ok: false, error: "invalid" };
+    if (signup && !(await this.authService.isFreshPendingSignup(signup))) return { ok: false, error: "invalid" };
 
     const result = await this.authService.verifyEmailCode(email, code);
-    if (result.ok && !session) await this.authService.forgetPendingSignup();
+    if (result.ok && signup) await this.authService.forgetPendingSignup();
     return result;
   }
 }

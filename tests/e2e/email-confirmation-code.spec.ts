@@ -152,6 +152,38 @@ test.describe("email confirmation code", () => {
     }
   });
 
+  test("two browsers sign up with one address: the code works in the first, the second gets sign-in links", async ({
+    browser,
+    database,
+  }, testInfo) => {
+    test.setTimeout(150_000);
+    const first = await signUpWithPassword(browser, testInfo, "code-two-browsers");
+    const second = await anonymous(browser, testInfo);
+    try {
+      const right = await mailedCode(first.email);
+      await submitPasswordSignUp(second.page, first.email);
+      await expect.poll(() => sentEmailsTo(first.email).length, { timeout: 30_000 }).toBe(2);
+
+      await enterCode(second.page, right);
+      await expect(second.page.getByRole("alert").filter({ hasText: code.errors.invalid })).toBeVisible();
+      expect(await isVerified(database, first.email)).toBe(false);
+      expect(await hasSession(second.page)).toBe(false);
+
+      await second.page.locator("#verify-email-resend").click();
+      await expect(second.page.getByText(code.sent.replace("{email}", first.email), { exact: true })).toBeVisible();
+      await expect.poll(() => sentEmailsTo(first.email).length, { timeout: 30_000 }).toBe(3);
+      expect(sentEmailsTo(first.email).at(-1)?.subject).toBe(englishMessages.MagicLinkEmail.subject);
+
+      await enterCode(first.page, right);
+      await continueToTheWizard(first.page);
+      expect(await isVerified(database, first.email)).toBe(true);
+      expect([...first.errors, ...second.errors]).toEqual([]);
+    } finally {
+      await first.close();
+      await second.close();
+    }
+  });
+
   test("only the browser that signed up can confirm the address: another browser gets nowhere with the code", async ({
     browser,
     database,

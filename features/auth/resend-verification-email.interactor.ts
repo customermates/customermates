@@ -20,9 +20,9 @@ export class ResendVerificationEmailInteractor {
         return outcome === "sent" ? { ok: true } : { ok: false, error: "rateLimited" };
       }
 
-      const pendingEmail = await this.authService.pendingSignupEmail();
-      if (!pendingEmail) return { ok: false, error: "signedOut" };
-      const outcome = await this.authService.sendPendingSignupCode(pendingEmail);
+      const signup = await this.authService.pendingSignup();
+      if (!signup) return { ok: false, error: "signedOut" };
+      const outcome = await this.authService.sendPendingSignupCode(signup);
       return outcome === "sent" ? { ok: true } : { ok: false, error: "rateLimited" };
     } catch (error) {
       ErrorReporter.captureException(error);
