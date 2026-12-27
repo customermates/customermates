@@ -14,10 +14,12 @@ import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
 import { CopyableCode } from "@/components/shared/copyable-code";
-import { reloadPage } from "@/core/browser/leaving-page";
+import { useEntryStore } from "@/app/stores/entry-store.provider";
+import { leavePage, reloadPage } from "@/core/browser/leaving-page";
 import { useRouter } from "@/i18n/navigation";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { CONFIRMATION_CODE_LOG_COMMAND } from "@/features/auth/email-code";
+import { pathWithWayBack } from "@/features/auth/sign-up-way-back";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { EmailCodeForm } from "@/app/components/auth/email-code-form";
 import { useRefreshOnTabReturn } from "@/hooks/use-refresh-on-tab-return";
@@ -29,6 +31,7 @@ type Props = {
   onboardingIntent?: string;
   retiredLink?: boolean;
   pendingSignup?: boolean;
+  wayBack?: string;
 };
 
 function strong(chunks: ReactNode) {
@@ -42,11 +45,16 @@ function VerifyEmailCardContent({
   onboardingIntent,
   retiredLink,
   pendingSignup,
+  wayBack,
 }: Props) {
   const t = useTranslations();
   const router = useRouter();
+  const { signInStore } = useEntryStore();
   const linksWait = !usePageRests();
   const signInHref = onboardingIntent ? pathWithOnboardingIntent("/auth/signin", onboardingIntent) : "/auth/signin";
+  const signUpHref = onboardingIntent
+    ? pathWithOnboardingIntent("/auth/signup", onboardingIntent)
+    : pathWithWayBack("/auth/signup", wayBack);
 
   useRefreshOnTabReturn();
 
@@ -103,17 +111,39 @@ function VerifyEmailCardContent({
               codeInServerLog={codeInServerLog}
               email={email}
               idPrefix="verify-email"
-              onVerified={reloadPage}
+              onVerified={(next) => (next ? leavePage(next) : reloadPage())}
             />
+
+            {pendingSignup ? (
+              <div className="flex w-full justify-center">
+                <AppLink href={signUpHref} id="verify-email-other-address" prefetchOnIntent={linksWait}>
+                  {t("AuthMethods.magicLink.useAnotherEmail")}
+                </AppLink>
+              </div>
+            ) : null}
           </>
         )}
       </AppCardBody>
 
       {email === undefined ? (
         <AppCardFooter>
-          <Button className="w-full" onClick={() => router.push(signInHref)}>
-            {t("SignInForm.signInCta")}
-          </Button>
+          <div className="flex w-full flex-col gap-2">
+            <Button className="w-full" onClick={() => router.push(signInHref)}>
+              {t("SignInForm.signInCta")}
+            </Button>
+
+            <Button
+              className="w-full"
+              id="verify-email-sign-in-link"
+              variant="secondary"
+              onClick={() => {
+                signInStore.methods.setMethod("magicLink");
+                router.push(signInHref);
+              }}
+            >
+              {t("AuthMethods.magicLink.signInCta")}
+            </Button>
+          </div>
         </AppCardFooter>
       ) : null}
     </AppCard>

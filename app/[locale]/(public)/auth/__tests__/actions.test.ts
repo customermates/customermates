@@ -80,8 +80,6 @@ describe("authentication action adapters", () => {
 
   it("passes signup data and invitation intent to the interactor", async () => {
     const data = {
-      confirmEmail: "user@example.com",
-      confirmPassword: "ValidPass1!",
       email: "user@example.com",
       password: "ValidPass1!",
       onboardingIntent: "signed.intent",
@@ -93,12 +91,7 @@ describe("authentication action adapters", () => {
   });
 
   it("localizes a signup redirect returned by the interactor", async () => {
-    const data = {
-      confirmEmail: "user@example.com",
-      confirmPassword: "ValidPass1!",
-      email: "user@example.com",
-      password: "ValidPass1!",
-    };
+    const data = { email: "user@example.com", password: "ValidPass1!" };
     mocks.signUp.mockResolvedValue({ redirect: "/auth/error?type=invalidOnboardingIntent" });
 
     await signUpWithEmailAction({ ...data, onboardingIntent: "invalid.intent" });
@@ -159,14 +152,7 @@ describe("authentication action adapters", () => {
     await expect(signInWithEmailAction({ email: "a@example.com", password: "x", rememberMe: true })).resolves.toBe(
       refusal,
     );
-    await expect(
-      signUpWithEmailAction({
-        confirmEmail: "a@example.com",
-        confirmPassword: "ValidPass1!",
-        email: "a@example.com",
-        password: "ValidPass1!",
-      }),
-    ).resolves.toBe(refusal);
+    await expect(signUpWithEmailAction({ email: "a@example.com", password: "ValidPass1!" })).resolves.toBe(refusal);
     await expect(requestMagicLinkAction({ email: "a@example.com" })).resolves.toBe(refusal);
     await expect(requestPasswordResetAction({ email: "a@example.com", confirmEmail: "a@example.com" })).resolves.toBe(
       refusal,

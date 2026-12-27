@@ -92,6 +92,29 @@ describe("SignUpStore social continuation", () => {
     );
   });
 
+  it("keeps the way back in every kind of sign-up, and lets an invitation go first", async () => {
+    const wayBack = "/api/auth/mcp/authorize?client_id=abc";
+    authActions.continueWithGoogleAction.mockResolvedValue({ ok: true, data: null });
+    authActions.requestMagicLinkAction.mockResolvedValue({ ok: true, data: { email: "new@example.com" } });
+    authActions.signUpWithEmailAction.mockResolvedValue({ ok: true, data: null });
+    const store = new SignUpStore(rootStore);
+    store.onInitOrRefresh({ callbackURL: wayBack, onboardingIntent: undefined });
+
+    await store.onSubmit();
+    await store.requestMagicLink();
+    await store.continueWithProvider("google");
+
+    expect(authActions.signUpWithEmailAction).toHaveBeenCalledWith(expect.objectContaining({ callbackURL: wayBack }));
+    expect(authActions.requestMagicLinkAction).toHaveBeenCalledWith({ email: "", callbackURL: wayBack });
+    expect(authActions.continueWithGoogleAction).toHaveBeenCalledWith(
+      wayBack,
+      `/auth/signup?callbackURL=${encodeURIComponent(wayBack)}`,
+    );
+
+    store.onInitOrRefresh({ onboardingIntent: "signed.intent" });
+    expect(store.destination).toBe("/auth/invitation?intent=signed.intent");
+  });
+
   it("keeps both providers locked while Next handles the server redirect", async () => {
     let signal: unknown;
     try {

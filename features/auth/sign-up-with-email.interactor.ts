@@ -22,36 +22,18 @@ import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/c
 const Schema = z
   .object({
     email: z.email(),
-    confirmEmail: z.email(),
     password: zx.password(),
-    confirmPassword: z.string(),
     callbackURL: callbackUrlSchema.optional(),
     onboardingIntent: z.string().optional(),
     signupLastPage: SignupLastPageSchema.optional(),
     signupCampaign: EncodedSignupCampaignSchema.optional(),
   })
   .superRefine((data, ctx) => {
-    if (data.email !== data.confirmEmail) {
-      ctx.addIssue({
-        code: "custom",
-        params: { error: CustomErrorCode.emailMismatch },
-        path: ["confirmEmail"],
-      });
-    }
-
     if (passwordProblem(data.password) === null && passwordProblem(data.password, data.email) === "guessable") {
       ctx.addIssue({
         code: "custom",
         params: { error: CustomErrorCode.passwordGuessable },
         path: ["password"],
-      });
-    }
-
-    if (data.password !== data.confirmPassword) {
-      ctx.addIssue({
-        code: "custom",
-        params: { error: CustomErrorCode.passwordMismatch },
-        path: ["confirmPassword"],
       });
     }
   });

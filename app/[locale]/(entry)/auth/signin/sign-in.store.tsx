@@ -3,7 +3,7 @@ import type { EmailSignInData } from "@/features/auth/sign-in-with-email.interac
 import type { RootStore } from "@/core/stores/root.store";
 import type { SignInEntry } from "./sign-in-entry";
 
-import { action, makeObservable, observable, runInAction, toJS } from "mobx";
+import { action, computed, makeObservable, observable, runInAction, toJS } from "mobx";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 import { resolveSignInEntryAction } from "./actions";
@@ -40,6 +40,7 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
       showPassword: observable,
       entry: observable.ref,
       entrySettled: observable,
+      passwordRefused: computed,
 
       onSubmit: action,
       requestMagicLink: action,
@@ -97,6 +98,15 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
     } finally {
       this.setIsLoading(false);
     }
+  };
+
+  get passwordRefused(): boolean {
+    return Boolean(this.error?.errors.length);
+  }
+
+  requestMagicLinkInstead = () => {
+    this.methods.setMethod("magicLink");
+    return this.requestMagicLink();
   };
 
   onSubmit = async (event?: FormEvent<HTMLFormElement>) => {

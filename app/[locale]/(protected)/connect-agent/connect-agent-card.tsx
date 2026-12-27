@@ -11,10 +11,11 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { Button } from "@/components/ui/button";
+import { useRefreshOnTabReturn } from "@/hooks/use-refresh-on-tab-return";
 
 type Props = {
   appHref: string;
-  email: string;
+  email?: string;
   guideUrl: string;
   mcpUrl: string;
   workspaceCount: number;
@@ -24,6 +25,8 @@ export function ConnectAgentCard({ appHref, email, guideUrl, mcpUrl, workspaceCo
   const t = useTranslations();
   const prompt = t("AgentStart.prompt", { url: guideUrl, mcp: mcpUrl });
   const links = agentStartOpenLinks(prompt);
+
+  useRefreshOnTabReturn();
 
   return (
     <AppCard className="max-w-lg" data-connect-agent="">
@@ -58,11 +61,13 @@ export function ConnectAgentCard({ appHref, email, guideUrl, mcpUrl, workspaceCo
           </Button>
         </div>
 
-        <p className="flex items-center gap-2 text-x-sm text-subdued" data-connect-agent-account="">
-          <CircleCheck aria-hidden className="size-4 shrink-0" />
+        {email ? (
+          <p className="flex items-center gap-2 text-x-sm text-subdued" data-connect-agent-account="">
+            <CircleCheck aria-hidden className="size-4 shrink-0" />
 
-          {t("AgentStart.connect.account", { email, count: workspaceCount })}
-        </p>
+            {t("AgentStart.connect.account", { email, count: workspaceCount })}
+          </p>
+        ) : null}
       </AppCardBody>
 
       {workspaceCount > 0 ? (

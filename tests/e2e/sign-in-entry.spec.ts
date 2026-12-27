@@ -391,7 +391,8 @@ test("on a phone in German the sign-in page names a mistake, and the link from t
   const visitor = await openSignInOnPhone(browser, testInfo, database, { userId: workspace.userId, locale: "de" });
   try {
     const { page } = visitor;
-    await clickHydrated(page.getByRole("tab", { name: tabs.magicLink, exact: true }));
+    const methods = page.getByRole("tab", { name: tabs.magicLink, exact: true });
+    await clickHydrated(methods);
     const address = page.locator("#email");
     const send = page.getByRole("button", { name: magicLink.signInCta, exact: true });
     await send.click();
@@ -400,8 +401,14 @@ test("on a phone in German the sign-in page names a mistake, and the link from t
     await expect(page.locator("#email-error")).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("sign-in-mistake-de.png") });
 
-    await address.fill(email);
+    await page.getByRole("tab", { name: tabs.password, exact: true }).click();
+    await expect(send).toHaveCount(0);
+    await submitPassword(page, email, strongPassword(), germanMessages.SignInForm.signInCta);
+    await expect(page.getByText(germanMessages.Common.errors.invalidCredentials, { exact: true })).toBeVisible();
+    await expect(send).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("sign-in-link-instead-de.png") });
     await send.click();
+    await expect(methods).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("[data-email-sent]")).toContainText(magicLink.sentBody.replace("{email}", email));
 
     const link = await linkFromMail(email, germanMessages.MagicLinkEmail.subject);
