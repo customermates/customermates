@@ -88,7 +88,7 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
         onboardingIntent={activeIntent?.intent}
         pendingSignup={awaitsCode}
         retiredLink={retiredLink}
-        wayBack={signUpWayBack(signup?.callbackURL)}
+        wayBack={signUpWayBack(signup ? signup.callbackURL : params.callbackURL)}
       />
     </CenteredCardPage>
   );

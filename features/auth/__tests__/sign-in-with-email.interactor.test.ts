@@ -71,6 +71,23 @@ describe("SignInWithEmailInteractor", () => {
     expect(result).toEqual({ redirect: "/auth/verify-email?intent=signed.intent" });
   });
 
+  it.each([
+    ["/connect-agent", "/auth/verify-email?callbackURL=%2Fconnect-agent"],
+    ["/en/dashboard", "/auth/verify-email"],
+  ])("takes only a known way back along to the page for the code (%s)", async (callbackURL, redirect) => {
+    const signInWithEmail = vi.fn().mockResolvedValue({ ok: false, error: "emailNotVerified" });
+    const interactor = new SignInWithEmailInteractor({ signInWithEmail } as unknown as AuthService);
+
+    await expect(
+      interactor.invoke({
+        callbackURL,
+        email: "synthetic@example.com",
+        password: "local-demo-password",
+        rememberMe: true,
+      }),
+    ).resolves.toEqual({ redirect });
+  });
+
   it("fails closed when an unverified sign-in callback contains duplicate intents", async () => {
     const signInWithEmail = vi.fn().mockResolvedValue({ ok: false, error: "emailNotVerified" });
     const interactor = new SignInWithEmailInteractor({ signInWithEmail } as unknown as AuthService);

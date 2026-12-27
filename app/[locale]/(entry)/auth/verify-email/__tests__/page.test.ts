@@ -126,6 +126,16 @@ describe("VerifyEmailPage onboarding intent", () => {
     });
   });
 
+  it("keeps the way back from the address once the sign-up of this browser is forgotten", async () => {
+    mocks.resolveOnboardingIntent.mockResolvedValue({ source: "absent", status: "absent" });
+    mocks.requireAccountState.mockResolvedValue({ sessionUser: null, state: "unauthenticated" });
+    const cardFor = async (callbackURL: string) =>
+      (await VerifyEmailPage({ searchParams: Promise.resolve({ callbackURL }) })).props.children.props;
+
+    expect(await cardFor("/connect-agent")).toMatchObject({ pendingSignup: false, wayBack: "/connect-agent" });
+    expect((await cardFor("https://example.com")).wayBack).toBeUndefined();
+  });
+
   it("preserves an invitation when the session expires before the page loads", async () => {
     mocks.resolveOnboardingIntent.mockResolvedValue({
       companyId: "company-a",

@@ -14,6 +14,7 @@ import { completeSetupStepInDatabase, openQuestionsOfNewWorkspace } from "./work
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { secondUser } from "./second-user";
 import { leaveOnASlowLine } from "./slow-line";
+import { switchTabAndReturn } from "./tabs";
 import { appPath, appUrlPattern, workspaceSlugOf } from "./app-paths";
 
 cloudOnly("The guided workspace setup runs in the cloud only");
@@ -450,9 +451,10 @@ test("an owner who connects an AI assistant first gets from there into the impor
   await expect(page).toHaveURL(/\/en\/connect-agent$/);
   const openApp = page.locator("[data-connect-agent-app]");
   await expect(openApp).toHaveAttribute("href", "/en/dashboard");
+  await expectHydrated(openApp);
 
   await finishBuildingLists(database, companyId);
-  await page.reload();
+  await switchTabAndReturn(page);
   await expect(openApp).toHaveAttribute("href", /\/records\/[\w-]+\?import=true$/);
   await clickHydrated(openApp);
 

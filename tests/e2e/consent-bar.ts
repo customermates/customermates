@@ -11,7 +11,7 @@ export async function scrollPublicPage(page: Page, to: "past-hero" | "end" | "to
       const hero = document.querySelector<HTMLElement>("[data-consent-keep-clear]");
       let scroller: HTMLElement | null = null;
       for (let node = (hero ?? document.querySelector("main"))?.parentElement; node; node = node.parentElement) {
-        if (/(auto|scroll)/u.test(getComputedStyle(node).overflowY)) {
+        if (/(auto|scroll)/u.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight) {
           scroller = node;
           break;
         }

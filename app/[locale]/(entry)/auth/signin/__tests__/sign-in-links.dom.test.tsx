@@ -106,6 +106,20 @@ describe("the pages behind the links of the sign-in form", () => {
     );
   });
 
+  it.each([
+    [
+      "/api/auth/mcp/authorize?client_id=abc",
+      "/auth/signup?callbackURL=%2Fapi%2Fauth%2Fmcp%2Fauthorize%3Fclient_id%3Dabc",
+    ],
+    ["/en/w/studio/dashboard", "/auth/signup"],
+  ])("take only the way back to an app that asked for the sign-in along (%s)", async (callbackURL, signUp) => {
+    await openSignIn("/en/auth/signin");
+    await answer({ callbackURL });
+    letPageRest();
+
+    expect(fetchedInView).toContain(signUp);
+  });
+
   it("are fetched with the campaign of the visit", async () => {
     await openSignIn("/en/auth/signin?utm_source=google");
     await answer({});
@@ -113,22 +127,5 @@ describe("the pages behind the links of the sign-in form", () => {
 
     expect(fetchedInView).toContain("/auth/signup?utm_source=google");
     expect(fetchedInView).not.toContain("/auth/signup");
-  });
-
-  it("take the way back to the app that asked for the sign-in along, and no other page", async () => {
-    const authorize = "/api/auth/mcp/authorize?client_id=abc&prompt=consent";
-    await openSignIn("/en/auth/signin");
-    await answer({ callbackURL: authorize });
-    letPageRest();
-    expect(fetchedInView).toContain(`/auth/signup?callbackURL=${encodeURIComponent(authorize)}`);
-
-    fetchedInView.length = 0;
-    await openSignIn("/en/auth/signin");
-    act(() => root.unmount());
-    root = createRoot(container);
-    await openSignIn("/en/auth/signin");
-    await answer({ callbackURL: "/en/w/studio/dashboard" });
-    letPageRest();
-    expect(fetchedInView).toContain("/auth/signup");
   });
 });

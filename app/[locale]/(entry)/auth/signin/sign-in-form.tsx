@@ -30,12 +30,13 @@ type Props = {
   callbackURL?: string;
   inviterName?: string;
   onboardingIntent?: string;
+  sendsEmail?: boolean;
   socialProviders: { google: boolean; microsoft: boolean };
   workspaceName?: string | null;
 };
 
 const SignInFormContent = observer((props: Props) => {
-  const { callbackURL, inviterName, onboardingIntent, socialProviders, workspaceName } = props;
+  const { callbackURL, inviterName, onboardingIntent, sendsEmail, socialProviders, workspaceName } = props;
 
   const t = useTranslations();
 
@@ -134,7 +135,9 @@ const SignInFormContent = observer((props: Props) => {
               passwordCta={t("SignInForm.signInCta")}
               socialProviders={socialProviders}
               state={signInStore.methods}
-              onMagicLinkInstead={signInStore.passwordRefused ? signInStore.requestMagicLinkInstead : undefined}
+              onMagicLinkInstead={
+                sendsEmail && signInStore.passwordRefused ? signInStore.requestMagicLinkInstead : undefined
+              }
               onResendMagicLink={signInStore.requestMagicLink}
             />
 

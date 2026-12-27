@@ -18,6 +18,7 @@ export type SignInEntry = {
   inviterName?: string;
   onboardingIntent?: string;
   workspaceName?: string | null;
+  sendsEmail?: boolean;
   socialProviders?: { google: boolean; microsoft: boolean };
 };
 
