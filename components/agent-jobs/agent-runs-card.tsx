@@ -78,7 +78,7 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
           ) : null}
         </span>
 
-        <span className="flex max-w-1/2 shrink-0 flex-col items-end gap-1 lg:flex-row lg:items-center lg:gap-3">
+        <span className="flex max-w-[50%] shrink-0 flex-col items-end gap-1 lg:flex-row lg:items-center lg:gap-3">
           <AppChip size="sm" variant="secondary">
             {runnerName ?? agentRuntimeName(t, job.runtime)}
           </AppChip>

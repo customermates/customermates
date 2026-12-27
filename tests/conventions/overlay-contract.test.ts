@@ -264,7 +264,7 @@ function windowsWithTwoHeadings(sources: { file: string; text: string }[]) {
 function windowsWithoutTitle(sources: { file: string; text: string }[]) {
   return sources.flatMap(({ file, text }) => {
     const promised = [...text.matchAll(APP_MODAL_TAG)].some(([, attributes]) => /\btitleInContent\b/.test(attributes));
-    return promised && !/<AppModal(?:Title|Heading)\b|=\{AppModalTitle\}/.test(text) ? [file] : [];
+    return promised && !/<AppModal(?:Title|Heading|Name)\b|=\{AppModalTitle\}/.test(text) ? [file] : [];
   });
 }
 
@@ -535,6 +535,7 @@ describe("overlay contract", () => {
       windowsWithoutTitle([
         { file: "nameless.tsx", text: 'import { AppModal, AppModalTitle } from "../modal";<AppModal titleInContent />' },
         { file: "named.tsx", text: "<AppModal titleInContent><UpsellCard heading={AppModalTitle} /></AppModal>" },
+        { file: "read-out.tsx", text: "<AppModal titleInContent><AppModalName>{title}</AppModalName></AppModal>" },
       ]),
     ).toEqual(["nameless.tsx"]);
   });
