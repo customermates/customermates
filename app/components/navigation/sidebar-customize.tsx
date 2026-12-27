@@ -29,6 +29,7 @@ import { useId, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { APP_MODAL_TITLE_CLASS } from "@/components/modal/app-modal-heading";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -247,9 +248,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     >
       <AppCard>
         <AppCardHeader className="flex-col items-start gap-1">
-          <AppModalTitle className="text-lg leading-7 font-medium tracking-tight">
-            {t("SidebarCustomize.title")}
-          </AppModalTitle>
+          <AppModalTitle className={APP_MODAL_TITLE_CLASS}>{t("SidebarCustomize.title")}</AppModalTitle>
 
           <p className="text-sm text-muted-foreground">{t("SidebarCustomize.hint")}</p>
         </AppCardHeader>

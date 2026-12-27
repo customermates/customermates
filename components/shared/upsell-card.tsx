@@ -18,7 +18,9 @@ export function UpsellCardHeader({ title, eyebrow, heading: Heading = "h2", prev
       <span className="flex flex-col gap-1.5">
         {eyebrow ? <span className="text-xs font-medium text-muted-foreground">{eyebrow}</span> : null}
 
-        <Heading className="text-x-xl text-balance">{title}</Heading>
+        <Heading className="text-base leading-6 font-medium tracking-tight text-balance md:text-xl md:leading-7">
+          {title}
+        </Heading>
       </span>
     </AppCardHeader>
   );

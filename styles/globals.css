@@ -840,6 +840,7 @@
 
   /* What is chosen or open is shown by a shade alone, which this mode removes. */
   :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]),
+  button:is([role="tab"][aria-selected="true"], [role="radio"][aria-checked="true"]:not([data-slot])),
   [data-slot="segmented-control-item"][data-state="active"],
   [data-slot="toggle"][data-state="on"],
   [data-slot="calendar"]
@@ -852,7 +853,7 @@
     border-bottom: 4px solid Highlight;
   }
 
-  :is(a, button):is(
+  :is(a, button):not([data-slot="dropdown-menu-item"]):is(
       [data-variant="default"],
       [data-variant="destructive"],
       [data-variant="softPrimary"],
@@ -886,14 +887,14 @@
   /* Here the colour is the message: dots of a state, the legend of a map or a graph, the heat of a day, Mate. */
   [class~="rounded-full"]:is([class~="size-1.5"], [class~="size-2"], [class~="size-2.5"]),
   [data-calendar-scale] > span,
-  [data-calendar-day]:not([data-heat="0"]),
+  [data-calendar-day][data-heat]:not([data-heat="0"]),
   [data-map-root],
   [data-mate-orb] {
     forced-color-adjust: none;
   }
 
   /* The ring around today is a shadow, which this mode removes. */
-  [data-calendar-day][data-today] {
+  [data-calendar-day][data-heat][data-today] {
     border: 2px solid;
   }
 }

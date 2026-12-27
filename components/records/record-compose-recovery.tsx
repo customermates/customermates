@@ -2,7 +2,7 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { ContactComposePopover } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/contact-compose-popover";
 import { useNavigationGuard } from "@/components/modal/use-navigation-guard";
@@ -16,6 +16,7 @@ export const RecordComposeRecovery = observer(function RecordComposeRecovery() {
   return (
     <AppModal
       sheet
+      titleInContent
       bodyClassName="px-4 pb-4"
       open={open}
       title={t("EntityChannels.tooltipStartNewThread")}
@@ -27,9 +28,9 @@ export const RecordComposeRecovery = observer(function RecordComposeRecovery() {
         });
       }}
     >
-      <p aria-hidden className="pt-4 pb-3 text-base font-semibold">
+      <AppModalTitle className="pt-4 pb-3 text-base font-semibold">
         {t("EntityChannels.tooltipStartNewThread")}
-      </p>
+      </AppModalTitle>
 
       {compose.form.provider && <ContactComposePopover provider={compose.form.provider} />}
     </AppModal>

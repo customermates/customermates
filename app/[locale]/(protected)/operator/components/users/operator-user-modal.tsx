@@ -9,7 +9,9 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CircleSlash, RotateCcw } from "lucide-react";
 
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { APP_MODAL_TITLE_CLASS } from "@/components/modal/app-modal-heading";
+import { cn } from "@/core/utils/cn";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -154,6 +156,7 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
 
   return (
     <AppModal
+      titleInContent
       actions={
         period && !allowanceMissing
           ? [
@@ -177,13 +180,13 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
       }
       open={user !== null}
       size="3xl"
-      title={identity}
+      title={person}
       onClose={onClose}
     >
       <AppCard>
         <AppCardHeader>
           <div className="flex min-w-0 items-center gap-2">
-            <h2 className="grow truncate text-x-lg">{person}</h2>
+            <AppModalTitle className={cn("grow truncate", APP_MODAL_TITLE_CLASS)}>{person}</AppModalTitle>
 
             {user.isPlatformOperator ? (
               <AppChip size="sm" variant="secondary">

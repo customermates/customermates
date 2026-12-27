@@ -19,6 +19,8 @@ import {
 import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER, GIB } from "@/core/commercial/plan-catalog";
 
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { APP_MODAL_TITLE_CLASS } from "@/components/modal/app-modal-heading";
+import { cn } from "@/core/utils/cn";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppCard } from "@/components/card/app-card";
@@ -262,7 +264,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
       <AppCard ref={cardRef} className="relative">
         <AppCardHeader>
           <div className="flex min-w-0 items-center gap-2">
-            <AppModalTitle className="min-w-0 grow break-all text-lg leading-7 font-medium tracking-tight">
+            <AppModalTitle className={cn("min-w-0 grow break-all", APP_MODAL_TITLE_CLASS)}>
               {workspace.workspaceLabel}
             </AppModalTitle>
 

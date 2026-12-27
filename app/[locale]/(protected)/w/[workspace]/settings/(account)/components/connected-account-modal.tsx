@@ -13,6 +13,8 @@ import { Switch } from "@/components/ui/switch";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { AppModal, AppModalTitle, type AppModalActions } from "@/components/modal/app-modal";
+import { APP_MODAL_TITLE_CLASS } from "@/components/modal/app-modal-heading";
+import { cn } from "@/core/utils/cn";
 import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { AppCard } from "@/components/card/app-card";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
@@ -123,7 +125,7 @@ export const ConnectedAccountModal = observer(() => {
           <div className="flex min-w-0 items-center gap-2">
             <ProviderIcon className="size-4 shrink-0" />
 
-            <AppModalTitle className="truncate text-lg leading-7 font-medium tracking-tight">{title}</AppModalTitle>
+            <AppModalTitle className={cn("truncate", APP_MODAL_TITLE_CLASS)}>{title}</AppModalTitle>
           </div>
         </AppCardHeader>
 

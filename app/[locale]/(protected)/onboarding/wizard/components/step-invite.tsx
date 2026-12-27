@@ -78,6 +78,7 @@ export const StepInvite = observer(() => {
                 className={cn(
                   "interactive-surface flex h-full min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-input bg-input-background px-3 py-4 text-center shadow-xs hover:bg-input-background-hover",
                   "peer-data-[state=checked]:border-primary peer-data-[state=checked]:ring-1 peer-data-[state=checked]:ring-primary",
+                  "forced-colors:peer-data-[state=checked]:border-b-4 forced-colors:peer-data-[state=checked]:border-b-[Highlight]",
                   "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
                   FOCUS_CARD_CLASS,
                 )}
