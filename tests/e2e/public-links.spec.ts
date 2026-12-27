@@ -284,6 +284,18 @@ test("publishes a list view by public link with only its visible columns, read-o
       await expect(table.getByRole("columnheader", { name: hidden.label, exact: true })).toHaveCount(0);
     }
     await expect(table.locator('a[href*="/records/"]')).toHaveCount(0);
+
+    await outsider.page.emulateMedia({ media: "print" });
+    const cutOnPaper = await table.locator("[data-linked-records-table]").evaluate((rows) => {
+      const container = rows.querySelector('[data-slot="table-container"]');
+      const around: Element[] = [];
+      for (let box: Element | null = container ?? rows; box && box !== document.body; box = box.parentElement)
+        around.push(box);
+      return around.filter((box) => getComputedStyle(box).overflowY !== "visible").map((box) => box.className);
+    });
+    expect(cutOnPaper).toEqual([]);
+    await outsider.page.emulateMedia({ media: "screen" });
+
     const unfiltered = (await table.locator("#public-list-summary").textContent()) ?? "";
     await applyPaletteSearch(outsider.page, "public-list-filter", "zz-no-such-deal", publicPage.searchLabel);
     await expect(table.locator("#public-list-summary")).toHaveText("No records");
