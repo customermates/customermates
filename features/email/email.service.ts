@@ -56,6 +56,11 @@ export class EmailService {
   }
 
   async send(args: SendArgs): Promise<boolean> {
+    if (env.APP_MODE === "demo" && this.transport?.kind !== "log") {
+      logMail("Email not sent", { ...describedEmail(args), reason: "demo mode" });
+      return false;
+    }
+
     if (!this.transport) throw new Error("RESEND_API_KEY is not configured");
 
     if (this.transport.kind !== "log" && !env.RESEND_OPERATOR_EMAIL) {

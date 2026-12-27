@@ -19,11 +19,13 @@ import { appRouting, contentRouting, isContentPage, isProtectedPage, isPublicPag
 import { env } from "./env";
 import { auth } from "./features/auth/better-auth";
 import { CONNECT_AGENT_PATH } from "./core/agent-start/connect-agent-path";
+import { BRAND_DOMAIN, CLOUD_ORIGIN } from "./core/config/brand";
 import { resolveRequestOrigin } from "./core/config/request-origin";
 import { malformedRequestPathResponse } from "./core/api/request-path-error";
 import { sessionWriteRefusal } from "./core/api/session-write-origin";
 import { markerInputRefusal } from "./core/api/untrusted-marker-input";
 import { SYNTHETIC_SEED_USER } from "./core/config/synthetic-seed-user";
+import { captureException } from "./core/observability/server";
 import { publicTokenPathWithoutTrailingPunctuation } from "./core/navigation/public-token-paths";
 import { legacyHubPageRedirect } from "./core/seo/hub-pagination";
 import { LANDING_HUBS } from "./core/seo/landing-hubs";
@@ -148,6 +150,40 @@ const DEMO_SIGN_IN_ATTEMPT_WINDOW_MS = 2 * MINUTE_MS;
 
 function isEmbeddedRequest(req: NextRequest): boolean {
   return req.headers.get("sec-fetch-dest") === "iframe";
+}
+
+function demoPausedResponse(): NextResponse {
+  return new NextResponse(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
+      '<meta http-equiv="refresh" content="20"><title>Customermates demo</title></head>' +
+      '<body style="font:16px/1.5 system-ui;max-width:32rem;margin:20vh auto;padding:0 1rem">' +
+      "<h1>The demo is being reset</h1><p>We put the example data back in order. This takes a few minutes. " +
+      `This page tries again by itself every 20 seconds.</p><p><a href="${CLOUD_ORIGIN}">${BRAND_DOMAIN}</a> · ` +
+      '<a href="https://github.com/customermates/customermates">Source on GitHub</a></p></body></html>',
+    {
+      status: 503,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "retry-after": "60" },
+    },
+  );
+}
+
+async function signInDemoVisitor(req: NextRequest): Promise<Response | null> {
+  try {
+    const response = await auth.api.signInEmail({
+      headers: req.headers,
+      body: {
+        email: SYNTHETIC_SEED_USER.email,
+        password: SYNTHETIC_SEED_USER.password,
+        rememberMe: true,
+      },
+      asResponse: true,
+    });
+    if (!response.ok) throw new Error("Automatic demo authentication failed");
+    return response;
+  } catch (error) {
+    captureException(error);
+    return null;
+  }
 }
 
 function demoSignInAttemptMarker(): string {
@@ -324,17 +360,8 @@ async function routePageRequest(
 
     if ((isNonDemoUser || !isAuthenticated) && !followsRecentDemoSignIn(req)) {
       const signOutResponse = isNonDemoUser ? await auth.api.signOut({ headers: req.headers, asResponse: true }) : null;
-      const signInResponse = await auth.api.signInEmail({
-        headers: req.headers,
-        body: {
-          email: SYNTHETIC_SEED_USER.email,
-          password: SYNTHETIC_SEED_USER.password,
-          rememberMe: true,
-        },
-        asResponse: true,
-      });
-
-      if (!signInResponse.ok) throw new Error("Automatic demo authentication failed");
+      const signInResponse = await signInDemoVisitor(req);
+      if (!signInResponse) return demoPausedResponse();
 
       // Authentication changes the request's cookie state. Redirect once so the
       // protected route is rendered from a fresh request with the new session.
