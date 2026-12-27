@@ -25,7 +25,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
-    formatNumericalShortDateTime: (date: Date) => date.toISOString().slice(0, 16),
+    formatDescriptiveShortDateTime: (date: Date) => date.toISOString().slice(0, 16),
   }),
 }));
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({

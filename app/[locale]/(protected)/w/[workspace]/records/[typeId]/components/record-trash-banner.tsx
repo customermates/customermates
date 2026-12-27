@@ -37,7 +37,7 @@ export const RecordTrashBanner = observer(function RecordTrashBanner({ trash }: 
             {trash.deletedBy && <MemberChip member={trash.deletedBy} />}
 
             {t("Trash.bannerDeleted", {
-              date: intlStore.formatNumericalShortDateTime(new Date(trash.deletedAt)),
+              date: intlStore.formatDescriptiveShortDateTime(new Date(trash.deletedAt)),
               count: trash.daysLeft,
             })}
           </>

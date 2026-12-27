@@ -85,7 +85,7 @@ export const WebhookDeliveryModal = observer(({ store }: Props) => {
           )}
 
           <InfoRow label={t("WebhookDeliveryModal.createdAt")}>
-            {intlStore.formatNumericalShortDateTime(delivery.createdAt)}
+            {intlStore.formatDescriptiveShortDateTime(delivery.createdAt)}
           </InfoRow>
 
           <InfoRow label={t("WebhookDeliveryModal.statusCode")}>{delivery.statusCode?.toString() ?? "-"}</InfoRow>

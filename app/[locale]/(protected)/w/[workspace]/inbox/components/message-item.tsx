@@ -90,7 +90,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
         <div className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-micro italic">
           {message.bodyText?.trim() || t("Inbox.systemEvent")}
 
-          <span className="ml-2">{intlStore.formatNumericalShortDateTime(message.sentAt)}</span>
+          <span className="ml-2">{intlStore.formatDescriptiveShortDateTime(message.sentAt)}</span>
         </div>
       </div>
     );
@@ -215,7 +215,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
                         fileName: file.name,
                         size: file.size,
                       },
-                      (value, options) => intlStore.formatNumber(value, options),
+                      (bytes) => intlStore.formatFileSize(bytes),
                     )}
                     onOpen={() => downloadLocalFile(file)}
                   />

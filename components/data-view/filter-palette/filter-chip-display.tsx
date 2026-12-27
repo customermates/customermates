@@ -84,7 +84,7 @@ export function useFilterValueText(filter: Filter, customColumns: ColumnPresenta
         resolveFilterDateGranularity(filter.field, customColumns) === "day" && dateParse.data.endsWith("Z")
           ? dateParse.data.slice(0, -1)
           : dateParse.data;
-      return intlStore.formatNumericalShortDate(new Date(normalized));
+      return intlStore.formatDescriptiveShortDate(new Date(normalized));
     }
     const resolved = findLabelForValue(value, items);
     if (resolved !== undefined) return resolved;

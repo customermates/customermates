@@ -82,7 +82,7 @@ export const MessageDetail = observer(({ entry }: { entry: Extract<ActivityEntry
         provider={message.provider}
         providerLabel={t(`Common.providers.${message.provider}`)}
         records={entry.records}
-        subtitle={`${directionLabel} · ${intlStore.formatNumericalShortDateTime(message.sentAt)}`}
+        subtitle={`${directionLabel} · ${intlStore.formatDescriptiveShortDateTime(message.sentAt)}`}
         title={title}
       />
 
@@ -126,8 +126,8 @@ const CalendarEventDetail = observer(({ entry }: { entry: Extract<ActivityEntryD
   const t = useTranslations();
   const organizerName = event.organizer?.displayName?.trim() || event.organizer?.email || null;
   const timeRange = event.allDay
-    ? `${intlStore.formatNumericalShortDateTime(event.startsAt)} · ${t("ContactHistory.calendarAllDay")}`
-    : `${intlStore.formatNumericalShortDateTime(event.startsAt)} – ${intlStore.formatTime(event.endsAt)}`;
+    ? `${intlStore.formatDescriptiveShortDateTime(event.startsAt)} · ${t("ContactHistory.calendarAllDay")}`
+    : intlStore.formatDateTimeRange(event.startsAt, event.endsAt);
   const description = event.description?.trim() || null;
   const eventTitle = calendarEventTitle(event.title, t("ContactHistory.calendarNoTitle"));
   const calendarBadge = <TypeBadge icon={CalendarIcon} label={t("EntityTimeline.types.activities")} tone="calendar" />;
@@ -238,7 +238,7 @@ const ActivityDetail = observer(({ entry }: { entry: Extract<ActivityEntryDto, {
         provider={MessagingProvider.linkedin}
         providerLabel={t("Common.providers.linkedin")}
         records={entry.records}
-        subtitle={`${t("ContactHistory.linkedinConnectionAccepted")} · ${intlStore.formatNumericalShortDateTime(at)}`}
+        subtitle={`${t("ContactHistory.linkedinConnectionAccepted")} · ${intlStore.formatDescriptiveShortDateTime(at)}`}
         title={fullName ?? t("Common.providers.linkedin")}
       />
 
@@ -271,7 +271,7 @@ export const TimelineDetailModal = observer(() => {
         : entry.kind === "audit" || entry.kind === "configuration" || entry.kind === "record"
           ? t("ActivityDetail.eventAt", {
               event: eventLabel(t, entry.event),
-              date: intlStore.formatNumericalShortDateTime(entry.at),
+              date: intlStore.formatDescriptiveShortDateTime(entry.at),
             })
           : t("ContactHistory.linkedinConnectionAccepted");
   const activityProfileUrl = entry?.kind === "activity" ? payloadString(entry.payload, "profileUrl") : null;

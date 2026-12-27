@@ -66,7 +66,12 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
 
           {outcome ? (
             <span
-              className={cn("truncate text-xs", failed ? "text-destructive-soft-foreground" : "text-muted-foreground")}
+              className={cn(
+                "text-xs",
+                failed
+                  ? "line-clamp-3 wrap-anywhere text-destructive-soft-foreground"
+                  : "truncate text-muted-foreground",
+              )}
             >
               {outcome}
             </span>
@@ -77,8 +82,8 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
           {runnerName ?? agentRuntimeName(t, job.runtime)}
         </AppChip>
 
-        <span className="hidden w-28 shrink-0 text-end text-xs text-muted-foreground sm:block">
-          {intlStore.formatNumericalShortDateTime(new Date(job.createdAt))}
+        <span className="hidden w-40 shrink-0 text-end text-xs text-muted-foreground sm:block">
+          {intlStore.formatDescriptiveShortDateTime(new Date(job.createdAt))}
         </span>
       </button>
 

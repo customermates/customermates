@@ -34,7 +34,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
       dateTimeFormatMap: { descriptiveLong: () => "" },
       formatNumber: () => "",
       formatNumberForEditing: () => "",
-      formatNumericalShortDate: () => "",
+      formatDescriptiveShortDate: () => "",
       parseNumberToCanonical: (value: string) => value,
       resolvedFormattingLanguageTag: "en-US",
       use12Hour: false,

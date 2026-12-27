@@ -911,7 +911,7 @@ test("board cards show one chip row with icons, hide empty and grouped values an
   const chip = (label: string) => card.locator(`[data-chip-column="${labField(label).id}"]`);
 
   await expect(card.locator("[data-chip-row]")).toBeVisible();
-  await expect(chip("Money")).toHaveText("€342K");
+  await expect(chip("Money")).toHaveText("€342,000.00");
   await expect(chip("Number")).toContainText("Number");
   await expect(chip("Double")).toContainText("Double");
   await expect(chip("Choice")).toHaveCount(0);
@@ -931,7 +931,7 @@ test("board cards show one chip row with icons, hide empty and grouped values an
   await expect(moneyInput).toHaveValue(/342,?000/);
   await moneyInput.press("Escape");
   await expect(moneyInput).toHaveCount(0);
-  await expect(chip("Money")).toHaveText("€342K");
+  await expect(chip("Money")).toHaveText("€342,000.00");
   await expect(page.locator(`[data-group-key="value:${choice.options[0].id}"]`).locator(card)).toBeVisible();
 
   await card.hover();
@@ -1077,7 +1077,7 @@ test("phone rows show the title and the card chip row instead of table columns",
   await expect(rows).toBeVisible();
   await expect(page.getByRole("columnheader")).toHaveCount(0);
   const item = rows.locator("[data-row-id]").filter({ hasText: "Lab phone" });
-  await expect(item.locator(`[data-chip-column="${money.id}"]`)).toHaveText("€342K");
+  await expect(item.locator(`[data-chip-column="${money.id}"]`)).toHaveText("€342,000.00");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await item.getByRole("link", { name: "Lab phone", exact: true }).click({ position: { x: 2, y: 2 } });
   await expect(page).toHaveURL(companyUrlPattern(companyId, `/records/${typeId}(\\?|$)`));

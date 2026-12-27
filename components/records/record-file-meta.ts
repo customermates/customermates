@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 
 import { fileKind, fileTypeLabelKey } from "@/components/files/file-kind";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
-import { formatBytes } from "@/core/utils/format-bytes";
 import { memberName } from "@/core/utils/member-name";
 
 type MetaFile = Pick<RecordFileSummary, "name" | "mimeType"> &
@@ -22,9 +21,7 @@ export function uploaderNameOf(members: Array<Pick<RecordMember, "id" | "firstNa
 
 export function useRecordFileSize() {
   const intlStore = useHydratedIntlStore();
-  const formatNumber = (value: number | undefined, options?: { maximumFractionDigits?: number }) =>
-    intlStore.formatNumber(value, options);
-  return (bytes: number) => formatBytes(bytes, formatNumber) ?? `${formatNumber(0)} B`;
+  return (bytes: number) => intlStore.formatFileSize(bytes);
 }
 
 export function useRecordFileMeta(

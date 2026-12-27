@@ -240,18 +240,18 @@ export const ApiKeyModal = observer(() => {
             {isView && viewingKey ? (
               <div className="flex flex-col gap-2">
                 <InfoRow label={t("Common.table.columns.createdAt")}>
-                  {intlStore.formatNumericalShortDateTime(viewingKey.createdAt)}
+                  {intlStore.formatDescriptiveShortDateTime(viewingKey.createdAt)}
                 </InfoRow>
 
                 {viewingKey.expiresAt ? (
                   <InfoRow label={t("Common.table.columns.expiresAt")}>
-                    {intlStore.formatNumericalShortDateTime(viewingKey.expiresAt)}
+                    {intlStore.formatDescriptiveShortDateTime(viewingKey.expiresAt)}
                   </InfoRow>
                 ) : null}
 
                 {viewingKey.lastRequest ? (
                   <InfoRow label={t("Common.table.columns.lastRequest")}>
-                    {intlStore.formatNumericalShortDateTime(viewingKey.lastRequest)}
+                    {intlStore.formatDescriptiveShortDateTime(viewingKey.lastRequest)}
                   </InfoRow>
                 ) : null}
               </div>

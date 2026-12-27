@@ -60,7 +60,7 @@ export function useWebhookDeliveryColumns(): ColumnDef<WebhookDeliveryDto>[] {
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
     ],

@@ -11,7 +11,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => testCo
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     formatTime: (date: Date) => `time:${date.toISOString().slice(11, 16)}`,
-    formatNumericalShortDateTime: (date: Date) => `date:${date.toISOString().slice(0, 10)}`,
+    formatDescriptiveShortDateTime: (date: Date) => `date:${date.toISOString().slice(0, 10)}`,
     formatNumber: (value: number) => String(value),
   }),
 }));

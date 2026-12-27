@@ -11,7 +11,7 @@ const testContext = vi.hoisted(() => ({ rootStore: null as RootStore | null }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => testContext.rootStore }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
-    formatNumericalShortDateTime: (date: Date) => `date:${date.toISOString().slice(0, 10)}`,
+    formatDescriptiveShortDateTime: (date: Date) => `date:${date.toISOString().slice(0, 10)}`,
   }),
 }));
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({

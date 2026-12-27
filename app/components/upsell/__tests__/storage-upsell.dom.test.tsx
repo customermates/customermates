@@ -23,8 +23,7 @@ vi.mock("next-intl", () => ({
 vi.mock("mobx-react-lite", () => ({ observer: <T,>(component: T) => component }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
-    formatNumber: (value: number | undefined, options?: { maximumFractionDigits?: number }) =>
-      String(Number((value ?? 0).toFixed(options?.maximumFractionDigits ?? 3))),
+    formatFileSize: (bytes: number) => `${bytes / 1024 ** 3} GB`,
   }),
 }));
 vi.mock("@/i18n/navigation", () => ({

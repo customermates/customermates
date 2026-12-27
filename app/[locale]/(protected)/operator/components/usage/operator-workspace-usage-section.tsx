@@ -58,7 +58,7 @@ export function OperatorWorkspaceUsageSection({ companyId, createdAt }: Props) {
   }, [companyId, month]);
 
   const workspace = usage?.workspaces[0] ?? null;
-  const dateTime = (value: Date) => intlStore.formatNumericalShortDateTime(value, { timeZone: "UTC" });
+  const dateTime = (value: Date) => intlStore.formatDescriptiveShortDateTime(value, { timeZone: "UTC" });
   const estimated = (value: Date, exact: boolean) => (
     <div className="flex flex-col">
       <span>{dateTime(value)}</span>

@@ -163,7 +163,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
-    formatNumericalShortDateTime: () => "date",
+    formatDescriptiveShortDateTime: () => "date",
     formatNumber: String,
     formatNumberForEditing: (value?: number) => (value == null ? "" : String(value)),
     parseNumber: (value: string) => (value.trim() ? Number(value) : undefined),

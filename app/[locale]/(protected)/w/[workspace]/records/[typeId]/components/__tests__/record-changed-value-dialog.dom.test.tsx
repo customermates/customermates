@@ -27,7 +27,7 @@ vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: 
 vi.mock("@/components/shared/use-navigate-to-href", () => ({ useNavigateToHref: () => vi.fn() }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ userStore: { user: null } }) }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formattingLocale: "en", formatNumber: String }),
+  useHydratedIntlStore: () => ({ formattingLocale: "en", formatFileSize: String, formatNumber: String }),
 }));
 vi.mock("../record-file-input", () => ({ RecordFileInput: () => null }));
 

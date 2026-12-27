@@ -34,7 +34,7 @@ export function OperatorUsagePageView({ months, usage }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const csv = useMemo(() => billingUsageSummaryCsv(usage), [usage]);
-  const dateTime = (value: Date) => intlStore.formatNumericalShortDateTime(value, { timeZone: "UTC" });
+  const dateTime = (value: Date) => intlStore.formatDescriptiveShortDateTime(value, { timeZone: "UTC" });
   const incomplete = (complete: boolean) =>
     complete ? null : (
       <span className="text-warning-soft-foreground">

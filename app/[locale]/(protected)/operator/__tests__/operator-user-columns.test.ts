@@ -13,7 +13,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 }));
 
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDateTime: () => "" }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDateTime: () => "" }),
 }));
 
 vi.mock("../components/use-operator-chip-options", () => ({

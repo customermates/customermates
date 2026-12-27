@@ -205,11 +205,11 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
             </InfoRow>
 
             <InfoRow label={t("Common.table.columns.lastActiveAt")}>
-              {user.lastActiveAt ? intlStore.formatNumericalShortDateTime(user.lastActiveAt) : "-"}
+              {user.lastActiveAt ? intlStore.formatDescriptiveShortDateTime(user.lastActiveAt) : "-"}
             </InfoRow>
 
             <InfoRow label={t("Common.table.columns.createdAt")}>
-              {intlStore.formatNumericalShortDateTime(user.createdAt)}
+              {intlStore.formatDescriptiveShortDateTime(user.createdAt)}
             </InfoRow>
           </div>
 
@@ -314,7 +314,7 @@ export const OperatorUserModal = observer(function OperatorUserModal({ user, onC
 
                     <p className="text-xs text-muted-foreground">
                       {t("OperatorUsers.adjustment.expiresAt", {
-                        date: intlStore.formatNumericalShortDate(period.periodEnd),
+                        date: intlStore.formatDescriptiveShortDate(period.periodEnd),
                       })}
                     </p>
                   </>

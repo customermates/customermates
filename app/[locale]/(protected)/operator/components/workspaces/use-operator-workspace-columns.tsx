@@ -159,7 +159,7 @@ export function useOperatorWorkspaceColumns(): ColumnDef<OperatorWorkspaceRowDto
         cell: ({ row }) => (
           <span className="text-sm">
             {row.original.trialEndDate
-              ? intlStore.formatNumericalShortDate(row.original.trialEndDate)
+              ? intlStore.formatDescriptiveShortDate(row.original.trialEndDate)
               : t("OperatorWorkspaces.terms.noTrial")}
           </span>
         ),
@@ -169,7 +169,7 @@ export function useOperatorWorkspaceColumns(): ColumnDef<OperatorWorkspaceRowDto
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
     ];

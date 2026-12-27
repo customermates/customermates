@@ -48,7 +48,7 @@ export function useIncomingWebhookColumns(lists: ReadonlyArray<{ id: string; lab
         cell: ({ row }) => (
           <span className="text-sm">
             {row.original.lastReceivedAt
-              ? intlStore.formatNumericalShortDateTime(new Date(row.original.lastReceivedAt))
+              ? intlStore.formatDescriptiveShortDateTime(new Date(row.original.lastReceivedAt))
               : t("IncomingWebhooks.neverReceived")}
           </span>
         ),
@@ -58,7 +58,7 @@ export function useIncomingWebhookColumns(lists: ReadonlyArray<{ id: string; lab
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(new Date(row.original.createdAt))}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(new Date(row.original.createdAt))}</span>
         ),
       },
       {
@@ -66,7 +66,7 @@ export function useIncomingWebhookColumns(lists: ReadonlyArray<{ id: string; lab
         id: "updatedAt",
         header: t("Common.table.columns.updatedAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(new Date(row.original.updatedAt))}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(new Date(row.original.updatedAt))}</span>
         ),
       },
     ],

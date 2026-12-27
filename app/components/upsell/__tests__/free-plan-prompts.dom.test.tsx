@@ -5,6 +5,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { fileSizeLabel } from "@/core/utils/format-bytes";
+
 const harness = vi.hoisted(() => ({ user: {} as object | null, canUpdateCompany: true }));
 
 vi.mock("@/core/stores/root-store.provider", () => ({
@@ -18,6 +20,7 @@ vi.mock("mobx-react-lite", () => ({ observer: <T,>(component: T) => component })
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     resolvedFormattingLanguageTag: "en",
+    formatFileSize: (bytes: number) => fileSizeLabel(bytes, "en"),
     formatNumber: (value: number | undefined) => String(value ?? 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
   }),
 }));

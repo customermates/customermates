@@ -20,7 +20,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ userModalStore: {} }) }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDateTime: () => "date" }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDateTime: () => "date" }),
 }));
 vi.mock("@/components/data-view/use-column-label", () => ({
   useCanonicalColumnLabel: () => (field: string) => field,

@@ -77,7 +77,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
         cell: ({ row }) => (
           <span className="text-sm">
             {row.original.lastActiveAt
-              ? intlStore.formatNumericalShortDateTime(row.original.lastActiveAt)
+              ? intlStore.formatDescriptiveShortDateTime(row.original.lastActiveAt)
               : t("Common.never")}
           </span>
         ),
@@ -87,7 +87,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
       {

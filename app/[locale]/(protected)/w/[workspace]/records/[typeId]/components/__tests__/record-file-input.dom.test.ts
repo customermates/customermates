@@ -5,6 +5,8 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { fileSizeLabel } from "@/core/utils/format-bytes";
+
 type Transfer = {
   file: File;
   progress: (loaded: number, total: number) => void;
@@ -56,7 +58,10 @@ vi.mock("@/components/forms/form-context", () => ({
   }),
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumber: (value: number) => String(value), formatRelativeTime: () => "2h ago" }),
+  useHydratedIntlStore: () => ({
+    formatFileSize: (bytes: number) => fileSizeLabel(bytes, "en"),
+    formatRelativeTime: () => "2h ago",
+  }),
 }));
 vi.mock("@/components/records/record-file-links", () => ({
   downloadRecordFile: (file: unknown) => downloaded.push(file),

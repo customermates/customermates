@@ -55,7 +55,7 @@ vi.mock("@/components/data-view/use-filter-field-label", () => ({
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     intlStore: {
-      formatNumericalShortDate: (date: Date) => date.toISOString(),
+      formatDescriptiveShortDate: (date: Date) => date.toISOString(),
     },
   }),
 }));

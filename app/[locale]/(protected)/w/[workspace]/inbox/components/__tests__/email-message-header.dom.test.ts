@@ -17,7 +17,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     collator: new Intl.Collator("en"),
     formatTime: () => "09:30",
-    formatNumericalShortDateTime: () => "30/09/2026 09:30",
+    formatDescriptiveShortDateTime: () => "30/09/2026 09:30",
     formatNumber: (value: number) => String(value),
   }),
 }));

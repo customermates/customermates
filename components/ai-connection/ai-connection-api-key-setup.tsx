@@ -118,7 +118,7 @@ export function AiConnectionApiKeySetup({
       {expiresAt ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t("OnboardingWizard.ai.install.expiryNote", {
-            date: intlStore.formatNumericalShortDateTime(expiresAt),
+            date: intlStore.formatDescriptiveShortDateTime(expiresAt),
             tool: toolName,
           })}
         </p>
