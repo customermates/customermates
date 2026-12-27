@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import type { AuthMethod, AuthMethodState } from "./auth-method-state";
 
-import { KeyRound, LockKeyhole, Mail } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -29,10 +28,13 @@ type TabsProps = {
   onContinueWithProvider: (provider: "google" | "microsoft") => Promise<void>;
 };
 
-const METHOD_ICONS = { password: LockKeyhole, sso: KeyRound, magicLink: Mail } as const;
-
 function hasSingleSignOn(socialProviders: SocialProviders): boolean {
   return socialProviders.google || socialProviders.microsoft;
+}
+
+function singleProviderName({ google, microsoft }: SocialProviders): string | null {
+  if (google === microsoft) return null;
+  return google ? "Google" : "Microsoft";
 }
 
 function activeAuthMethod(state: AuthMethodState, socialProviders: SocialProviders): AuthMethod {
@@ -47,7 +49,7 @@ export const AuthMethodTabs = observer(
     const active = activeAuthMethod(state, socialProviders);
     const labels: Record<AuthMethod, string> = {
       password: t("AuthMethods.tabs.password"),
-      sso: t("AuthMethods.tabs.sso"),
+      sso: singleProviderName(socialProviders) ?? t("AuthMethods.tabs.sso"),
       magicLink: t("AuthMethods.tabs.magicLink"),
     };
 
@@ -58,30 +60,16 @@ export const AuthMethodTabs = observer(
     return (
       <SegmentedControl
         idPrefix="auth-method"
-        items={methods.map((method) => {
-          const Icon = METHOD_ICONS[method];
-          return {
-            value: method,
-            label: (
-              <>
-                <Icon aria-hidden className="me-1.5 inline size-3.5 align-[-2px] max-sm:hidden" />
-
-                {method === "sso" ? (
-                  <>
-                    <span className="max-sm:sr-only">{labels.sso}</span>
-
-                    <span aria-hidden className="sm:hidden">
-                      {t("AuthMethods.tabs.ssoShort")}
-                    </span>
-                  </>
-                ) : (
-                  labels[method]
-                )}
-              </>
-            ),
-          };
-        })}
+        items={methods.map((method) => ({
+          value: method,
+          label: (
+            <span className="max-sm:inline-block max-sm:py-1 max-sm:leading-tight max-sm:whitespace-normal">
+              {labels[method]}
+            </span>
+          ),
+        }))}
         label={t("AuthMethods.tabsLabel")}
+        listClassName="auto-cols-auto max-sm:h-auto max-sm:min-h-8 max-sm:[&>*]:min-w-min max-sm:[&>*]:px-1"
         value={active}
         onValueChange={state.setMethod}
       >

@@ -87,7 +87,7 @@ describe("sign-in method tabs", () => {
 
     expect(tabs().map((tab) => tab.textContent)).toEqual([
       "AuthMethods.tabs.password",
-      "AuthMethods.tabs.ssoAuthMethods.tabs.ssoShort",
+      "AuthMethods.tabs.sso",
       "AuthMethods.tabs.magicLink",
     ]);
     expect(container.textContent).toContain("Password fields");
@@ -116,6 +116,15 @@ describe("sign-in method tabs", () => {
 
     expect(next.method).toBe("magicLink");
     expect(tabs()[2]?.dataset.state).toBe("active");
+  });
+
+  it.each([
+    ["Google", { google: true, microsoft: false }],
+    ["Microsoft", { google: false, microsoft: true }],
+  ])("names only %s on the tab when it is the one provider set up", (name, socialProviders) => {
+    render(new AuthMethodState(), socialProviders);
+
+    expect(tabs()[1]?.textContent).toBe(name);
   });
 
   it("hides single sign-on when no provider is configured and ignores a remembered single sign-on tab", () => {

@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Magiczny link",
       "password": "Hasło",
-      "sso": "Logowanie SSO",
-      "ssoShort": "SSO"
+      "sso": "Google lub Microsoft"
     },
     "tabsLabel": "Metoda logowania"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Wpisz 6-cyfrowy kod, który wysłaliśmy na <strong>{email}</strong>. Nie masz ważnego kodu? Wyślij nowy.",
     "bodyServerLog": "Na tym serwerze nie skonfigurowano wysyłki e-maili. 6-cyfrowy kod dla adresu <strong>{email}</strong> znajduje się w logu aplikacji, gdzie może go odczytać osoba zarządzająca serwerem:",
+    "changeAddress": "Zły adres? Zmień go",
     "existingAccountNote": "Jeśli ten adres ma już konto, zamiast kodu wysłaliśmy link do logowania.",
     "existingAccountNoteServerLog": "Jeśli ten adres ma już konto, w logu nie ma nowego kodu. W takim razie zaloguj się.",
     "invitationFrom": "Zaproszenie od: {inviterName}",
     "retiredLink": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Wyślij nowy kod i wpisz go tutaj.",
     "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który Ci wyślemy.",
-    "signedOutBody": "Zaloguj się na swoje konto, aby otrzymać nowy kod potwierdzający.",
+    "signedOutBody": "Ta strona wygasła. Zaloguj się adresem e-mail i hasłem, aby otrzymać nowy kod.",
     "subtitle": "Potwierdź swój adres e-mail, aby kontynuować.",
     "title": "Potwierdzenie adresu e-mail"
   },

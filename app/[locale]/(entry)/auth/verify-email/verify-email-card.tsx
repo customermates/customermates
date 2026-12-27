@@ -121,7 +121,7 @@ function VerifyEmailCardContent({
             {pendingSignup ? (
               <div className="flex w-full justify-center">
                 <AppLink href={hrefTo("/auth/signup")} id="verify-email-other-address" prefetchOnIntent={linksWait}>
-                  {t("AuthMethods.magicLink.useAnotherEmail")}
+                  {t("VerifyEmailCard.changeAddress")}
                 </AppLink>
               </div>
             ) : null}

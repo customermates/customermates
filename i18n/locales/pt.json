@@ -1038,8 +1038,7 @@
     "tabs": {
       "magicLink": "Link mágico",
       "password": "Senha",
-      "sso": "Login único",
-      "ssoShort": "SSO"
+      "sso": "Google ou Microsoft"
     },
     "tabsLabel": "Método de login"
   },
@@ -7130,12 +7129,13 @@
   "VerifyEmailCard": {
     "body": "Digite o código de 6 dígitos que enviamos para <strong>{email}</strong>. Não tem um código válido? Envie um novo.",
     "bodyServerLog": "Este servidor não tem envio de e-mail configurado. O código de 6 dígitos para <strong>{email}</strong> está no log do app, onde quem administra o servidor pode lê-lo:",
+    "changeAddress": "Endereço errado? Altere aqui",
     "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de login em vez de um código.",
     "existingAccountNoteServerLog": "Se este endereço já tiver uma conta, o log não mostra nenhum código novo. Nesse caso, faça login.",
     "invitationFrom": "Convite de {inviterName}",
     "retiredLink": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Envie um novo código e digite-o aqui.",
     "retiredLinkSignedOut": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Faça login e digite o código que enviaremos.",
-    "signedOutBody": "Faça login na sua conta para receber um novo código de confirmação.",
+    "signedOutBody": "Esta página expirou. Faça login com seu e-mail e sua senha para receber um novo código.",
     "subtitle": "Confirme seu endereço de e-mail para continuar.",
     "title": "Confirmação de e-mail"
   },
