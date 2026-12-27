@@ -156,6 +156,31 @@ describe("PlannerPageView", () => {
     await vi.waitFor(() => expect(document.activeElement?.id).toBe("planner-time-zone"));
   });
 
+  it.each([
+    ["what a date source is while no list has a date field", [], false, "Planner.emptyBody"],
+    [
+      "the same for a date field of a list that is gone",
+      [{ id: "type-1", archived: true }],
+      false,
+      "Planner.emptyBody",
+    ],
+    ["to choose dates once a list has a date field", [{ id: "type-1", archived: false }], true, "Planner.noSources"],
+  ])("says %s", async (_title, types, offered, words) => {
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    const page = plannerPage("America/New_York");
+    const fields = types.length ? [{ id: "field-1", typeId: "type-1", valueType: "date", archived: false }] : [];
+    page.props.options.model = { types, fields } as never;
+    await act(async () => {
+      root.render(page);
+      await Promise.resolve();
+    });
+    act(() => host.querySelector<HTMLButtonElement>("[data-planner-time-zone]")?.click());
+
+    const add = [...host.querySelectorAll("button")].find((button) => button.textContent === "Planner.addSource");
+    expect(add?.disabled).toBe(!offered);
+    expect(host.textContent).toContain(words);
+  });
+
   it.each(["Europe/Berlin", null])("names no zone when the saved one is %s, as on the computer", async (saved) => {
     harness.browserTimeZone.mockReturnValue("Europe/Berlin");
     await openedMonth(saved);

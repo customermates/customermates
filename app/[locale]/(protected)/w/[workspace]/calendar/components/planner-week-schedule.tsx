@@ -17,6 +17,7 @@ import { CalendarEntryTooltip, useCalendarEntryDateLabel } from "@/components/re
 import { cn } from "@/core/utils/cn";
 import { calendarDatesBetween } from "@/features/record-calendar/calendar-date";
 import { editCalendarEntry } from "@/features/record-calendar/calendar-entries";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { layoutPlannerDay } from "@/features/planner/planner-week-layout";
 import { calendarEntryColorStyle } from "../../records/[typeId]/components/record-calendar-layout";
 import {
@@ -27,6 +28,7 @@ import {
 } from "../../records/[typeId]/components/record-calendar-drag";
 
 const HOUR_HEIGHT = 48;
+const HOURS_WIDTH = 48;
 const CREATE_STEP_MINUTES = 30;
 
 type ScheduleProps = {
@@ -167,7 +169,7 @@ const ScheduleGrid = observer(function ScheduleGrid({
   const days = calendarDatesBetween(window.from, window.to);
   return (
     <div
-      className="relative grid min-w-0 grid-cols-[3rem_repeat(7,minmax(0,1fr))]"
+      className="relative grid min-w-180 grid-cols-[3rem_repeat(7,minmax(0,1fr))]"
       style={{ height: 24 * HOUR_HEIGHT }}
     >
       <div aria-hidden className="sticky left-0 z-10 bg-background">
@@ -203,26 +205,52 @@ const ScheduleGrid = observer(function ScheduleGrid({
   );
 });
 
-export function PlannerWeekSchedule(props: ScheduleProps) {
+export function PlannerWeekSchedule({ allDay, ...props }: ScheduleProps & { allDay: ReactNode }) {
+  const lane = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
+  const followed = useRef<{ part: HTMLElement; left: number } | null>(null);
+  const scrollAlong = (from: HTMLElement | null, to: HTMLElement | null) => {
+    if (!from || !to || to.scrollLeft === from.scrollLeft) return;
+    if (followed.current?.part === from && followed.current.left === from.scrollLeft) return;
+    to.scrollLeft = from.scrollLeft;
+    followed.current = { part: to, left: to.scrollLeft };
+  };
   const { store, window, refreshing } = props;
   useEffect(() => {
-    if (scroll.current) scroll.current.scrollTop = 7 * HOUR_HEIGHT;
-  }, [window.from]);
+    const schedule = scroll.current;
+    if (!schedule) return;
+    const today = schedule.querySelector<HTMLElement>(
+      `[data-planner-schedule-day="${zonedDate(new Date(), window.timeZone)}"]`,
+    );
+    schedule.scrollTop = 7 * HOUR_HEIGHT;
+    schedule.scrollLeft = today ? today.offsetLeft - HOURS_WIDTH : 0;
+  }, [window.from, window.timeZone]);
   return (
-    <div
-      ref={scroll}
-      className={cn("min-h-64 flex-1 overflow-auto border-t", refreshing && "opacity-70")}
-      data-planner-week-schedule=""
-    >
-      <CalendarDrag
-        items={store.normalizedCalendarItems?.() ?? []}
-        pixelsPerMinute={HOUR_HEIGHT / 60}
-        store={store}
-        timeZone={window.timeZone}
+    <>
+      <div
+        ref={lane}
+        className="max-h-[40dvh] shrink-0 overflow-x-hidden overflow-y-auto pl-12 [scrollbar-gutter:stable]"
+        data-planner-all-day=""
+        onScroll={() => scrollAlong(lane.current, scroll.current)}
       >
-        <ScheduleGrid {...props} />
-      </CalendarDrag>
-    </div>
+        <div className="min-w-2xl">{allDay}</div>
+      </div>
+
+      <div
+        ref={scroll}
+        className={cn("min-h-64 flex-1 overflow-auto border-t [scrollbar-gutter:stable]", refreshing && "opacity-70")}
+        data-planner-week-schedule=""
+        onScroll={() => scrollAlong(scroll.current, lane.current)}
+      >
+        <CalendarDrag
+          items={store.normalizedCalendarItems?.() ?? []}
+          pixelsPerMinute={HOUR_HEIGHT / 60}
+          store={store}
+          timeZone={window.timeZone}
+        >
+          <ScheduleGrid {...props} />
+        </CalendarDrag>
+      </div>
+    </>
   );
 }
