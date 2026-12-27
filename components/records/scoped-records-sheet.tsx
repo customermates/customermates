@@ -48,7 +48,7 @@ export const ScopedRecordsTable = observer(function ScopedRecordsTable({
   const t = useTranslations();
   const root = useRootStore();
   useEffect(
-    () => (onOpen ? root.recordWorkspaceStore.subscribe(() => store.refresh()) : undefined),
+    () => (onOpen ? root.recordWorkspaceStore.subscribe(() => store.refresh(), store.versionReplaced) : undefined),
     [onOpen, root, store],
   );
   const openRecord = useCallback(
@@ -291,7 +291,7 @@ export const ScopedRecordsSheetFrame = observer(function ScopedRecordsSheetFrame
         <AppModalTitle className="w-full truncate text-lg font-semibold">{title}</AppModalTitle>
 
         <p
-          className="w-full truncate text-sm text-muted-foreground"
+          className="line-clamp-2 w-full text-sm text-muted-foreground"
           data-linked-records-summary=""
           id={`${idPrefix}-summary`}
         >

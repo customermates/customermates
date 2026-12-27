@@ -94,7 +94,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     () =>
       root.recordWorkspaceStore.subscribe(async () => {
         await store.refresh();
-      }),
+      }, store.versionReplaced),
     [root, store],
   );
   useEffect(() => {

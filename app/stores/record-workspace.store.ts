@@ -4,7 +4,10 @@ import type { NavigationGuardState } from "@/core/stores/navigation-guard.contro
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { RecordDto, RecordRef, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordEditorContext } from "@/features/records/get-record-editor.interactor";
-import type { RecordDraft } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store";
+import type {
+  RecordDraft,
+  ReplacedRecordVersion,
+} from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store";
 import { RecordEditorStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store";
 import {
   getRecordEditorAction,
@@ -29,6 +32,8 @@ type RecordDraftHandoff = {
 
 export type QueuedRecordDraftHandoff = { key: string; actorScope: string | null; draft: RecordDraftHandoff };
 
+type RecordListener = { refresh: () => Promise<void>; replaced?: (version: ReplacedRecordVersion) => void };
+
 const recordKey = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
 
 export class RecordWorkspaceStore {
@@ -41,7 +46,7 @@ export class RecordWorkspaceStore {
   hasInvalidated = false;
   private opening = 0;
   private navigationRequest = 0;
-  private listeners = new Set<() => Promise<void>>();
+  private listeners = new Set<RecordListener>();
   private readyRoutes = observable.map<string, number>();
   private detailLayouts = new Map<string, RecordDetailLayoutStore>();
   private draftHandoff: QueuedRecordDraftHandoff | null = null;
@@ -146,7 +151,8 @@ export class RecordWorkspaceStore {
     if (editor) this.root.registerModalStore(editor);
   };
 
-  subscribe = (listener: () => Promise<void>) => {
+  subscribe = (refresh: RecordListener["refresh"], replaced?: RecordListener["replaced"]) => {
+    const listener = { refresh, replaced };
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
@@ -266,10 +272,11 @@ export class RecordWorkspaceStore {
     }
   };
 
-  invalidate = async () => {
+  invalidate = async (version?: ReplacedRecordVersion) => {
     this.hasInvalidated = true;
+    if (version) for (const listener of this.listeners) listener.replaced?.(version);
     await Promise.all([...this.detailLayouts.values()].map((layout) => layout.refresh()));
-    const results = await Promise.allSettled([...this.listeners].map((listener) => listener()));
+    const results = await Promise.allSettled([...this.listeners].map((listener) => listener.refresh()));
     for (const result of results) if (result.status === "rejected") reportApplicationError(result.reason);
   };
 

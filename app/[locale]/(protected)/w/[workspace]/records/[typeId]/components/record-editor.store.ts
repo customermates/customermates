@@ -42,6 +42,7 @@ export type RecordDraft = {
   identities: RecordIdentityInput[];
   captureFieldIds: string[];
 };
+export type ReplacedRecordVersion = { recordId: string; version: number };
 function editableFields(presentation: RecordEditorContext) {
   return presentation.model.fields.filter(
     (field) => field.typeId === presentation.typeId && !field.archived && field.valueType !== "channels",
@@ -72,11 +73,12 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
   private sessionGeneration = 0;
   private readonly instanceKey = crypto.randomUUID();
   private pendingDeletion = false;
+  private pendingReplaced?: ReplacedRecordVersion;
   private refreshNotificationPending = false;
   constructor(
     root: RootStore,
     presentation: RecordEditorContext,
-    private readonly onSaved: () => Promise<void>,
+    private readonly onSaved: (replaced?: ReplacedRecordVersion) => Promise<void>,
     private readonly keepOpenOnSave = false,
     private readonly onDeleted?: () => Promise<void>,
   ) {
@@ -399,9 +401,10 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
       runInAction(() => (this.nestedReloads -= 1));
     }
   };
-  setPendingOperation = (id: string | null, deletion = false) => {
+  setPendingOperation = (id: string | null, deletion = false, replaced?: ReplacedRecordVersion) => {
     this.pendingOperationId = id;
     this.pendingDeletion = deletion;
+    this.pendingReplaced = replaced;
   };
   setRefreshRequired = (required: boolean) => {
     this.refreshRequired = required;
@@ -444,7 +447,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
       if (notify) await this.onSaved();
     } else this.setError(result.error);
   };
-  operationCompleted = async () => {
+  operationCompleted = async (replaced = this.pendingReplaced) => {
     const deletion = this.pendingDeletion;
     this.setPendingOperation(null);
     if (deletion) {
@@ -459,7 +462,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
       await this.refreshRecord();
     } else {
       this.close();
-      await this.onSaved();
+      await this.onSaved(replaced);
     }
   };
   deletionCompleted = async () => {
@@ -570,6 +573,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
     const fields = this.changedFields();
     const session = this.sessionGeneration;
     const isCurrent = () => session === this.sessionGeneration && this.isOpen;
+    const replaced = this.record ? { recordId: this.record.ref.recordId, version: this.record.version } : undefined;
     this.setIsLoading(true);
     try {
       const identities =
@@ -630,11 +634,11 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
         return;
       }
       if (result.data.status === "pending") {
-        if (isCurrent()) this.setPendingOperation(result.data.operationId);
+        if (isCurrent()) this.setPendingOperation(result.data.operationId, false, replaced);
         return;
       }
-      if (isCurrent()) await this.operationCompleted();
-      else await this.onSaved();
+      if (isCurrent()) await this.operationCompleted(replaced);
+      else await this.onSaved(replaced);
     } finally {
       if (session === this.sessionGeneration) this.setIsLoading(false);
     }
