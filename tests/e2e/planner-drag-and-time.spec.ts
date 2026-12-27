@@ -244,6 +244,45 @@ test("double-clicking an hour creates a record with that time in the date-time p
   expect(errors).toEqual([]);
 });
 
+test("an entry on the first or last day of a week shows its whole line when it has the keyboard", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Phones show the agenda, which has no columns");
+  const errors = collectPageErrors(page);
+  const planner = await plannerWith(page, database, companyId, workspace.userId, [
+    { label: "Project dates", valueType: "dateRange" },
+  ]);
+  const [dateFieldId] = planner.ids;
+  const monday = startOfCalendarWeek(new Date().toISOString().slice(0, 10));
+  const sunday = addCalendarDays(monday, 6);
+  await planner.create("First day", dateFieldId, monday, monday);
+  await planner.create("Last day", dateFieldId, sunday, sunday);
+  await planner.create("Whole week", dateFieldId, monday, sunday);
+  const list = presetId(companyId, "organization");
+  const view = randomUUID();
+  await database.query(
+    `INSERT INTO "DataView" (id, "companyId", "userId", "surfaceKey", name, "viewMode", calendar, "updatedAt")
+     VALUES ($1, $2, $3, $4, 'Project calendar', 'calendar', $5, NOW())`,
+    [view, companyId, workspace.userId, `records:${list}`, JSON.stringify({ dateFieldId, mode: "month" })],
+  );
+
+  await page.goto(companyPath(companyId, `/records/${list}?view=${view}`));
+  const calendar = page.locator('[data-slot="calendar-root"]');
+  const entries = calendar.locator("[data-calendar-entry]");
+  for (const mode of ["Month", "Week"]) {
+    await page.getByRole("tab", { name: mode, exact: true }).click();
+    await expect(calendar).toHaveAttribute("data-calendar-mode", mode.toLowerCase());
+    await expect(entries).toHaveCount(3);
+    const { reached, unclear } = await unclearKeyboardMarks(calendar);
+    expect(reached).toBeGreaterThanOrEqual(3);
+    expect(unclear, `an entry at the edge of a week, ${mode}`).toEqual([]);
+  }
+  expect(errors).toEqual([]);
+});
+
 test("a list as a calendar leads to every entry of a full day, also in a low window", async ({
   page,
   database,

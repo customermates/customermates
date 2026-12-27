@@ -403,7 +403,7 @@ const CalendarWeekRow = observer(function CalendarWeekRow({
         .map((segment) => (
           <CalendarEntry
             key={`${segment.item.record.id}:${segment.start}`}
-            className="relative z-10 mx-0.5"
+            className="relative z-10 mx-1"
             formats={formats}
             item={segment.item}
             recordName={recordName}
