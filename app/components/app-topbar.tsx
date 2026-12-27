@@ -77,10 +77,12 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
               <Fragment key={i}>
                 {i > 0 && <BreadcrumbSeparator className="shrink-0" />}
 
-                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "shrink-0")}>
+                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "min-w-6 shrink-4")}>
                   {c.href && !isLeaf ? (
-                    <BreadcrumbLink asChild>
-                      <IntlLink href={c.href}>{c.label}</IntlLink>
+                    <BreadcrumbLink asChild className="min-w-0">
+                      <IntlLink href={c.href}>
+                        <span className="block truncate">{c.label}</span>
+                      </IntlLink>
                     </BreadcrumbLink>
                   ) : isLeaf && !c.isLoading && !layoutStore.headedByPage ? (
                     <h1 className="min-w-0">{page}</h1>
