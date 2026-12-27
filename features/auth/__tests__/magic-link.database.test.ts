@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { MAGIC_LINK_REQUESTS_PER_HOUR, magicLinkIssuedIdentifier } from "@/features/auth/magic-link-limit";
+import { PASSWORD_REMOVED_COOKIE_NAME, isPasswordRemovedMarkOf } from "@/features/auth/password-removed-mark";
 
 const sent = vi.hoisted(() => ({ links: [] as { to: string; url: string }[] }));
 
@@ -71,8 +72,17 @@ async function openLink(url: string) {
   return (await auth()).handler(new Request(url, { headers: { origin: ORIGIN } }));
 }
 
+function cookieOf(response: Response, name: string): string {
+  const cookie = response.headers.getSetCookie().find((entry) => entry.split("=")[0]?.endsWith(name));
+  return cookie?.split(";")[0] ?? "";
+}
+
 function sessionCookie(response: Response): string {
-  return (response.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+  return cookieOf(response, "session_token");
+}
+
+function removedPasswordMark(response: Response): string {
+  return decodeURIComponent(cookieOf(response, PASSWORD_REMOVED_COOKIE_NAME).split("=")[1] ?? "");
 }
 
 async function sessionUser(cookie: string): Promise<string | null> {
@@ -194,6 +204,31 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
     expect(await prisma.authSession.count({ where: { userId: id } })).toBe(1);
   });
 
+  it.each([
+    ["a new address", null],
+    ["a confirmed login that keeps its password", { emailVerified: true, password: true }],
+    ["an unconfirmed login without a password", { emailVerified: false, password: false }],
+  ])("leaves no mark of a removed password for %s", async (_case, login) => {
+    const prisma = await db();
+    const email = newEmail();
+    const id = randomUUID();
+    if (login) {
+      await prisma.authUser.create({ data: { id, email, name: email, emailVerified: login.emailVerified } });
+      if (login.password) {
+        await prisma.authAccount.create({
+          data: { id: randomUUID(), accountId: id, providerId: "credential", userId: id, password: "kept-hash" },
+        });
+      }
+    }
+
+    await requestLink(email);
+    const opened = await openLink(latestLinkFor(email));
+
+    expect(sessionCookie(opened)).toContain("session_token");
+    expect(removedPasswordMark(opened)).toBe("");
+    expect(await prisma.authAccount.count({ where: { userId: id } })).toBe(login?.password ? 1 : 0);
+  });
+
   it("refuses the raw request endpoint so every link goes through the protected server action", async () => {
     const email = newEmail();
 
@@ -250,6 +285,7 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
 
     expect(opened.status).toBe(302);
     expect(await sessionUser(victimCookie)).toBe(userId);
+    expect(isPasswordRemovedMarkOf(removedPasswordMark(opened), userId)).toBe(true);
     expect(await prisma.authUser.findUnique({ where: { id: userId } })).toMatchObject({ emailVerified: true });
     expect(await prisma.authAccount.count({ where: { userId, providerId: "credential" } })).toBe(0);
     expect(await prisma.apikey.count({ where: { referenceId: userId } })).toBe(0);

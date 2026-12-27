@@ -47,7 +47,7 @@ export default async function ForgotPasswordPage({ searchParams }: Props) {
     }
   }
 
-  await requireUnauthenticated();
+  if (params.info !== "RESET_LINK_INVALID") await requireUnauthenticated();
 
   return (
     <CenteredCardPage>

@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Pagina wordt geladen"
   },
+  "PasswordRemovedNotice": {
+    "body": "Je bent ingelogd. Het wachtwoord van je registratie werkt niet meer, omdat het adres nog niet was bevestigd.",
+    "setPassword": "Nieuw wachtwoord instellen"
+  },
   "PendingCard": {
     "body": "Je kunt in deze werkruimte werken zodra een beheerder je verzoek goedkeurt.",
     "subtitle": "Een beheerder beoordeelt je verzoek om lid te worden van {workspace}",

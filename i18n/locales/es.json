@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Cargando la página"
   },
+  "PasswordRemovedNotice": {
+    "body": "Has iniciado sesión. La contraseña de tu registro ya no es válida, porque la dirección aún no estaba confirmada.",
+    "setPassword": "Elegir una contraseña nueva"
+  },
   "PendingCard": {
     "body": "Podrás trabajar en este espacio de trabajo en cuanto un administrador apruebe tu solicitud.",
     "subtitle": "Un administrador está revisando tu solicitud para unirte a {workspace}",

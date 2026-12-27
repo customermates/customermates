@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Loading page"
   },
+  "PasswordRemovedNotice": {
+    "body": "You are signed in. The password from your sign-up no longer works, because the address was not confirmed yet.",
+    "setPassword": "Set a new password"
+  },
   "PendingCard": {
     "body": "You can work in this workspace once an admin approves your request.",
     "subtitle": "An admin is reviewing your request to join {workspace}",

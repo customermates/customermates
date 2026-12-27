@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Chargement de la page"
   },
+  "PasswordRemovedNotice": {
+    "body": "Vous êtes connecté. Le mot de passe choisi lors de votre inscription n’est plus valable, car l’adresse n’était pas encore confirmée.",
+    "setPassword": "Choisir un nouveau mot de passe"
+  },
   "PendingCard": {
     "body": "Vous pourrez travailler dans cet espace de travail dès qu’un administrateur aura approuvé votre demande.",
     "subtitle": "Un administrateur examine votre demande pour rejoindre {workspace}",

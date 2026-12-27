@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Wczytywanie strony"
   },
+  "PasswordRemovedNotice": {
+    "body": "Logowanie powiodło się. Hasło z rejestracji już nie działa, ponieważ adres nie był jeszcze potwierdzony.",
+    "setPassword": "Ustaw nowe hasło"
+  },
   "PendingCard": {
     "body": "Będziesz mieć dostęp do tej przestrzeni roboczej, gdy administrator zatwierdzi Twoją prośbę.",
     "subtitle": "Administrator rozpatruje Twoją prośbę o dołączenie do przestrzeni roboczej {workspace}",

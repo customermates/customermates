@@ -4953,6 +4953,10 @@
   "PageState": {
     "loading": "Carregando página"
   },
+  "PasswordRemovedNotice": {
+    "body": "Você entrou na sua conta. A senha do seu cadastro não vale mais, porque o endereço ainda não estava confirmado.",
+    "setPassword": "Definir uma nova senha"
+  },
   "PendingCard": {
     "body": "Você poderá trabalhar neste espaço de trabalho assim que um administrador aprovar sua solicitação.",
     "subtitle": "Um administrador está analisando sua solicitação de acesso a {workspace}",

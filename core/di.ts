@@ -328,6 +328,7 @@ import { McpWorkspaceAccessService } from "@/features/auth/mcp-workspace-access.
 import { WorkspacePlanFactsService } from "@/ee/subscription/workspace-plan-facts.service";
 import { ListAccountWorkspacesInteractor } from "@/features/workspace/list-account-workspaces.interactor";
 import { RequestPasswordResetInteractor } from "@/features/auth/request-password-reset.interactor";
+import { RequestOwnPasswordResetInteractor } from "@/features/auth/request-own-password-reset.interactor";
 import { ResendVerificationEmailInteractor } from "@/features/auth/resend-verification-email.interactor";
 import { VerifyEmailCodeInteractor } from "@/features/auth/verify-email-code.interactor";
 import { ResetPasswordInteractor } from "@/features/auth/reset-password.interactor";
@@ -1550,6 +1551,8 @@ export const getRequestMagicLinkInteractor = () => new RequestMagicLinkInteracto
 
 export const getRequestPasswordResetInteractor = () =>
   new RequestPasswordResetInteractor(getAuthService(), getOnboardingIntentService());
+
+export const getRequestOwnPasswordResetInteractor = () => new RequestOwnPasswordResetInteractor(getAuthService());
 
 export const getResetPasswordInteractor = () =>
   new ResetPasswordInteractor(getAuthService(), getOnboardingIntentService());

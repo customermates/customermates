@@ -13,6 +13,7 @@ import type { JoinWorkspaceData } from "@/features/workspace/join-workspace.inte
 import {
   getSignInWithEmailInteractor,
   getSignUpWithEmailInteractor,
+  getRequestOwnPasswordResetInteractor,
   getRequestPasswordResetInteractor,
   getRequestMagicLinkInteractor,
   getContinueWithSocialsInteractor,
@@ -22,12 +23,14 @@ import {
   getDecideMcpConsentInteractor,
   getJoinWorkspaceInteractor,
 } from "@/core/di";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
 import { serializeResult } from "@/core/utils/action-result";
 import { refuseBots } from "@/core/security/bot-check";
 import { isRedirect } from "@/core/auth/auth-outcome";
+import { PASSWORD_REMOVED_COOKIE_NAME } from "@/features/auth/password-removed-mark";
 import { buildLocalePath } from "@/i18n/locale-paths";
 import { rememberSignupJourney } from "@/features/acquisition/next/signup-journey-cookie";
 import { signupCampaignFromSignupRequest, signupLastPageFromRequest } from "@/features/acquisition/signup-source";
@@ -117,6 +120,14 @@ export async function requestPasswordResetAction(data: RequestPasswordResetData)
   if (refused) return refused;
 
   return serializeResult(getRequestPasswordResetInteractor().invoke(data));
+}
+
+export async function requestOwnPasswordResetAction(): Promise<{ sentTo: string | null }> {
+  return await getRequestOwnPasswordResetInteractor().invoke();
+}
+
+export async function forgetPasswordRemovedAction(): Promise<void> {
+  (await cookies()).delete(PASSWORD_REMOVED_COOKIE_NAME);
 }
 
 export async function resetPasswordAction(data: ResetPasswordData) {
