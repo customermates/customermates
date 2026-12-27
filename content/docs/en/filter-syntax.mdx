@@ -62,7 +62,7 @@ Text and URL fields support the text operators appropriate to their value type. 
 
 Relationship filters are separate from field filters. Specify `relationId`, `direction` (`outgoing` or `incoming`), `operator` (`any` or `none`), and `recordIds`. Set `recordIds` to `null` for any accessible linked record, or to explicit IDs to test particular records. A `none` filter with `recordIds: null` finds records without an accessible link of that relationship. The relationship definition supplies the endpoint types and cardinality.
 
-### How do I filter by a field, and which operators work on it? [#which-operators-work-on-custom-columns]
+### How do I filter by a custom field, and which operators work on it? [#which-operators-work-on-custom-columns]
 
 Use the field's ID from `get_record_model`, never its editable label. An input, formula, lookup, or rollup field can be filtered when its value type supports the operator and the reader may access the value. Filters on choice fields use stable option IDs. A multiple choice field takes `in` (has any of the options), `all` (has all of them), `notIn` (has none of them, including records without a value), `empty`, and `notEmpty`; it cannot be sorted. The same rule applies to the fields of every list.
 
