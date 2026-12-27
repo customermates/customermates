@@ -54,6 +54,7 @@
       "isNewCompany": "First user in the workspace",
       "leftAt": "Left the workspace",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Transfer accepted for subscription",
       "prompt": "Instructions",
       "publishSummary": "Published summary",
       "putAccessPreset": "Access preset",
@@ -1529,6 +1530,14 @@
       "webhook": "The webhook chosen here is switched off or no longer exists. Choose another one.",
       "webhookEvent": "The webhook chosen here does not subscribe to the event for automations, so this step would be skipped. Choose the event on the webhook or choose another one."
     }
+  },
+  "BackupProviderNotice": {
+    "copies": "The copies are encrypted, the key is not stored there, and every copy is deleted after twelve weeks at the latest. The updated list is at {url}.",
+    "greeting": "Hi {firstName},",
+    "objection": "If you do not agree for data-protection reasons, please reply to this email by {date}. Otherwise you do not need to do anything.",
+    "signoff": "Best regards,\nBenjamin",
+    "start": "From {date} we will additionally back up the data of Customermates every night at OVHcloud in Germany, a different provider from our database host. This way your data can be restored even if something fails there.",
+    "subject": "New subprocessor for backup copies from {date}"
   },
   "Booking": {
     "appearance": {
@@ -4116,6 +4125,7 @@
     "contractBodyNamed": "We updated the legal documents listed below for the workspace “{workspace}”. Please review them for the business customer and arrange electronic acceptance by an authorised system administrator.",
     "contractDeadlineLabel": "Objection and acceptance deadline",
     "contractObjection": "Please send any objection before the stated deadline by replying to this email. Silence or inactivity is not acceptance. If updated contractual documents are not accepted by the deadline, access to the managed-service user interface may be restricted until an authorised administrator accepts them.",
+    "contractObjectionWithoutLock": "Please send any objection before the stated deadline by replying to this email. Silence or inactivity is not acceptance.",
     "contractSubject": "Action required: updated Customermates legal documents",
     "contractSubjectNamed": "Action required for “{workspace}”: updated Customermates legal documents",
     "contractTitle": "Legal documents updated",
@@ -4149,6 +4159,7 @@
     "description": "Review the current",
     "dpa": "DPA",
     "memberWaiting": "A company administrator must accept the updated Terms and DPA. You can retry after they have done so or sign out.",
+    "moveAcceptance": "Lemon Squeezy stops processing payments on 31 March 2027. In future, payment runs through {processor}. Your contracting partner remains Benjamin Wagner; plan, price and billing day stay the same. I accept the amended Terms (version of {date}) for {company} and agree that the subscription, including the stored payment method, is transferred.",
     "privacy": "Privacy Policy",
     "retry": "Retry",
     "subprocessors": "Subprocessors",

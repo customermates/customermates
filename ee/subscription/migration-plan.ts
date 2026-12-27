@@ -14,6 +14,7 @@ export type MigrationWorkspace = {
   subscriptionId: string | null;
   variantId: string | null;
   currentPeriodEnd: Date | null;
+  moveAccepted: boolean;
 };
 
 export type LemonSqueezyFacts = {
@@ -29,6 +30,7 @@ export type LemonSqueezyFacts = {
 export type MigrationAction =
   | "nothing-to-move"
   | "already-on-stripe"
+  | "administrator-must-accept"
   | "toolkit-moves-it"
   | "rebind-ready"
   | "customer-must-resubscribe"
@@ -40,9 +42,11 @@ export type MigrationStep = {
   workspaceName: string | null;
   subscriptionId: string | null;
   action: MigrationAction;
-  customerAction: "none" | "subscribe-again";
+  customerAction: "none" | "accept-move" | "subscribe-again";
   notes: string[];
 };
+
+const MOVE_NOT_ACCEPTED = "no administrator has accepted the move in the app; do not start the toolkit";
 
 const MOVABLE_STATUSES = new Set(["active", "on_trial", "past_due"]);
 
@@ -70,7 +74,7 @@ export function migrationStep(input: {
     ...base,
     action,
     customerAction,
-    notes,
+    notes: action === "check-by-hand" && !workspace.moveAccepted ? [...notes, MOVE_NOT_ACCEPTED] : notes,
   });
 
   if (!workspace.subscriptionId)
@@ -104,7 +108,13 @@ export function migrationStep(input: {
     return step("nothing-to-move", [`Lemon Squeezy status ${provider.status}`, ...notes]);
   }
 
-  if (movedTo) return step("rebind-ready", [`moved to ${movedTo}`, ...notes]);
+  if (movedTo) {
+    return step("rebind-ready", [
+      `moved to ${movedTo}`,
+      ...(workspace.moveAccepted ? [] : ["moved without the acceptance of an administrator"]),
+      ...notes,
+    ]);
+  }
 
   if (provider.paymentProcessor === "paypal") {
     return step(
@@ -118,6 +128,8 @@ export function migrationStep(input: {
     );
   }
 
+  if (!workspace.moveAccepted) return step("administrator-must-accept", [MOVE_NOT_ACCEPTED, ...notes], "accept-move");
+
   return step("toolkit-moves-it", [
     `${provider.status}, card via ${provider.paymentProcessor ?? "unknown processor"}, renews ${isoDay(provider.renewsAt) ?? "unknown"}; billing date and amount are kept`,
     ...notes,
@@ -128,6 +140,7 @@ export function migrationSummary(steps: MigrationStep[]): Record<MigrationAction
   const summary: Record<MigrationAction, number> = {
     "nothing-to-move": 0,
     "already-on-stripe": 0,
+    "administrator-must-accept": 0,
     "toolkit-moves-it": 0,
     "rebind-ready": 0,
     "customer-must-resubscribe": 0,

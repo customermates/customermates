@@ -54,6 +54,7 @@
       "isNewCompany": "Erste Person im Workspace",
       "leftAt": "Hat den Workspace verlassen",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Übertragung angenommen für Abonnement",
       "prompt": "Anweisungen",
       "publishSummary": "Veröffentlichte Zusammenfassung",
       "putAccessPreset": "Zugriffsvorlage",
@@ -1529,6 +1530,14 @@
       "webhook": "Der hier gewählte Webhook ist ausgeschaltet oder existiert nicht mehr. Wähle einen anderen.",
       "webhookEvent": "Der hier gewählte Webhook hat das Ereignis für Automatisierungen nicht ausgewählt, der Schritt würde deshalb übersprungen. Wähle das Ereignis am Webhook aus oder nimm einen anderen."
     }
+  },
+  "BackupProviderNotice": {
+    "copies": "Die Kopien sind verschlüsselt, der Schlüssel ist dort nicht gespeichert, und jede Kopie wird spätestens nach zwölf Wochen gelöscht. Die aktualisierte Liste steht unter {url}.",
+    "greeting": "Hallo {firstName},",
+    "objection": "Wenn ihr aus Gründen des Datenschutzes nicht einverstanden seid, antwortet bitte bis zum {date} auf diese E-Mail. Sonst müsst ihr nichts tun.",
+    "signoff": "Viele Grüße\nBenjamin",
+    "start": "ab dem {date} sichern wir die Daten von Customermates jede Nacht zusätzlich bei OVHcloud in Deutschland, einem anderen Anbieter als unserem Datenbank-Hoster. So lassen sich eure Daten auch dann wiederherstellen, wenn dort etwas ausfällt.",
+    "subject": "Neuer Unterauftragsverarbeiter für Sicherungskopien ab {date}"
   },
   "Booking": {
     "appearance": {
@@ -4116,6 +4125,7 @@
     "contractBodyNamed": "Wir haben die unten aufgeführten Rechtsdokumente für den Workspace „{workspace}“ aktualisiert. Bitte prüfen Sie diese für den Geschäftskunden und veranlassen Sie die elektronische Annahme durch einen berechtigten Systemadministrator.",
     "contractDeadlineLabel": "Widerspruchs- und Annahmefrist",
     "contractObjection": "Bitte teilen Sie einen etwaigen Widerspruch vor Ablauf der angegebenen Frist mit, indem Sie auf diese E-Mail antworten. Schweigen oder Untätigkeit gelten nicht als Zustimmung. Werden geänderte Vertragsdokumente nicht fristgerecht angenommen, kann der Zugang zur Benutzeroberfläche des verwalteten Dienstes bis zur Annahme durch einen berechtigten Administrator beschränkt werden.",
+    "contractObjectionWithoutLock": "Bitte teilen Sie einen etwaigen Widerspruch vor Ablauf der angegebenen Frist mit, indem Sie auf diese E-Mail antworten. Schweigen oder Untätigkeit gelten nicht als Zustimmung.",
     "contractSubject": "Handlung erforderlich: aktualisierte Customermates-Rechtsdokumente",
     "contractSubjectNamed": "Handlung erforderlich für „{workspace}“: aktualisierte Customermates-Rechtsdokumente",
     "contractTitle": "Rechtsdokumente aktualisiert",
@@ -4149,6 +4159,7 @@
     "description": "Prüfe die folgenden aktuellen Dokumente und Angaben:",
     "dpa": "AVV",
     "memberWaiting": "Ein Unternehmensadministrator muss die aktualisierten AGB und den AVV akzeptieren. Danach kannst du es erneut versuchen oder dich abmelden.",
+    "moveAcceptance": "Lemon Squeezy stellt die Zahlungsabwicklung zum 31. März 2027 ein. Künftig läuft die Bezahlung über {processor}. Ihr Vertragspartner bleibt Benjamin Wagner; Tarif, Preis und Abrechnungstag bleiben gleich. Ich nehme die geänderten AGB (Fassung {date}) für {company} an und bin einverstanden, dass das Abonnement einschließlich der hinterlegten Zahlungsart übertragen wird.",
     "privacy": "Datenschutzerklärung",
     "retry": "Erneut versuchen",
     "subprocessors": "Unterauftragsverarbeiter",

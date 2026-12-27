@@ -7,6 +7,8 @@ import { getSubscription, lemonSqueezySetup } from "@lemonsqueezy/lemonsqueezy.j
 import { Client } from "pg";
 import { z } from "zod";
 
+import { SUBSCRIPTION_MOVE } from "@/constants/legal-documents";
+import { DomainEvent } from "@/core/types/domain-event";
 import {
   parseLemonSqueezyBindings,
   type LemonSqueezyBindingEnvironment,
@@ -26,6 +28,8 @@ const USAGE = `Prints what the move from Lemon Squeezy to Stripe would do to eac
 DATABASE_URL names the database to read (a READ ONLY transaction). LEMONSQUEEZY_API_KEY and the
 LEMONSQUEEZY_VARIANT_ID_* bindings read each subscription from Lemon Squeezy; --offline skips Lemon Squeezy.
 --mapping reads the subscription mapping report of the Lemon Squeezy migration toolkit.`;
+
+const NO_TERMS_VERSION = "9999-12-31";
 
 const ProviderAttributes = z.looseObject({
   status: z.string(),
@@ -47,12 +51,17 @@ const WorkspaceRow = z.object({
   variantId: z.string().nullable(),
   currentPeriodEnd: z.date().nullable(),
   activeMembers: z.coerce.number(),
+  moveAccepted: z.boolean(),
 });
 
 const WORKSPACES_SQL = `
   SELECT s."companyId", c.name AS "workspaceName", s.plan::text AS plan, s.status::text AS status, s.quantity,
          s."lemonSqueezyId" AS "subscriptionId", s."lemonSqueezyVariantId" AS "variantId", s."currentPeriodEnd",
-         (SELECT count(*) FROM "User" u WHERE u."companyId" = s."companyId" AND u.status = 'active') AS "activeMembers"
+         (SELECT count(*) FROM "User" u WHERE u."companyId" = s."companyId" AND u.status = 'active') AS "activeMembers",
+         EXISTS (SELECT 1 FROM "EventLog" e
+                  WHERE e."companyId" = s."companyId" AND e.kind = $1
+                    AND e.payload->>'movedSubscriptionId' = s."lemonSqueezyId"
+                    AND e.payload->'versions'->>'terms' >= $2) AS "moveAccepted"
     FROM "Subscription" s
     JOIN "Company" c ON c.id = s."companyId"
    WHERE s."lemonSqueezyId" IS NOT NULL
@@ -68,7 +77,10 @@ async function readWorkspaces(databaseUrl: string): Promise<MigrationWorkspace[]
   await client.connect();
   try {
     await client.query("BEGIN TRANSACTION READ ONLY");
-    const { rows } = await client.query(WORKSPACES_SQL);
+    const { rows } = await client.query(WORKSPACES_SQL, [
+      DomainEvent.LEGAL_DOCUMENTS_ACCEPTED,
+      SUBSCRIPTION_MOVE?.termsVersion ?? NO_TERMS_VERSION,
+    ]);
     await client.query("ROLLBACK");
     return rows.map((row) => WorkspaceRow.parse(row));
   } finally {

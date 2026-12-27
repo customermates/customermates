@@ -54,6 +54,7 @@
       "isNewCompany": "Eerste lid van de werkruimte",
       "leftAt": "Heeft de werkruimte verlaten",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Overdracht geaccepteerd voor abonnement",
       "prompt": "Instructies",
       "publishSummary": "Gepubliceerde samenvatting",
       "putAccessPreset": "Toegangsvoorinstelling",
@@ -1529,6 +1530,14 @@
       "webhook": "De webhook die hier is gekozen, is uitgeschakeld of bestaat niet meer. Kies een andere webhook.",
       "webhookEvent": "De webhook die hier is gekozen, heeft de gebeurtenis voor automatiseringen niet geselecteerd, dus deze stap zou worden overgeslagen. Selecteer de gebeurtenis bij de webhook of kies een andere webhook."
     }
+  },
+  "BackupProviderNotice": {
+    "copies": "De kopieën zijn versleuteld, de sleutel wordt daar niet bewaard en elke kopie wordt uiterlijk na twaalf weken verwijderd. De bijgewerkte lijst staat op {url}.",
+    "greeting": "Hoi {firstName},",
+    "objection": "Als je om redenen van gegevensbescherming niet akkoord gaat, beantwoord deze e-mail dan uiterlijk op {date}. Anders hoef je niets te doen.",
+    "signoff": "Met vriendelijke groet,\nBenjamin",
+    "start": "Vanaf {date} maken we elke nacht een extra back-up van de gegevens van Customermates bij OVHcloud in Duitsland, een andere aanbieder dan de host van onze database. Zo kunnen je gegevens ook worden hersteld als daar iets uitvalt.",
+    "subject": "Nieuwe subverwerker voor back-ups vanaf {date}"
   },
   "Booking": {
     "appearance": {
@@ -4116,6 +4125,7 @@
     "contractBodyNamed": "We hebben de hieronder genoemde juridische documenten voor de werkruimte “{workspace}” bijgewerkt. Beoordeel ze voor de zakelijke klant en zorg voor elektronische acceptatie door een bevoegde systeembeheerder.",
     "contractDeadlineLabel": "Deadline voor bezwaar en acceptatie",
     "contractObjection": "Stuur eventueel bezwaar vóór de genoemde deadline door op deze e-mail te antwoorden. Stilzwijgen of inactiviteit geldt niet als acceptatie. Als bijgewerkte contractuele documenten niet vóór de deadline zijn geaccepteerd, kan de toegang tot de gebruikersinterface van de managed service worden beperkt totdat een bevoegde beheerder ze accepteert.",
+    "contractObjectionWithoutLock": "Stuur eventueel bezwaar vóór de genoemde deadline door op deze e-mail te antwoorden. Stilzwijgen of inactiviteit geldt niet als acceptatie.",
     "contractSubject": "Actie vereist: bijgewerkte juridische documenten van Customermates",
     "contractSubjectNamed": "Actie vereist voor “{workspace}”: bijgewerkte juridische documenten van Customermates",
     "contractTitle": "Juridische documenten bijgewerkt",
@@ -4149,6 +4159,7 @@
     "description": "Bekijk de actuele documenten:",
     "dpa": "DPA",
     "memberWaiting": "Een bedrijfsbeheerder moet de bijgewerkte Voorwaarden en DPA accepteren. Je kunt het opnieuw proberen nadat de beheerder dat heeft gedaan, of uitloggen.",
+    "moveAcceptance": "Lemon Squeezy stopt op 31 maart 2027 met het verwerken van betalingen. Voortaan loopt de betaling via {processor}. Je contractpartner blijft Benjamin Wagner; abonnement, prijs en factuurdag blijven gelijk. Ik accepteer de gewijzigde Voorwaarden (versie van {date}) voor {company} en ga ermee akkoord dat het abonnement, inclusief de opgeslagen betaalmethode, wordt overgedragen.",
     "privacy": "Privacybeleid",
     "retry": "Opnieuw proberen",
     "subprocessors": "Subverwerkers",

@@ -17,6 +17,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { SUBSCRIPTION_MOVE_PROCESSOR } from "@/constants/legal-documents";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -40,6 +41,7 @@ const LegalUpdateViewContent = observer(({ status }: Props) => {
   const deadline = status.effectiveAt
     ? intlStore.formatDescriptiveLongDate(new Date(status.effectiveAt), { timeZone: "UTC" })
     : null;
+  const move = status.subscriptionMove;
 
   return (
     <AppCard className="max-w-2xl">
@@ -82,7 +84,19 @@ const LegalUpdateViewContent = observer(({ status }: Props) => {
               onCheckedChange={(value) => store.setChecked(value === true)}
             />
 
-            <span>{t("LegalUpdateView.acceptance")}</span>
+            <span className="flex flex-col gap-2">
+              <span>{t("LegalUpdateView.acceptance")}</span>
+
+              {move ? (
+                <span>
+                  {t("LegalUpdateView.moveAcceptance", {
+                    company: move.company,
+                    date: intlStore.formatDescriptiveLongDate(new Date(move.termsVersion), { timeZone: "UTC" }) ?? "",
+                    processor: SUBSCRIPTION_MOVE_PROCESSOR[move.route],
+                  })}
+                </span>
+              ) : null}
+            </span>
           </Label>
         ) : null}
 
@@ -101,7 +115,7 @@ const LegalUpdateViewContent = observer(({ status }: Props) => {
         {status.isSystemAdministrator ? (
           <Button
             disabled={!store.checked || loadingOverlayStore.isLoading}
-            onClick={() => runUserAction(() => store.accept())}
+            onClick={() => runUserAction(() => store.accept(Boolean(move)))}
           >
             {t("LegalUpdateView.accept")}
           </Button>

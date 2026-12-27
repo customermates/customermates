@@ -54,6 +54,7 @@
       "isNewCompany": "Première personne de l’espace de travail",
       "leftAt": "A quitté l’espace de travail",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Transfert accepté pour l’abonnement",
       "prompt": "Consignes",
       "publishSummary": "Synthèse publiée",
       "putAccessPreset": "Modèle d’accès",
@@ -1529,6 +1530,14 @@
       "webhook": "Le webhook choisi ici est désactivé ou n’existe plus. Choisissez-en un autre.",
       "webhookEvent": "L’évènement des automatisations n’est pas sélectionné dans le webhook choisi ici, cette étape serait donc ignorée. Sélectionnez l’évènement dans le webhook ou choisissez un autre webhook."
     }
+  },
+  "BackupProviderNotice": {
+    "copies": "Les copies sont chiffrées, la clé n’y est pas conservée et chaque copie est supprimée au plus tard après douze semaines. La liste à jour se trouve sur {url}.",
+    "greeting": "Bonjour {firstName},",
+    "objection": "Si vous n’êtes pas d’accord pour des raisons de protection des données, veuillez répondre à cet e-mail jusqu’au {date}. Sinon, vous n’avez rien à faire.",
+    "signoff": "Cordialement,\nBenjamin",
+    "start": "À partir du {date}, nous sauvegarderons en plus chaque nuit les données de Customermates chez OVHcloud en Allemagne, un autre prestataire que l’hébergeur de notre base de données. Vos données pourront ainsi être restaurées même en cas de défaillance chez ce dernier.",
+    "subject": "Nouveau sous-traitant pour les copies de sauvegarde à partir du {date}"
   },
   "Booking": {
     "appearance": {
@@ -4116,6 +4125,7 @@
     "contractBodyNamed": "Nous avons mis à jour les documents juridiques indiqués ci-dessous pour l’espace de travail « {workspace} ». Veuillez les examiner pour le client professionnel et faire procéder à leur acceptation électronique par un administrateur système habilité.",
     "contractDeadlineLabel": "Date limite d’opposition et d’acceptation",
     "contractObjection": "Veuillez envoyer toute opposition avant la date limite indiquée en répondant à cet e-mail. Le silence ou l’inactivité ne vaut pas acceptation. Si les documents contractuels mis à jour ne sont pas acceptés avant la date limite, l’accès à l’interface utilisateur du service géré peut être restreint jusqu’à leur acceptation par un administrateur habilité.",
+    "contractObjectionWithoutLock": "Veuillez envoyer toute opposition avant la date limite indiquée en répondant à cet e-mail. Le silence ou l’inactivité ne vaut pas acceptation.",
     "contractSubject": "Action requise : documents juridiques de Customermates mis à jour",
     "contractSubjectNamed": "Action requise pour « {workspace} » : documents juridiques de Customermates mis à jour",
     "contractTitle": "Documents juridiques mis à jour",
@@ -4149,6 +4159,7 @@
     "description": "Examinez les documents en vigueur :",
     "dpa": "DPA",
     "memberWaiting": "Un administrateur de l’entreprise doit accepter les conditions générales et le DPA mis à jour. Vous pourrez réessayer après leur acceptation ou vous déconnecter.",
+    "moveAcceptance": "Lemon Squeezy cesse de traiter les paiements le 31 mars 2027. À l’avenir, le paiement passera par {processor}. Votre cocontractant reste Benjamin Wagner\u00a0; l’offre, le prix et le jour de facturation restent inchangés. J’accepte les conditions générales modifiées (version du {date}) pour {company} et je consens au transfert de l’abonnement, y compris du moyen de paiement enregistré.",
     "privacy": "Politique de confidentialité",
     "retry": "Réessayer",
     "subprocessors": "Sous-traitants",

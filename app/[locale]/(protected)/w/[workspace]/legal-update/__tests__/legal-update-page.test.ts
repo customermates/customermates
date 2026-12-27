@@ -36,20 +36,29 @@ describe("LegalUpdatePage", () => {
     expect(mocks.redirect).not.toHaveBeenCalled();
   });
 
-  it("closes to the dashboard of the same workspace once the documents are accepted", async () => {
+  it("stays open for an outstanding transfer after the documents were accepted, and closes without one", async () => {
+    const legalStatus = {
+      contractAccepted: true,
+      contractNoticeSent: true,
+      effectiveAt: null,
+      isSystemAdministrator: true,
+      mustAccept: false,
+    };
     mocks.requireAccountState.mockResolvedValue({
       state: "allowed",
       legalStatus: {
-        contractAccepted: true,
-        contractNoticeSent: true,
-        effectiveAt: null,
-        isSystemAdministrator: true,
-        mustAccept: false,
+        ...legalStatus,
+        subscriptionMove: { company: "Bergmann", route: "plain", termsVersion: "2027-02-01" },
       },
     });
-
     await LegalUpdatePage();
+    expect(mocks.redirect).not.toHaveBeenCalled();
 
+    mocks.requireAccountState.mockResolvedValue({
+      state: "allowed",
+      legalStatus: { ...legalStatus, subscriptionMove: null },
+    });
+    await LegalUpdatePage();
     expect(mocks.redirect).toHaveBeenCalledWith("/en/w/bergmann/dashboard");
   });
 });

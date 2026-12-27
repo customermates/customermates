@@ -54,6 +54,7 @@
       "isNewCompany": "Primer miembro del espacio de trabajo",
       "leftAt": "Salió del espacio de trabajo",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Traspaso aceptado para la suscripción",
       "prompt": "Instrucciones",
       "publishSummary": "Resumen publicado",
       "putAccessPreset": "Plantilla de acceso",
@@ -1529,6 +1530,14 @@
       "webhook": "El webhook elegido aquí está desactivado o ya no existe. Elige otro.",
       "webhookEvent": "El webhook elegido aquí no ha seleccionado el evento de las automatizaciones, así que este paso se omitiría. Selecciona el evento en el webhook o elige otro."
     }
+  },
+  "BackupProviderNotice": {
+    "copies": "Las copias están cifradas, la clave no se guarda allí y cada copia se elimina a más tardar a las doce semanas. La lista actualizada está en {url}.",
+    "greeting": "Hola {firstName}:",
+    "objection": "Si no estás de acuerdo por motivos de protección de datos, responde a este correo hasta el {date}. De lo contrario, no tienes que hacer nada.",
+    "signoff": "Un saludo,\nBenjamin",
+    "start": "A partir del {date} guardaremos cada noche una copia adicional de los datos de Customermates en OVHcloud, en Alemania, un proveedor distinto del que aloja nuestra base de datos. Así tus datos se podrán restaurar incluso si allí falla algo.",
+    "subject": "Nuevo subencargado para copias de seguridad a partir del {date}"
   },
   "Booking": {
     "appearance": {
@@ -4116,6 +4125,7 @@
     "contractBodyNamed": "Hemos actualizado los documentos legales que se indican a continuación para el espacio de trabajo «{workspace}». Revísalos en nombre del cliente empresarial y organiza su aceptación electrónica por parte de un administrador del sistema autorizado.",
     "contractDeadlineLabel": "Fecha límite de objeción y aceptación",
     "contractObjection": "Envía cualquier objeción antes de la fecha límite indicada respondiendo a este correo. El silencio o la inactividad no constituyen aceptación. Si los documentos contractuales actualizados no se aceptan antes de la fecha límite, el acceso a la interfaz de usuario del servicio gestionado puede restringirse hasta que los acepte un administrador autorizado.",
+    "contractObjectionWithoutLock": "Envía cualquier objeción antes de la fecha límite indicada respondiendo a este correo. El silencio o la inactividad no constituyen aceptación.",
     "contractSubject": "Acción necesaria: documentos legales de Customermates actualizados",
     "contractSubjectNamed": "Acción necesaria para «{workspace}»: documentos legales de Customermates actualizados",
     "contractTitle": "Documentos legales actualizados",
@@ -4149,6 +4159,7 @@
     "description": "Revisa los documentos vigentes:",
     "dpa": "DPA",
     "memberWaiting": "Un administrador de la empresa debe aceptar los Términos y el DPA actualizados. Podrás volver a intentarlo después de que los acepte o cerrar sesión.",
+    "moveAcceptance": "Lemon Squeezy deja de procesar pagos el 31 de marzo de 2027. En adelante, el pago se realiza a través de {processor}. Tu parte contratante sigue siendo Benjamin Wagner; el plan, el precio y el día de facturación no cambian. Acepto los Términos modificados (versión del {date}) en nombre de {company} y estoy de acuerdo en que se traspase la suscripción, incluido el método de pago guardado.",
     "privacy": "Política de privacidad",
     "retry": "Volver a intentarlo",
     "subprocessors": "Subencargados",

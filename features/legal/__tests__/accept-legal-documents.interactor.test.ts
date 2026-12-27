@@ -13,7 +13,15 @@ let mockUser = createMockUser({
   email: "admin@example.com",
 });
 
+const mockMove = vi.hoisted(() => ({ value: null as { route: "managed" | "plain"; termsVersion: string } | null }));
+
 vi.mock("@/env", () => ({ env: mockEnv }));
+vi.mock("@/constants/legal-documents", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  get SUBSCRIPTION_MOVE() {
+    return mockMove.value;
+  },
+}));
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
 vi.mock("@/core/validation/zod-error-map-server", () => MOCK_ZOD_MODULE);
 vi.mock("next-intl/server", () => ({
@@ -68,6 +76,7 @@ describe("AcceptLegalDocumentsInteractor", () => {
   let findLegalEventsUnscoped: ReturnType<typeof vi.fn>;
   let auditRepo: LegalAuditRepo;
   let eventService: { publish: ReturnType<typeof vi.fn> };
+  let moveRepo: { getSubscriptionOrThrowUnscoped: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -81,11 +90,50 @@ describe("AcceptLegalDocumentsInteractor", () => {
     findLegalEventsUnscoped = vi.fn(() => Promise.resolve(records));
     auditRepo = { findLegalEventsUnscoped } as unknown as LegalAuditRepo;
     eventService = { publish: vi.fn().mockResolvedValue(undefined) };
+    mockMove.value = null;
+    moveRepo = {
+      getSubscriptionOrThrowUnscoped: vi.fn().mockResolvedValue({ lemonSqueezyId: "7001", status: "active" }),
+    };
   });
 
   function interactor() {
-    return new AcceptLegalDocumentsInteractor(auditRepo, eventService as never);
+    return new AcceptLegalDocumentsInteractor(auditRepo, eventService as never, moveRepo as never);
   }
+
+  it("records the accepted transfer of the bound subscription, also after the documents were accepted", async () => {
+    mockMove.value = { route: "managed", termsVersion: currentLegalDocumentVersions().terms };
+    records.push(acceptanceRecord());
+
+    await interactor().invoke({ agreeToLegalDocuments: true, agreeToSubscriptionMove: true });
+
+    expect(moveRepo.getSubscriptionOrThrowUnscoped).toHaveBeenCalledWith(user.companyId);
+    expect(eventService.publish).toHaveBeenCalledWith(DomainEvent.LEGAL_DOCUMENTS_ACCEPTED, {
+      entityId: user.companyId,
+      payload: {
+        acceptanceType: "later-update",
+        acceptingEmail: user.email,
+        movedSubscriptionId: "7001",
+        versions: currentLegalDocumentVersions(),
+      },
+    });
+  });
+
+  it("records no transfer that was not on the page or is already accepted", async () => {
+    mockMove.value = { route: "managed", termsVersion: currentLegalDocumentVersions().terms };
+    await interactor().invoke({ agreeToLegalDocuments: true });
+    expect(eventService.publish.mock.calls[0][1].payload).not.toHaveProperty("movedSubscriptionId");
+
+    eventService.publish.mockClear();
+    records.push(acceptanceRecord({ movedSubscriptionId: "7001" }));
+    await interactor().invoke({ agreeToLegalDocuments: true, agreeToSubscriptionMove: true });
+    expect(eventService.publish).not.toHaveBeenCalled();
+  });
+
+  it("ignores a transfer while the move is switched off", async () => {
+    await interactor().invoke({ agreeToLegalDocuments: true, agreeToSubscriptionMove: true });
+
+    expect(eventService.publish.mock.calls[0][1].payload).not.toHaveProperty("movedSubscriptionId");
+  });
 
   it("records a minimal company-wide acceptance from an authorised administrator", async () => {
     await expect(interactor().invoke({ agreeToLegalDocuments: true })).resolves.toEqual({

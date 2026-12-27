@@ -209,6 +209,7 @@
     "docs:index": "tsx --import ./scripts/lib/register-script-hooks.mjs scripts/index-docs-retrieval.ts",
     "email:dev": "APP_MODE=cloud email dev --dir components/emails",
     "i18n:audit": "tsx scripts/audit-i18n.ts",
+    "legal:stripe-move": "tsx scripts/legal/apply-stripe-move.ts",
     "licenses:check": "node scripts/licenses/third-party-licenses.mjs --check",
     "licenses:generate": "node scripts/licenses/third-party-licenses.mjs",
     "lint": "node --max-old-space-size=12288 node_modules/eslint/bin/eslint.js . --ext .ts,.tsx,.json,.jsonc,.json5 -c .eslintrc.json --max-warnings 0",

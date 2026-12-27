@@ -17,6 +17,7 @@ const workspace = {
   subscriptionId: "7001",
   variantId: "910003",
   currentPeriodEnd: new Date("2027-02-10T00:00:00Z"),
+  moveAccepted: true,
 };
 
 const card: LemonSqueezyFacts = {
@@ -50,6 +51,21 @@ describe("migration dry run", () => {
   it("lets the toolkit move a card subscription with its billing date and asks nothing of the customer", () => {
     expect(step({})).toMatchObject({ action: "toolkit-moves-it", customerAction: "none" });
     expect(step({}).notes[0]).toContain("renews 2027-02-10");
+  });
+
+  it("holds a subscription back until an administrator has accepted the move", () => {
+    expect(step({ workspace: { moveAccepted: false } })).toMatchObject({
+      action: "administrator-must-accept",
+      customerAction: "accept-move",
+    });
+    expect(step({ workspace: { moveAccepted: false }, provider: "unreadable" })).toMatchObject({
+      action: "check-by-hand",
+      notes: [expect.any(String), expect.stringContaining("no administrator has accepted the move")],
+    });
+    expect(step({ workspace: { moveAccepted: false }, movedTo: "sub_moved" })).toMatchObject({
+      action: "rebind-ready",
+      notes: ["moved to sub_moved", "moved without the acceptance of an administrator"],
+    });
   });
 
   it("marks PayPal subscribers as the ones who must subscribe again", () => {

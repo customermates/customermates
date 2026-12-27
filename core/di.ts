@@ -2607,10 +2607,10 @@ export const getSendLegalDocumentNoticesInteractor = () =>
 
 export const getExpireAdAttributionInteractor = () => new ExpireAdAttributionInteractor(getUserRepo());
 
-export const getGetLegalStatusInteractor = () => new GetLegalStatusInteractor(getEventLogRepo());
+export const getGetLegalStatusInteractor = () => new GetLegalStatusInteractor(getEventLogRepo(), getCompanyRepo());
 
 export const getAcceptLegalDocumentsInteractor = () =>
-  new AcceptLegalDocumentsInteractor(getEventLogRepo(), getEventService());
+  new AcceptLegalDocumentsInteractor(getEventLogRepo(), getEventService(), getCompanyRepo());
 
 export const getDeliverWebhookInteractor = () =>
   new DeliverWebhookInteractor(

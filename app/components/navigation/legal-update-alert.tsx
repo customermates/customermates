@@ -28,19 +28,23 @@ export function LegalUpdateAlert({ status, onNavigate }: Props) {
   const formattedEffectiveAt = effectiveAt
     ? intlStore.formatDescriptiveShortDate(new Date(effectiveAt), { timeZone: "UTC" })
     : null;
-  const contractModel = formattedEffectiveAt
-    ? {
-        title: t("LegalUpdateAlert.contractTitle"),
-        action: t("LegalUpdateAlert.contractReview"),
-        description: status.isSystemAdministrator
-          ? t("LegalUpdateAlert.adminDescription", {
-              date: formattedEffectiveAt,
-            })
-          : t("LegalUpdateAlert.memberDescription", {
-              date: formattedEffectiveAt,
-            }),
-      }
+  const description = formattedEffectiveAt
+    ? status.isSystemAdministrator
+      ? t("LegalUpdateAlert.adminDescription", {
+          date: formattedEffectiveAt,
+        })
+      : t("LegalUpdateAlert.memberDescription", {
+          date: formattedEffectiveAt,
+        })
     : null;
+  const contractModel =
+    description || status.subscriptionMove
+      ? {
+          title: t("LegalUpdateAlert.contractTitle"),
+          action: t("LegalUpdateAlert.contractReview"),
+          description,
+        }
+      : null;
   if (!contractModel) return null;
 
   const isWarning = status.mustAccept;
@@ -62,7 +66,7 @@ export function LegalUpdateAlert({ status, onNavigate }: Props) {
               tooltip={contractModel.title}
             >
               <IntlLink
-                aria-label={`${contractModel.title}: ${contractModel.description} ${contractModel.action}`}
+                aria-label={`${contractModel.title}: ${[contractModel.description, contractModel.action].filter(Boolean).join(" ")}`}
                 href="/legal-update"
                 onClick={onNavigate}
               >
@@ -71,7 +75,11 @@ export function LegalUpdateAlert({ status, onNavigate }: Props) {
                 <span className="flex min-w-0 flex-1 flex-col gap-1 whitespace-normal group-data-[collapsible=icon]:hidden">
                   <span className="text-xs font-semibold leading-4 whitespace-normal">{contractModel.title}</span>
 
-                  <span className="text-micro leading-4 whitespace-normal opacity-90">{contractModel.description}</span>
+                  {contractModel.description ? (
+                    <span className="text-micro leading-4 whitespace-normal opacity-90">
+                      {contractModel.description}
+                    </span>
+                  ) : null}
 
                   <span className="mt-0.5 inline-flex items-center gap-1 text-micro font-medium">
                     {contractModel.action}

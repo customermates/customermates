@@ -28,12 +28,13 @@ export class LegalUpdateStore extends BaseStore {
     this.checked = checked;
   };
 
-  accept = async (): Promise<void> => {
+  accept = async (withSubscriptionMove: boolean): Promise<void> => {
     if (!this.checked) return;
 
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const result = await acceptLegalDocumentsAction({
         agreeToLegalDocuments: true,
+        ...(withSubscriptionMove ? { agreeToSubscriptionMove: true as const } : {}),
       });
       if (!result.ok) toastZodErrorTree(result.error);
     });
