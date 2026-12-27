@@ -70,7 +70,11 @@ export const RecordActivityWidgetCard = observer(
 
           <WidgetSubtitle
             reserve
-            text={showFilters ? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length }) : null}
+            text={
+              showFilters && timeline.loaded
+                ? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length })
+                : null
+            }
           />
         </AppCardHeader>
 

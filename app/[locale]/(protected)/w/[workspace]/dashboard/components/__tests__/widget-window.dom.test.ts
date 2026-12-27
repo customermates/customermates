@@ -243,6 +243,28 @@ describe("the window of a widget", () => {
     expect(nameField()?.value).toBe(widget.name);
   });
 
+  it("offers one button for each thing a card can open, and returns to the pencil of a card without data", async () => {
+    await visit.open("/dashboard", dashboard());
+    const names = (widget: WidgetDto) =>
+      [...(card(widget)?.querySelectorAll("button") ?? [])].map((button) => button.getAttribute("aria-label"));
+
+    expect(names(CHART)).toEqual(["RecordWidgets.dataTitle", "Dashboard.widgetEditor.editTitle"]);
+    expect(names(ACTIVITY)).toEqual(["Dashboard.widgetEditor.editTitle"]);
+
+    const at = { bubbles: true, clientX: 40, clientY: 40 };
+    let focused: Element | null = null;
+    harness.getWidgetByIdAction.mockImplementation(() => {
+      focused = document.activeElement;
+      return Promise.resolve({ ok: true, data: ACTIVITY });
+    });
+    await act(async () => {
+      card(ACTIVITY)?.dispatchEvent(new MouseEvent("pointerdown", at));
+      document.dispatchEvent(new MouseEvent("pointerup", at));
+      await Promise.resolve();
+    });
+    expect(focused).toBe(pencil(ACTIVITY));
+  });
+
   it("opens from a link to a widget, and loads the lists it offers", async () => {
     vi.useFakeTimers();
     harness.search = `focus=widget:${CHART.id}`;

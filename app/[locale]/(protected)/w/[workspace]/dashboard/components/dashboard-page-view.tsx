@@ -218,7 +218,9 @@ const DashboardPageViewContent = observer(function DashboardPageView({
       x: event.clientX,
       y: event.clientY,
       interactive: isInteractiveTarget(event.target),
-      opener: event.currentTarget.querySelector<HTMLElement>('[data-slot="widget-card-open"]'),
+      opener: event.currentTarget.querySelector<HTMLElement>(
+        '[data-slot="widget-card-open"], [data-slot="widget-card-edit"] button',
+      ),
     };
   }, []);
   const pageState = resolveResourcePageState(widgetsStore.dataRequest, items.length);

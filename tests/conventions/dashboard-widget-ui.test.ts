@@ -23,9 +23,8 @@ describe("generic dashboard widget UI", () => {
   it("summarizes activity counts in the subtitle and active filters in the title's info tooltip", () => {
     const card = component("record-activity-widget-card.tsx");
     const header = card.slice(card.indexOf("<AppCardHeader"), card.indexOf("</AppCardHeader>"));
-    expect(header).toContain(
-      'text={showFilters ? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length }) : null}',
-    );
+    expect(header).toContain("showFilters && timeline.loaded");
+    expect(header).toContain('? t("Dashboard.activityWidget.activityCount", { count: timeline.items.length })');
     expect(header).toContain("<WidgetTitle");
     expect(header).toContain('showFilters ? [t("Dashboard.widgetEditor.tabs.filtersLabel", { count })]');
     expect(card).toContain("recordActivityFilterCount(query)");
