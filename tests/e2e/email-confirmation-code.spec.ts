@@ -196,7 +196,7 @@ test.describe("email confirmation code", () => {
       await page.locator("#password").fill(newPassword);
       await page.locator("#confirmPassword").fill(newPassword);
       await page.getByRole("button", { name: englishMessages.Common.actions.reset, exact: true }).click();
-      await expect(page).toHaveURL(/\/en\/auth\/signin$/);
+      await expect(page).toHaveURL(/\/auth\/signin$/);
       await expectHydrated(page.locator("#email"));
       await page.locator("#email").fill(email);
       await page.locator("#password").fill(newPassword);
