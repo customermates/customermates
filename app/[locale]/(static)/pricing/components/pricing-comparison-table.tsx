@@ -85,9 +85,9 @@ export function pricingComparisonPresentation({
           case "sharedAccounts":
             return definition.entitlements.sharedAccounts;
           case "fileStoragePerActiveUser": {
-            if (limits) return workspaceStorageValue.replace("{size}", fileSizeLabel(limits.fileStorageBytes, locale));
+            if (limits) return workspaceStorageValue.replace("{size}", fileSizeLabel(limits.fileStorageBytes, "en"));
             const bytes = definition.entitlements.fileStorageBytesPerActiveUser;
-            return typeof bytes === "number" ? fileSizeLabel(bytes, locale) : customValue;
+            return typeof bytes === "number" ? fileSizeLabel(bytes, "en") : customValue;
           }
         }
       });
