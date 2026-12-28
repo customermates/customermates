@@ -1905,7 +1905,7 @@ const GOLDEN_RESTORE = [
     label: "the service of 104 of them deleted permanently meanwhile",
     records: "537 6c0c1a69d7bd3b37",
     values: "2721 57161ff0c70912cd",
-    dependencies: "2599 6638d567988a94c1",
+    dependencies: "2809 4bd2cbd86c27a485",
     events: "546 654c7b5d7da42b21",
     readable: [
       'Organization/Acme Organization.organization.dealSum r1 {"state":"value","value":{"kind":"decimal","value":"60","currency":null}}',
@@ -2053,6 +2053,18 @@ describeDatabase("batched recalculation", () => {
           : (deleted.trashBatchId as string);
       });
       await step("the service of 104 of them deleted permanently meanwhile", () => f.remove(serviceB, f.admin, true));
+      const companyId = f.seed.company.id;
+      const [kept, readable] = await runWithoutTenant(() =>
+        Promise.all([
+          prisma.recordValueDependency.findMany({
+            where: { companyId, sourceTypeId: serviceB.typeId, sourceId: serviceB.recordId },
+          }),
+          prisma.crmRecord.findMany({ where: { companyId, deletedAt: null }, select: { id: true } }),
+        ]),
+      );
+      const readableIds = new Set(readable.map((record) => record.id));
+      expect(kept).toHaveLength(210);
+      expect(kept.filter((dependency) => readableIds.has(dependency.recordId))).toEqual([]);
       await step("the 521 records restored from Trash", async () => {
         const restored = await f.restore({ batchId });
         if (!restored.ok || restored.data.status !== "pending") throw new Error(JSON.stringify(restored));

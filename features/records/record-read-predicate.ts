@@ -1,5 +1,5 @@
 import type { CalculationExpression, RecordField, RecordModel } from "./record-model.schema";
-import type { RecordAccessMap, RecordReadScope } from "./record-query.schema";
+import type { RecordAccessMap, RecordReadScope, SavedValueAccess } from "./record-query.schema";
 
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -13,23 +13,62 @@ export function recordReadPredicate(
   companyId: string,
   scope: RecordReadScope,
   record: Prisma.Sql,
-  depth = 0,
+  { depth = 0, includeTrash = false }: { depth?: number; includeTrash?: boolean } = {},
 ): Prisma.Sql {
   if (scope.parent) {
     const parent = Prisma.raw(`"access_parent_${depth}"`);
     const link = Prisma.raw(`"access_link_${depth}"`);
+    const live = Prisma.sql`"deletedAt" IS NULL`;
+    const parentState = includeTrash ? Prisma.empty : Prisma.sql`AND ${parent}.${live}`;
+    const linkState = includeTrash
+      ? Prisma.sql`AND (${link}.${live}) = (${record}.${live})`
+      : Prisma.sql`AND ${link}.${live}`;
     return Prisma.sql`EXISTS (SELECT 1 FROM "RecordLink" ${link}
       JOIN LATERAL (SELECT ${parent}.id FROM "CrmRecord" ${parent}
         WHERE ${parent}."companyId" = ${companyId} AND ${parent}."typeId" = ${scope.parent.typeId}
-        AND ${parent}.id = ${link}."targetId" AND ${parent}."deletedAt" IS NULL
-        AND ${recordReadPredicate(companyId, scope.parent.scope, parent, depth + 1)} OFFSET 0) ${parent} ON TRUE
-      WHERE ${link}."companyId" = ${companyId} AND ${link}."relationId" = ${scope.parent.relationId} AND ${link}."deletedAt" IS NULL
+        AND ${parent}.id = ${link}."targetId" ${parentState}
+        AND ${recordReadPredicate(companyId, scope.parent.scope, parent, { depth: depth + 1, includeTrash })} OFFSET 0) ${parent} ON TRUE
+      WHERE ${link}."companyId" = ${companyId} AND ${link}."relationId" = ${scope.parent.relationId} ${linkState}
       AND ${link}."sourceTypeId" = ${record}."typeId" AND ${link}."targetTypeId" = ${scope.parent.typeId}
       AND ${link}."sourceId" = ${record}.id OFFSET 0)`;
   }
   if (scope.access === "all") return Prisma.sql`TRUE`;
   if (scope.access === "none") return Prisma.sql`FALSE`;
   return Prisma.sql`EXISTS (SELECT 1 FROM "RecordAssignment" assignment WHERE assignment."companyId" = ${companyId} AND assignment."typeId" = ${record}."typeId" AND assignment."recordId" = ${record}."id" AND assignment."userId" = ${scope.userId})`;
+}
+
+function fullyReadable(scope: RecordReadScope | undefined, depth = 0): boolean {
+  return Boolean(
+    scope && depth <= 12 && scope.access === "all" && (!scope.parent || fullyReadable(scope.parent.scope, depth + 1)),
+  );
+}
+
+export function savedSourcePredicate(
+  companyId: string,
+  { everything, lists, deletedLists }: SavedValueAccess,
+  source: Prisma.Sql,
+): Prisma.Sql {
+  if (everything) return Prisma.sql`TRUE`;
+  const record = Prisma.raw('"saved_source"');
+  const every = [...lists, ...deletedLists];
+  const full = every.filter(([, scope]) => fullyReadable(scope)).map(([typeId]) => typeId);
+  const own = every.filter(([, scope]) => scope.access === "own");
+  const assigned = ([typeId, scope]: [string, RecordReadScope]) =>
+    Prisma.sql`(${source}."sourceTypeId" = ${typeId} AND EXISTS (SELECT 1 FROM "CrmRecord" ${record}
+      WHERE ${record}."companyId" = ${companyId} AND ${record}."typeId" = ${typeId} AND ${record}.id = ${source}."sourceId"
+      AND ${recordReadPredicate(companyId, scope, record, { includeTrash: true })}))`;
+  const readable = [
+    ...(full.length ? [Prisma.sql`${source}."sourceTypeId" = ANY(${full}::text[])`] : []),
+    ...own.filter(([typeId]) => lists.has(typeId)).map(assigned),
+    ...(own.length
+      ? [
+          Prisma.sql`(${source}."sourceTypeId" = ANY(${own.map(([typeId]) => typeId)}::text[]) AND EXISTS (SELECT 1 FROM "DeletedRecordReader" reader
+          WHERE reader."companyId" = ${companyId} AND reader."typeId" = ${source}."sourceTypeId" AND reader."recordId" = ${source}."sourceId"
+          AND reader."userId" = ${own[0][1].userId}))`,
+        ]
+      : []),
+  ];
+  return readable.length ? Prisma.sql`(${Prisma.join(readable, " OR ")})` : Prisma.sql`FALSE`;
 }
 
 export function fieldReadPredicate(
@@ -39,28 +78,24 @@ export function fieldReadPredicate(
   access: RecordAccessMap,
   root = recordAlias(0),
 ): Prisma.Sql {
-  const fullyReadable = (scope: RecordReadScope | undefined, depth = 0): boolean =>
-    Boolean(
-      scope && depth <= 12 && scope.access === "all" && (!scope.parent || fullyReadable(scope.parent.scope, depth + 1)),
-    );
-  if (model.types.every((type) => fullyReadable(access.get(type.id)))) return Prisma.sql`TRUE`;
+  const saved = access.savedValues ?? { everything: false, lists: access, deletedLists: new Map() };
+  if (
+    (saved.everything ||
+      [...saved.lists.values(), ...saved.deletedLists.values()].every((scope) => fullyReadable(scope))) &&
+    model.types.every((type) => fullyReadable(access.get(type.id)))
+  )
+    return Prisma.sql`TRUE`;
   const fields = new Map(model.fields.map((definition) => [definition.id, definition]));
   const relations = new Map(model.relationships.map((definition) => [definition.id, definition]));
   let sequence = 0;
   const visited = new Map<Prisma.Sql, Set<string>>();
   let cost = 0;
   const capturedPredicate = (definition: RecordField, record: Prisma.Sql): Prisma.Sql => {
-    const source = recordAlias(++sequence);
-    const dependency = Prisma.raw(`"dependency_${sequence}"`);
-    const permitted = [...access]
-      .filter(([, scope]) => scope.access !== "none")
-      .map(
-        ([typeId, scope]) =>
-          Prisma.sql`(${source}."typeId" = ${typeId} AND ${recordReadPredicate(companyId, scope, source)})`,
-      );
+    if (saved.everything) return Prisma.sql`TRUE`;
+    const dependency = Prisma.raw(`"dependency_${++sequence}"`);
     return Prisma.sql`NOT EXISTS (SELECT 1 FROM "RecordValueDependency" ${dependency}
       WHERE ${dependency}."companyId" = ${companyId} AND ${dependency}."typeId" = ${record}."typeId" AND ${dependency}."recordId" = ${record}."id" AND ${dependency}."fieldId" = ${definition.id}
-      AND NOT EXISTS (SELECT 1 FROM "CrmRecord" ${source} WHERE ${source}."companyId" = ${companyId} AND ${source}."typeId" = ${dependency}."sourceTypeId" AND ${source}."id" = ${dependency}."sourceId" AND (${permitted.length ? Prisma.join(permitted, " OR ") : Prisma.sql`FALSE`})))`;
+      AND NOT ${savedSourcePredicate(companyId, saved, dependency)})`;
   };
   const readableField = (definition: RecordField, record: Prisma.Sql): Prisma.Sql => {
     if (++cost > 2048) throw unwindFailure(CustomErrorCode.recordCalculationBudget);

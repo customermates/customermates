@@ -24,7 +24,7 @@ import type {
 } from "./record-model.schema";
 import type { RecordPathSelection } from "./record-relationship-path.schema";
 import type { RecordRelationshipSelection } from "./record-column.schema";
-import type { RecordAccessMap, RecordQuery, RecordReadScope } from "./record-query.schema";
+import type { RecordAccessMap, RecordQuery, RecordReadScope, SavedValueAccess } from "./record-query.schema";
 import type { RecordGroupingResult } from "./record-grouping.schema";
 import type { RecordMeasure } from "./record-measure.schema";
 import type { MeasureRow } from "./record-measure";
@@ -48,6 +48,7 @@ import type { AutomationRuleLabelRepo } from "@/features/automation-rules/automa
 import type { RecordMemberRepo } from "@/features/user/record-member.repo";
 import type { RecordRoleRepo } from "@/features/role/record-role.repo";
 import type { RecordFilePurgeRepo } from "./record-file-purge.repo";
+import type { DeletedRecordList, DeletedRecordSourceRepo } from "./deleted-record-source.repo";
 
 export const CONFIGURATION_CONSUMER_PAGE = 200;
 
@@ -64,6 +65,7 @@ export type RecordRepoOwners = {
   roles: RecordRoleRepo;
   subscriptions: RecordSubscriptionConfigurationRepo;
   files: RecordFilePurgeRepo;
+  deletedSources: DeletedRecordSourceRepo;
 };
 
 export type RecordDefinitionDeletion = {
@@ -191,6 +193,9 @@ export interface RecordRepo {
   ): Promise<{ pausedWebhookIds: string[] }>;
   getState(): Promise<RecordSchemaState | null>;
   getGrants(): Promise<RecordTypeGrant[]>;
+  getDeletedLists(): Promise<DeletedRecordList[]>;
+  getReadableSources(refs: RecordRef[], access: SavedValueAccess): Promise<RecordRef[]>;
+  keepReadersOfDeletedRecords(typeIds: string[]): Promise<void>;
   countRecordsCompanyWide(typeIds: string[]): Promise<number>;
   countDefinitionDeletion(
     deletion: RecordDefinitionDeletion,

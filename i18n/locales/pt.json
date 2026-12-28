@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Excluir a coluna {name}?",
       "deleteField": "Excluir campo",
       "deleteList": "Excluir lista",
+      "deleteListDenied": "Sua função não permite ver e excluir todos os registros desta lista e das sublistas dela. Peça a um administrador.",
       "deleteMessage": "{name} vai para a lixeira. Você pode restaurá-lo lá durante 30 dias.",
       "deleteRelationship": "Excluir relacionamento",
       "deleteTitle": "Excluir {name}?",

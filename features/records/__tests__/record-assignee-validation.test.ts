@@ -54,7 +54,15 @@ function loadedPolicy(isSystemRole: boolean) {
   const grants = [
     { companyId: COMPANY, typeId: TYPE, roleId: "role", actions: ["readAll", "create", "update"] },
   ] as unknown as RecordTypeGrant[];
-  return recordAccessForActor({ actor, grants, model, records, companyId: COMPANY, userId: ADMIN });
+  return recordAccessForActor({
+    actor,
+    grants,
+    model,
+    deletedLists: [],
+    records,
+    companyId: COMPANY,
+    userId: ADMIN,
+  });
 }
 
 const writer = new RecordWriteService(records, new RecordAccessPolicy(actors, records), {} as RecordCalculationService);

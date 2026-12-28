@@ -3,6 +3,7 @@ import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { recordInvariant } from "@/features/records/record-invariant";
 import { ConfigurationChangeSchema } from "@/features/records/configuration.schema";
 import {
+  canTrashConfigureList,
   configureCounts,
   configureFieldOrder,
   configureFieldSource,
@@ -28,6 +29,28 @@ describe("configure lists", () => {
       "Services",
       "Tasks",
     ]);
+  });
+
+  it("offers deleting a list only with read all and delete on it and on its sub-lists", () => {
+    const model = createCrmPreset(company);
+    const deletable = (
+      key: string,
+      denied: Record<string, Array<"create" | "readOwn" | "readAll" | "update" | "delete">> = {},
+    ) =>
+      canTrashConfigureList(
+        model,
+        model.types.map((type) => ({
+          id: type.id,
+          permittedActions: Object.entries(denied).find(([name]) => id(name) === type.id)?.[1] ?? ["readAll", "delete"],
+        })),
+        id(key),
+      );
+    expect(deletable("deal")).toBe(true);
+    expect(deletable("deal", { deal: [] })).toBe(false);
+    expect(deletable("deal", { deal: ["readOwn", "delete"] })).toBe(false);
+    expect(deletable("deal", { deal: ["readAll", "update"] })).toBe(false);
+    expect(deletable("deal", { lineItem: ["readAll"] })).toBe(false);
+    expect(deletable("service", { deal: [], lineItem: [] })).toBe(true);
   });
 });
 

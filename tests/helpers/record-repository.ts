@@ -25,6 +25,7 @@ import { PrismaWikiPageRepo } from "@/features/wiki/prisma-wiki-page.repository"
 import { PrismaRoutineEventAccessRepo } from "@/ee/routines/prisma-routine-event-access.repository";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaRoleRepo } from "@/features/role/prisma-role.repository";
+import { PrismaDeletedRecordSourceRepo } from "@/features/records/prisma-deleted-record-source.repository";
 import { PrismaRecordFileRepo } from "@/features/records/prisma-record-file.repository";
 import { RecordCalculationService } from "@/features/records/record-calculation.service";
 import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
@@ -100,6 +101,7 @@ function createTestRecordRepoOwners(): RecordRepoOwners {
     roles: new PrismaRoleRepo(new PrismaBillingUsageRepo()),
     subscriptions,
     files: new PrismaRecordFileRepo(),
+    deletedSources: new PrismaDeletedRecordSourceRepo(),
   };
 }
 

@@ -65,7 +65,7 @@ Ogni riga ha le caselle **Crea**, **Modifica** ed **Elimina** (sotto **Gestione*
 | Riga dello spazio di lavoro | Che cosa controlla |
 |---|---|
 | **API e webhook** | **Crea** crea chiavi API e webhook, aggiunge [runner](/docs/app-runners) e invia di nuovo le consegne; **Modifica** modifica i webhook e mostra il loro segreto; **Elimina** elimina chiavi e webhook e revoca i runner; **Tutti** mostra chiavi, webhook, runner e consegne. Se un webhook ha eventi sui record e in **Membro di cui usare i permessi** c’è un’altra persona, solo quel membro o un amministratore può modificarlo o eliminarlo. |
-| **Membri e ruoli** | **Crea** invita membri e crea ruoli (con il loro accesso iniziale ai record); **Modifica** modifica e approva membri e modifica ruoli, compresi l’accesso ai record e i modelli di accesso; **Elimina** elimina ruoli. **Tutti** mostra tutti i membri, **Assegnati** solo la tua riga di membro, **Nessuno** nasconde entrambe le pagine. L’elenco di tutti i ruoli richiede **Modifica**. |
+| **Membri e ruoli** | **Crea** invita membri e crea ruoli (con il loro accesso iniziale ai record); **Modifica** modifica e approva membri e modifica ruoli, compreso l’accesso ai record; **Elimina** elimina ruoli. **Tutti** mostra tutti i membri, **Assegnati** solo la tua riga di membro, **Nessuno** nasconde entrambe le pagine. L’elenco di tutti i ruoli richiede **Modifica**. |
 | **Azienda** | Solo **Modifica**: cambia il nome e l’URL dello spazio di lavoro, l’identità visiva e **Consenti link pubblici** in [Generale](app:settings/general), le chiavi dei fornitori in [Agenti](app:settings/agents) e il piano in [Fatturazione](app:settings/billing). |
 | **Modello dati** | Solo **Modifica**: configura liste, campi, relazioni e calcoli, senza accesso ai record né amministrazione dei ruoli. |
 | **Base di conoscenza** | **Crea**, **Modifica** (e sposta), **Elimina** pagine; selezionarne una qualsiasi impone **Tutti**. |
@@ -74,7 +74,7 @@ Ogni riga ha le caselle **Crea**, **Modifica** ed **Elimina** (sotto **Gestione*
 | **Automazioni** | **Crea**, **Modifica** (ed esegui o testa subito), **Elimina**. Eliminare un’automazione pianificata, oppure mettere in pausa, disattivare o eliminare l’automazione di un altro, richiede anche il ruolo **Amministratore**. **Tutti** o **Assegnati** (solo le tue automazioni). |
 | **Link pubblici** | **Crea**: pubblica le tue viste della dashboard e delle liste con un link pubblico ([Dashboard](/docs/app-dashboard#public-links)) e configura moduli pubblici. |
 
-Salvare un nuovo ruolo, un nuovo webhook o una nuova automazione richiede **Crea**, salvarne uno esistente **Modifica**. I modelli di accesso vengono definiti dai membri con **Modifica** su **Membri e ruoli**; chi gestisce il modello dati può applicarne uno solo alla creazione di una lista, e ampliare i permessi sulle liste esistenti richiede **Modifica** su **Membri e ruoli**. La riga **Messaggi della posta in arrivo** è nascosta nelle installazioni self-hosted.
+Salvare un nuovo ruolo, un nuovo webhook o una nuova automazione richiede **Crea**, salvarne uno esistente **Modifica**. I modelli di accesso vengono definiti dai membri con il ruolo **Amministratore**; chi gestisce il modello dati può applicarne uno solo alla creazione di una lista, e ampliare i permessi sulle liste esistenti richiede **Modifica** su **Membri e ruoli**. La riga **Messaggi della posta in arrivo** è nascosta nelle installazioni self-hosted.
 
 ### Che cos’è il ruolo Amministratore? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ In [Modello dati](app:configure) apri la lista delle trattative, apri il suo cam
 
 ### Come rinomino una lista come Trattative? [#how-do-i-rename-record-types-in-the-data-model]
 
-Apri la lista in [Modello dati](app:configure), cambia **Nome** e **Nome plurale** in **Generale** e clicca su **Salva**. Ogni lista può essere rinominata; record, collegamenti, viste, widget e riferimenti API restano collegati. I nomi delle liste devono essere univoci, senza distinguere maiuscole e accenti. Eliminare una lista la sposta nel **Cestino**, dove per 30 giorni puoi usare **Ripristina** oppure **Elimina definitivamente**.
+Apri la lista in [Modello dati](app:configure), cambia **Nome** e **Nome plurale** in **Generale** e clicca su **Salva**. Ogni lista può essere rinominata; record, collegamenti, viste, widget e riferimenti API restano collegati. I nomi delle liste devono essere univoci, senza distinguere maiuscole e accenti. Eliminare una lista la sposta nel **Cestino**, dove per 30 giorni puoi usare **Ripristina** oppure **Elimina definitivamente**. Oltre a **Modifica** su **Modello dati**, spostare una lista nel Cestino richiede il ruolo **Amministratore** oppure **Tutti** ed **Elimina** su quella lista, perché i suoi record vanno con essa. Se ha sottoliste, serve anche **Modifica** sulla lista.
 
 ## Per gli agenti [#tips-for-agents]
 

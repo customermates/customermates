@@ -4,7 +4,7 @@ import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { ConfigureGraphLayout } from "@/features/p13n/p13n-settings.schema";
 import type { ConfigureAddKind } from "./configure-top-bar-actions";
 import type { ConfigureGraphAccounts } from "./configure-graph";
-import type { ConfigureGraphCatalog } from "./configure-graph-model";
+import type { DiscoveredRecordTypes } from "@/features/records/discover-record-types.interactor";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -28,7 +28,7 @@ import { discoverRecordTypesAction } from "../../records/actions";
 import { ConfigureTopBarActions } from "./configure-top-bar-actions";
 import { ConfigureGraphSkeleton } from "./configure-graph-skeleton";
 import { ConfigureListPane } from "./configure-list-pane";
-import { isResolvedField } from "./configure-model";
+import { canTrashConfigureList, isResolvedField } from "./configure-model";
 import { DataModelStore } from "./data-model.store";
 import type { FocusKind } from "@/components/focus/focus-href";
 import { useFocusTarget } from "@/components/focus/focus-target";
@@ -73,7 +73,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
   canPublishSummary = false,
 }: {
   initialModel: RecordModelView;
-  catalog: ConfigureGraphCatalog;
+  catalog: DiscoveredRecordTypes["types"];
   accounts: ConfigureGraphAccounts;
   savedLayout: ConfigureGraphLayout | null;
   canManage: boolean;
@@ -266,6 +266,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
           />
         }
         canAddSublist={canAddSublist}
+        canDelete={selected !== undefined && canTrashConfigureList(model, catalog, selected.id)}
         canManage={canManage}
         disabled={!interactive}
         model={model}
@@ -274,7 +275,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
         onDeleted={listDeleted}
       />
     ),
-    [add, canAddSublist, canManage, interactive, model, selected, listDeleted, t],
+    [add, canAddSublist, canManage, catalog, interactive, model, selected, listDeleted, t],
   );
   useSetTopBarActions(topBar);
 

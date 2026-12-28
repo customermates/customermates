@@ -3,10 +3,11 @@ import type { RecordAccessPolicy } from "@/features/records/record-access";
 
 type Policy = Pick<
   Awaited<ReturnType<RecordAccessPolicy["load"]>>,
-  "isAdmin" | "allowed" | "allowedSystem" | "grantedOnList"
+  "isAdmin" | "allowed" | "allowedSystem" | "grantedOnList" | "coversDeletedLists"
 >;
 
 export type CeilingRole = {
+  id?: string;
   isSystemRole?: boolean;
   permissions: ReadonlyArray<{ resource: string; action: Action }>;
   recordGrants?: ReadonlyArray<{ typeId: string; actions: readonly Action[] }>;
@@ -19,6 +20,7 @@ function covered(has: (action: Action) => boolean, action: Action) {
 export function roleExceedsCaller(policy: Policy, role: CeilingRole, previous?: CeilingRole | null): boolean {
   if (policy.isAdmin) return false;
   if (role.isSystemRole) return true;
+  if (role.id && !policy.coversDeletedLists(role.id)) return true;
   const permissionHeld = (resource: string, action: Action) =>
     covered(
       (next) =>

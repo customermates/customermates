@@ -132,7 +132,15 @@ describeDatabase("record read rule parity", () => {
     let compared = 0;
     for (const role of seed.roles) {
       const actor = { id: role.user.id, status: role.user.status, role: { ...role.role, permissions: [] } };
-      const policy = recordAccessForActor({ actor, grants, model, records: repo, companyId, userId: role.user.id });
+      const policy = recordAccessForActor({
+        actor,
+        grants,
+        model,
+        deletedLists: [],
+        records: repo,
+        companyId,
+        userId: role.user.id,
+      });
       const access = policy.access(model.types.map((type) => type.id));
       const readable = new Map<string, string[]>();
       for (const ref of refs) {

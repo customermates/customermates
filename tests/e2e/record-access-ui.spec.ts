@@ -2669,7 +2669,7 @@ async function summaryFieldEditorUi(page: Page, typeId: string, label: string) {
   return dialog;
 }
 
-test("keeps retained values restricted after a delegated manager converts fields and archives their private source through the UI", async ({
+test("keeps retained values restricted after a delegated manager converts fields and an admin archives their private source through the UI", async ({
   page,
   browser,
   database,
@@ -3130,7 +3130,41 @@ test("keeps retained values restricted after a delegated manager converts fields
     }
     await assertRestricted();
     await openConfigure(manager.page, sourceType.id);
-    await deleteSelectedList(manager.page);
+    await configureTopBar(manager.page)
+      .getByRole("button", { name: "List actions", exact: true })
+      .click();
+    const refusedDeletion = manager.page.getByRole("menuitem", {
+      name: "Delete list",
+      exact: true,
+    });
+    await expect(refusedDeletion).toHaveAttribute("aria-disabled", "true");
+    await expect(refusedDeletion).toHaveAccessibleDescription(
+      englishMessages.RecordModel.configurationDeletion.deleteListDenied,
+    );
+    await expect(
+      manager.page.getByText(
+        englishMessages.RecordModel.configurationDeletion.deleteListDenied,
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await manager.page.keyboard.press("Escape");
+    const refused = await manager.page.request.post("/api/v1/model/apply", {
+      data: {
+        expectedRevision: (await readModel(page)).revision,
+        idempotencyKey: randomUUID(),
+        operations: [
+          { operation: "delete", target: { kind: "type", id: sourceType.id } },
+        ],
+      },
+    });
+    expect(refused.status(), await refused.text()).toBe(403);
+    expect(
+      (await readStoredModel(database, companyId)).types.find(
+        (type) => type.id === sourceType.id,
+      )?.archived,
+    ).toBe(false);
+    await openConfigure(page, sourceType.id);
+    await deleteSelectedList(page);
     model = await readStoredModel(database, companyId);
     expect(
       model.types.find((type) => type.id === sourceType.id)?.archived,

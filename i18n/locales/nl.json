@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Kolom {name} verwijderen?",
       "deleteField": "Veld verwijderen",
       "deleteList": "Lijst verwijderen",
+      "deleteListDenied": "Je rol mag niet alle records van deze lijst en de sublijsten ervan zien en verwijderen. Vraag het aan een beheerder.",
       "deleteMessage": "{name} gaat naar de prullenbak. Je kunt het daar 30 dagen herstellen.",
       "deleteRelationship": "Relatie verwijderen",
       "deleteTitle": "{name} verwijderen?",

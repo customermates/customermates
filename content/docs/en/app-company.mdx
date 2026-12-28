@@ -65,7 +65,7 @@ Every row has **Create**, **Edit** and **Delete** checkboxes (under **Manage** o
 | Workspace row | What it controls |
 |---|---|
 | **API & Webhooks** | **Create** creates API keys and webhooks, adds [runners](/docs/app-runners) and resends deliveries; **Edit** edits webhooks and shows their secret; **Delete** deletes keys and webhooks and revokes runners; **All** shows keys, webhooks, runners and deliveries. A webhook with record events whose **Record access owner** is someone else can be changed or deleted only by that member or an admin. |
-| **Members & Roles** | **Create** invites members and creates roles (with their starting record access); **Edit** edits and approves members and edits roles, including record access and access presets; **Delete** deletes roles. **All** shows every member, **Assigned** only your own member row, **None** hides both pages. The list of all roles needs **Edit**. |
+| **Members & Roles** | **Create** invites members and creates roles (with their starting record access); **Edit** edits and approves members and edits roles, including record access; **Delete** deletes roles. **All** shows every member, **Assigned** only your own member row, **None** hides both pages. The list of all roles needs **Edit**. |
 | **Company** | **Edit** only: changes the workspace name, the workspace URL, the branding and **Allow public links** on [General](app:settings/general), provider keys on [Agents](app:settings/agents) and the plan on [Billing](app:settings/billing). |
 | **Data model** | **Edit** only: configures lists, fields, relationships and calculations, without record access or role administration. |
 | **Knowledge Base** | **Create**, **Edit** (and move), **Delete** pages; ticking any of them forces **All**. |
@@ -74,7 +74,7 @@ Every row has **Create**, **Edit** and **Delete** checkboxes (under **Manage** o
 | **Automations** | **Create**, **Edit** (and run or test now), **Delete**. Deleting a scheduled automation, and pausing, switching off or deleting someone else's automation, also needs the **Admin** role. **All** or **Assigned** (only your own automations). |
 | **Public links** | **Create**: publish your own dashboard and list views by public link ([Dashboard](/docs/app-dashboard#public-links)) and set up public forms. |
 
-Saving a new role, webhook or automation needs **Create**, an existing one **Edit**. Access presets are defined by members with **Members & Roles** **Edit**; a Data model manager can apply one only when creating a list, and expanding grants on existing lists needs **Members & Roles** **Edit**. The row **Inbox messages** is hidden on self-hosted installs.
+Saving a new role, webhook or automation needs **Create**, an existing one **Edit**. Access presets are defined by members with the **Admin** role; a Data model manager can apply one only when creating a list, and expanding grants on existing lists needs **Members & Roles** **Edit**. The row **Inbox messages** is hidden on self-hosted installs.
 
 ### What is the Admin role? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ In [Data model](app:configure), open your deals list, open its stage field and s
 
 ### How do I rename a list such as Deals? [#how-do-i-rename-record-types-in-the-data-model]
 
-Open the list in [Data model](app:configure), change **Name** and **Plural name** under **General** and click **Save**. Every list can be renamed; records, links, views, widgets and API references stay connected. List names must be unique, ignoring case and accents. Deleting a list moves it to **Trash**, where you can **Restore** it for 30 days or **Delete permanently**.
+Open the list in [Data model](app:configure), change **Name** and **Plural name** under **General** and click **Save**. Every list can be renamed; records, links, views, widgets and API references stay connected. List names must be unique, ignoring case and accents. Deleting a list moves it to **Trash**, where you can **Restore** it for 30 days or **Delete permanently**. Besides **Data model** **Edit**, moving a list to Trash needs the **Admin** role or **All** and **Delete** on that list, because its records go with it. If it has sub-lists, it also needs **Edit** on the list.
 
 ## For agents [#tips-for-agents]
 

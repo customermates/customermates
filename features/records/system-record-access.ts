@@ -4,7 +4,11 @@ import { recordAccessForActor } from "./record-access";
 import { TRASH_SYSTEM_ACTOR } from "./record-system-actor";
 
 export async function systemRecordAccess(records: RecordRepo, companyId: string) {
-  const [model, grants] = await Promise.all([records.getModel(), records.getGrants()]);
+  const [model, grants, deletedLists] = await Promise.all([
+    records.getModel(),
+    records.getGrants(),
+    records.getDeletedLists(),
+  ]);
   return recordAccessForActor({
     actor: {
       id: TRASH_SYSTEM_ACTOR,
@@ -13,6 +17,7 @@ export async function systemRecordAccess(records: RecordRepo, companyId: string)
     },
     grants,
     model,
+    deletedLists,
     records,
     companyId,
     userId: TRASH_SYSTEM_ACTOR,

@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Usunąć kolumnę {name}?",
       "deleteField": "Usuń pole",
       "deleteList": "Usuń listę",
+      "deleteListDenied": "Twoja rola nie pozwala wyświetlać i usuwać wszystkich rekordów tej listy i jej podlist. Zwróć się do administratora.",
       "deleteMessage": "Element {name} trafia do Kosza. Możesz go tam przywrócić w ciągu 30 dni.",
       "deleteRelationship": "Usuń relację",
       "deleteTitle": "Usunąć „{name}”?",

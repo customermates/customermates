@@ -65,7 +65,7 @@ Jede Zeile hat die Kontrollkästchen **Erstellen**, **Bearbeiten** und **Lösche
 | Workspace-Zeile | Was sie steuert |
 |---|---|
 | **API & Webhooks** | **Erstellen** legt API-Schlüssel und Webhooks an, fügt [Runner](/docs/app-runners) hinzu und sendet Zustellungen erneut; **Bearbeiten** bearbeitet Webhooks und zeigt ihr Signaturgeheimnis; **Löschen** löscht Schlüssel und Webhooks und widerruft Runner; **Alle** zeigt Schlüssel, Webhooks, Runner und Zustellungen. Einen Webhook mit Datensatzereignissen, dessen **Zugriffsberechtigtes Mitglied** jemand anderes ist, können nur dieses Mitglied oder ein Admin ändern oder löschen. |
-| **Mitglieder & Rollen** | **Erstellen** lädt Mitglieder ein und legt Rollen an (mit ihrem anfänglichen Datensatzzugriff); **Bearbeiten** bearbeitet Mitglieder, gibt sie frei und bearbeitet Rollen, einschließlich Datensatzzugriff und Zugriffsvorlagen; **Löschen** löscht Rollen. **Alle** zeigt alle Mitglieder, **Zugewiesen** nur Ihre eigene Mitgliedszeile, **Keine** blendet beide Seiten aus. Die Liste aller Rollen erfordert **Bearbeiten**. |
+| **Mitglieder & Rollen** | **Erstellen** lädt Mitglieder ein und legt Rollen an (mit ihrem anfänglichen Datensatzzugriff); **Bearbeiten** bearbeitet Mitglieder, gibt sie frei und bearbeitet Rollen, einschließlich Datensatzzugriff; **Löschen** löscht Rollen. **Alle** zeigt alle Mitglieder, **Zugewiesen** nur Ihre eigene Mitgliedszeile, **Keine** blendet beide Seiten aus. Die Liste aller Rollen erfordert **Bearbeiten**. |
 | **Unternehmen** | Nur **Bearbeiten**: ändert den Namen und die URL des Workspace, das Branding und **Öffentliche Links erlauben** unter [Allgemein](app:settings/general), Anbieter-Schlüssel unter [Agenten](app:settings/agents) und den Tarif unter [Abrechnung](app:settings/billing). |
 | **Datenmodell** | Nur **Bearbeiten**: konfiguriert Listen, Felder, Verknüpfungen und Berechnungen, ohne Datensatzzugriff oder Rollenverwaltung. |
 | **Wissensdatenbank** | **Erstellen**, **Bearbeiten** (und Verschieben), **Löschen** von Seiten; jedes davon erzwingt **Alle**. |
@@ -74,7 +74,7 @@ Jede Zeile hat die Kontrollkästchen **Erstellen**, **Bearbeiten** und **Lösche
 | **Automatisierungen** | **Erstellen**, **Bearbeiten** (und jetzt ausführen oder testen), **Löschen**. Eine geplante Automatisierung löschen sowie die Automatisierung eines anderen pausieren, ausschalten oder löschen erfordert zusätzlich die Rolle **Admin**. **Alle** oder **Zugewiesen** (nur Ihre eigenen Automatisierungen). |
 | **Öffentliche Links** | **Erstellen**: eigene Dashboard- und Listenansichten per öffentlichem Link veröffentlichen ([Dashboard](/docs/app-dashboard#public-links)) und öffentliche Formulare einrichten. |
 
-Eine neue Rolle, einen neuen Webhook oder eine neue Automatisierung speichern erfordert **Erstellen**, eine bestehende **Bearbeiten**. Zugriffsvorlagen legen Mitglieder mit **Mitglieder & Rollen** **Bearbeiten** fest; wer das Datenmodell verwaltet, kann eine Vorlage nur beim Anlegen einer Liste anwenden, und Zugriffe auf bestehende Listen erweitert nur **Mitglieder & Rollen** **Bearbeiten**. Die Zeile **Nachrichten im Posteingang** ist bei selbst gehosteten Installationen ausgeblendet.
+Eine neue Rolle, einen neuen Webhook oder eine neue Automatisierung speichern erfordert **Erstellen**, eine bestehende **Bearbeiten**. Zugriffsvorlagen legen Mitglieder mit der Rolle **Admin** fest; wer das Datenmodell verwaltet, kann eine Vorlage nur beim Anlegen einer Liste anwenden, und Zugriffe auf bestehende Listen erweitert nur **Mitglieder & Rollen** **Bearbeiten**. Die Zeile **Nachrichten im Posteingang** ist bei selbst gehosteten Installationen ausgeblendet.
 
 ### Was ist die Rolle Admin? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ Es gibt keine Workspace-Währung: Jedes Geldfeld hat seine eigene. Öffnen Sie [
 
 ### Wie benenne ich eine Liste wie Deals um? [#how-do-i-rename-record-types-in-the-data-model]
 
-Öffnen Sie die Liste im [Datenmodell](app:configure), ändern Sie **Name** und **Pluralname** unter **Allgemein** und klicken Sie **Speichern**. Jede Liste lässt sich umbenennen; Datensätze, Verknüpfungen, Ansichten, Widgets und API-Verweise bleiben verbunden. Listennamen müssen eindeutig sein, unabhängig von Groß- und Kleinschreibung und Akzenten. Eine gelöschte Liste wandert in den **Papierkorb**, wo Sie sie 30 Tage lang **Wiederherstellen** oder **Endgültig löschen** können.
+Öffnen Sie die Liste im [Datenmodell](app:configure), ändern Sie **Name** und **Pluralname** unter **Allgemein** und klicken Sie **Speichern**. Jede Liste lässt sich umbenennen; Datensätze, Verknüpfungen, Ansichten, Widgets und API-Verweise bleiben verbunden. Listennamen müssen eindeutig sein, unabhängig von Groß- und Kleinschreibung und Akzenten. Eine gelöschte Liste wandert in den **Papierkorb**, wo Sie sie 30 Tage lang **Wiederherstellen** oder **Endgültig löschen** können. Neben **Datenmodell** **Bearbeiten** braucht es dafür die Rolle **Admin** oder **Alle** und **Löschen** für diese Liste, denn ihre Datensätze wandern mit. Hat sie Unterlisten, braucht es außerdem **Bearbeiten** für die Liste.
 
 ## Für Agents [#tips-for-agents]
 

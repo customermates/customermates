@@ -53,7 +53,7 @@ export async function applyConfigurationOperations(
   const grants: ConfigurationGrants = [];
   for (const [position, operation] of input.operations.entries()) {
     if (operation.operation === "putAccessPreset") {
-      if (!policy.canManageRoles) throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
+      if (!policy.isAdmin) throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
       await requireKnownRoles(
         operation.preset.grants.map((grant) => grant.roleId),
         validRoles,

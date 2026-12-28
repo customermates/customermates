@@ -224,6 +224,7 @@ model User {
   agentCreditAdjustments          AgentCreditAdjustment[]
   adAttributions                  AdAttribution[]
   recordAssignments               RecordAssignment[]
+  deletedRecordReaders            DeletedRecordReader[]
   recordEventSubscriptions        RecordEventSubscription[]
   uploadedRecordFiles             RecordFile[]
   calendarSubscriptions           CalendarSubscription[]
@@ -329,6 +330,8 @@ model Company {
   recordLinks                 RecordLink[]
   recordAssignments           RecordAssignment[]
   recordTypeGrants            RecordTypeGrant[]
+  deletedRecordLists          DeletedRecordList[]
+  deletedRecordReaders        DeletedRecordReader[]
   recordSchemaState           RecordSchemaState?
   recordSchemaRevisions       RecordSchemaRevision[]
   recordOperations            RecordOperation[]
@@ -3057,6 +3060,32 @@ model RecordTypeGrant {
 
   @@id([companyId, typeId, roleId])
   @@index([companyId, roleId])
+}
+
+/// Who could read a list that was deleted permanently, for the values that were saved from its records.
+model DeletedRecordList {
+  companyId      String
+  typeId         String
+  readAllRoleIds String[]
+  readOwnRoleIds String[]
+  createdAt      DateTime @default(now())
+  company        Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@id([companyId, typeId])
+}
+
+/// Who a permanently deleted record was assigned to, for the values that were saved from it.
+model DeletedRecordReader {
+  companyId String
+  typeId    String
+  recordId  String
+  userId    String
+  createdAt DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [companyId, userId], references: [companyId, id], onDelete: Cascade)
+
+  @@id([companyId, typeId, recordId, userId])
+  @@index([companyId, userId])
 }
 
 model RecordSchemaRevision {

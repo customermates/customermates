@@ -192,6 +192,7 @@ import type { FileStorageDriver } from "@/core/storage/file-storage-driver";
 import { DatabaseFileStorageDriver } from "@/core/storage/database-file-storage.driver";
 import { PrismaFileContentRepo } from "@/core/storage/prisma-file-content.repository";
 import { RecordFileAttachmentService } from "@/features/records/record-file-attachment.service";
+import { PrismaDeletedRecordSourceRepo } from "@/features/records/prisma-deleted-record-source.repository";
 import { PrismaRecordFileRepo } from "@/features/records/prisma-record-file.repository";
 import { S3FileStorageDriver, s3FileStorageConfig } from "@/core/storage/s3-file-storage.driver";
 import { VercelBlobFileStorageDriver, vercelBlobClient } from "@/core/storage/vercel-blob-file-storage.driver";
@@ -613,6 +614,7 @@ const getRecordRepoOwners = (): RecordRepoOwners => ({
   roles: getRoleRepo(),
   subscriptions: getRecordEventSubscriptionRepo(),
   files: getRecordFileRepo(),
+  deletedSources: getDeletedRecordSourceRepo(),
 });
 export const createPrismaRecordRepo = (companyId?: string, background?: Pick<BackgroundTaskService, "dispatch">) =>
   new PrismaRecordRepo(getRecordRepoOwners, companyId, background);
@@ -689,6 +691,7 @@ export const getRecordWriteService = (records: RecordRepo = getRecordRepo()) =>
     getPlanLimitsService(),
   );
 const getAddressCandidateVerifier = () => new SignedAddressCandidateVerifier(env.BETTER_AUTH_SECRET);
+const getDeletedRecordSourceRepo = () => new PrismaDeletedRecordSourceRepo();
 const getRecordFileRepo = (companyId?: string) => new PrismaRecordFileRepo(companyId);
 const getRecordFileAttachmentService = () =>
   new RecordFileAttachmentService(

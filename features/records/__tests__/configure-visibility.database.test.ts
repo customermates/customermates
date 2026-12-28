@@ -522,7 +522,7 @@ describeDatabase("Configure visibility per role", { timeout: 240_000 }, () => {
       expect(admin).toMatchObject({ valid: true, hiddenRecords: false, deletion: { removed: { values: 1 } } });
     });
 
-    it("blocks permanently deleting a non-empty list for a caller without read-all and lets the admin do it", async () => {
+    it("blocks permanently deleting a list, empty or not, for a caller without read-all and lets the admin do it", async () => {
       expect(
         await configure(actors.admin, [{ operation: "delete", target: { kind: "type", id: leadsId } }]),
       ).toMatchObject({ ok: true });
@@ -539,7 +539,9 @@ describeDatabase("Configure visibility per role", { timeout: 240_000 }, () => {
       const empty = await previewAs(actors.steward, [
         { operation: "deletePermanently", target: { kind: "type", id: archivedTypeId } },
       ]);
-      expect(empty.issues.some((issue) => issue.code === "deletion_requires_read_all")).toBe(false);
+      expect(empty.issues).toContainEqual(
+        expect.objectContaining({ code: "deletion_requires_read_all", typeId: archivedTypeId }),
+      );
 
       const admin = await previewAs(actors.admin, operations);
       expect(admin).toMatchObject({ valid: true, hiddenRecords: false, deletion: { removed: { records: 1 } } });

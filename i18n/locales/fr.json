@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Supprimer la colonne {name} ?",
       "deleteField": "Supprimer le champ",
       "deleteList": "Supprimer la liste",
+      "deleteListDenied": "Votre rôle ne permet pas de voir et de supprimer tous les enregistrements de cette liste et de ses sous-listes. Demandez à un administrateur.",
       "deleteMessage": "{name} est déplacé dans la Corbeille. Vous pouvez l’y restaurer pendant 30 jours.",
       "deleteRelationship": "Supprimer la relation",
       "deleteTitle": "Supprimer {name} ?",

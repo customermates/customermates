@@ -384,18 +384,21 @@ describeDatabase("access to a list that gets another parent", { timeout: 120_000
       const empty = await applied(admin, [newList("$bonuses", "Bonus")]);
       const bonuses = empty.references.find((entry) => entry.reference === "$bonuses")?.id ?? "";
       const definition = await type(bonuses);
+      const stored = await applied(admin, [
+        {
+          operation: "putAccessPreset",
+          preset: {
+            id: "$preset",
+            label: "Everything",
+            archived: false,
+            grants: [{ roleId: roles.lead, actions: FULL }],
+          },
+        },
+      ]);
+      const preset = stored.references.find((entry) => entry.reference === "$preset")?.id ?? "";
       expect(
         await apply(lead, [
-          {
-            operation: "putAccessPreset",
-            preset: {
-              id: "$preset",
-              label: "Everything",
-              archived: false,
-              grants: [{ roleId: roles.lead, actions: FULL }],
-            },
-          },
-          newList("$folders", "Folder", "$preset"),
+          newList("$folders", "Folder", preset),
           newRelationship("$bonusFolder", bonuses, "$folders"),
           { operation: "putType", type: { ...definition, archived: false, parentRelationshipId: "$bonusFolder" } },
         ]),
@@ -589,7 +592,9 @@ describeDatabase("access to a list that gets another parent", { timeout: 120_000
 
   it("does not bring back a member's own old grants by moving the list to Trash", async () => {
     await applied(admin, [await below(ids.salaries, ids.salaryBoard), grant(ids.salaries, [[roles.lead, FULL]])]);
-    const { trashBatchId } = await applied(lead, [{ operation: "delete", target: { kind: "type", id: ids.salaries } }]);
+    const toTrash: Operations = [{ operation: "delete", target: { kind: "type", id: ids.salaries } }];
+    expect((await apply(lead, toTrash)).status).toBe(403);
+    const { trashBatchId } = await applied(admin, toTrash);
     const listed = await call<{ items: Array<{ id: string; batchId: string }> }>(queryTrash, lead, { kinds: ["list"] });
     const item = listed.body.items.find((entry) => entry.batchId === trashBatchId);
     const preview = await call<{ impactHash: string }>(previewTrash, lead, { itemIds: [item?.id] });
@@ -806,7 +811,7 @@ describeDatabase("access to a list that gets another parent", { timeout: 120_000
       await applied(admin, [grant(ids.salaries, [[roles.reader, ["readAll"]]])]);
       const definition = await type(ids.salaries);
       await applied(lead, [{ operation: "putType", type: { ...definition, archived: false, label: "Pay" } }]);
-      const { trashBatchId } = await applied(lead, [
+      const { trashBatchId } = await applied(admin, [
         { operation: "delete", target: { kind: "type", id: ids.salaries } },
       ]);
       expect(await call(restoreTrash, lead, { batchId: trashBatchId })).toMatchObject({

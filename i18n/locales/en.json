@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Delete column {name}?",
       "deleteField": "Delete field",
       "deleteList": "Delete list",
+      "deleteListDenied": "Your role may not see and delete all records of this list and its sub-lists. Ask an admin.",
       "deleteMessage": "{name} moves to Trash. You can restore it there for 30 days.",
       "deleteRelationship": "Delete relationship",
       "deleteTitle": "Delete {name}?",

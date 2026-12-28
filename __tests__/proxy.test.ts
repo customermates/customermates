@@ -9,6 +9,7 @@ type SessionResult = {
 };
 
 const mocks = vi.hoisted(() => ({
+  captureException: vi.fn(),
   getSession: vi.fn<(input: unknown) => Promise<SessionResult | null>>(),
   intlMiddleware: vi.fn<(request: NextRequest) => NextResponse>(),
   isPublicPage: vi.fn<(request: NextRequest) => boolean>(),
@@ -42,6 +43,8 @@ vi.mock("@/i18n/routing", () => ({
 vi.mock("@/env", () => ({
   env: mockEnv,
 }));
+
+vi.mock("@/core/observability/server", () => ({ captureException: mocks.captureException }));
 
 vi.mock("@/features/auth/better-auth", () => ({
   auth: {
@@ -370,11 +373,20 @@ describe("automatic demo authentication proxy", () => {
     expect(mocks.signInEmail).not.toHaveBeenCalled();
   });
 
-  it("fails closed without rendering when automatic sign-in is rejected", async () => {
-    mocks.signInEmail.mockResolvedValue(new Response(null, { status: 401 }));
+  it.each([
+    ["is rejected", () => Promise.resolve(new Response(null, { status: 401 }))],
+    ["throws, because the tables are being rebuilt", () => Promise.reject(new Error("relation does not exist"))],
+  ])("shows the waiting page and renders nothing when automatic sign-in %s", async (_reason, signIn) => {
+    mocks.signInEmail.mockImplementation(signIn);
 
-    await expect(proxy(request("/en/dashboard"))).rejects.toThrow("Automatic demo authentication failed");
+    const response = await proxy(request("/en/dashboard"));
 
+    expect(response.status).toBe(503);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("location")).toBeNull();
+    expect(await response.text()).toContain("The demo is being reset");
+    expect(mocks.captureException).toHaveBeenCalledExactlyOnceWith(expect.any(Error));
     expect(mocks.intlMiddleware).not.toHaveBeenCalled();
     expect(mocks.isPublicPage).not.toHaveBeenCalled();
   });

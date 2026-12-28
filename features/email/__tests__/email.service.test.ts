@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 
 import type { MailTransport, MailTransportResult, OutgoingMail } from "../mail-transport";
 
-const mockEnv = vi.hoisted(() => ({ RESEND_OPERATOR_EMAIL: "" }));
+const mockEnv = vi.hoisted(() => ({ APP_MODE: "cloud" as "cloud" | "demo", RESEND_OPERATOR_EMAIL: "" }));
 const captureException = vi.hoisted(() => vi.fn());
 
 vi.mock("@/env", () => ({ env: mockEnv }));
@@ -29,6 +29,7 @@ describe("EmailService", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockEnv.APP_MODE = "cloud";
     mockEnv.RESEND_OPERATOR_EMAIL = SUPPORT_EMAIL;
     consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
   });
@@ -111,6 +112,27 @@ describe("EmailService", () => {
       extra: { kind: "verification-code", recipientDomain: "example.com" },
     });
     expect(JSON.stringify([consoleLog.mock.calls, captureException.mock.calls])).not.toContain("402179");
+  });
+
+  it("sends nothing from the demo, even with a mail key", async () => {
+    const transport = transportThatAnswers();
+    mockEnv.APP_MODE = "demo";
+
+    await expect(new EmailService(transport).send(email)).resolves.toBe(false);
+
+    expect(transport.send).not.toHaveBeenCalled();
+    expect(captureException).not.toHaveBeenCalled();
+    expect(consoleLog).toHaveBeenCalledExactlyOnceWith("[EmailService] Email not sent", {
+      subject: "Legal update",
+      recipientDomain: "example.com",
+      reason: "demo mode",
+    });
+  });
+
+  it("fails no request of the demo when it has no mail key", async () => {
+    mockEnv.APP_MODE = "demo";
+
+    await expect(new EmailService(null).send(email)).resolves.toBe(false);
   });
 
   it("does not call the provider without a sender address, reports the missing variable once and fails the send", async () => {

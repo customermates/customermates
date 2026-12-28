@@ -43197,7 +43197,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: data-model management; role management suffices when every operation is setTypeGrants or putAccessPreset.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Reads change nothing and return only what the caller may read.\n\nRequires: data-model management; role management suffices when every operation is setTypeGrants. putAccessPreset needs the administrator role; moving a list to Trash needs it or readAll and delete on the list.",
         "requestBody": {
           "required": true,
           "content": {
@@ -45134,7 +45134,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: data-model management; role management suffices when every operation is setTypeGrants or putAccessPreset.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: data-model management; role management suffices when every operation is setTypeGrants. putAccessPreset needs the administrator role; moving a list to Trash needs it or readAll and delete on the list.",
         "requestBody": {
           "required": true,
           "content": {

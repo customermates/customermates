@@ -65,7 +65,7 @@ Każdy wiersz ma pola wyboru **Tworzenie**, **Edycja** i **Usuń** (pod **Zarzą
 | Wiersz przestrzeni roboczej | Co kontroluje |
 |---|---|
 | **API i webhooki** | **Tworzenie** tworzy klucze API i webhooki, dodaje [runnery](/docs/app-runners) oraz ponownie wysyła dostawy; **Edycja** edytuje webhooki i pokazuje ich sekret podpisu; **Usuń** usuwa klucze i webhooki oraz unieważnia runnery; **Wszystkie** pokazuje klucze, webhooki, runnery i dostawy. Webhook ze zdarzeniami rekordów, w którym **Właściciel dostępu do rekordów** to ktoś inny, może zmienić lub usunąć tylko ten członek albo administrator. |
-| **Członkowie i role** | **Tworzenie** zaprasza członków i tworzy role (z ich początkowym dostępem do rekordów); **Edycja** edytuje i zatwierdza członków oraz edytuje role, w tym dostęp do rekordów i gotowe zestawy dostępu; **Usuń** usuwa role. **Wszystkie** pokazuje każdego członka, **Przypisane** tylko Twój własny wiersz członka, **Brak** ukrywa obie strony. Lista wszystkich ról wymaga **Edycja**. |
+| **Członkowie i role** | **Tworzenie** zaprasza członków i tworzy role (z ich początkowym dostępem do rekordów); **Edycja** edytuje i zatwierdza członków oraz edytuje role, w tym dostęp do rekordów; **Usuń** usuwa role. **Wszystkie** pokazuje każdego członka, **Przypisane** tylko Twój własny wiersz członka, **Brak** ukrywa obie strony. Lista wszystkich ról wymaga **Edycja**. |
 | **Firma** | Tylko **Edycja**: zmienia nazwę i adres URL przestrzeni roboczej, identyfikację wizualną i **Zezwalaj na linki publiczne** na stronie [Ogólne](app:settings/general), klucze dostawców na stronie [Agenci](app:settings/agents) i plan na stronie [Rozliczenia](app:settings/billing). |
 | **Model danych** | Tylko **Edycja**: konfiguruje listy, pola, relacje i obliczenia, bez dostępu do rekordów i administrowania rolami. |
 | **Baza wiedzy** | **Tworzenie**, **Edycja** (i przenoszenie), **Usuń** stron; zaznaczenie któregokolwiek wymusza **Wszystkie**. |
@@ -74,7 +74,7 @@ Każdy wiersz ma pola wyboru **Tworzenie**, **Edycja** i **Usuń** (pod **Zarzą
 | **Automatyzacje** | **Tworzenie**, **Edycja** (oraz uruchamianie lub testowanie od razu), **Usuń**. Usunięcie zaplanowanej automatyzacji oraz wstrzymanie, wyłączenie lub usunięcie cudzej automatyzacji wymaga też roli **Administrator**. **Wszystkie** lub **Przypisane** (tylko Twoje własne automatyzacje). |
 | **Linki publiczne** | **Tworzenie**: publikowanie własnych widoków pulpitu i list przez link publiczny ([Pulpit](/docs/app-dashboard#public-links)) i konfigurowanie formularzy publicznych. |
 
-Zapisanie nowej roli, webhooka lub automatyzacji wymaga **Tworzenie**, istniejącej **Edycja**. Gotowe zestawy dostępu definiują członkowie z uprawnieniem **Członkowie i role** **Edycja**; osoba zarządzająca Modelem danych może zastosować taki zestaw tylko przy tworzeniu listy, a rozszerzanie uprawnień na istniejących listach wymaga **Członkowie i role** **Edycja**. Wiersz **Wiadomości w skrzynce odbiorczej** jest ukryty w instalacjach samodzielnie hostowanych.
+Zapisanie nowej roli, webhooka lub automatyzacji wymaga **Tworzenie**, istniejącej **Edycja**. Gotowe zestawy dostępu definiują członkowie z rolą **Administrator**; osoba zarządzająca Modelem danych może zastosować taki zestaw tylko przy tworzeniu listy, a rozszerzanie uprawnień na istniejących listach wymaga **Członkowie i role** **Edycja**. Wiersz **Wiadomości w skrzynce odbiorczej** jest ukryty w instalacjach samodzielnie hostowanych.
 
 ### Czym jest rola Administrator? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ W [Model danych](app:configure) otwórz listę szans sprzedaży, otwórz jej pol
 
 ### Jak zmienić nazwę listy, na przykład Szanse sprzedaży? [#how-do-i-rename-record-types-in-the-data-model]
 
-Otwórz listę w [Model danych](app:configure), zmień **Nazwa** i **Nazwa w liczbie mnogiej** w sekcji **Ogólne** i kliknij **Zapisz**. Nazwę można zmienić na każdej liście; rekordy, powiązania, widoki, widżety i odwołania API pozostają połączone. Nazwy list muszą być unikalne, bez względu na wielkość liter i znaki diakrytyczne. Usunięcie listy przenosi ją do **Kosz**, skąd przez 30 dni możesz ją przywrócić przyciskiem **Przywróć** lub usunąć za pomocą **Usuń trwale**.
+Otwórz listę w [Model danych](app:configure), zmień **Nazwa** i **Nazwa w liczbie mnogiej** w sekcji **Ogólne** i kliknij **Zapisz**. Nazwę można zmienić na każdej liście; rekordy, powiązania, widoki, widżety i odwołania API pozostają połączone. Nazwy list muszą być unikalne, bez względu na wielkość liter i znaki diakrytyczne. Usunięcie listy przenosi ją do **Kosz**, skąd przez 30 dni możesz ją przywrócić przyciskiem **Przywróć** lub usunąć za pomocą **Usuń trwale**. Oprócz **Model danych** **Edycja** przeniesienie listy do Kosza wymaga roli **Administrator** albo uprawnień **Wszystkie** i **Usuń** na tej liście, ponieważ trafiają tam także jej rekordy. Jeśli lista ma podlisty, potrzebna jest też **Edycja** na liście.
 
 ## Dla agentów [#tips-for-agents]
 

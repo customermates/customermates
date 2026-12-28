@@ -453,7 +453,7 @@ export const recordApiPaths = {
       {
         read: true,
         requires:
-          "data-model management; role management suffices when every operation is setTypeGrants or putAccessPreset.",
+          "data-model management; role management suffices when every operation is setTypeGrants. putAccessPreset needs the administrator role; moving a list to Trash needs it or readAll and delete on the list.",
       },
     ),
   },
@@ -465,7 +465,7 @@ export const recordApiPaths = {
       RecordOperationResultSchema,
       {
         requires:
-          "data-model management; role management suffices when every operation is setTypeGrants or putAccessPreset.",
+          "data-model management; role management suffices when every operation is setTypeGrants. putAccessPreset needs the administrator role; moving a list to Trash needs it or readAll and delete on the list.",
         examples: recordApiExamples.apply,
       },
     ),

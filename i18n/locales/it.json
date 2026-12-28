@@ -5669,6 +5669,7 @@
       "deleteColumnTitle": "Eliminare la colonna {name}?",
       "deleteField": "Elimina campo",
       "deleteList": "Elimina lista",
+      "deleteListDenied": "Il tuo ruolo non può vedere ed eliminare tutti i record di questa lista e delle sue sottoliste. Chiedi a un amministratore.",
       "deleteMessage": "{name} viene spostato nel Cestino. Puoi ripristinarlo da lì per 30 giorni.",
       "deleteRelationship": "Elimina relazione",
       "deleteTitle": "Eliminare {name}?",

@@ -65,7 +65,7 @@ Toda linha tem as caixas de seleção **Criar**, **Editar** e **Excluir** (em **
 | Linha do espaço de trabalho | O que ela controla |
 |---|---|
 | **API e webhooks** | **Criar** cria chaves de API e webhooks, adiciona [runners](/docs/app-runners) e reenvia entregas; **Editar** edita webhooks e mostra o segredo deles; **Excluir** exclui chaves e webhooks e revoga runners; **Todos** mostra chaves, webhooks, runners e entregas. Um webhook com eventos de registros cujo **Proprietário do acesso aos registros** é outra pessoa só pode ser alterado ou excluído por esse membro ou por um administrador. |
-| **Membros e funções** | **Criar** convida membros e cria funções (com o acesso inicial a registros delas); **Editar** edita e aprova membros e edita funções, inclusive o acesso a registros e as predefinições de acesso; **Excluir** exclui funções. **Todos** mostra todos os membros, **Atribuídos** só a sua própria linha de membro, **Nenhum** oculta as duas páginas. A lista de todas as funções exige **Editar**. |
+| **Membros e funções** | **Criar** convida membros e cria funções (com o acesso inicial a registros delas); **Editar** edita e aprova membros e edita funções, inclusive o acesso a registros; **Excluir** exclui funções. **Todos** mostra todos os membros, **Atribuídos** só a sua própria linha de membro, **Nenhum** oculta as duas páginas. A lista de todas as funções exige **Editar**. |
 | **Empresa** | Só **Editar**: altera o nome e a URL do espaço de trabalho, a identidade visual e **Permitir links públicos** em [Geral](app:settings/general), as chaves de provedor em [Agentes](app:settings/agents) e o plano em [Faturamento](app:settings/billing). |
 | **Modelo de dados** | Só **Editar**: configura listas, campos, relações e cálculos, sem acesso a registros nem administração de funções. |
 | **Base de conhecimento** | **Criar**, **Editar** (e mover), **Excluir** páginas; marcar qualquer uma delas força **Todos**. |
@@ -74,7 +74,7 @@ Toda linha tem as caixas de seleção **Criar**, **Editar** e **Excluir** (em **
 | **Automações** | **Criar**, **Editar** (e executar ou testar agora), **Excluir**. Excluir uma automação agendada, ou pausar, desativar ou excluir a automação de outra pessoa, também exige a função **Administrador**. **Todos** ou **Atribuídos** (só as suas próprias automações). |
 | **Links públicos** | **Criar**: publicar as suas próprias visualizações de painel e de lista por link público ([Painel](/docs/app-dashboard#public-links)) e configurar formulários públicos. |
 
-Salvar uma nova função, um novo webhook ou uma nova automação exige **Criar**, e salvar algo que já existe exige **Editar**. As predefinições de acesso são definidas por membros com **Membros e funções** **Editar**; um gestor do Modelo de dados só pode aplicar uma ao criar uma lista, e ampliar as permissões de listas existentes exige **Membros e funções** **Editar**. A linha **Mensagens da caixa de entrada** fica oculta nas instalações com hospedagem própria.
+Salvar uma nova função, um novo webhook ou uma nova automação exige **Criar**, e salvar algo que já existe exige **Editar**. As predefinições de acesso são definidas por membros com a função **Administrador**; um gestor do Modelo de dados só pode aplicar uma ao criar uma lista, e ampliar as permissões de listas existentes exige **Membros e funções** **Editar**. A linha **Mensagens da caixa de entrada** fica oculta nas instalações com hospedagem própria.
 
 ### O que é a função Administrador? [#what-is-the-admin-role]
 
@@ -210,7 +210,7 @@ Em [Modelo de dados](app:configure), abra a sua lista de negócios, abra o campo
 
 ### Como renomeio uma lista como Negócios? [#how-do-i-rename-record-types-in-the-data-model]
 
-Abra a lista em [Modelo de dados](app:configure), mude **Nome** e **Nome no plural** em **Geral** e clique em **Salvar**. Toda lista pode ser renomeada; registros, vínculos, visualizações, widgets e referências da API continuam conectados. Os nomes das listas precisam ser únicos, sem diferenciar maiúsculas de minúsculas nem acentos. Excluir uma lista a move para a **Lixeira**, onde você pode **Restaurar** por 30 dias ou **Excluir permanentemente**.
+Abra a lista em [Modelo de dados](app:configure), mude **Nome** e **Nome no plural** em **Geral** e clique em **Salvar**. Toda lista pode ser renomeada; registros, vínculos, visualizações, widgets e referências da API continuam conectados. Os nomes das listas precisam ser únicos, sem diferenciar maiúsculas de minúsculas nem acentos. Excluir uma lista a move para a **Lixeira**, onde você pode **Restaurar** por 30 dias ou **Excluir permanentemente**. Além de **Modelo de dados** **Editar**, mover uma lista para a Lixeira exige a função **Administrador** ou **Todos** e **Excluir** nessa lista, porque os registros dela vão junto. Se ela tiver sublistas, também exige **Editar** na lista.
 
 ## Para agentes [#tips-for-agents]
 

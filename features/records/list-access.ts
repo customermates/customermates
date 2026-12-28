@@ -1,12 +1,16 @@
 import type { Action } from "@/generated/prisma";
-import type { RecordModel, RecordRelationship } from "./record-model.schema";
+import type { RecordRelationship, RecordType } from "./record-model.schema";
 
 export type ListGrant = { typeId: string; roleId: string; actions: readonly Action[] };
-type ListModel = Pick<RecordModel, "types" | "relationships">;
+type ParentRelationship = Pick<RecordRelationship, "id" | "targetTypeId">;
+type ListModel = {
+  types: ReadonlyArray<Pick<RecordType, "id" | "parentRelationshipId">>;
+  relationships: readonly ParentRelationship[];
+};
 type ListAccess = ReturnType<typeof listAccess>;
 export type AccessState = { model: ListModel; grants: readonly ListGrant[] };
 
-const MAX_PARENT_DEPTH = 12;
+export const MAX_PARENT_DEPTH = 12;
 const READS: readonly Action[] = ["readOwn", "readAll"];
 const CHANGES: readonly Action[] = ["update", "delete"];
 const ACTIONS: readonly Action[] = ["create", ...READS, ...CHANGES];
@@ -20,7 +24,7 @@ export function listAccess({ model, grants }: AccessState) {
   const relations = new Map(model.relationships.map((relation) => [relation.id, relation]));
   const granted = new Map(grants.map((grant) => [`${grant.roleId}:${grant.typeId}`, new Set(grant.actions)]));
   const hasParent = (typeId: string) => Boolean(types.get(typeId)?.parentRelationshipId);
-  const parentOf = (typeId: string): RecordRelationship | undefined =>
+  const parentOf = (typeId: string): ParentRelationship | undefined =>
     relations.get(types.get(typeId)?.parentRelationshipId ?? "");
   const grantedOnList = (roleId: string, typeId: string, action: Action): boolean =>
     granted.get(`${roleId}:${typeId}`)?.has(action) ?? false;

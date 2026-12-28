@@ -87,14 +87,15 @@ describe("record history reader", () => {
     });
     const memberReader = new RecordHistoryReader({
       getRecordCompanyWide: () => Promise.resolve({ id: ref.recordId, typeId }),
-      getRecordsCompanyWide: (refs: { recordId: string }[]) =>
-        Promise.resolve(refs.map((source) => ({ id: source.recordId, typeId }))),
+      getRecordsCompanyWide: () => Promise.resolve([]),
+      getReadableSources: (refs: { recordId: string }[]) =>
+        Promise.resolve(refs.filter((source) => source.recordId !== hidden.recordId)),
     } as unknown as RecordRepo);
     const member = {
       actor: { id: crypto.randomUUID() },
       isAdmin: false,
       allowed: () => true,
-      canRead: (row: { id?: string }) => Promise.resolve(row.id !== hidden.recordId),
+      canRead: () => Promise.resolve(true),
     } as never;
 
     const changes = await memberReader.redact(
