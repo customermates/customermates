@@ -165,6 +165,7 @@ const NOT_FOUND_DOCUMENT_TITLES = Object.fromEntries(
 ) as Record<RoutingLocale, string>;
 
 const CLICK_BOUND = 4;
+const HUB_CARD_LINKS = "[data-hub-group] a[href], [data-hub-results] a[href]";
 const E2E_BASE_URL = process.env.HUB_E2E_BASE_URL?.replace(/\/+$/u, "");
 const PRIORITY_NAV_PATHS = [
   "/features/self-hosted",
@@ -562,9 +563,7 @@ describe("hub pagination and rendered reachability", () => {
       for (let page = 1; page <= pageCount; page++) {
         const html = await renderProductionHub(hubPath, page);
         const document = new JSDOM(html).window.document;
-        const cards = hrefsIn(document, "[data-hub-results] a[href]").filter((href) =>
-          href.startsWith(`${detailPath}/`),
-        );
+        const cards = hrefsIn(document, HUB_CARD_LINKS).filter((href) => href.startsWith(`${detailPath}/`));
         const pager = hrefsIn(document, "nav a[href]").filter((href) => isPagerHref(href, hubPath));
 
         expect(cards.length, `${hubPath} page ${page} card count`).toBeLessThanOrEqual(24);
@@ -799,7 +798,7 @@ describe("hub pagination and rendered reachability", () => {
             maxHtmlBytes = Math.max(maxHtmlBytes, Buffer.byteLength(html));
             const document = new JSDOM(html).window.document;
             const detailPrefix = buildLocalePath(locale, `${detailPath}/`);
-            const cards = hrefsIn(document, "[data-hub-results] a[href]")
+            const cards = hrefsIn(document, HUB_CARD_LINKS)
               .map((href) => sameOriginPath(href, E2E_BASE_URL as string))
               .filter((href): href is string => Boolean(href?.startsWith(detailPrefix)));
             const pager = hrefsIn(document, "nav a[href]")

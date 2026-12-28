@@ -181,7 +181,7 @@ describe("catalog-backed pricing rendering", () => {
     ]);
   });
 
-  it("names the storage of a plan in the same unit in every language", () => {
+  it("names the storage of a plan in the unit French writes", () => {
     const plans = Object.fromEntries(
       ["free", "starter", "pro", "business", "max", "enterprise"].map((plan) => [
         plan,
@@ -199,7 +199,7 @@ describe("catalog-backed pricing rendering", () => {
     });
 
     expect(presentation.sections[0].rows).toEqual([
-      { label: "Stockage", values: ["100 MB par espace", "1 GB", "5 GB", "20 GB", "50 GB", "Sur devis"] },
+      { label: "Stockage", values: ["100 Mo par espace", "1 Go", "5 Go", "20 Go", "50 Go", "Sur devis"] },
     ]);
   });
 

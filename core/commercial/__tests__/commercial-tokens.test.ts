@@ -119,5 +119,7 @@ describe("commercial content tokens", () => {
   it("resolves French marketing tokens with French formatting", () => {
     expect(resolveCommercialTokens("[[commercial.price.starter.monthly]]", "fr")).toMatch(/^12\s?€$/u);
     expect(resolveCommercialTokens("[[commercial.entitlement.max.includedRoutinesPerUser]]", "fr")).toBe("illimité");
+    expect(resolveCommercialTokens("[[commercial.limit.free.fileStorageBytes]]", "fr")).toBe("100 Mo");
+    expect(resolveCommercialTokens("[[commercial.storage.pro]]", "fr")).toBe("5 Go");
   });
 });

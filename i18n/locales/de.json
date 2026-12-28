@@ -2615,6 +2615,7 @@
       "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "updated": "Aktualisiert"
     },
+    "onThisPage": "Auf dieser Seite",
     "pageNumber": "Seite {page}",
     "pageTitle": "{title}, Seite {page}",
     "providers": {

@@ -20,6 +20,7 @@ import { PageEnding } from "@/components/marketing/page-ending";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { Icon } from "@/components/shared/icon";
+import { TocDisclosure } from "@/components/shared/toc-disclosure";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
 import { markdownBaseComponents } from "@/components/docs/markdown-base-components";
@@ -190,6 +191,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                       ))}
                     </div>
                   ) : null}
+
+                  <TocDisclosure className="mt-8" items={page.data.toc} />
                 </div>
               </div>
             </div>

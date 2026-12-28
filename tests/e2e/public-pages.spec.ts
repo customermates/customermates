@@ -1416,7 +1416,80 @@ test.describe("tables in a text", () => {
   });
 });
 
+test.describe("contents of a long page", () => {
+  test("open below the title on a phone and lead to a section, and stand beside the text on a wide screen", async ({
+    browser,
+  }, testInfo) => {
+    test.setTimeout(120_000);
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const line = page.locator("main details").filter({ has: page.locator("summary", { hasText: "On this page" }) });
+      const beside = page.locator('main aside a[href^="#"]');
+      for (const path of [
+        "/blog/ai-crm",
+        "/features/sales",
+        "/features/pipeline",
+        "/compare/attio-alternative",
+        "/for/real-estate",
+        "/for/smb",
+        "/docs/webhooks",
+      ]) {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto(publicPath(path));
+        const links = line.getByRole("link");
+        await expect(line, path).toHaveCount(1);
+        await expect(links, path).toHaveCount(0);
+
+        await line.locator("summary").click();
+        await expect(links.first(), path).toBeVisible();
+        expect(await links.count(), path).toBe(await beside.count());
+
+        const target = links.nth(2);
+        const section = await target.getAttribute("href");
+        await target.click();
+        await expect(page, path).toHaveURL(publicUrlPattern(`${path}#.+$`));
+        await expect(page.locator(`[id="${decodeURIComponent(section!.slice(1))}"]`), path).toBeInViewport();
+
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await expect(line, path).toBeHidden();
+        await expect(beside.first(), path).toBeVisible();
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("pricing comparison table", () => {
+  test("keeps its groups closed on a phone, opens them on a tap and shows every plan inside", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(publicPath("/pricing"));
+      const groups = page.locator("#compare [data-comparison-mobile] > details");
+      expect(await groups.count()).toBeGreaterThan(3);
+      await expect(page.locator("#compare dl").filter({ visible: true })).toHaveCount(0);
+
+      const group = groups.filter({ has: page.locator("summary", { hasText: "Messaging" }) });
+      await group.locator("summary").click();
+      const plans = group.locator("dl").first().locator("dt");
+      await expect(plans).toHaveText(["Free", "Starter", "Pro", "Business", "Max", "Enterprise"]);
+      await expect(plans.last()).toBeVisible();
+      await expect(groups.locator("dl").filter({ visible: true })).toHaveCount(await group.locator("dl").count());
+
+      await group.locator("summary").click();
+      await expect(plans.first()).toBeHidden();
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("keeps the featured header cell square and opaque so pinned rows never show past its rounded frame", async ({
     browser,
   }, testInfo) => {

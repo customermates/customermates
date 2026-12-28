@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 
+import { Disclosure } from "@/components/shared/disclosure";
 import { Icon } from "@/components/shared/icon";
 import { cn } from "@/core/utils/cn";
 import { MarketingTableFrame } from "@/components/marketing/marketing-table-frame";
@@ -24,6 +25,7 @@ export type ComparisonRow = {
 
 export type ComparisonSection = {
   title?: string;
+  phoneTitle?: string;
   rows: ComparisonRow[];
 };
 
@@ -31,6 +33,7 @@ export type ResponsiveComparisonTableProps = {
   header?: ReactNode;
   columns: ComparisonColumn[];
   sections: ComparisonSection[];
+  sectionsClosedOnPhone?: boolean;
 };
 
 function CellValue({ align = "center", value }: { align?: "center" | "start"; value: string | boolean }) {
@@ -58,55 +61,89 @@ function CellValue({ align = "center", value }: { align?: "center" | "start"; va
 const FEATURED_CELL =
   "bg-[var(--mk-wash)] shadow-[inset_1.5px_0_0_var(--foreground),inset_-1.5px_0_0_var(--foreground)]";
 
-function MobileComparison({ columns, sections }: Pick<ResponsiveComparisonTableProps, "columns" | "sections">) {
+type MobileRowsProps = {
+  className?: string;
+  columns: ComparisonColumn[];
+  rows: ComparisonRow[];
+};
+
+function MobileRows({ className, columns, rows }: MobileRowsProps) {
+  return (
+    <ul className={cn("divide-y divide-border", className)}>
+      {rows.map((row, rowIndex) => (
+        <li key={rowIndex} className="p-4">
+          <p className="text-sm font-medium text-foreground">{row.label}</p>
+
+          <dl className="mt-3 grid gap-2 max-[22.5rem]:-mx-2">
+            {row.values.map((value, valueIndex) => {
+              const column = columns[valueIndex];
+
+              return (
+                <div
+                  key={column?.key ?? valueIndex}
+                  className={cn(
+                    "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2 max-[22.5rem]:grid-cols-[5.875rem_1fr] max-[22.5rem]:gap-2 max-[22.5rem]:px-2",
+                    column?.featured ? "bg-[var(--mk-wash)] ring-[1.5px] ring-foreground ring-inset" : "bg-transparent",
+                  )}
+                >
+                  <dt className="text-xs leading-6 font-medium text-muted-foreground">
+                    {column?.label ?? column?.header}
+                  </dt>
+
+                  <dd className="min-w-0">
+                    <CellValue align="start" value={value} />
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MobileComparison({
+  columns,
+  sections,
+  sectionsClosedOnPhone,
+}: Pick<ResponsiveComparisonTableProps, "columns" | "sections" | "sectionsClosedOnPhone">) {
   return (
     <div className="divide-y divide-border md:hidden" data-comparison-mobile="">
-      {sections.map((section, sectionIndex) => (
-        <div key={sectionIndex}>
-          {section.title ? (
-            <p className="bg-card px-4 pt-5 pb-2 text-sm font-semibold text-foreground">{section.title}</p>
-          ) : null}
+      {sections.map((section, sectionIndex) => {
+        const title = section.phoneTitle ?? section.title;
 
-          <ul className="divide-y divide-border">
-            {section.rows.map((row, rowIndex) => (
-              <li key={rowIndex} className="p-4">
-                <p className="text-sm font-medium text-foreground">{row.label}</p>
+        if (sectionsClosedOnPhone && title) {
+          return (
+            <Disclosure
+              key={sectionIndex}
+              className="first:rounded-t-xl last:rounded-b-xl"
+              summary={title}
+              summaryClassName="font-semibold"
+            >
+              <MobileRows className="border-t border-border" columns={columns} rows={section.rows} />
+            </Disclosure>
+          );
+        }
 
-                <dl className="mt-3 grid gap-2 max-[22.5rem]:-mx-2">
-                  {row.values.map((value, valueIndex) => {
-                    const column = columns[valueIndex];
+        return (
+          <div key={sectionIndex}>
+            {title ? <p className="bg-card px-4 pt-5 pb-2 text-sm font-semibold text-foreground">{title}</p> : null}
 
-                    return (
-                      <div
-                        key={column?.key ?? valueIndex}
-                        className={cn(
-                          "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2 max-[22.5rem]:grid-cols-[5.875rem_1fr] max-[22.5rem]:gap-2 max-[22.5rem]:px-2",
-                          column?.featured
-                            ? "bg-[var(--mk-wash)] ring-[1.5px] ring-foreground ring-inset"
-                            : "bg-transparent",
-                        )}
-                      >
-                        <dt className="text-xs leading-6 font-medium text-muted-foreground">
-                          {column?.label ?? column?.header}
-                        </dt>
-
-                        <dd className="min-w-0">
-                          <CellValue align="start" value={value} />
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            <MobileRows columns={columns} rows={section.rows} />
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-export function ResponsiveComparisonTable({ header, columns, sections }: ResponsiveComparisonTableProps) {
+export function ResponsiveComparisonTable({
+  header,
+  columns,
+  sections,
+  sectionsClosedOnPhone,
+}: ResponsiveComparisonTableProps) {
   const [pinned, setPinned] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -128,7 +165,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
     <MarketingTableFrame className="mk-long-words">
       <div ref={sentinelRef} aria-hidden className="absolute left-0 top-0 size-px" />
 
-      <MobileComparison columns={columns} sections={sections} />
+      <MobileComparison columns={columns} sections={sections} sectionsClosedOnPhone={sectionsClosedOnPhone} />
 
       <table className="w-full border-separate border-spacing-0 text-left max-md:hidden">
         <thead className="sticky! top-[var(--table-sticky-top,0px)] z-[27]">

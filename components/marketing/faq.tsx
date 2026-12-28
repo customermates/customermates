@@ -1,10 +1,9 @@
 import type { ReactElement, ReactNode } from "react";
 
 import { Children, cloneElement, isValidElement } from "react";
-import { ChevronDown } from "lucide-react";
 
 import { JsonLd } from "@/components/seo/json-ld";
-import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { Disclosure } from "@/components/shared/disclosure";
 import { cn } from "@/core/utils/cn";
 import { faqPageSchema } from "@/core/seo/schemas";
 
@@ -30,21 +29,7 @@ function faqItemsOf(children: ReactNode): ReactElement<FaqItemProps>[] {
 
 export function FaqItem({ children, defaultOpen = false, question }: FaqItemProps) {
   return (
-    <details
-      className="group rounded-xl border border-border bg-card print:details-content:[content-visibility:visible]"
-      open={defaultOpen}
-    >
-      <summary
-        className={cn(
-          "flex cursor-pointer list-none items-center justify-between gap-4 rounded-[inherit] p-4 text-left text-sm font-medium [&::-webkit-details-marker]:hidden",
-          FOCUS_EDGE_CLASS,
-        )}
-      >
-        {question}
-
-        <ChevronDown className="size-4 shrink-0 text-subdued transition-transform group-open:rotate-180" />
-      </summary>
-
+    <Disclosure className="rounded-xl border border-border bg-card" defaultOpen={defaultOpen} summary={question}>
       <div
         className={cn(
           "prose prose-sm prose-neutral max-w-none px-4 pb-4 dark:prose-invert",
@@ -53,7 +38,7 @@ export function FaqItem({ children, defaultOpen = false, question }: FaqItemProp
       >
         {children}
       </div>
-    </details>
+    </Disclosure>
   );
 }
 

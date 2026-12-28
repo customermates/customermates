@@ -5,6 +5,8 @@ import { LinkCard } from "@/components/marketing/link-card";
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 
+const GROUP_HEADING_CLASS = "mb-4 text-xl font-semibold tracking-tight text-foreground";
+
 export type HubGridItem = {
   description: string;
   href: string;
@@ -49,7 +51,7 @@ export function HubGrid({ groups = [], hero, items, resultsTitle, shortTitle }: 
       >
         {visibleGroups.map((group) => (
           <section key={group.id} aria-labelledby={`hub-group-${group.id}`} className="mb-14" data-hub-group={group.id}>
-            <h2 className="mk-eyebrow mb-4" id={`hub-group-${group.id}`}>
+            <h2 className={GROUP_HEADING_CLASS} id={`hub-group-${group.id}`}>
               {group.title}
             </h2>
 
@@ -59,7 +61,7 @@ export function HubGrid({ groups = [], hero, items, resultsTitle, shortTitle }: 
           </section>
         ))}
 
-        {resultsTitle ? <h2 className="mk-eyebrow mb-4">{resultsTitle}</h2> : null}
+        {resultsTitle ? <h2 className={GROUP_HEADING_CLASS}>{resultsTitle}</h2> : null}
 
         <MarketingCardGrid data-hub-results="">
           <HubGridCards heading={cardHeading} items={items} />

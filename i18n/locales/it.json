@@ -2615,6 +2615,7 @@
       "unexpectedError": "Si è verificato un errore. Riprova.",
       "updated": "Aggiornato"
     },
+    "onThisPage": "In questa pagina",
     "pageNumber": "Pagina {page}",
     "pageTitle": "{title}, pagina {page}",
     "providers": {

@@ -1,6 +1,7 @@
 import type { SolutionLanding as SolutionLandingContent } from "@/core/fumadocs/schemas/solution-landing";
 import type { SolutionId } from "@/core/solutions/solution-catalog";
 import type { UseCases } from "@/core/fumadocs/schemas/use-cases";
+import type { ReactNode } from "react";
 
 import { Check, Minus } from "lucide-react";
 
@@ -18,13 +19,14 @@ import { HomepageWorkspacePrompt, WorkspaceBuildSteps } from "./homepage-workspa
 import { SolutionProductStage } from "./solution-product-stage";
 
 type Props = {
+  contents: ReactNode;
   landing: SolutionLandingContent;
   locale: string;
   solutionId: SolutionId;
   useCases?: UseCases;
 };
 
-export function SolutionLanding({ landing, locale, solutionId, useCases }: Props) {
+export function SolutionLanding({ contents, landing, locale, solutionId, useCases }: Props) {
   const { beforeAfter, followUp, generator, hero, plan, steps } = landing;
 
   return (
@@ -39,6 +41,8 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
           title={hero.title}
         />
       </div>
+
+      {contents}
 
       <ProductFilm />
 

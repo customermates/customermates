@@ -1,3 +1,6 @@
+import type { ComponentProps, ReactElement, ReactNode } from "react";
+
+import { Children, isValidElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/core/fumadocs/source", async () => {
@@ -39,18 +42,18 @@ vi.mock("next-intl/server", () => ({ getTranslations: () => Promise.resolve((key
 
 import { forHubSolutionGroups, renderForHub } from "../for-hub";
 
+import { HubGrid } from "@/components/marketing/hub-grid";
+import { forPagesSource } from "@/core/fumadocs/source";
 import { SOLUTION_CATALOG } from "@/core/solutions/solution-catalog";
+import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 const TITLES = { team: "By team", workflow: "By workflow" };
 
 describe("for hub solution groups", () => {
-  it("lists team solutions in catalog order, then professional services, and workflows by their feature page", () => {
+  it("lists teams that are no industry in catalog order, and workflows by their feature page", () => {
     const [team, workflow] = forHubSolutionGroups("en", TITLES);
 
-    expect(team.items.map((item) => item.href)).toEqual([
-      ...SOLUTION_CATALOG.filter((entry) => entry.group === "team").map((entry) => entry.landingPath),
-      "/for/professional-services",
-    ]);
+    expect(team.items.map((item) => item.href)).toEqual(["/for/smb", "/for/freelancers", "/for/startups"]);
     expect(workflow.items.map((item) => item.href)).toEqual(
       SOLUTION_CATALOG.filter((entry) => entry.group === "workflow").map((entry) => entry.landingPath),
     );
@@ -64,6 +67,26 @@ describe("for hub solution groups", () => {
     expect(team.items.map((item) => item.href)).toEqual(enTeam.items.map((item) => item.href));
     expect(workflow.items.map((item) => item.href)).toEqual(enWorkflow.items.map((item) => item.href));
     expect(team.items[0].name).toBe("fr:smb");
+  });
+
+  it.each(CONTENT_LOCALES)("shows every page once, in one group only, in %s", async (locale) => {
+    const hub = (await renderForHub(locale, 1)) as ReactElement<{ children: ReactNode }>;
+    const grid = Children.toArray(hub.props.children).find(
+      (child): child is ReactElement<ComponentProps<typeof HubGrid>> => isValidElement(child) && child.type === HubGrid,
+    );
+    const { groups = [], items = [] } = grid?.props ?? {};
+    const hrefs = [...groups.flatMap((group) => group.items), ...items].map((item) => item.href);
+
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(hrefs.filter((href) => href.startsWith("/for/")).sort()).toEqual(
+      forPagesSource
+        .getPages(locale)
+        .map((page) => `/for/${page.url.split("/").pop()}`)
+        .sort(),
+    );
+    expect(items.map((item) => item.href)).toEqual(
+      expect.arrayContaining(["/for/agencies", "/for/consultants", "/for/professional-services"]),
+    );
   });
 
   it("paginates French over its own pages instead of the default locale's", async () => {
