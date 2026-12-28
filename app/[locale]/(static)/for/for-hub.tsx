@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { featurePagesSource, forPagesSource, forSource } from "@/core/fumadocs/source";
 import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
-import { SOLUTION_CATALOG, type SolutionGroup } from "@/core/solutions/solution-catalog";
+import { SOLUTION_CATALOG, type SolutionGroup, type SolutionId } from "@/core/solutions/solution-catalog";
 import {
   DEFAULT_LOCALE,
   type MarketingLocale,
@@ -18,7 +18,7 @@ import {
   marketingLocaleOrDefault,
 } from "@/i18n/locale-registry";
 
-const PROFESSIONAL_SERVICES_PATH = "/for/professional-services";
+const INDUSTRY_SOLUTIONS: ReadonlySet<SolutionId> = new Set(["agencies", "consultants"]);
 
 function landingItem(landingPath: string, locale: MarketingLocale): HubGridItem | null {
   const [, base, slug] = landingPath.split("/");
@@ -38,18 +38,14 @@ function landingItem(landingPath: string, locale: MarketingLocale): HubGridItem 
 }
 
 function solutionItems(group: SolutionGroup, locale: MarketingLocale): HubGridItem[] {
-  return SOLUTION_CATALOG.filter((entry) => entry.group === group && entry.publicLocales.includes(locale)).flatMap(
-    (entry) => landingItem(entry.landingPath, locale) ?? [],
-  );
+  return SOLUTION_CATALOG.filter(
+    (entry) => entry.group === group && !INDUSTRY_SOLUTIONS.has(entry.id) && entry.publicLocales.includes(locale),
+  ).flatMap((entry) => landingItem(entry.landingPath, locale) ?? []);
 }
 
 export function forHubSolutionGroups(locale: MarketingLocale, titles: Record<SolutionGroup, string>): HubGridGroup[] {
   return [
-    {
-      id: "team",
-      items: [...solutionItems("team", locale), ...[landingItem(PROFESSIONAL_SERVICES_PATH, locale) ?? []].flat()],
-      title: titles.team,
-    },
+    { id: "team", items: solutionItems("team", locale), title: titles.team },
     { id: "workflow", items: solutionItems("workflow", locale), title: titles.workflow },
   ];
 }
@@ -82,6 +78,8 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
   const paginated = paginateLocalizedHubPages(referencePages, localizedPages, pageNumber, (a, b) =>
     referenceOrder.compare(a.page.data.industryName, b.page.data.industryName),
   );
+  const groups = forHubSolutionGroups(locale, { team: t("ForHub.byTeam"), workflow: t("ForHub.byWorkflow") });
+  const groupedHrefs = new Set(groups.flatMap((group) => group.items.map((item) => item.href)));
   const items: HubGridItem[] = paginated.items
     .map(({ page: p, slug }): HubGridItem => {
       return {
@@ -90,6 +88,7 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
         name: p.data.industryName,
       };
     })
+    .filter((item) => !groupedHrefs.has(item.href))
     .sort((a, b) => collator.compare(a.name, b.name));
 
   return (
@@ -105,11 +104,7 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
       />
 
       <HubGrid
-        groups={
-          paginated.page === 1
-            ? forHubSolutionGroups(locale, { team: t("ForHub.byTeam"), workflow: t("ForHub.byWorkflow") })
-            : []
-        }
+        groups={paginated.page === 1 ? groups : []}
         hero={page.data.hero}
         items={items}
         resultsTitle={paginated.page === 1 ? t("ForHub.allGuides") : undefined}
