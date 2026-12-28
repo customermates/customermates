@@ -15,6 +15,7 @@ import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { docNavI18nKey } from "@/features/docs/docs-nav";
 import { PageContainer } from "@/components/shared/page-container";
 import { Toc } from "@/components/shared/toc";
+import { TocDisclosure } from "@/components/shared/toc-disclosure";
 import { Footer } from "@/app/components/footer/footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
@@ -70,6 +71,8 @@ export default async function DocPage({ params }: { params: Promise<{ locale: st
         />
 
         {page.data.demo && <LiveDemo {...page.data.demo} />}
+
+        <TocDisclosure items={page.data.toc} />
 
         <Toc actions={<DocsPageActions markdownUrl={markdownUrl} mcpUrl={mcpUrl} />} items={page.data.toc}>
           <div className="-mx-1 min-w-0 overflow-x-clip px-1 print:overflow-visible [--table-sticky-top:-1rem] md:[--table-sticky-top:-1.5rem] prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full">

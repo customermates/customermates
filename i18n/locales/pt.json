@@ -2615,6 +2615,7 @@
       "unexpectedError": "Algo deu errado. Tente novamente.",
       "updated": "Atualizado"
     },
+    "onThisPage": "Nesta página",
     "pageNumber": "Página {page}",
     "pageTitle": "{title}, página {page}",
     "providers": {

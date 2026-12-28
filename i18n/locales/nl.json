@@ -2615,6 +2615,7 @@
       "unexpectedError": "Er is iets misgegaan. Probeer het opnieuw.",
       "updated": "Bijgewerkt"
     },
+    "onThisPage": "Op deze pagina",
     "pageNumber": "Pagina {page}",
     "pageTitle": "{title}, pagina {page}",
     "providers": {

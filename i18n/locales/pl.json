@@ -2615,6 +2615,7 @@
       "unexpectedError": "Coś poszło nie tak. Spróbuj ponownie.",
       "updated": "Zaktualizowano"
     },
+    "onThisPage": "Na tej stronie",
     "pageNumber": "Strona {page}",
     "pageTitle": "{title}, strona {page}",
     "providers": {

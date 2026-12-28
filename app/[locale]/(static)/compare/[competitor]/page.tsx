@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { WorkspaceGeneratorSection } from "../../components/workspace-generator-section";
+import { LandingContents } from "@/components/marketing/landing-contents";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
@@ -88,6 +89,8 @@ export default async function CompetitorComparePage({ params }: Props) {
         hero={page.data.hero}
         meta={<PageUpdatedAt date={resolvePageLastModified(page.data)} locale={locale} />}
       />
+
+      <LandingContents items={page.data.toc} />
 
       <ProductFilm />
 
