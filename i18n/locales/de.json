@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Noch kein Agent gelaufen.",
+    "empty": "Noch keine Läufe mit eigenem KI-Schlüssel oder auf dem eigenen Computer. Mates Läufe stehen unter Automatisierungen.",
     "errors": {
       "contextLimit": "Die Aufgabe brauchte mehr Kontext, als ein Lauf fassen kann",
       "creditLimit": "Gestoppt, als die Credits dieses Laufs aufgebraucht waren",
@@ -5010,6 +5010,7 @@
     "next": "Nächster Zeitraum",
     "noEndDate": "Einzelnes Datum",
     "noSources": "Wähle Datumsfelder aus deinen Listen für deinen Kalender.",
+    "noDateField": "Noch hat keine deiner Listen ein Datumsfeld. Füge eins im <dataModelLink>Datenmodell</dataModelLink> hinzu.",
     "openProvider": "Verbundenen Kalender öffnen",
     "personalCalendars": "Meine verbundenen Kalender",
     "previous": "Vorheriger Zeitraum",

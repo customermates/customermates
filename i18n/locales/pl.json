@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Żaden agent jeszcze nie działał.",
+    "empty": "Nie ma jeszcze uruchomień na własnym kluczu AI ani na własnym komputerze. Uruchomienia Mate są w Automatyzacjach.",
     "errors": {
       "contextLimit": "Zadanie wymagało więcej kontekstu, niż mieści jedno uruchomienie",
       "creditLimit": "Zatrzymano, gdy skończyły się kredyty tego uruchomienia",
@@ -5010,6 +5010,7 @@
     "next": "Następny okres",
     "noEndDate": "Jedna data",
     "noSources": "Wybierz daty z list, aby zbudować kalendarz.",
+    "noDateField": "Żadna z Twoich list nie ma jeszcze pola daty. Dodaj je w <dataModelLink>modelu danych</dataModelLink>.",
     "openProvider": "Otwórz połączony kalendarz",
     "personalCalendars": "Moje połączone kalendarze",
     "previous": "Poprzedni okres",

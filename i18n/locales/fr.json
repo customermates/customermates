@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Aucun agent n’a encore été exécuté.",
+    "empty": "Aucune exécution avec votre propre clé d’IA ni sur votre ordinateur pour le moment. Celles de Mate se trouvent dans Automatisations.",
     "errors": {
       "contextLimit": "La tâche demandait plus de contexte qu’une exécution ne peut en contenir",
       "creditLimit": "Arrêtée quand les crédits de cette exécution ont été épuisés",
@@ -5010,6 +5010,7 @@
     "next": "Période suivante",
     "noEndDate": "Date unique",
     "noSources": "Choisissez des dates dans vos listes pour créer votre calendrier.",
+    "noDateField": "Aucune de vos listes n’a encore de champ de date. Ajoutez-en un dans le <dataModelLink>modèle de données</dataModelLink>.",
     "openProvider": "Ouvrir l’agenda connecté",
     "personalCalendars": "Mes agendas connectés",
     "previous": "Période précédente",

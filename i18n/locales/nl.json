@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Er is nog geen agent uitgevoerd.",
+    "empty": "Nog geen uitvoeringen met je eigen AI-sleutel of op je eigen computer. Die van Mate staan in Automatiseringen.",
     "errors": {
       "contextLimit": "De taak had meer context nodig dan in één uitvoering past",
       "creditLimit": "Gestopt toen de credits van deze uitvoering op waren",
@@ -5010,6 +5010,7 @@
     "next": "Volgende periode",
     "noEndDate": "Enkele datum",
     "noSources": "Kies datums uit je lijsten om je agenda samen te stellen.",
+    "noDateField": "Nog geen van je lijsten heeft een datumveld. Voeg er een toe in het <dataModelLink>datamodel</dataModelLink>.",
     "openProvider": "Gekoppelde agenda openen",
     "personalCalendars": "Mijn gekoppelde agenda's",
     "previous": "Vorige periode",

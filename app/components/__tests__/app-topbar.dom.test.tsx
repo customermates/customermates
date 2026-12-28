@@ -228,4 +228,17 @@ describe("page heading in the top bar", () => {
     expect(heading?.querySelector("[aria-current='page']")?.textContent).toBe("SettingsNav.members");
     expect(container.querySelector("li:first-child a")?.getAttribute("href")).toBe("/settings/profile");
   });
+
+  it("draws the part before the page as an arrow on a phone and still says its name", () => {
+    show("/settings/members");
+
+    const [back, current] = container.querySelectorAll("header li:not([role='presentation'])");
+    const arrow = back.querySelector("a > svg");
+    expect(arrow?.getAttribute("aria-hidden")).toBe("true");
+    expect(arrow?.classList).toContain("sm:hidden");
+    expect(back.querySelector("a > span")?.className).toContain("max-sm:sr-only");
+    expect(spokenText(back)).toBe("NavigationBar.settings");
+    expect(current.querySelector("svg")).toBeNull();
+    expect(current.innerHTML).not.toContain("sr-only");
+  });
 });

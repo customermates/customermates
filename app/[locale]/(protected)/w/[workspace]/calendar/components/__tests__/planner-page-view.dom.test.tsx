@@ -11,12 +11,22 @@ const harness = vi.hoisted(() => ({
   calculated: vi.fn(),
   calculating: null as string | null,
   read: vi.fn(),
-  rootStore: { appMode: "cloud", recordWorkspaceStore: { subscribe: () => () => undefined } },
+  rootStore: {
+    appMode: "cloud",
+    recordWorkspaceStore: { navigation: { canManageSchema: true }, subscribe: () => () => undefined },
+  },
 }));
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string, values?: { zone?: string }) => (values?.zone ? `${key} ${values.zone}` : key),
+  useTranslations: () =>
+    Object.assign((key: string, values?: { zone?: string }) => (values?.zone ? `${key} ${values.zone}` : key), {
+      rich: (key: string, tags: Record<string, (chunks: ReactNode) => ReactNode>) =>
+        createElement(Fragment, null, key, ...Object.values(tags).map((tag) => tag(" data model"))),
+    }),
   useLocale: () => "en",
+}));
+vi.mock("@/components/shared/app-link", () => ({
+  AppLink: ({ children, href }: { children: ReactNode; href: string }) => createElement("a", { href }, children),
 }));
 vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -32,7 +42,10 @@ vi.mock("@/core/errors/report-application-error", () => ({
 vi.mock("@/app/components/topbar-actions-context", () => ({ useSetTopBarActions: () => undefined }));
 vi.mock("@/i18n/navigation", () => ({ IntlLink: () => null }));
 vi.mock("@/components/channels/connect-channel-menu", () => ({ ConnectChannelButton: () => null }));
-vi.mock("@/components/page-state/page-state", () => ({ PageState: () => null }));
+vi.mock("@/components/page-state/page-state", () => ({
+  PageState: ({ description }: { description?: ReactNode }) =>
+    createElement("section", { "data-page-state": "" }, description),
+}));
 vi.mock("@/components/ui/icon-button", () => ({ IconButton: () => null }));
 vi.mock("@/components/ui/segmented-control", () => ({ SegmentedControl: () => null }));
 vi.mock("@/components/ui/calendar", () => ({
@@ -161,16 +174,7 @@ describe("PlannerPageView", () => {
     await vi.waitFor(() => expect(document.activeElement?.id).toBe("planner-time-zone"));
   });
 
-  it.each([
-    ["what a date source is while no list has a date field", [], false, "Planner.emptyBody"],
-    [
-      "the same for a date field of a list that is gone",
-      [{ id: "type-1", archived: true }],
-      false,
-      "Planner.emptyBody",
-    ],
-    ["to choose dates once a list has a date field", [{ id: "type-1", archived: false }], true, "Planner.noSources"],
-  ])("says %s", async (_title, types, offered, words) => {
+  async function openedSources(types: { id: string; archived: boolean }[]) {
     harness.browserTimeZone.mockReturnValue("Europe/Berlin");
     const page = plannerPage("America/New_York");
     const fields = types.length ? [{ id: "field-1", typeId: "type-1", valueType: "date", archived: false }] : [];
@@ -180,10 +184,38 @@ describe("PlannerPageView", () => {
       await Promise.resolve();
     });
     act(() => host.querySelector<HTMLButtonElement>("[data-planner-time-zone]")?.click());
+  }
+
+  it.each([
+    ["that a date field is missing while no list has one", [], false, "Planner.noDateField"],
+    [
+      "the same for a date field of a list that is gone",
+      [{ id: "type-1", archived: true }],
+      false,
+      "Planner.noDateField",
+    ],
+    ["to choose dates once a list has a date field", [{ id: "type-1", archived: false }], true, "Planner.noSources"],
+  ])("says %s", async (_title, types, offered, words) => {
+    await openedSources(types);
 
     const add = [...host.querySelectorAll("button")].find((button) => button.textContent === "Planner.addSource");
     expect(add?.disabled).toBe(!offered);
     expect(host.textContent).toContain(words);
+    expect(host.querySelector("[data-page-state]")?.textContent).toContain(offered ? "Planner.emptyBody" : words);
+  });
+
+  it.each([
+    ["leads to the data model for a person who may change it", true, ["/configure", "/configure"]],
+    ["names the data model without a link for everybody else", false, []],
+  ])("%s", async (_title, canManageSchema, links) => {
+    harness.rootStore.recordWorkspaceStore.navigation = { canManageSchema };
+    onTestFinished(() => {
+      harness.rootStore.recordWorkspaceStore.navigation = { canManageSchema: true };
+    });
+    await openedSources([]);
+
+    expect(host.querySelector("[data-page-state]")?.textContent).toBe("Planner.noDateField data model");
+    expect([...host.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual(links);
   });
 
   it.each(["Europe/Berlin", null])("names no zone when the saved one is %s, as on the computer", async (saved) => {

@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "No agent has run yet.",
+    "empty": "No runs on your own AI key or computer yet. Mate's runs are in Automations.",
     "errors": {
       "contextLimit": "The task needed more context than one run can hold",
       "creditLimit": "Stopped when the credits for this run were used up",
@@ -5010,6 +5010,7 @@
     "next": "Next period",
     "noEndDate": "Single date",
     "noSources": "Choose dates from your lists to build your calendar.",
+    "noDateField": "None of your lists has a date field yet. Add one in the <dataModelLink>data model</dataModelLink>.",
     "openProvider": "Open connected calendar",
     "personalCalendars": "My connected calendars",
     "previous": "Previous period",

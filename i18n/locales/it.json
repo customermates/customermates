@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Nessun agente è ancora stato eseguito.",
+    "empty": "Ancora nessuna esecuzione con la tua chiave IA o sul tuo computer. Quelle di Mate sono in Automazioni.",
     "errors": {
       "contextLimit": "L’attività richiedeva più contesto di quanto un’esecuzione possa contenere",
       "creditLimit": "Interrotta quando i crediti di questa esecuzione sono finiti",
@@ -5010,6 +5010,7 @@
     "next": "Periodo successivo",
     "noEndDate": "Data singola",
     "noSources": "Scegli le date dalle tue liste per creare il calendario.",
+    "noDateField": "Nessuna delle tue liste ha ancora un campo data. Aggiungine uno nel <dataModelLink>modello dati</dataModelLink>.",
     "openProvider": "Apri calendario collegato",
     "personalCalendars": "I miei calendari collegati",
     "previous": "Periodo precedente",
