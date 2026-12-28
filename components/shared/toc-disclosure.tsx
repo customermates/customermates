@@ -18,8 +18,6 @@ export function TocDisclosure({ className, items }: Props) {
   const t = useTranslations();
   if (items.length === 0) return null;
 
-  const topDepth = Math.min(...items.map((item) => item.depth));
-
   return (
     <Disclosure
       className={cn("rounded-xl border border-border bg-card lg:hidden print:hidden", className)}
@@ -32,7 +30,7 @@ export function TocDisclosure({ className, items }: Props) {
               <a
                 className={cn(
                   "block rounded-lg py-2 pe-4 text-sm text-subdued no-underline hover:text-foreground",
-                  INDENT_CLASSES[Math.min(item.depth - topDepth, INDENT_CLASSES.length - 1)],
+                  INDENT_CLASSES[Math.min(Math.max(item.depth - 2, 0), INDENT_CLASSES.length - 1)],
                   FOCUS_EDGE_CLASS,
                 )}
                 href={item.url}

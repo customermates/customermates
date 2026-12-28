@@ -37,6 +37,15 @@ describe("the contents of a page on a phone", () => {
     ).toEqual(ITEMS.map(({ title, url }) => ({ title, url })));
   });
 
+  it("starts the title of an article and its sections at the same edge, as on a computer", () => {
+    const host = render([{ depth: 1, title: "Titel", url: "#titel" }, ...ITEMS]);
+    const [title, section, part, last] = [...host.querySelectorAll("nav a")].map((link) => link.className);
+
+    expect(section).toBe(title);
+    expect(last).toBe(title);
+    expect(part).not.toBe(section);
+  });
+
   it("is left out on a page without headings", () => {
     expect(render([]).innerHTML).toBe("");
   });
