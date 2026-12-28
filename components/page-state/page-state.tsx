@@ -13,7 +13,7 @@ type PageBackground = { background: ReactElement };
 
 type EmptyProps = {
   title: string;
-  description?: string;
+  description?: ReactNode;
   icon?: LucideIcon;
   action?: ReactNode;
 };
@@ -121,7 +121,7 @@ function EmptyContent({ title, description, icon: Icon, action, className }: Emp
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-medium text-foreground">{title}</h2>
 
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        {description && <p className="text-sm text-muted-foreground [&_a]:pointer-events-auto">{description}</p>}
       </div>
 
       {action && (

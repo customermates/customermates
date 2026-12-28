@@ -16,7 +16,7 @@
     "rule": "uma regra de automação",
     "unavailable": "ainda não disponível, não configure"
   },
-  "contactDetails": "E-mails, telefones e perfis sociais vão só no campo integrado de dados de contato (tipo de campo channels, no app Telefone, e-mail e redes sociais), nunca em um campo de texto ou de link. É assim que mensagens e conversas se vinculam sozinhas ao registro certo.",
+  "contactDetails": "E-mails, telefones e perfis sociais vão só no campo integrado de dados de contato (tipo de campo channels, no app Dados de contato), nunca em um campo de texto ou de link. É assim que mensagens e conversas se vinculam sozinhas ao registro certo.",
   "defaultView": {
     "marker": "visualização padrão",
     "rule": "Uma visualização marcada como padrão é a visualização integrada da lista que mostra todos os registros: configure-a ali em vez de criar uma segunda visualização e selecione-a no fim para que a lista abra com ela."

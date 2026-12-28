@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Żaden agent jeszcze nie działał.",
+    "empty": "Nie ma jeszcze uruchomień na własnym kluczu AI ani na własnym komputerze. Uruchomienia Mate są w Automatyzacjach.",
     "errors": {
       "contextLimit": "Zadanie wymagało więcej kontekstu, niż mieści jedno uruchomienie",
       "creditLimit": "Zatrzymano, gdy skończyły się kredyty tego uruchomienia",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Coś poszło nie tak. Spróbuj ponownie.",
       "updated": "Zaktualizowano"
     },
+    "onThisPage": "Na tej stronie",
     "pageNumber": "Strona {page}",
     "pageTitle": "{title}, strona {page}",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "Utwórz rekord lub listę",
       "askMate": "Zapytaj Mate",
       "close": "Zamknij najwyższe okno dialogowe lub panel",
+      "focusToasts": "Przejdź do komunikatów przy krawędzi",
+      "goCalendar": "Kalendarz",
       "goConfigure": "Model danych",
       "goDashboard": "Pulpit",
       "goInbox": "Skrzynka odbiorcza",
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "Nie udało się przenieść spotkania. Zachowuje swój termin.",
     "moveEventUndone": "Przeniesienie cofnięte",
     "next": "Następny okres",
+    "noDateField": "Żadna z Twoich list nie ma jeszcze pola daty. Dodaj je w <dataModelLink>modelu danych</dataModelLink>.",
     "noEndDate": "Jedna data",
     "noSources": "Wybierz daty z list, aby zbudować kalendarz.",
     "openProvider": "Otwórz połączony kalendarz",
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Adres",
       "boolean": "Tak lub nie",
-      "channels": "Telefon, e-mail i social media",
+      "channels": "Dane kontaktowe",
       "currency": "Kwota pieniężna",
       "date": "Data",
       "dateRange": "Zakres dat",

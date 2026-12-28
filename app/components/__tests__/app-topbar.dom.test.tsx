@@ -228,4 +228,43 @@ describe("page heading in the top bar", () => {
     expect(heading?.querySelector("[aria-current='page']")?.textContent).toBe("SettingsNav.members");
     expect(container.querySelector("li:first-child a")?.getAttribute("href")).toBe("/settings/profile");
   });
+
+  it("draws the part before the page as an arrow on a phone and still says its name", () => {
+    show("/settings/members");
+
+    const [back, current] = container.querySelectorAll("header li:not([role='presentation'])");
+    const arrow = back.querySelector("a > svg");
+    expect(arrow?.getAttribute("aria-hidden")).toBe("true");
+    expect(arrow?.classList).toContain("sm:hidden");
+    expect(back.querySelector("a > span")?.className).toContain("max-sm:sr-only");
+    expect(spokenText(back)).toBe("NavigationBar.settings");
+    expect(current.querySelector("svg")).toBeNull();
+    expect(current.innerHTML).not.toContain("sr-only");
+  });
+
+  it.each([
+    ["/settings/profile", true],
+    ["/operator/overview", true],
+    ["/settings/members", false],
+    [`/records/deal/${RECORD_ID}`, false],
+  ])("leaves the arrow out on a phone when it leads to the open page, %s", (path, leftOut) => {
+    show(path, { identity: path.startsWith("/records") ? recordIdentity() : undefined });
+
+    const [back, current] = container.querySelectorAll("header li:not([role='presentation'])");
+    expect(back.querySelector("a")).not.toBeNull();
+    expect(back.classList.contains("max-sm:hidden")).toBe(leftOut);
+    expect(current.classList.contains("max-sm:hidden")).toBe(false);
+  });
+
+  it("keeps the way back from a list in the data model and from a conversation", () => {
+    const list = { ...recordIdentity(), record: undefined };
+    show("/configure", { identity: { ...list, key: "configure" } });
+    expect(container.querySelector("header li")?.classList).not.toContain("max-sm:hidden");
+
+    show("/inbox", {
+      identity: { ...list, scope: "inbox", key: "thread", title: "Anna Schmidt", avatarKind: "messaging" },
+      search: "threadId=thread",
+    });
+    expect(container.querySelector("header li")?.classList).not.toContain("max-sm:hidden");
+  });
 });

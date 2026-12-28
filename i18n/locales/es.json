@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Todavía no se ha ejecutado ningún agente.",
+    "empty": "Todavía no hay ejecuciones con tu propia clave de IA ni en tu ordenador. Las de Mate están en Automatizaciones.",
     "errors": {
       "contextLimit": "La tarea necesitaba más contexto del que cabe en una ejecución",
       "creditLimit": "Detenida cuando se agotaron los créditos de esta ejecución",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Algo ha fallado. Inténtalo de nuevo.",
       "updated": "Actualizado"
     },
+    "onThisPage": "En esta página",
     "pageNumber": "Página {page}",
     "pageTitle": "{title}, página {page}",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "Nuevo registro o nueva lista",
       "askMate": "Preguntar a Mate",
       "close": "Cerrar el diálogo o panel superior",
+      "focusToasts": "Ir a los avisos del borde",
+      "goCalendar": "Calendario",
       "goConfigure": "Modelo de datos",
       "goDashboard": "Panel",
       "goInbox": "Bandeja de entrada",
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "No se pudo mover el evento. Conserva su hora.",
     "moveEventUndone": "Movimiento deshecho",
     "next": "Periodo siguiente",
+    "noDateField": "Ninguna de tus listas tiene todavía un campo de fecha. Añade uno en el <dataModelLink>modelo de datos</dataModelLink>.",
     "noEndDate": "Fecha única",
     "noSources": "Selecciona fechas de tus listas para crear tu calendario.",
     "openProvider": "Abrir calendario conectado",
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Dirección",
       "boolean": "Sí o no",
-      "channels": "Teléfono, correo y redes sociales",
+      "channels": "Datos de contacto",
       "currency": "Importe",
       "date": "Fecha",
       "dateRange": "Intervalo de fechas",

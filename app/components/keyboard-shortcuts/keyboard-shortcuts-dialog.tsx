@@ -132,7 +132,7 @@ export const KeyboardShortcutsDialog = observer(() => {
                       >
                         <span className="min-w-0">{label(entry)}</span>
 
-                        <span className="flex shrink-0 items-center gap-1.5">
+                        <span className="flex shrink-0 items-center gap-1.5 pointer-coarse:hidden">
                           <ShortcutKeys id={entry.id} />
 
                           {alternativesOf(entry).map((alternative) => (

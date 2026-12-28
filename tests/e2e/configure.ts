@@ -177,9 +177,7 @@ export async function addChannelsField(page: Page, typeId: string) {
   await openConfigure(page, typeId);
   await addFromConfigure(page, "Contact details");
   const dialog = configureDrawer(page);
-  await expect(dialog.getByRole("combobox", { name: "Value type", exact: true })).toContainText(
-    "Phone, email & social",
-  );
+  await expect(dialog.getByRole("combobox", { name: "Value type", exact: true })).toContainText("Contact details");
   await expect(dialog.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Contact details");
   await saveDrawer(page);
   await openConfigureTab(page, "Fields");

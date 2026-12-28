@@ -6,6 +6,7 @@ export type KeyChord = {
   key: string;
   codes: readonly string[];
   mod?: boolean;
+  alt?: boolean;
   shift?: boolean;
 };
 
@@ -73,7 +74,7 @@ export function writesCharacter(event: KeyboardEvent, platform: KeyboardPlatform
 }
 
 function modifiersMatch(event: KeyPress, chord: KeyChord, platform: KeyboardPlatform): boolean {
-  if (event.altKey) return false;
+  if (event.altKey !== Boolean(chord.alt)) return false;
   if (!chord.mod) return !event.metaKey && !event.ctrlKey;
   return platform === "mac" ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
 }
@@ -151,6 +152,7 @@ export function keyLabel(key: string, platform: KeyboardPlatform): string {
 
 export function chordLabel(chord: KeyChord, platform: KeyboardPlatform): string {
   const key = keyLabel(chord.key, platform);
+  if (chord.alt) return platform === "mac" ? `⌥${key}` : `Alt+${key}`;
   if (!chord.mod) return key;
   return platform === "mac" ? `⌘${key}` : `Ctrl+${key}`;
 }

@@ -16,7 +16,7 @@
     "rule": "una regla de automatización",
     "unavailable": "aún no disponible, no la configures"
   },
-  "contactDetails": "Los correos electrónicos, teléfonos y perfiles sociales van solo en el campo integrado de datos de contacto (tipo de campo channels, en la app Teléfono, correo y redes sociales), nunca en un campo de texto o de enlace. Así los mensajes y las conversaciones se vinculan solos al registro correcto.",
+  "contactDetails": "Los correos electrónicos, teléfonos y perfiles sociales van solo en el campo integrado de datos de contacto (tipo de campo channels, en la app Datos de contacto), nunca en un campo de texto o de enlace. Así los mensajes y las conversaciones se vinculan solos al registro correcto.",
   "defaultView": {
     "marker": "vista predeterminada",
     "rule": "Una vista marcada como predeterminada es la vista integrada de la lista que muestra todos los registros: configúrala ahí en lugar de crear una segunda vista y selecciónala al terminar para que la lista se abra con ella."

@@ -56,7 +56,7 @@ I campi data e data e ora supportano i confronti ordinati appropriati e `between
 
 ### Quali operatori funzionano sui campi di testo? [#which-operators-work-on-text-fields]
 
-I campi di testo e URL supportano gli operatori di testo adatti al loro tipo di valore. I numeri di telefono e gli indirizzi e-mail stanno nel campo dei recapiti di una lista (tipo di valore `channels`, **Telefono, e-mail e social** nell’app), che supporta `contains`, `startsWith`, `empty` e `notEmpty` sui suoi identificatori ma non può essere ordinato né raggruppato; anche la ricerca della lista lo attraversa, quindi cercando un numero o un indirizzo trovi il relativo record. Un campo che memorizza più valori viene cercato elemento per elemento. I termini di ricerca trattano il segno di percentuale e il trattino basso come caratteri letterali, non come caratteri jolly SQL.
+I campi di testo e URL supportano gli operatori di testo adatti al loro tipo di valore. I numeri di telefono e gli indirizzi e-mail stanno nel campo dei recapiti di una lista (tipo di valore `channels`, **Recapiti** nell’app), che supporta `contains`, `startsWith`, `empty` e `notEmpty` sui suoi identificatori ma non può essere ordinato né raggruppato; anche la ricerca della lista lo attraversa, quindi cercando un numero o un indirizzo trovi il relativo record. Un campo che memorizza più valori viene cercato elemento per elemento. I termini di ricerca trattano il segno di percentuale e il trattino basso come caratteri letterali, non come caratteri jolly SQL.
 
 ### Quali operatori di relazione esistono, per esempio per trovare i contatti senza organizzazione? [#which-relationship-operators-exist]
 

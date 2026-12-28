@@ -4,6 +4,7 @@ import { Fragment, useMemo } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
+import { ArrowLeft } from "lucide-react";
 
 import { Avatar } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -75,13 +76,20 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
             );
             return (
               <Fragment key={i}>
-                {i > 0 && <BreadcrumbSeparator className="shrink-0" />}
+                {i > 0 && <BreadcrumbSeparator className="shrink-0 max-sm:hidden" />}
 
-                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "max-w-max min-w-0 shrink-0 grow basis-6")}>
+                <BreadcrumbItem
+                  className={cn(
+                    isLeaf ? "min-w-0 shrink" : "max-w-max min-w-0 shrink-0 grow basis-6",
+                    c.leadsToOpenPage && "max-sm:hidden",
+                  )}
+                >
                   {c.href && !isLeaf ? (
-                    <BreadcrumbLink asChild className="min-w-0">
+                    <BreadcrumbLink asChild className="min-w-0 max-sm:px-1">
                       <IntlLink href={c.href}>
-                        <span className="block truncate">{c.label}</span>
+                        <ArrowLeft aria-hidden className="size-4 sm:hidden" />
+
+                        <span className="block truncate max-sm:sr-only">{c.label}</span>
                       </IntlLink>
                     </BreadcrumbLink>
                   ) : isLeaf && !c.isLoading && !layoutStore.headedByPage ? (

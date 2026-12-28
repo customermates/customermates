@@ -407,7 +407,7 @@ export const RecordFieldSchema = z
     typeId: z.uuid(),
     label: RecordNameSchema,
     valueType: RecordValueTypeSchema.describe(
-      "channels: the contact details field, shown as Phone, email & social in the app: phone numbers, email addresses and social profiles that match messages to the record; a phone number also matches WhatsApp chats from the same number. At most one per list, input behavior, not required, not multiple and not calculated; its values are the record's identities (read and written through identities, not fields). There are no phone or email types: phone numbers and email addresses belong in channels. file: uploaded files, input behavior only, multiple allows up to 20. address: a postal address, single value.",
+      "channels: the contact details field, shown as Contact details in the app: phone numbers, email addresses and social profiles that match messages to the record; a phone number also matches WhatsApp chats from the same number. At most one per list, input behavior, not required, not multiple and not calculated; its values are the record's identities (read and written through identities, not fields). There are no phone or email types: phone numbers and email addresses belong in channels. file: uploaded files, input behavior only, multiple allows up to 20. address: a postal address, single value.",
     ),
     behavior: FieldBehaviorSchema,
     required: z.boolean(),

@@ -56,7 +56,7 @@ Datum- en datumtijdvelden ondersteunen passende geordende vergelijkingen en `bet
 
 ### Welke operatoren werken op tekstvelden? [#which-operators-work-on-text-fields]
 
-Tekst- en URL-velden ondersteunen de tekstoperatoren die bij hun waardetype passen. Telefoonnummers en e-mailadressen staan in het veld voor contactgegevens van een lijst (waardetype `channels`, **Telefoon, e-mail en social media** in de app), dat `contains`, `startsWith`, `empty` en `notEmpty` ondersteunt op zijn identifiers maar niet kan worden gesorteerd of gegroepeerd; de lijstzoekopdracht doorzoekt het ook, dus wie op een nummer of adres zoekt, vindt het bijbehorende record. Een veld dat meerdere waarden opslaat, wordt element voor element doorzocht. Zoektermen behandelen procenttekens en underscores als letterlijke tekens, niet als SQL-jokertekens.
+Tekst- en URL-velden ondersteunen de tekstoperatoren die bij hun waardetype passen. Telefoonnummers en e-mailadressen staan in het veld voor contactgegevens van een lijst (waardetype `channels`, **Contactgegevens** in de app), dat `contains`, `startsWith`, `empty` en `notEmpty` ondersteunt op zijn identifiers maar niet kan worden gesorteerd of gegroepeerd; de lijstzoekopdracht doorzoekt het ook, dus wie op een nummer of adres zoekt, vindt het bijbehorende record. Een veld dat meerdere waarden opslaat, wordt element voor element doorzocht. Zoektermen behandelen procenttekens en underscores als letterlijke tekens, niet als SQL-jokertekens.
 
 ### Welke relatieoperatoren zijn er, bijvoorbeeld om contacten zonder organisatie te vinden? [#which-relationship-operators-exist]
 

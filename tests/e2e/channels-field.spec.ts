@@ -54,9 +54,7 @@ test("drags the contact details field in Configure and renames it like any field
   await openConfigure(page, id("contact"));
   await openConfigureTab(page, "Fields");
   const fields = page.getByRole("region", { name: "Fields", exact: true });
-  await expect(configureRow(page, "Fields", "Contact details")).toContainText(
-    "Phone, email & social · Entered manually",
-  );
+  await expect(configureRow(page, "Fields", "Contact details")).toContainText("Contact details · Entered manually");
   const channelsRow = fields.locator(`[data-configure-field="${channelsId}"]`);
   const nameRow = fields.locator(`[data-configure-field="${id("contact.name")}"]`);
   await channelsRow.hover();

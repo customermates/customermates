@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "No agent has run yet.",
+    "empty": "No runs on your own AI key or computer yet. Mate's runs are in Automations.",
     "errors": {
       "contextLimit": "The task needed more context than one run can hold",
       "creditLimit": "Stopped when the credits for this run were used up",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Something went wrong. Please try again.",
       "updated": "Updated"
     },
+    "onThisPage": "On this page",
     "pageNumber": "Page {page}",
     "pageTitle": "{title}, page {page}",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "New record or list",
       "askMate": "Ask Mate",
       "close": "Close the topmost dialog or drawer",
+      "focusToasts": "Go to the messages at the edge",
+      "goCalendar": "Calendar",
       "goConfigure": "Data model",
       "goDashboard": "Dashboard",
       "goInbox": "Inbox",
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "The event could not be moved. It keeps its time.",
     "moveEventUndone": "Move undone",
     "next": "Next period",
+    "noDateField": "None of your lists has a date field yet. Add one in the <dataModelLink>data model</dataModelLink>.",
     "noEndDate": "Single date",
     "noSources": "Choose dates from your lists to build your calendar.",
     "openProvider": "Open connected calendar",
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Address",
       "boolean": "Yes or no",
-      "channels": "Phone, email & social",
+      "channels": "Contact details",
       "currency": "Money",
       "date": "Date",
       "dateRange": "Date range",

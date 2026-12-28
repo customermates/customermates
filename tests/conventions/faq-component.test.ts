@@ -28,8 +28,11 @@ describe("faq component", () => {
     // this is details/summary rather than the shared Accordion.
     const component = readFileSync(join(REPO_ROOT, "components/marketing/faq.tsx"), "utf8");
     expect(component, "a closed Radix accordion item ships no answer").not.toContain("Accordion");
-    expect(component, "the disclosure has to be native to render closed").toContain("<details");
-    expect(component, "the trigger has to be native to render closed").toContain("<summary");
+    expect(component, "the answer opens and closes through the shared disclosure").toContain("<Disclosure");
+
+    const disclosure = readFileSync(join(REPO_ROOT, "components/shared/disclosure.tsx"), "utf8");
+    expect(disclosure, "the disclosure has to be native to render closed").toContain("<details");
+    expect(disclosure, "the trigger has to be native to render closed").toContain("<summary");
 
     const section = readFileSync(join(REPO_ROOT, "components/marketing/faq-section.tsx"), "utf8");
     expect(section, "the frontmatter FAQ must use the same primitive").toContain("FaqItem");

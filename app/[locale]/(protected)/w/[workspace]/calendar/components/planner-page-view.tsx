@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { CalendarDate } from "@/features/record-calendar/calendar-date";
 import { Alert } from "@/components/shared/alert";
+import { AppLink } from "@/components/shared/app-link";
 import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { DATA_VIEW_PAGE_CLASS_NAME } from "@/components/data-view/data-view-geometry";
@@ -427,6 +428,17 @@ const PlannerPageViewContent = observer(function PlannerPageView({
       });
     }
   }, [firstDateField]);
+  const canManageSchema = root.recordWorkspaceStore.navigation?.canManageSchema ?? false;
+  const noDateField = t.rich("Planner.noDateField", {
+    dataModelLink: (chunks) =>
+      canManageSchema ? (
+        <AppLink inheritSize appearance="inline" href="/configure">
+          {chunks}
+        </AppLink>
+      ) : (
+        chunks
+      ),
+  });
   const sourceName = (source: PlannerSource) => {
     const type = options.model.types.find((type) => type.id === source.typeId);
     const field = options.model.fields.find((field) => field.id === source.calendar.dateFieldId);
@@ -618,7 +630,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
               </Button>
             }
             background={<DataViewSkeleton animated={false} spec={{ toolbar: false, view: "calendar" }} />}
-            description={t("Planner.emptyBody")}
+            description={firstDateField ? t("Planner.emptyBody") : noDateField}
             icon={CalendarDays}
             state="empty"
             title={t("Planner.emptyTitle")}
@@ -767,9 +779,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           </div>
 
           {config.sources.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              {firstDateField ? t("Planner.noSources") : t("Planner.emptyBody")}
-            </p>
+            <p className="text-sm text-muted-foreground">{firstDateField ? t("Planner.noSources") : noDateField}</p>
           )}
 
           <Button className="self-start" disabled={!canAddSource} size="sm" variant="secondary" onClick={addSource}>

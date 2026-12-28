@@ -43,6 +43,33 @@ test("the name of a settings page stands whole in the top bar of a phone, in Eng
   }
 });
 
+test("the way back in the top bar is a named arrow on a phone and a word from a tablet on", async ({
+  page,
+  companyId,
+}) => {
+  const errors = collectPageErrors(page);
+  const { NavigationBar } = englishMessages;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(companyPath(companyId, "/settings/members"));
+  const back = page.locator("header").getByRole("link", { name: NavigationBar.settings, exact: true });
+  await expect(back.locator("svg")).toBeVisible();
+  expect((await back.boundingBox())?.width).toBeLessThan(40);
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(back.locator("svg")).toBeHidden();
+  expect(await isWhole(back)).toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await back.click();
+  await expect(page).toHaveURL(/\/settings\/profile$/);
+  await expect(page.locator("h1")).toHaveText([englishMessages.SettingsNav.profile]);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(back).toBeHidden();
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(back).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("tabs show their whole words on a phone, and the row scrolls to the chosen one", async ({
   page,
   database,
@@ -76,6 +103,16 @@ test("tabs show their whole words on a phone, and the row scrolls to the chosen 
       return Boolean(outer && inner && inner.x >= outer.x && inner.x + inner.width <= outer.x + outer.width);
     })
     .toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("a calendar without any date field says so and leads to the data model", async ({ page, companyId }) => {
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/calendar"));
+  const main = page.getByRole("main");
+  await expect(main).toContainText("None of your lists has a date field yet. Add one in the data model.");
+  await main.getByRole("link", { name: "data model", exact: true }).click();
+  await expect(page).toHaveURL(/\/configure$/);
   expect(errors).toEqual([]);
 });
 

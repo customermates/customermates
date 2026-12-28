@@ -147,6 +147,11 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   await expect(shortcutsDialog(page)).toHaveCount(0);
 
   await page.keyboard.press("g");
+  await page.keyboard.press("p");
+  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/calendar$"));
+  await page.waitForLoadState("networkidle");
+
+  await page.keyboard.press("g");
   await page.keyboard.press("s");
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/settings/profile$"));
   await page.waitForLoadState("networkidle");
@@ -157,6 +162,10 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   await expect(dialog.locator("[data-shortcut-row=search] [data-shortcut=search]")).toHaveText(`${mod.label}K`);
   await expect(dialog.locator("[data-shortcut-row=goDashboard] kbd")).toHaveText(["G", "D"]);
   await expect(dialog.locator("[data-shortcut-row=goDashboard]")).toContainText("then");
+  await expect(dialog.locator("[data-shortcut-row=goCalendar]")).toContainText("Calendar");
+  await expect(dialog.locator("[data-shortcut-row=goCalendar] kbd")).toHaveText(["G", "P"]);
+  await expect(dialog.locator("[data-shortcut-row=focusToasts]")).toContainText("Go to the messages at the edge");
+  await expect(dialog.locator("[data-shortcut-row=focusToasts] kbd")).toHaveText(mod.key === "Meta" ? "⌥T" : "Alt+T");
   await expect(dialog.locator("[data-shortcut-row=goList] kbd")).toHaveText(["G", "1–9"]);
   await expect(dialog.locator("[data-shortcut-row=goWorkspaces]")).toHaveCount(0);
   await expect(dialog.locator("[data-shortcut-row=save] kbd")).toHaveText(mod.key === "Meta" ? "⌘↵" : "Ctrl+Enter");
@@ -230,5 +239,10 @@ test("touch layouts show no key hints and keys do not break the page", async ({ 
   await page.keyboard.press("c");
   await page.keyboard.press("?");
   await expect(page.locator("#sidebar-trigger")).toBeVisible();
+
+  await openApp(page, appPath(slug, "/dashboard"));
+  await page.keyboard.press("?");
+  const search = shortcutsDialog(page).locator("[data-shortcut-row=search]");
+  await expect(search).toHaveText("Search", { useInnerText: true });
   expect(errors).toEqual([]);
 });

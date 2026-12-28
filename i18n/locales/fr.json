@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Aucun agent n’a encore été exécuté.",
+    "empty": "Aucune exécution avec votre propre clé d’IA ni sur votre ordinateur pour le moment. Celles de Mate se trouvent dans Automatisations.",
     "errors": {
       "contextLimit": "La tâche demandait plus de contexte qu’une exécution ne peut en contenir",
       "creditLimit": "Arrêtée quand les crédits de cette exécution ont été épuisés",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Une erreur est survenue. Veuillez réessayer.",
       "updated": "Mis à jour"
     },
+    "onThisPage": "Sur cette page",
     "pageNumber": "Page {page}",
     "pageTitle": "{title} (page {page})",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "Créer un enregistrement ou une liste",
       "askMate": "Demander à Mate",
       "close": "Fermer la boîte de dialogue ou le panneau du dessus",
+      "focusToasts": "Aller aux messages au bord de la fenêtre",
+      "goCalendar": "Calendrier",
       "goConfigure": "Modèle de données",
       "goDashboard": "Tableau de bord",
       "goInbox": "Boîte de réception",
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "Impossible de déplacer l’évènement. Il garde son horaire.",
     "moveEventUndone": "Déplacement annulé",
     "next": "Période suivante",
+    "noDateField": "Aucune de vos listes n’a encore de champ de date. Ajoutez-en un dans le <dataModelLink>modèle de données</dataModelLink>.",
     "noEndDate": "Date unique",
     "noSources": "Choisissez des dates dans vos listes pour créer votre calendrier.",
     "openProvider": "Ouvrir l’agenda connecté",
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Adresse",
       "boolean": "Oui ou non",
-      "channels": "Téléphone, e-mail et réseaux sociaux",
+      "channels": "Coordonnées",
       "currency": "Montant",
       "date": "Date",
       "dateRange": "Période",

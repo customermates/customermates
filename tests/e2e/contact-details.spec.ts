@@ -22,7 +22,7 @@ test("explains the contact details type in the field type picker and offers no e
   await openConfigure(page, presetId(companyId, "organization"));
   await addFromConfigure(page, "Field");
   await configureDrawer(page).getByRole("combobox", { name: "Value type", exact: true }).click();
-  const option = page.getByRole("option", { name: /^Phone, email & social/ });
+  const option = page.getByRole("option", { name: /^Contact details/ });
   await expect(option).toContainText("Phone numbers, email addresses and social profiles");
   await expect(page.getByRole("option", { name: "Email", exact: true })).toHaveCount(0);
   await expect(page.getByRole("option", { name: /^Phone$/ })).toHaveCount(0);

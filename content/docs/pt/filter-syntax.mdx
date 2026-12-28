@@ -56,7 +56,7 @@ Os campos de data e de data e hora aceitam as comparações ordenadas adequadas 
 
 ### Quais operadores funcionam em campos de texto? [#which-operators-work-on-text-fields]
 
-Os campos de texto e de URL aceitam os operadores de texto adequados ao tipo de valor deles. Números de telefone e endereços de e-mail ficam no campo de dados de contato de uma lista (tipo de valor `channels`, **Telefone, e-mail e redes sociais** no app), que aceita `contains`, `startsWith`, `empty` e `notEmpty` sobre os identificadores, mas não pode ser ordenado nem agrupado; a busca da lista também passa por ele, então pesquisar um número ou endereço encontra o registro. Um campo que guarda vários valores é pesquisado elemento por elemento. Os termos de busca tratam o sinal de porcentagem e o sublinhado como caracteres literais, não como curingas de SQL.
+Os campos de texto e de URL aceitam os operadores de texto adequados ao tipo de valor deles. Números de telefone e endereços de e-mail ficam no campo de dados de contato de uma lista (tipo de valor `channels`, **Dados de contato** no app), que aceita `contains`, `startsWith`, `empty` e `notEmpty` sobre os identificadores, mas não pode ser ordenado nem agrupado; a busca da lista também passa por ele, então pesquisar um número ou endereço encontra o registro. Um campo que guarda vários valores é pesquisado elemento por elemento. Os termos de busca tratam o sinal de porcentagem e o sublinhado como caracteres literais, não como curingas de SQL.
 
 ### Quais operadores de relacionamento existem, por exemplo para encontrar contatos sem organização? [#which-relationship-operators-exist]
 

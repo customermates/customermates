@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Er is nog geen agent uitgevoerd.",
+    "empty": "Nog geen uitvoeringen met je eigen AI-sleutel of op je eigen computer. Die van Mate staan in Automatiseringen.",
     "errors": {
       "contextLimit": "De taak had meer context nodig dan in één uitvoering past",
       "creditLimit": "Gestopt toen de credits van deze uitvoering op waren",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Er is iets misgegaan. Probeer het opnieuw.",
       "updated": "Bijgewerkt"
     },
+    "onThisPage": "Op deze pagina",
     "pageNumber": "Pagina {page}",
     "pageTitle": "{title}, pagina {page}",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "Een record of lijst aanmaken",
       "askMate": "Vraag het aan Mate",
       "close": "Bovenste dialoogvenster of paneel sluiten",
+      "focusToasts": "Naar de meldingen aan de rand gaan",
+      "goCalendar": "Agenda",
       "goConfigure": "Datamodel",
       "goDashboard": "Dashboard",
       "goInbox": "Inbox",
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "De afspraak kon niet worden verplaatst. Hij houdt zijn tijd.",
     "moveEventUndone": "Verplaatsen ongedaan gemaakt",
     "next": "Volgende periode",
+    "noDateField": "Nog geen van je lijsten heeft een datumveld. Voeg er een toe in het <dataModelLink>datamodel</dataModelLink>.",
     "noEndDate": "Enkele datum",
     "noSources": "Kies datums uit je lijsten om je agenda samen te stellen.",
     "openProvider": "Gekoppelde agenda openen",
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Adres",
       "boolean": "Ja of nee",
-      "channels": "Telefoon, e-mail en social media",
+      "channels": "Contactgegevens",
       "currency": "Geldbedrag",
       "date": "Datum",
       "dateRange": "Datumbereik",

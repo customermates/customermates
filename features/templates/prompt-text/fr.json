@@ -16,7 +16,7 @@
     "rule": "une règle d’automatisation",
     "unavailable": "pas encore disponible, ne pas configurer"
   },
-  "contactDetails": "Les adresses e-mail, numéros de téléphone et profils sociaux vont uniquement dans le champ intégré des coordonnées (type de champ channels, affiché dans l’app comme Téléphone, e-mail et réseaux sociaux), jamais dans un champ texte ou lien. C’est ainsi que les messages et les conversations se rattachent tout seuls à la bonne fiche.",
+  "contactDetails": "Les adresses e-mail, numéros de téléphone et profils sociaux vont uniquement dans le champ intégré des coordonnées (type de champ channels, affiché dans l’app comme Coordonnées), jamais dans un champ texte ou lien. C’est ainsi que les messages et les conversations se rattachent tout seuls à la bonne fiche.",
   "defaultView": {
     "marker": "vue par défaut",
     "rule": "Une vue marquée comme vue par défaut est la vue intégrée de la liste qui affiche tous les enregistrements : configure-la là plutôt que de créer une deuxième vue, puis sélectionne-la à la fin pour que la liste s’ouvre dessus."

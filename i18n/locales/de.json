@@ -860,7 +860,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Noch kein Agent gelaufen.",
+    "empty": "Noch keine Läufe mit eigenem KI-Schlüssel oder auf dem eigenen Computer. Mates Läufe stehen unter Automatisierungen.",
     "errors": {
       "contextLimit": "Die Aufgabe brauchte mehr Kontext, als ein Lauf fassen kann",
       "creditLimit": "Gestoppt, als die Credits dieses Laufs aufgebraucht waren",
@@ -2053,7 +2053,7 @@
       "emailFolderNotMovable": "Dieser Ordner kann keine verschobenen E-Mails aufnehmen.",
       "emailLinkColourInvalid": "Gib # gefolgt von 6 Hexadezimalzeichen (0–9, A–F) ein, zum Beispiel #1A2B3C.",
       "emailMismatch": "E-Mail-Adressen müssen übereinstimmen.",
-      "emailNotVerified": "Deine E-Mail-Adresse ist noch nicht bestätigt. Bestätige sie unter Einstellungen › Profil & Einstellungen. Wir schicken dir dafür einen Code.",
+      "emailNotVerified": "Deine E-Mail-Adresse ist noch nicht bestätigt. Bestätige sie unter Einstellungen › Profil. Wir schicken dir dafür einen Code.",
       "emailRecipientsRequired": "Füge mindestens einen Empfänger unter An, Cc oder Bcc hinzu.",
       "emailVerificationRequired": "Bestätige deine E-Mail-Adresse, um dieses Konto weiter zu nutzen. Melde dich in der App an und fordere einen neuen Bestätigungscode an.",
       "enterpriseCheckoutUnavailable": "Enterprise-Workspaces werden manuell abgerechnet und können keinen Self-Service-Checkout starten.",
@@ -2223,7 +2223,7 @@
       "userNotFound": "Mitglieds-ID nicht gefunden oder nicht zugänglich.",
       "userPlatformOperatorStatusForbidden": "Das ist das einzige aktive Konto des letzten Customermates-Plattform-Operators und kann deshalb hier nicht deaktiviert werden. Wende dich an den Customermates-Support.",
       "userRoleRequired": "Dieses Mitglied hat noch keine Rolle. Wähle zusammen mit der Änderung eine Rolle aus.",
-      "userSelfAdminUpdateForbidden": "Deine eigene Rolle und deinen Status kannst du nicht ändern. Bitte einen anderen Admin darum. Deinen Namen änderst du unter Einstellungen › Profil & Einstellungen.",
+      "userSelfAdminUpdateForbidden": "Deine eigene Rolle und deinen Status kannst du nicht ändern. Bitte einen anderen Admin darum. Deinen Namen änderst du unter Einstellungen › Profil.",
       "userStatusRequired": "Dieses Mitglied wartet auf Freigabe. Wähle zusammen mit der Änderung aktiv oder inaktiv.",
       "webhookBodyTemplateInvalid": "Die Body-Vorlage muss ein gültiges JSON-Objekt ergeben.",
       "webhookDeliveryInProgress": "Diese Zustellung wird noch gesendet. Sende sie erneut, sobald sie erfolgreich war oder fehlgeschlagen ist.",
@@ -2615,6 +2615,7 @@
       "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "updated": "Aktualisiert"
     },
+    "onThisPage": "Auf dieser Seite",
     "pageNumber": "Seite {page}",
     "pageTitle": "{title}, Seite {page}",
     "providers": {
@@ -4050,6 +4051,8 @@
       "add": "Datensatz oder Liste anlegen",
       "askMate": "Mate fragen",
       "close": "Oberstes Fenster schließen",
+      "focusToasts": "Zu den Meldungen am Rand springen",
+      "goCalendar": "Kalender",
       "goConfigure": "Datenmodell",
       "goDashboard": "Dashboard",
       "goInbox": "Posteingang",
@@ -4401,15 +4404,15 @@
     "seeAll": "Alle Benachrichtigungen ansehen",
     "settings": "Einstellungen für Benachrichtigungen",
     "turnOff": {
-      "body": "{email} bekommt dann keine E-Mails mehr zu „{kind}“ aus {workspace}. Unter Profil & Einstellungen lassen sie sich wieder einschalten.",
+      "body": "{email} bekommt dann keine E-Mails mehr zu „{kind}“ aus {workspace}. Unter Profil lassen sie sich wieder einschalten.",
       "confirm": "E-Mails ausschalten",
-      "doneBody": "{email} bekommt keine E-Mails mehr zu „{kind}“ aus {workspace}. Melde dich an, um sie unter Profil & Einstellungen wieder einzuschalten.",
+      "doneBody": "{email} bekommt keine E-Mails mehr zu „{kind}“ aus {workspace}. Melde dich an, um sie unter Profil wieder einzuschalten.",
       "doneTitle": "Diese E-Mails sind ausgeschaltet",
-      "expiredBody": "Links in Benachrichtigungs-E-Mails gelten 30 Tage. Öffne den Link aus einer neueren E-Mail oder melde dich an und ändere deine E-Mails unter Profil & Einstellungen.",
+      "expiredBody": "Links in Benachrichtigungs-E-Mails gelten 30 Tage. Öffne den Link aus einer neueren E-Mail oder melde dich an und ändere deine E-Mails unter Profil.",
       "expiredTitle": "Dieser Link ist abgelaufen",
-      "invalidBody": "Öffne den Link aus der Benachrichtigungs-E-Mail noch einmal oder melde dich an und ändere deine E-Mails unter Profil & Einstellungen.",
+      "invalidBody": "Öffne den Link aus der Benachrichtigungs-E-Mail noch einmal oder melde dich an und ändere deine E-Mails unter Profil.",
       "invalidTitle": "Dieser Link ist ungültig",
-      "openSettings": "Profil & Einstellungen öffnen",
+      "openSettings": "Profil öffnen",
       "title": "Diese E-Mails ausschalten?"
     },
     "unread": "Ungelesen"
@@ -5008,6 +5011,7 @@
     "moveEventFailed": "Der Termin konnte nicht verschoben werden. Er behält seine Zeit.",
     "moveEventUndone": "Verschieben rückgängig gemacht",
     "next": "Nächster Zeitraum",
+    "noDateField": "Noch hat keine deiner Listen ein Datumsfeld. Füge eins im <dataModelLink>Datenmodell</dataModelLink> hinzu.",
     "noEndDate": "Einzelnes Datum",
     "noSources": "Wähle Datumsfelder aus deinen Listen für deinen Kalender.",
     "openProvider": "Verbundenen Kalender öffnen",
@@ -5988,7 +5992,7 @@
     "pictureFieldHelp": "Wähle ein vorhandenes Webadressenfeld oder Keine. Bilder erscheinen neben den Namen in Tabellen und Boards; bei leeren oder nicht verfügbaren Bildern werden Initialen angezeigt.",
     "pictureFieldUsage": "Wird als Datensatzbild für {list} verwendet.",
     "pluralDescription": "Wird in der Navigation und in Listentiteln angezeigt. Wird aus dem Namen vorgeschlagen, bis du ihn änderst.",
-    "pluralName": "Pluralname",
+    "pluralName": "Name in der Mehrzahl",
     "previewReady": "Bereit zum Anwenden. {count} Datensätze werden geprüft.",
     "previewReadyHidden": "Bereit zum Anwenden. Die Änderung betrifft auch Datensätze, die du nicht sehen kannst.",
     "priceModes": {
@@ -6114,7 +6118,7 @@
     "types": {
       "address": "Adresse",
       "boolean": "Ja oder nein",
-      "channels": "Telefon, E-Mail & Social Media",
+      "channels": "Kontaktdaten",
       "currency": "Geldbetrag",
       "date": "Datum",
       "dateRange": "Datumsbereich",
@@ -6557,7 +6561,7 @@
     "general": "Allgemein",
     "incomingWebhooks": "Eingehende Webhooks",
     "members": "Mitglieder",
-    "profile": "Profil & Einstellungen",
+    "profile": "Profil",
     "roles": "Rollen",
     "webhooks": "Webhooks",
     "workspace": "Workspace",
@@ -7112,7 +7116,7 @@
     "theme": "Darstellung"
   },
   "UserSettingsForm": {
-    "displayLanguageHint": "Steuert die UI-Sprache: Beschriftungen, Schaltflächen, etc.",
+    "displayLanguageHint": "Sprache der Oberfläche: Beschriftungen, Schaltflächen und so weiter.",
     "formattingLocaleHint": "Steuert, wie Zahlen, Daten und Währungen formatiert werden.",
     "preferences": {
       "description": "Sprache, Formate und Darstellung, nur für dich.",

@@ -56,7 +56,7 @@ Date and date-time fields support appropriate ordered comparisons and `between`.
 
 ### Which operators work on text fields? [#which-operators-work-on-text-fields]
 
-Text and URL fields support the text operators appropriate to their value type. Phone numbers and email addresses live in a list's contact details field (value type `channels`, **Phone, email & social** in the app), which supports `contains`, `startsWith`, `empty` and `notEmpty` on its identifiers but cannot be sorted or grouped by; the list search also looks through it, so searching for a number or address finds its record. A field that stores multiple values is searched element by element. Search terms treat percent signs and underscores as literal characters, not SQL wildcards.
+Text and URL fields support the text operators appropriate to their value type. Phone numbers and email addresses live in a list's contact details field (value type `channels`, **Contact details** in the app), which supports `contains`, `startsWith`, `empty` and `notEmpty` on its identifiers but cannot be sorted or grouped by; the list search also looks through it, so searching for a number or address finds its record. A field that stores multiple values is searched element by element. Search terms treat percent signs and underscores as literal characters, not SQL wildcards.
 
 ### Which relationship operators exist, for example to find contacts without an organization? [#which-relationship-operators-exist]
 

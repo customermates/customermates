@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { LandingArticle } from "@/components/marketing/landing-article";
+import { LandingContents } from "@/components/marketing/landing-contents";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
 import { PageEnding } from "@/components/marketing/page-ending";
@@ -62,6 +63,7 @@ export default async function ForIndustryPage({ params }: Props) {
   const components = getMDXComponents();
   const solution = findSolutionByLandingPath(`/for/${industry}`);
   const stageSolutionId = solution?.id ?? productDemoForIndustry(industry)?.solutionId;
+  const contents = <LandingContents items={page.data.toc} />;
 
   return (
     <div className="relative flex flex-col items-center justify-center">
@@ -84,6 +86,7 @@ export default async function ForIndustryPage({ params }: Props) {
 
       {page.data.landing && solution ? (
         <SolutionLanding
+          contents={contents}
           landing={page.data.landing}
           locale={locale}
           solutionId={solution.id}
@@ -96,6 +99,8 @@ export default async function ForIndustryPage({ params }: Props) {
             hero={page.data.hero}
             meta={<PageUpdatedAt date={resolvePageLastModified(page.data)} locale={locale} />}
           />
+
+          {contents}
 
           <ProductFilm />
 
