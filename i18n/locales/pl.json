@@ -4050,6 +4050,8 @@
       "add": "Utwórz rekord lub listę",
       "askMate": "Zapytaj Mate",
       "close": "Zamknij najwyższe okno dialogowe lub panel",
+      "focusToasts": "Przejdź do komunikatów przy krawędzi",
+      "goCalendar": "Kalendarz",
       "goConfigure": "Model danych",
       "goDashboard": "Pulpit",
       "goInbox": "Skrzynka odbiorcza",

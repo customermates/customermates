@@ -4050,6 +4050,8 @@
       "add": "Een record of lijst aanmaken",
       "askMate": "Vraag het aan Mate",
       "close": "Bovenste dialoogvenster of paneel sluiten",
+      "focusToasts": "Naar de meldingen aan de rand gaan",
+      "goCalendar": "Agenda",
       "goConfigure": "Datamodel",
       "goDashboard": "Dashboard",
       "goInbox": "Inbox",

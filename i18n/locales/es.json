@@ -4050,6 +4050,8 @@
       "add": "Nuevo registro o nueva lista",
       "askMate": "Preguntar a Mate",
       "close": "Cerrar el diálogo o panel superior",
+      "focusToasts": "Ir a los avisos del borde",
+      "goCalendar": "Calendario",
       "goConfigure": "Modelo de datos",
       "goDashboard": "Panel",
       "goInbox": "Bandeja de entrada",

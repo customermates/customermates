@@ -71,6 +71,15 @@ describe("modified shortcuts", () => {
     expect(matchesShortcut(press("b", "KeyB", { ctrlKey: true }), "toggleSidebar", "other")).toBe(false);
   });
 
+  it("names Alt+T for the messages at the edge and matches it only with Alt", () => {
+    expect(matchesShortcut(press("t", "KeyT", { altKey: true }), "focusToasts", "other")).toBe(true);
+    expect(matchesShortcut(press("†", "KeyT", { altKey: true }), "focusToasts", "mac")).toBe(true);
+    expect(matchesShortcut(press("t", "KeyT"), "focusToasts", "other")).toBe(false);
+    expect(matchesShortcut(press("t", "KeyT", { altKey: true, ctrlKey: true }), "focusToasts", "other")).toBe(false);
+    expect(shortcutKeyLabels("focusToasts", "mac")).toEqual(["⌥T"]);
+    expect(shortcutKeyLabels("focusToasts", "other")).toEqual(["Alt+T"]);
+  });
+
   it("matches Cmd/Ctrl+Enter on both Enter keys and Escape alone", () => {
     expect(matchesShortcut(press("Enter", "Enter", { metaKey: true }), "save", "mac")).toBe(true);
     expect(matchesShortcut(press("Enter", "NumpadEnter", { ctrlKey: true }), "save", "other")).toBe(true);
@@ -122,6 +131,7 @@ describe("single-key shortcuts", () => {
       expect.arrayContaining(["add", "shortcuts", "searchAlias", "switchView", "goDashboard", "goList"]),
     );
     expect(single).not.toContain("toggleSidebar");
+    expect(single).not.toContain("focusToasts");
     expect(single).not.toEqual(expect.arrayContaining(["search"]));
     expect(single).not.toContain("close");
     expect(single).not.toContain("save");
@@ -136,6 +146,9 @@ describe("G sequences", () => {
     });
     expect(goSequenceTarget(press("i", "KeyI"), "other")).toEqual({
       destination: "inbox",
+    });
+    expect(goSequenceTarget(press("p", "KeyP"), "other")).toEqual({
+      destination: "calendar",
     });
     expect(goSequenceTarget(press("k", "KeyK"), "other")).toEqual({
       destination: "wiki",

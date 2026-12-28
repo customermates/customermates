@@ -4050,6 +4050,8 @@
       "add": "Crea un record o una lista",
       "askMate": "Chiedi a Mate",
       "close": "Chiudi la finestra o il pannello in primo piano",
+      "focusToasts": "Vai ai messaggi sul bordo",
+      "goCalendar": "Calendario",
       "goConfigure": "Modello dati",
       "goDashboard": "Dashboard",
       "goInbox": "Posta in arrivo",

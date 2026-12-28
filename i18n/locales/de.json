@@ -4050,6 +4050,8 @@
       "add": "Datensatz oder Liste anlegen",
       "askMate": "Mate fragen",
       "close": "Oberstes Fenster schließen",
+      "focusToasts": "Zu den Meldungen am Rand springen",
+      "goCalendar": "Kalender",
       "goConfigure": "Datenmodell",
       "goDashboard": "Dashboard",
       "goInbox": "Posteingang",

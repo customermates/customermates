@@ -4050,6 +4050,8 @@
       "add": "New record or list",
       "askMate": "Ask Mate",
       "close": "Close the topmost dialog or drawer",
+      "focusToasts": "Go to the messages at the edge",
+      "goCalendar": "Calendar",
       "goConfigure": "Data model",
       "goDashboard": "Dashboard",
       "goInbox": "Inbox",

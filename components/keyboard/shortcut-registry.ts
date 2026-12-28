@@ -12,8 +12,10 @@ export type ShortcutId =
   | "askMate"
   | "shortcuts"
   | "toggleSidebar"
+  | "focusToasts"
   | "goDashboard"
   | "goInbox"
+  | "goCalendar"
   | "goKnowledgeBase"
   | "goRoutines"
   | "goConfigure"
@@ -26,7 +28,7 @@ export type ShortcutId =
   | "save"
   | "close";
 
-export type ShortcutDestination = "dashboard" | "inbox" | "wiki" | "routines" | "configure" | "settings";
+export type ShortcutDestination = "dashboard" | "inbox" | "calendar" | "wiki" | "routines" | "configure" | "settings";
 
 export type Shortcut = {
   id: ShortcutId;
@@ -60,8 +62,10 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { id: "askMate", group: "general", sequence: [{ ...letter("j"), mod: true }] },
   { id: "shortcuts", group: "general", sequence: [{ key: "?", codes: ["Slash"], shift: true }] },
   { id: "toggleSidebar", group: "general", sequence: [{ key: "\\", codes: ["Backslash"], mod: true }] },
+  { id: "focusToasts", group: "general", sequence: [{ ...letter("t"), alt: true }] },
   goTo("goDashboard", "d", "dashboard"),
   goTo("goInbox", "i", "inbox"),
+  goTo("goCalendar", "p", "calendar"),
   goTo("goKnowledgeBase", "k", "wiki"),
   goTo("goRoutines", "r", "routines"),
   goTo("goConfigure", "c", "configure"),
@@ -85,7 +89,7 @@ export function shortcut(id: ShortcutId): Shortcut {
 
 export function isSingleKeyShortcut(entry: Shortcut): boolean {
   const [first] = entry.sequence;
-  return !first.mod && first.key.length === 1;
+  return !first.mod && !first.alt && first.key.length === 1;
 }
 
 export function matchesShortcut(event: KeyPress, id: ShortcutId, platform: KeyboardPlatform): boolean {

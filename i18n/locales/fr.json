@@ -4050,6 +4050,8 @@
       "add": "Créer un enregistrement ou une liste",
       "askMate": "Demander à Mate",
       "close": "Fermer la boîte de dialogue ou le panneau du dessus",
+      "focusToasts": "Aller aux messages au bord de la fenêtre",
+      "goCalendar": "Calendrier",
       "goConfigure": "Modèle de données",
       "goDashboard": "Tableau de bord",
       "goInbox": "Boîte de réception",

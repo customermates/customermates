@@ -19,6 +19,7 @@ import { COMMAND_ICONS } from "./command-icons";
 const COMMAND_SHORTCUTS: Partial<Record<StaticCommandId, ShortcutId>> = {
   "page.dashboard": "goDashboard",
   "page.inbox": "goInbox",
+  "page.calendar": "goCalendar",
   "page.knowledgeBase": "goKnowledgeBase",
   "page.automations": "goRoutines",
   "page.configure": "goConfigure",

@@ -14,7 +14,7 @@ const groups: NavGroup[] = [
   {
     key: "overview",
     label: "Overview",
-    items: [item("dashboard", "/dashboard"), item("inbox", "/inbox")],
+    items: [item("dashboard", "/dashboard"), item("calendar", "/calendar"), item("inbox", "/inbox")],
   },
   {
     key: "data",
@@ -36,6 +36,7 @@ describe("shortcut destinations", () => {
       pages: {
         dashboard: "/dashboard",
         inbox: "/inbox",
+        calendar: "/calendar",
         configure: "/configure",
         settings: "/settings/profile",
       },
@@ -48,7 +49,7 @@ describe("shortcut destinations", () => {
       entries: [
         { item: "records:b" },
         { id: "custom:pinned", name: "Pinned", items: ["records:c"] },
-        { id: "overview", items: ["dashboard", "inbox"] },
+        { id: "overview", items: ["dashboard", "calendar", "inbox"] },
         { id: "data", items: ["records:a", "configure-records"] },
       ],
       hidden: ["records:a"],
