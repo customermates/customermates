@@ -353,6 +353,16 @@ describe("record editor persistence", () => {
     expect(store.pendingOperationId).toBeNull();
   });
 
+  it("says which version a save replaced once its work in the background is done", async () => {
+    const saved = vi.fn();
+    const store = new RecordEditorStore(root, context("deal"), saved);
+    store.edit(context("deal"), record(4));
+    const replaced = { recordId: record().ref.recordId, version: 4 };
+    store.setPendingOperation(randomUUID(), false, replaced);
+    await store.operationCompleted();
+    expect(saved).toHaveBeenCalledExactlyOnceWith(replaced);
+  });
+
   it("retries an uncertain write with the same key and rotates it when the draft changes", async () => {
     const store = new RecordEditorStore(root, context("lineItem"), vi.fn());
     const parent = record();

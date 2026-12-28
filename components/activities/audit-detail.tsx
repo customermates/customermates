@@ -126,7 +126,7 @@ export const AuditDetail = observer(({ entry }: Props) => {
             <ChangeValue value={subjectDescriptor(entry.subject, labels.formerMember)} />
           ) : null
         }
-        subtitle={`${eventLabel(t, entry.event)} · ${intlStore.formatNumericalShortDateTime(entry.at)}`}
+        subtitle={`${eventLabel(t, entry.event)} · ${intlStore.formatDescriptiveShortDateTime(entry.at)}`}
         title={authorName}
         titleSuffix={actorViaLabel(entry.actor)}
       />

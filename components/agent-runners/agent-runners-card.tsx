@@ -98,7 +98,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
 
   function statusLabel(runner: ListedAgentRunner, status: AgentRunnerStatus) {
     if (status === "offline" && runner.lastSeenAt)
-      return t("Runners.offlineSince", { date: intlStore.formatNumericalShortDateTime(new Date(runner.lastSeenAt)) });
+      return t("Runners.offlineSince", { date: intlStore.formatDescriptiveShortDateTime(new Date(runner.lastSeenAt)) });
     return statusLabels[status];
   }
 

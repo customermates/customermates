@@ -145,7 +145,8 @@ export const RecordEmbeddedRecords = observer(function RecordEmbeddedRecords({
   });
   const [child] = useState(
     () =>
-      new RecordEditorStore(store.rootStore, { ...store.presentation, typeId: type.id }, async () => {
+      new RecordEditorStore(store.rootStore, { ...store.presentation, typeId: type.id }, async (replaced) => {
+        if (replaced) list.versionReplaced(replaced);
         await store.reloadAfterNestedChange();
         await list.refresh();
       }),

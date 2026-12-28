@@ -16,6 +16,7 @@ import {
   openRecordDetails,
   openRecordLink,
   recordItem,
+  recordWindow,
   rowActionFocusTarget,
   rowActionLabels,
   runRowAction,
@@ -286,15 +287,22 @@ test("record drawer shows an unsaved-changes bar only while edits are pending an
   expect(errors).toEqual([]);
 });
 
-test("record drawer takes focus without a browser outline while controls keep the focus ring", async ({
+test("a new record starts in its name, an open one on its window without a browser outline, and controls keep the focus ring", async ({
   page,
   companyId,
 }) => {
   const typeId = presetId(companyId, "organization");
+  const name = `Focus ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await page.locator("#records-add").click();
   const drawer = page.locator('[role="dialog"][data-state="open"]');
-  await expect(drawer).toBeVisible();
+  const nameInput = drawer.getByRole("textbox", { name: "Name", exact: false });
+  await expect(nameInput).toBeFocused();
+  await nameInput.fill(name);
+  await drawer.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(drawer).not.toBeVisible();
+  await openRecordDetails(page, name);
+  await expect(drawer).toHaveAccessibleName(name);
   await expect(drawer).toBeFocused();
   await expect
     .poll(() =>
@@ -911,7 +919,7 @@ test("board cards show one chip row with icons, hide empty and grouped values an
   const chip = (label: string) => card.locator(`[data-chip-column="${labField(label).id}"]`);
 
   await expect(card.locator("[data-chip-row]")).toBeVisible();
-  await expect(chip("Money")).toHaveText("€342K");
+  await expect(chip("Money")).toHaveText("€342,000.00");
   await expect(chip("Number")).toContainText("Number");
   await expect(chip("Double")).toContainText("Double");
   await expect(chip("Choice")).toHaveCount(0);
@@ -931,7 +939,7 @@ test("board cards show one chip row with icons, hide empty and grouped values an
   await expect(moneyInput).toHaveValue(/342,?000/);
   await moneyInput.press("Escape");
   await expect(moneyInput).toHaveCount(0);
-  await expect(chip("Money")).toHaveText("€342K");
+  await expect(chip("Money")).toHaveText("€342,000.00");
   await expect(page.locator(`[data-group-key="value:${choice.options[0].id}"]`).locator(card)).toBeVisible();
 
   await card.hover();
@@ -1043,7 +1051,7 @@ test("grouped tables show a quiet group band that adds into the group and hide t
   await expect(page.getByRole("columnheader", { name: "Choice", exact: false })).toHaveCount(0);
   await expect(page.locator('td[data-align="end"]').first()).toBeVisible();
   await band.getByRole("button", { name: `Add to ${choice.options[0].label}`, exact: true }).click();
-  const drawer = page.getByRole("dialog", { name: "Lab item", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer.getByRole("combobox", { name: "Choice", exact: true })).toContainText(choice.options[0].label);
   await drawer.getByRole("textbox", { name: "Lab item", exact: false }).fill("Added in group");
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
@@ -1077,7 +1085,7 @@ test("phone rows show the title and the card chip row instead of table columns",
   await expect(rows).toBeVisible();
   await expect(page.getByRole("columnheader")).toHaveCount(0);
   const item = rows.locator("[data-row-id]").filter({ hasText: "Lab phone" });
-  await expect(item.locator(`[data-chip-column="${money.id}"]`)).toHaveText("€342K");
+  await expect(item.locator(`[data-chip-column="${money.id}"]`)).toHaveText("€342,000.00");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await item.getByRole("link", { name: "Lab phone", exact: true }).click({ position: { x: 2, y: 2 } });
   await expect(page).toHaveURL(companyUrlPattern(companyId, `/records/${typeId}(\\?|$)`));
@@ -1270,7 +1278,7 @@ test("edits built-in assignees across table, card, phone and pinned detail contr
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(pagePath(page, `/records/${typeId}`));
   await openRecordDetails(page, "Lab one");
-  const drawer = page.getByRole("dialog", { name: "Lab item", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("button", { name: "Pin or unpin fields", exact: true }).click();
   const pin = page.getByRole("menuitemcheckbox", { name: "Assigned to", exact: true });
   if ((await pin.getAttribute("aria-checked")) !== "true") await pin.click();
@@ -1493,7 +1501,7 @@ test("short chips stay readable and long chips truncate across table, card and p
       }
       const target = page.locator(`[data-inline-edit="${choice.id}"]:visible`).filter({ hasText: longLabel }).first();
       if (mode === "row" && width >= 820) {
-        const resize = page.getByRole("button", { name: /^Resize Choice column\./ });
+        const resize = page.getByRole("button", { name: "Resize Choice column", exact: true });
         await resize.press("Home");
         for (let step = 0; step < 3; step++) await resize.press("Shift+ArrowRight");
         await expect

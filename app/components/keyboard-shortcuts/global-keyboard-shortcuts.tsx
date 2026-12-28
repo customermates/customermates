@@ -50,6 +50,7 @@ export function GlobalKeyboardShortcuts() {
       rootStore.recordWorkspaceStore.routeReady(stripLocalePrefix(stripWorkspacePrefix(pathname)));
 
     function endGo() {
+      if (!pendingGo) return;
       clearTimeout(goTimer);
       clearTimeout(hintTimer);
       toast.dismiss(PENDING_GO_TOAST_ID);
@@ -107,9 +108,9 @@ export function GlobalKeyboardShortcuts() {
       if (continuesGo) endGo();
       if (!routeReady() || singleKeyShortcutBlocked(event, document)) return;
 
-      if (continuesGo) {
-        const target = goSequenceTarget(event, platform);
-        if (target && "level" in target) {
+      const target = continuesGo ? goSequenceTarget(event, platform) : undefined;
+      if (target) {
+        if ("level" in target) {
           if (workspacesStore.others.length === 0) return;
           event.preventDefault();
           globalSearchModalStore.openFrom(focusOrigin());
@@ -161,10 +162,12 @@ export function GlobalKeyboardShortcuts() {
 
     document.addEventListener("keydown", handleModifiedKey, true);
     document.addEventListener("keydown", handleSingleKey);
+    document.addEventListener("pointerdown", endGo);
 
     return () => {
       document.removeEventListener("keydown", handleModifiedKey, true);
       document.removeEventListener("keydown", handleSingleKey);
+      document.removeEventListener("pointerdown", endGo);
       endGo();
     };
   }, [rootStore, router, pathname, t]);

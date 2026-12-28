@@ -34,6 +34,7 @@ type Props = {
   recordHref?: (record: RecordRef) => string;
 };
 
+const DAY_LETTER_REM = 0.46;
 const SECTION_HEADING_CLASS = "pb-1 text-micro font-semibold uppercase tracking-wide";
 
 export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
@@ -52,6 +53,8 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
   const hiddenOverdue = Math.max(0, data.overdueCount - data.overdue.length);
   const overdueHeadingId = useId();
   const upcomingHeadingId = useId();
+  const today = t("Common.datePresets.today");
+  const dayWidth = `${Math.max(2.5, today.length * DAY_LETTER_REM)}rem`;
 
   function row(item: CalendarWidgetItem, overdue: boolean) {
     const day = calendarDateInstant(item.date);
@@ -94,16 +97,15 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
 
         <span
           aria-hidden
-          className={cn("flex w-10 shrink-0 flex-col items-center gap-1 leading-none", overdue && "text-destructive")}
+          className={cn("flex shrink-0 flex-col items-center gap-1 leading-none", overdue && "text-destructive")}
+          style={{ width: dayWidth }}
         >
           <span className="text-base font-semibold tabular-nums">
             {valueFormat.date(day, { day: "numeric", timeZone: "UTC" })}
           </span>
 
           <span className={cn("text-[10px] uppercase tracking-wide", !overdue && "text-muted-foreground")}>
-            {item.date === data.today
-              ? t("Common.datePresets.today")
-              : valueFormat.date(day, { weekday: "short", timeZone: "UTC" })}
+            {item.date === data.today ? today : valueFormat.date(day, { weekday: "short", timeZone: "UTC" })}
           </span>
         </span>
 

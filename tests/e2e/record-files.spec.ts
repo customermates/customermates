@@ -21,7 +21,7 @@ import { postOk } from "./api";
 import { appApiPath, companyPath, companySlug } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
-import { openRecordDetails, recordItem } from "./record-rows";
+import { openRecordDetails, recordItem, recordWindow } from "./record-rows";
 import { holdServerActions, serverActionIds } from "./server-actions";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -180,10 +180,7 @@ test("uploads, shows, downloads and removes record files and refuses uploads ove
 
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const editor = drawer.getByRole("group", { name: label, exact: true });
   const addRow = editor.locator("[data-record-file-add]");
   await expect(addRow).toHaveText("Add files or drop them here");
@@ -591,7 +588,7 @@ test("goes on to the next field of the record drawer while a long text folds up 
   const typeId = await addDocumentsAndTexts(page, companyId, ["Remarks", "Place"]);
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   const files = drawer.getByRole("group", { name: "Documents", exact: true });
   const remarks = drawer.getByRole("textbox", { name: "Remarks", exact: true });
   const place = drawer.getByRole("textbox", { name: "Place", exact: true });
@@ -683,10 +680,7 @@ test("uploads a video over 25 MB, previews and seeks it privately, and falls bac
   const bytes = largeVideo();
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const editor = drawer.getByRole("group", { name: label, exact: true });
   await editor.locator('input[type="file"]').setInputFiles([
     { name: "demo.mp4", mimeType: "video/mp4", buffer: bytes },
@@ -980,10 +974,7 @@ test("previews Excel, CSV, Word and text files in the record drawer with bounded
   ];
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const editor = drawer.getByRole("group", { name: label, exact: true });
   await editor.locator('input[type="file"]').setInputFiles(files);
   await expect(editor.locator("[data-record-file]")).toHaveCount(files.length);

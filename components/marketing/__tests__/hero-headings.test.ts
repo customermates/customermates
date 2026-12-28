@@ -117,6 +117,6 @@ describe("hero headings", () => {
 
     expect(headingClasses(plain)).toEqual(["mk-hero"]);
     expect(headingClasses(withLine)).toEqual(["mk-hero", "mt-3", "sm:mt-6"]);
-    expect(headingClasses(withChip)).toEqual(["mk-hero", "mt-3", "sm:mt-4"]);
+    expect(headingClasses(withChip)).toEqual(["mk-hero", "mt-3", "sm:mt-6"]);
   });
 });

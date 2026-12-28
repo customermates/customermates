@@ -20,11 +20,10 @@ import {
 
 import { AUTOMATION_PALETTE_ITEMS } from "@/components/automations/automation-palette";
 import { MateIcon } from "@/components/mate/mate-icon";
-import { describeRoutineSchedule } from "@/ee/routines/routine-schedule-preset";
 import { eventLabel } from "@/features/event/event-label";
 
 import { ruleToDraft } from "./automation-draft";
-import { triggerSentence } from "./automation-draft-sentence";
+import { scheduleSentence, shownTriggerKind, triggerSentence } from "./automation-draft-sentence";
 
 type Translate = ReturnType<typeof useTranslations>;
 
@@ -59,7 +58,7 @@ export function automationItemShape(
       return {
         start: {
           icon: Clock,
-          text: describeRoutineSchedule(routine.cronExpression, t, (date) => intlStore.formatTime(date)),
+          text: scheduleSentence(routine, t, (date) => intlStore.formatTime(date)),
           schedule: true,
         },
         steps: [agentStep],
@@ -82,11 +81,12 @@ export function automationItemShape(
       agent: effect.kind === "agent",
     };
   });
+  const triggerKind = shownTriggerKind(draft.trigger);
   return {
     start: {
-      icon: TRIGGER_ICONS[draft.trigger.kind],
+      icon: TRIGGER_ICONS[triggerKind],
       text: triggerSentence(draft.trigger, model, t, (date) => intlStore.formatTime(date)),
-      schedule: draft.trigger.kind === "schedule",
+      schedule: triggerKind === "schedule",
     },
     steps: [...conditions, ...effects],
   };

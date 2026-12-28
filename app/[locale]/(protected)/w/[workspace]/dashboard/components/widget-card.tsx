@@ -102,27 +102,27 @@ export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, r
   return (
     <ItemActions label={t("RecordModel.moreActions", { name: widget.name })} menu={menu}>
       <div className={cn(ITEM_REVEAL_GROUP_CLASS, "relative h-full [&_[data-slot=card-header]]:pr-10")}>
-        {(onInspect || !readOnly) && (
+        {onInspect && (
           <button
-            aria-label={
-              onInspect
-                ? t("RecordWidgets.dataTitle", { name: widget.name })
-                : t("Dashboard.widgetEditor.editTitle", { name: widget.name })
-            }
+            aria-label={t("RecordWidgets.dataTitle", { name: widget.name })}
             className={cn(
               "pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 focus-visible:opacity-100",
               FOCUS_EDGE_CLASS,
             )}
             data-slot="widget-card-open"
             type="button"
-            onClick={() => (onInspect ? onInspect(null, null) : onEdit())}
+            onClick={() => onInspect(null, null)}
           />
         )}
 
         {card}
 
         {!readOnly && (
-          <div className="absolute top-2 right-2 z-30" {...{ [WIDGET_INTERACTIVE_ATTRIBUTE]: "true" }}>
+          <div
+            className="absolute top-2 right-2 z-30"
+            data-slot="widget-card-edit"
+            {...{ [WIDGET_INTERACTIVE_ATTRIBUTE]: "true" }}
+          >
             <IconButton
               className={cn("size-7", ITEM_REVEAL_CLASS)}
               icon={Pencil}

@@ -1,6 +1,7 @@
 "use client";
 
 import { observer } from "mobx-react-lite";
+import { useTranslations } from "next-intl";
 
 import { useAppForm } from "@/components/forms/form-context";
 import { IsoDateRangePicker } from "@/components/ui/iso-date-range-picker";
@@ -17,6 +18,7 @@ type Props = {
 
 export const FilterInputIsoDateRange = observer(({ id, isValidFilter, granularity = "day" }: Props) => {
   const store = useAppForm();
+  const t = useTranslations();
   const raw = store?.getValue(id);
   const tuple = Array.isArray(raw) ? (raw as Array<string | undefined>) : undefined;
   const dateOnly = granularity === "day";
@@ -29,6 +31,7 @@ export const FilterInputIsoDateRange = observer(({ id, isValidFilter, granularit
       disabled={store?.isDisabled}
       from={fromLocalIso(tuple?.[0], dateOnly)}
       id={id}
+      panelLabel={t("Common.inputs.dateRangePlaceholder")}
       to={fromLocalIso(tuple?.[1], dateOnly)}
       onChange={(value) => {
         store?.onChange(id, value);

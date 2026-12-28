@@ -68,7 +68,7 @@ export function useWebhookColumns(): ColumnDef<WebhookDto>[] {
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
       {
@@ -76,7 +76,7 @@ export function useWebhookColumns(): ColumnDef<WebhookDto>[] {
         id: "updatedAt",
         header: t("Common.table.columns.updatedAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.updatedAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.updatedAt)}</span>
         ),
       },
     ],

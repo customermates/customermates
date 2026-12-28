@@ -3,6 +3,8 @@ import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { OVERLAY_DRAWER_HANDLE_CLOSE_CLASS } from "@/components/ui/overlay-contract";
+
 import { REPO_ROOT, walkFiles } from "./walk";
 
 const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "workflows"];
@@ -262,7 +264,7 @@ function windowsWithTwoHeadings(sources: { file: string; text: string }[]) {
 function windowsWithoutTitle(sources: { file: string; text: string }[]) {
   return sources.flatMap(({ file, text }) => {
     const promised = [...text.matchAll(APP_MODAL_TAG)].some(([, attributes]) => /\btitleInContent\b/.test(attributes));
-    return promised && !/<AppModal(?:Title|Heading)\b|=\{AppModalTitle\}/.test(text) ? [file] : [];
+    return promised && !/<AppModal(?:Title|Heading|Name)\b|=\{AppModalTitle\}/.test(text) ? [file] : [];
   });
 }
 
@@ -295,6 +297,13 @@ describe("overlay contract", () => {
     expect(guide).toContain("../../tests/conventions/overlay-contract.test.ts");
     expect(guide).toContain("Preferred patterns:");
     expect(guide).toContain("Prohibited patterns:");
+  });
+
+  it("places the close button of a drawer beside its title, and at the top beside actions", () => {
+    const classes = OVERLAY_DRAWER_HANDLE_CLOSE_CLASS.split(" ");
+
+    expect(classes).toContain("group-data-[vaul-drawer-direction=bottom]/drawer-content:top-9");
+    expect(classes).toContain("group-data-[overlay-actions]/drawer-content:top-[1.375rem]!");
   });
 
   it("uses no legacy viewport units", () => {
@@ -526,6 +535,7 @@ describe("overlay contract", () => {
       windowsWithoutTitle([
         { file: "nameless.tsx", text: 'import { AppModal, AppModalTitle } from "../modal";<AppModal titleInContent />' },
         { file: "named.tsx", text: "<AppModal titleInContent><UpsellCard heading={AppModalTitle} /></AppModal>" },
+        { file: "read-out.tsx", text: "<AppModal titleInContent><AppModalName>{title}</AppModalName></AppModal>" },
       ]),
     ).toEqual(["nameless.tsx"]);
   });

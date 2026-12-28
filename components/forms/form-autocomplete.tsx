@@ -307,22 +307,13 @@ export const FormAutocomplete = observer(
             ? React.cloneElement(el as React.ReactElement<{ endContent?: React.ReactNode }>, {
                 endContent: (
                   <span
+                    aria-hidden
                     data-remove-selection
-                    aria-label={t("Common.actions.remove")}
                     className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground transition-[color,transform] hover:bg-accent hover:text-accent-foreground cursor-pointer active:scale-[0.97] motion-reduce:transition-none"
-                    role="button"
-                    tabIndex={-1}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       handleRemove(itemKey);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleRemove(itemKey);
-                      }
                     }}
                   >
                     <XIcon className="size-3" />
@@ -558,6 +549,7 @@ export const FormAutocomplete = observer(
 
               <PopoverContent
                 align="start"
+                aria-label={resolvedLabel || (ariaLabel ?? resolvedPlaceholder)}
                 className={cn(
                   "p-0",
                   popoverFitContent

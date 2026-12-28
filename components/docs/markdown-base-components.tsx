@@ -86,7 +86,9 @@ export const markdownBaseComponents: Pick<
   ),
   blockquote: ({ className, children }) => (
     <div className={cn("rounded-lg border bg-card px-4 py-3 text-sm", className)}>
-      <div className="grid justify-items-start gap-1 text-muted-foreground [&_p]:leading-relaxed">{children}</div>
+      <div className="grid justify-items-start gap-3 text-muted-foreground [&_p]:my-0 [&_p]:leading-relaxed">
+        {children}
+      </div>
     </div>
   ),
   code: ({ className, children, ...props }) => (

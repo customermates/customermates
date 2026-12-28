@@ -4,6 +4,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
 import { addFromConfigure, openConfigure, saveDrawer } from "./configure";
 import { test, expect, desktopOnly } from "./fixtures";
+import { recordWindow } from "./record-rows";
 
 async function openOrganizationWithFeedbackFields(page: Page, companyId: string) {
   const typeId = presetId(companyId, "organization");
@@ -31,7 +32,7 @@ async function openOrganizationWithFeedbackFields(page: Page, companyId: string)
   }
 
   await page.goto(companyPath(companyId, `/records/${typeId}?viewMode=table`));
-  const recordDrawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const recordDrawer = recordWindow(page);
   await page.locator("#records-add").click();
   await recordDrawer.getByRole("textbox", { name: "Name", exact: false }).fill(labels.name);
   const site = recordDrawer.getByRole("textbox", { name: labels.site, exact: true });

@@ -6,7 +6,7 @@ import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { test, expect, cloudOnly, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
-import { recordItem, openRecordDetails, rowActionLabels } from "./record-rows";
+import { recordItem, openRecordDetails, recordWindow, rowActionLabels } from "./record-rows";
 import { appPath, companyPath } from "./app-paths";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -181,7 +181,7 @@ test("customizing a record page on a phone keeps the focus on the control", asyn
   const name = `Phone actions ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
@@ -205,10 +205,7 @@ test("record drawer keeps record actions icon-only in the header row next to Clo
   const name = `Header actions ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const rail = drawer.locator('[data-slot="app-modal-actions"]');
   await expect(rail.getByRole("button", { name: "Customize", exact: true })).toBeVisible();
   await expect(rail.getByRole("button", { name: "Delete", exact: true })).toHaveCount(0);
@@ -241,7 +238,7 @@ test("record drawer keeps record actions icon-only in the header row next to Clo
 test("single select inputs show the selected option as a chip", async ({ page, companyId }) => {
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "deal")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Deal", exact: true });
+  const drawer = recordWindow(page);
   const stage = drawer.getByRole("combobox", { name: "Stage", exact: false });
   await stage.click();
   await expect(
@@ -256,7 +253,7 @@ test("relationship inputs keep linked chips and the record search inside one fie
   await setListColor(page, presetId(companyId, "organization"), "info");
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "deal")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Deal", exact: true });
+  const drawer = recordWindow(page);
   const combobox = drawer.getByRole("combobox", {
     name: "Organizations",
     exact: true,
@@ -287,7 +284,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   const name = `Inline deal ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "deal")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Deal", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);
   await drawer.getByRole("combobox", { name: "Stage", exact: true }).click();
   await page.getByRole("option", { name: "New", exact: true }).click();
@@ -318,10 +315,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   const picker = page.locator('[data-slot="popover-content"][data-state="open"]');
   await expect(picker.getByRole("option").last()).toHaveText("Open Example organization");
   await picker.getByRole("option", { name: "Open Example organization", exact: true }).click();
-  const organization = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const organization = recordWindow(page);
   await expect(organization.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Example organization");
   await organization.getByRole("button", { name: "Close", exact: true }).click();
   await expect(organization).not.toBeVisible();
@@ -368,10 +362,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   await page.getByRole("menuitem", { name: "Open details", exact: true }).click();
   await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue(name);
   await drawer.locator("[data-relationship-chip]").getByRole("button", { name: "Open Example organization" }).click();
-  const related = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const related = recordWindow(page);
   await expect(related.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Example organization");
   await related.getByRole("button", { name: "Close", exact: true }).click();
   await expect(drawer).not.toBeVisible();
@@ -389,7 +380,7 @@ test("record tables edit number fields in place without opening the drawer", asy
   const name = `Inline service ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Service", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
@@ -482,10 +473,7 @@ test("record drawer tabs remember the last tab and flag invalid fields on other 
   const id = (key: string) => presetId(companyId, key);
   await page.goto(companyPath(companyId, `/records/${id("organization")}`));
   await openRecordDetails(page, "Example organization");
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const tabs = drawer.getByRole("tablist", {
     name: "Detail panels",
     exact: true,

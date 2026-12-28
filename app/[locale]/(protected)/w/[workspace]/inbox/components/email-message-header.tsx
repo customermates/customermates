@@ -109,7 +109,7 @@ export const EmailMessageHeader = observer(
                   </time>
                 </TooltipTrigger>
 
-                <TooltipContent>{intlStore.formatNumericalShortDateTime(message.sentAt)}</TooltipContent>
+                <TooltipContent>{intlStore.formatDescriptiveShortDateTime(message.sentAt)}</TooltipContent>
               </Tooltip>
 
               {!message.isDeleted && (

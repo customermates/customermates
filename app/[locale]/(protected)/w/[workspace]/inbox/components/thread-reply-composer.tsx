@@ -516,7 +516,7 @@ export const ThreadReplyComposer = observer(
                       fileName: file.name,
                       size: file.size,
                     },
-                    (value, options) => intlStore.formatNumber(value, options),
+                    (bytes) => intlStore.formatFileSize(bytes),
                   )}
                   onOpen={() => downloadLocalFile(file)}
                   onRemove={() => threadComposeStore.removeAttachment(index)}

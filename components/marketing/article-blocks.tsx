@@ -82,7 +82,7 @@ export function AcquisitionCallout({
         <CalloutIcon aria-hidden className={cn("mt-0.5 size-4 shrink-0", style.iconClass)} strokeWidth={1.75} />
 
         <div className="min-w-0">
-          <p className="text-sm font-medium tracking-tight">{title}</p>
+          <p className="text-base font-medium tracking-tight">{title}</p>
 
           <div className="mt-2 text-sm leading-6 text-foreground/80">{children}</div>
         </div>

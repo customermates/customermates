@@ -194,7 +194,6 @@ const PlannerPageViewContent = observer(function PlannerPageView({
     void refresh().catch(reportApplicationError);
     return settings.cancel;
   }, [refresh, settings]);
-  useEffect(() => root.recordWorkspaceStore.subscribe(refresh), [root, refresh]);
   useEffect(() => {
     window.addEventListener("pagehide", settings.flush);
     return () => {
@@ -253,6 +252,13 @@ const PlannerPageViewContent = observer(function PlannerPageView({
         }),
       ),
     [root, result, config.timeZone],
+  );
+  useEffect(
+    () =>
+      root.recordWorkspaceStore.subscribe(refresh, (replaced) => {
+        for (const store of stores.values()) store.versionReplaced(replaced);
+      }),
+    [root, refresh, stores],
   );
   const creatableKey = config.sources
     .filter((source) => source.enabled && stores.get(source.id)?.canCreateCalendarRecord)
@@ -397,27 +403,30 @@ const PlannerPageViewContent = observer(function PlannerPageView({
     }));
     setSourceEditor(null);
   };
-  const canAddSource =
-    clientReady && config.sources.length < PLANNER_SOURCE_LIMIT && options.model.fields.some(isCalendarDateField);
+  const firstDateField = useMemo(
+    () =>
+      options.model.fields.find(
+        (field) =>
+          isCalendarDateField(field) && options.model.types.some((type) => type.id === field.typeId && !type.archived),
+      ),
+    [options.model],
+  );
+  const canAddSource = clientReady && config.sources.length < PLANNER_SOURCE_LIMIT && Boolean(firstDateField);
   const addSource = useCallback(() => {
-    const field = options.model.fields.find(
-      (field) =>
-        isCalendarDateField(field) && options.model.types.some((type) => type.id === field.typeId && !type.archived),
-    );
-    if (field) {
+    if (firstDateField) {
       setSourceEditor({
         creating: true,
         source: {
           id: crypto.randomUUID(),
-          typeId: field.typeId,
-          calendar: { dateFieldId: field.id },
+          typeId: firstDateField.typeId,
+          calendar: { dateFieldId: firstDateField.id },
           filters: [],
           enabled: true,
           color: "default",
         },
       });
     }
-  }, [options.model]);
+  }, [firstDateField]);
   const sourceName = (source: PlannerSource) => {
     const type = options.model.types.find((type) => type.id === source.typeId);
     const field = options.model.fields.find((field) => field.id === source.calendar.dateFieldId);
@@ -510,8 +519,14 @@ const PlannerPageViewContent = observer(function PlannerPageView({
               </PopoverTrigger>
             </h2>
 
-            <PopoverContent align="start" className="w-auto p-0" onOpenAutoFocus={focusCalendarDay}>
+            <PopoverContent
+              align="start"
+              aria-label={t("Common.inputs.datePlaceholder")}
+              className="w-auto p-0"
+              onOpenAutoFocus={focusCalendarDay}
+            >
               <Calendar
+                ISOWeek
                 defaultMonth={new Date(anchorParts.year, anchorParts.month - 1, 1)}
                 mode="single"
                 selected={new Date(anchorParts.year, anchorParts.month - 1, anchorParts.day)}
@@ -630,20 +645,19 @@ const PlannerPageViewContent = observer(function PlannerPageView({
           />
         ) : mode === "week" ? (
           <div className="flex min-h-0 flex-1 flex-col" data-planner-week="">
-            <div className="max-h-[40dvh] shrink-0 overflow-auto pl-12" data-planner-all-day="">
-              <RecordCalendarView
-                headingId={headingId}
-                recordName={recordName}
-                store={{
-                  ...adapter,
-                  normalizedCalendarItems: () =>
-                    adapter.normalizedCalendarItems?.().filter((item) => showsInAllDayLane(item.entry)) ?? [],
-                }}
-                onOpenRecord={openRow}
-              />
-            </div>
-
             <PlannerWeekSchedule
+              allDay={
+                <RecordCalendarView
+                  headingId={headingId}
+                  recordName={recordName}
+                  store={{
+                    ...adapter,
+                    normalizedCalendarItems: () =>
+                      adapter.normalizedCalendarItems?.().filter((item) => showsInAllDayLane(item.entry)) ?? [],
+                  }}
+                  onOpenRecord={openRow}
+                />
+              }
               color={colors}
               entries={entries}
               name={name}
@@ -752,7 +766,11 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             })}
           </div>
 
-          {config.sources.length === 0 && <p className="text-sm text-muted-foreground">{t("Planner.noSources")}</p>}
+          {config.sources.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              {firstDateField ? t("Planner.noSources") : t("Planner.emptyBody")}
+            </p>
+          )}
 
           <Button className="self-start" disabled={!canAddSource} size="sm" variant="secondary" onClick={addSource}>
             <Plus aria-hidden className="size-4" />

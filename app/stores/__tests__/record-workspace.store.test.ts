@@ -225,6 +225,20 @@ describe("workspace record navigation and drawers", () => {
     expect(refresh).toHaveBeenCalledOnce();
   });
 
+  it("tells a list at once which version a saved window replaced, before the list reads again", async () => {
+    const f = fixture();
+    const order: unknown[] = [];
+    f.store.subscribe(
+      () => Promise.resolve(void order.push("refresh")),
+      (version) => order.push(version),
+    );
+    const version = { recordId: randomUUID(), version: 3 };
+    const saved = f.store.invalidate(version);
+    expect(order).toEqual([version]);
+    await saved;
+    expect(order).toEqual([version, "refresh"]);
+  });
+
   it("distinguishes stable type routes from the surrounding system pages", () => {
     expect(recordNavigationKey("/records/type-a/record-a")).toBe("records:type-a");
     expect(recordNavigationKey("/records/type-b")).toBe("records:type-b");

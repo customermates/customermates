@@ -10,7 +10,7 @@ import type {
   CalendarWidgetWindow,
 } from "@/features/widget/record-calendar-widget.schema";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -46,13 +46,14 @@ type Props = {
   data: CalendarWidgetData;
   query: CalendarWidgetQuery;
   loadWindow: (window: CalendarWidgetWindow) => Promise<CalendarWidgetPreview>;
+  selectedDate?: CalendarDate;
   onSelectDay?: CalendarDaySelect;
 };
 
-function useMonthWindow(initial: CalendarWidgetData, loadWindow: Props["loadWindow"]) {
+function useMonthWindow(initial: CalendarWidgetData, loadWindow: Props["loadWindow"], opensOn?: CalendarDate) {
   const initialAnchor = startOfCalendarMonth(initial.window.from);
   const [source, setSource] = useState(initial);
-  const [anchor, setAnchor] = useState(initialAnchor);
+  const [anchor, setAnchor] = useState(opensOn ? startOfCalendarMonth(opensOn) : initialAnchor);
   const [loaded, setLoaded] = useState<{ anchor: CalendarDate; data: CalendarWidgetData } | null>(null);
   const [failed, setFailed] = useState<CalendarDate | null>(null);
   const request = useRef(0);
@@ -73,6 +74,9 @@ function useMonthWindow(initial: CalendarWidgetData, loadWindow: Props["loadWind
       if (current === request.current) setFailed(target);
     }
   }
+  useEffect(() => {
+    if (anchor !== initialAnchor) runUserAction(() => load(anchor));
+  }, []);
   function navigate(step: number) {
     const next = shiftCalendarAnchor("month", anchor, step);
     setAnchor(next);
@@ -96,13 +100,14 @@ export const CalendarWidgetMonth = observer(function CalendarWidgetMonth({
   data: initial,
   query,
   loadWindow,
+  selectedDate,
   onSelectDay,
 }: Props) {
   const t = useTranslations();
   const valueFormat = useRecordValueFormat();
   const accent = useDashboardAccent();
   const monthLabelId = useId();
-  const month = useMonthWindow(initial, loadWindow);
+  const month = useMonthWindow(initial, loadWindow, selectedDate);
   const heatSwatches = () => (
     <span className="flex items-center gap-0.5" data-calendar-scale="">
       {CALENDAR_HEAT_LEVELS.map((level) => (
@@ -114,7 +119,7 @@ export const CalendarWidgetMonth = observer(function CalendarWidgetMonth({
       ))}
     </span>
   );
-  const [focusDate, setFocusDate] = useState<CalendarDate | null>(null);
+  const [focusDate, setFocusDate] = useState<CalendarDate | null>(selectedDate ?? null);
   const buttons = useRef(new Map<CalendarDate, HTMLButtonElement>());
   const data = month.data;
   const today = initial.today;
@@ -179,10 +184,12 @@ export const CalendarWidgetMonth = observer(function CalendarWidgetMonth({
       "flex size-full items-start justify-end rounded-md px-1 py-0.5 text-micro font-medium tabular-nums",
       !levels.get(date) && CALENDAR_HEAT_EMPTY_CLASS,
       date === today && "ring-1 ring-foreground/70 ring-inset",
+      date === selectedDate && "bg-primary text-primary-foreground",
     );
   }
 
   function dayStyle(date: CalendarDate) {
+    if (date === selectedDate) return undefined;
     return calendarHeatStyle(levels.get(date) ?? 0, accent);
   }
 
@@ -245,7 +252,12 @@ export const CalendarWidgetMonth = observer(function CalendarWidgetMonth({
           <div key={week.find(Boolean) ?? ""} className="grid min-h-6 flex-1 grid-cols-7 gap-1" role="row">
             {week.map((date, index) =>
               date ? (
-                <div key={date} className="min-h-0" role="gridcell">
+                <div
+                  key={date}
+                  aria-selected={selectedDate ? date === selectedDate : undefined}
+                  className="min-h-0"
+                  role="gridcell"
+                >
                   {onSelectDay ? (
                     <button
                       ref={(element) => {

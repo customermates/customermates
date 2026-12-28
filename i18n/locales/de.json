@@ -1864,6 +1864,7 @@
       "breadcrumb": "Brotkrümelnavigation",
       "explainField": "Informationen zu {field}",
       "hidePassword": "Passwort ausblenden",
+      "notifications": "Benachrichtigungen",
       "selectOption": "Option auswählen",
       "showPassword": "Passwort anzeigen",
       "suggestions": "Vorschläge",
@@ -3354,7 +3355,8 @@
     "hideEmptyColumns": "Leere Spalten ausblenden",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Kein Wert",
-    "resizeColumn": "Größe der Spalte „{column}“ ändern. Ziehe oder verwende die Pfeiltasten; doppeltippe oder drücke zum Zurücksetzen die Eingabetaste.",
+    "resizeColumn": "Größe der Spalte „{column}“ ändern",
+    "resizeColumnHelp": "Ziehe oder verwende die Pfeiltasten; doppeltippe oder drücke zum Zurücksetzen die Eingabetaste.",
     "resizeHint": "Zum Ändern der Größe ziehen. Zum Zurücksetzen doppelklicken.",
     "rowActions": "Zeilenaktionen",
     "selectAllRows": "Alle Zeilen auswählen",
@@ -4953,6 +4955,10 @@
   "PageState": {
     "loading": "Seite wird geladen"
   },
+  "PasswordRemovedNotice": {
+    "body": "Du bist angemeldet. Das Passwort aus deiner Registrierung gilt nicht mehr, weil die Adresse noch nicht bestätigt war.",
+    "setPassword": "Neues Passwort festlegen"
+  },
   "PendingCard": {
     "body": "Du kannst in diesem Workspace arbeiten, sobald ein Admin deine Anfrage freigibt.",
     "subtitle": "Ein Admin prüft deine Anfrage, {workspace} beizutreten",
@@ -5054,17 +5060,17 @@
     "title": "Dieser Workspace nutzt Free"
   },
   "PlanPauseNotice": {
-    "body": "Dein Workspace nutzt jetzt den Free-Tarif. Er umfasst keine Teams, deshalb ist dein Zugang pausiert. Bitte {owner}, Starter zu wählen, damit du zurückkommst.",
-    "bodyNamed": "Der Workspace „{workspace}“ nutzt jetzt den Free-Tarif. Er umfasst keine Teams, deshalb ist dein Zugang pausiert. Bitte {owner}, Starter zu wählen, damit du zurückkommst.",
+    "body": "Dein Workspace nutzt jetzt den Free-Tarif. Er umfasst keine Teams, deshalb ist dein Zugriff pausiert. Bitte {owner}, Starter zu wählen, damit du zurückkommst.",
+    "bodyNamed": "Der Workspace „{workspace}“ nutzt jetzt den Free-Tarif. Er umfasst keine Teams, deshalb ist dein Zugriff pausiert. Bitte {owner}, Starter zu wählen, damit du zurückkommst.",
     "cta": "Customermates öffnen",
     "greeting": "Hallo {firstName},",
     "kept": "Es wird nichts gelöscht. Deine Datensätze und dein Verlauf bleiben im Workspace, und deine anderen Workspaces sind nicht betroffen.",
     "ownerFallback": "einen Admin des Workspace",
     "scheduleFallback": "Falls der Button nicht funktioniert, kopiere diesen Link und füge ihn in deinen Browser ein: ",
     "signoff": "Viele Grüße\nBen",
-    "subject": "Dein Zugang ist pausiert, solange der Workspace Free nutzt",
-    "subjectNamed": "Dein Zugang zu „{workspace}“ ist pausiert",
-    "title": "Zugang pausiert"
+    "subject": "Dein Zugriff ist pausiert, solange der Workspace Free nutzt",
+    "subjectNamed": "Dein Zugriff auf „{workspace}“ ist pausiert",
+    "title": "Zugriff pausiert"
   },
   "PlanUsage": {
     "apiPerMinute": "Bis zu {perMinute} pro Minute",
@@ -6424,6 +6430,15 @@
     "tuesday": "Dienstag",
     "wednesday": "Mittwoch"
   },
+  "RoutineWeekdayInSentence": {
+    "friday": "Freitag",
+    "monday": "Montag",
+    "saturday": "Samstag",
+    "sunday": "Sonntag",
+    "thursday": "Donnerstag",
+    "tuesday": "Dienstag",
+    "wednesday": "Mittwoch"
+  },
   "Runners": {
     "actions": "Optionen für {name}",
     "add": "Runner hinzufügen",
@@ -6747,7 +6762,7 @@
   "SubscriptionExpiredView": {
     "administratorRequiredDescription": "Ein Admin muss das Abonnement wiederherstellen. Versuche es danach erneut oder kontaktiere unser Support-Team.",
     "contactSupportCta": "Support kontaktieren",
-    "manualEnterpriseBillingDescription": "Dein Enterprise-Workspace wird manuell abgerechnet. Kontaktiere unser Support-Team, um den Zugang wiederherzustellen, und versuche es danach erneut.",
+    "manualEnterpriseBillingDescription": "Dein Enterprise-Workspace wird manuell abgerechnet. Kontaktiere unser Support-Team, um den Zugriff wiederherzustellen, und versuche es danach erneut.",
     "retry": "Erneut versuchen",
     "selfServiceCheckoutDescription": "Dein Workspace hat kein aktives Abonnement mehr. Wähle einen Tarif, um Customermates weiter zu nutzen, oder kontaktiere bei Fragen unser Support-Team.",
     "subtitle": "Der Zugriff auf den Workspace ist pausiert",
@@ -6755,15 +6770,15 @@
     "title": "Abonnement erforderlich"
   },
   "SubscriptionInactivationNotice": {
-    "body": "Dein Konto ist jetzt inaktiv, weil dein Abonnement seit mehr als 3 Tagen unbezahlt oder abgelaufen ist. Wenn du weitermachen möchtest, helfe ich dir gerne dabei, den Zugang schnell wiederherzustellen.",
-    "bodyNamed": "Dein Zugang zum Workspace „{workspace}“ ist jetzt inaktiv, weil sein Abonnement seit mehr als 3 Tagen unbezahlt oder abgelaufen ist. Wenn du weitermachen möchtest, helfe ich dir gerne dabei, den Zugang schnell wiederherzustellen.",
+    "body": "Dein Konto ist jetzt inaktiv, weil dein Abonnement seit mehr als 3 Tagen unbezahlt oder abgelaufen ist. Wenn du weitermachen möchtest, helfe ich dir gerne dabei, den Zugriff schnell wiederherzustellen.",
+    "bodyNamed": "Dein Zugriff auf den Workspace „{workspace}“ ist jetzt inaktiv, weil sein Abonnement seit mehr als 3 Tagen unbezahlt oder abgelaufen ist. Wenn du weitermachen möchtest, helfe ich dir gerne dabei, den Zugriff schnell wiederherzustellen.",
     "cta": "Kontakt aufnehmen",
     "dismiss": "Falls dich diese E-Mail gerade zu einem ungünstigen Zeitpunkt erreicht, antworte einfach später und ich helfe dir bei den nächsten Schritten.",
     "greeting": "Hallo {firstName},",
     "scheduleFallback": "Falls der Button nicht funktioniert, kopiere diesen Link und füge ihn in deinen Browser ein: ",
     "signoff": "Viele Grüße\nBen",
     "subject": "Dein Konto ist inaktiv: Wir helfen bei der Wiederherstellung",
-    "subjectNamed": "Dein Zugang zu „{workspace}“ ist inaktiv: Wir helfen bei der Wiederherstellung",
+    "subjectNamed": "Dein Zugriff auf „{workspace}“ ist inaktiv: Wir helfen bei der Wiederherstellung",
     "title": "Abonnement deaktiviert"
   },
   "TemplatePages": {

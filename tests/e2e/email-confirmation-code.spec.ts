@@ -8,7 +8,7 @@ import { expect, test } from "./fixtures";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { submitSignUpForm } from "./sign-up-form";
 import { leaveOnASlowLine } from "./slow-line";
-import { sentEmailsTo } from "./transactional-mail";
+import { emailLinks, sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -146,6 +146,63 @@ test.describe("email confirmation code", () => {
 
       await expect.poll(() => sentEmailsTo(first.email).length, { timeout: 30_000 }).toBe(mailsBefore + 1);
       expect(sentEmailsTo(first.email).at(-1)?.subject).toBe(englishMessages.MagicLinkEmail.subject);
+      expect(second.errors).toEqual([]);
+    } finally {
+      await first.close();
+      await second.close();
+    }
+  });
+
+  test("a sign-in link that removed the password of the sign-up says so once and leads to a new password", async ({
+    browser,
+  }, testInfo) => {
+    test.setTimeout(150_000);
+    const first = await signUpWithPassword(browser, testInfo, "password-removed");
+    const second = await anonymous(browser, testInfo);
+    try {
+      const { page } = second;
+      const { email } = first;
+      const newestLink = async (subject: string) => {
+        await expect.poll(() => sentEmailsTo(email).at(-1)?.subject, { timeout: 30_000 }).toBe(subject);
+        const link = emailLinks(sentEmailsTo(email).at(-1)!).find((href) => href.includes("/api/auth/"));
+        if (!link) throw new Error(`The mail "${subject}" has no link back to the app`);
+        return link;
+      };
+      const notice = page.getByText(englishMessages.PasswordRemovedNotice.body, { exact: true });
+
+      await submitPasswordSignUp(page, email);
+      await page.goto(await newestLink(englishMessages.MagicLinkEmail.subject));
+      await expect(page).toHaveURL(/\/en\/onboarding(?:\?.*)?$/, { timeout: 30_000 });
+      await expect(notice).toBeVisible();
+      await page.screenshot({ path: testInfo.outputPath("password-removed.png") });
+      await expect
+        .poll(async () => (await page.context().cookies()).some(({ name }) => name === "app.password_removed"))
+        .toBe(false);
+      await page.getByRole("button", { name: englishMessages.PasswordRemovedNotice.setPassword, exact: true }).click();
+      await expect(
+        page.getByText(englishMessages.ForgotPasswordForm.sentBody.replace("{email}", email), { exact: true }),
+      ).toBeVisible();
+
+      await page.reload();
+      await expectHydrated(
+        page.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
+      );
+      await expect(notice).toHaveCount(0);
+
+      await page.goto(await newestLink(englishMessages.ResetPassword.subject));
+      await expect(page).toHaveURL(/\/en\/auth\/reset-password\?token=/);
+      const newPassword = `${PASSWORD}New`;
+      await expectHydrated(page.locator("#password"));
+      await page.locator("#password").fill(newPassword);
+      await page.locator("#confirmPassword").fill(newPassword);
+      await page.getByRole("button", { name: englishMessages.Common.actions.reset, exact: true }).click();
+      await expect(page).toHaveURL(/\/auth\/signin$/);
+      await expectHydrated(page.locator("#email"));
+      await page.locator("#email").fill(email);
+      await page.locator("#password").fill(newPassword);
+      await clickHydrated(page.getByRole("button", { name: englishMessages.SignInForm.signInCta, exact: true }));
+      await expect(page).toHaveURL(/\/en\/onboarding(?:\?.*)?$/, { timeout: 30_000 });
+      await expect(notice).toHaveCount(0);
       expect(second.errors).toEqual([]);
     } finally {
       await first.close();

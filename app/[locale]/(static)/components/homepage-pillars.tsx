@@ -5,6 +5,7 @@ import type { HomepagePillars as HomepagePillarsContent } from "@/core/fumadocs/
 import { BookOpen, Bot, Database, Inbox } from "lucide-react";
 
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
+import { HeadingText } from "@/components/marketing/heading-text";
 import { InView } from "@/components/marketing/in-view";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { SectionHeader } from "@/components/marketing/section-header";
@@ -42,7 +43,9 @@ function StackCard({ bubble, children, description, icon, id, index, plan, title
           <span className="mk-badge mk-badge-strong">{plan}</span>
         </div>
 
-        <h3 className="mk-fan-title mt-5">{title}</h3>
+        <h3 className="mk-fan-title mt-5">
+          <HeadingText text={title} />
+        </h3>
 
         <p className="mk-body mt-3 max-w-120">{description}</p>
       </div>

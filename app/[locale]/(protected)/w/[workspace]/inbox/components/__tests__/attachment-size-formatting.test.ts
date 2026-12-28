@@ -1,39 +1,46 @@
 import { describe, expect, it } from "vitest";
 
-import { formatBytes } from "@/core/utils/format-bytes";
+import type { RootStore } from "@/core/stores/root.store";
+
+import { IntlStore } from "@/core/stores/intl.store";
+import { fileSizeLabel } from "@/core/utils/format-bytes";
+import { Locale } from "@/generated/prisma";
 
 import { attachmentSubtitle } from "../attachment-classify";
 
-const german = (value: number | undefined, options?: { maximumFractionDigits?: number }) =>
-  new Intl.NumberFormat("de-DE", {
-    style: "decimal",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: options?.maximumFractionDigits ?? 2,
-  }).format(value ?? 0);
-
 describe("attachment size formatting", () => {
-  it("routes the fraction through the supplied formatter", () => {
-    expect(formatBytes(8_596_329, german)).toBe("8,2 MB");
-    expect(formatBytes(1_852_807, german)).toBe("1,8 MB");
+  it("writes the number in the reader's language", () => {
+    expect(fileSizeLabel(8_596_329, "de")).toBe("8,2 MB");
+    expect(fileSizeLabel(1_852_807, "de")).toBe("1,8 MB");
+    expect(fileSizeLabel(15 * 1024 * 1024, "de")).toBe("15 MB");
+    expect(fileSizeLabel(2048, "en")).toBe("2 KB");
+    expect(fileSizeLabel(0, "en")).toBe("0 B");
   });
 
-  it("leaves whole units alone, where no separator is involved", () => {
-    expect(formatBytes(15 * 1024 * 1024, german)).toBe("15 MB");
-    expect(formatBytes(2048, german)).toBe("2 KB");
+  it("writes the units that French uses", () => {
+    expect([443, 2253, 8_596_329, 60 * 1024 ** 3].map((bytes) => fileSizeLabel(bytes, "fr"))).toEqual([
+      "443 o",
+      "2,2 Ko",
+      "8,2 Mo",
+      "60 Go",
+    ]);
   });
 
-  it("keeps the previous output when no formatter is supplied", () => {
-    expect(formatBytes(8_596_329)).toBe("8.2 MB");
-    expect(formatBytes(15 * 1024 * 1024)).toBe("15 MB");
-    expect(formatBytes(0)).toBeNull();
-    expect(formatBytes(null)).toBeNull();
+  it("takes the unit from the language and the number from the chosen format", () => {
+    const store = new IntlStore({
+      localeStore: { locale: "fr" },
+      userStore: { user: { formattingLocale: Locale.en } },
+    } as unknown as RootStore);
+
+    expect(store.formatFileSize(8_596_329)).toBe("8.2 Mo");
   });
 
-  it("threads the formatter through the subtitle a message actually renders", () => {
+  it("adds the size to the kind of the file, and nothing where the size is unknown", () => {
     const t = (key: string) => key;
     const input = { mime: "application/pdf", fileName: "invoice.pdf", size: 8_596_329 };
+    const german = (bytes: number) => fileSizeLabel(bytes, "de");
 
     expect(attachmentSubtitle(t, input, german)).toBe("FileTypes.pdf · 8,2 MB");
-    expect(attachmentSubtitle(t, input)).toBe("FileTypes.pdf · 8.2 MB");
+    expect(attachmentSubtitle(t, { ...input, size: null }, german)).toBe("FileTypes.pdf");
   });
 });

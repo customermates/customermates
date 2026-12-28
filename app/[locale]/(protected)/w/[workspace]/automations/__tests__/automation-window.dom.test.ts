@@ -67,7 +67,17 @@ const field = (id: string, label: string, valueType: string, position: number) =
 });
 const MODEL = toAutomationBuilderModel({
   revision: 1,
-  types: [{ id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME }],
+  types: [
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+  ],
   fields: [field(NAME, "Name", "text", 0), field(CLOSE, "Closes on", "date", 1)],
   relationships: [],
 } as unknown as RecordModelView);

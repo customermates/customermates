@@ -60,6 +60,13 @@ function triggerResize(element: Element) {
   });
 }
 
+function scrollTo(region: HTMLElement, top: number) {
+  act(() => {
+    region.scrollTop = top;
+    region.dispatchEvent(new Event("scroll"));
+  });
+}
+
 beforeEach(() => {
   resizeCallbacks.clear();
   vi.stubGlobal("ResizeObserver", ResizeObserverMock);
@@ -105,16 +112,49 @@ describe("MessagesScrollContainer latest-item following", () => {
     expect(region.scrollTop).toBe(760);
   });
 
+  it("stays at the latest item when a message grows before the browser reports the scroll to it", () => {
+    render("assistant-1", "Assistant response");
+    const region = container.querySelector<HTMLElement>('[role="region"]');
+    const content = region?.firstElementChild;
+    if (!region || !content) throw new Error("expected scroll content");
+    const setHeight = setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
+    scrollTo(region, 500);
+
+    setHeight(1100);
+    scrollTo(region, 500);
+    expect(container.querySelector('[aria-label="Jump to latest"]')).toBeNull();
+    triggerResize(content);
+
+    expect(region.scrollTop).toBe(1100);
+  });
+
+  it("follows again once the user is back at the latest item", () => {
+    render("assistant-1", "Assistant response");
+    const region = container.querySelector<HTMLElement>('[role="region"]');
+    const content = region?.firstElementChild;
+    if (!region || !content) throw new Error("expected scroll content");
+    const setHeight = setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
+
+    for (const top of [500, 150, 250]) scrollTo(region, top);
+    expect(container.querySelector('[aria-label="Jump to latest"]')).not.toBeNull();
+    setHeight(900);
+    triggerResize(content);
+    expect(region.scrollTop).toBe(250);
+
+    scrollTo(region, 700);
+    setHeight(1200);
+    triggerResize(content);
+    expect(region.scrollTop).toBe(1200);
+  });
+
   it("preserves position when the user has scrolled away from the latest item", () => {
     render("assistant-1", "Assistant response");
     const region = container.querySelector<HTMLElement>('[role="region"]');
     if (!region) throw new Error("expected scroll region");
     const setHeight = setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
 
-    region.scrollTop = 100;
-    act(() => {
-      region.dispatchEvent(new Event("scroll"));
-    });
+    scrollTo(region, 500);
+    scrollTo(region, 100);
     setHeight(900);
     render("approval-1", "Approval card");
 
@@ -171,11 +211,10 @@ describe("MessagesScrollContainer latest-item following", () => {
     render("assistant-1", "Assistant response");
     const region = container.querySelector<HTMLElement>('[role="region"]');
     if (!region) throw new Error("expected scroll region");
-    setScrollMetrics(region, { height: 700, top: 100, viewport: 200 });
+    setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
     region.scrollTo = vi.fn();
-    act(() => {
-      region.dispatchEvent(new Event("scroll"));
-    });
+    scrollTo(region, 500);
+    scrollTo(region, 100);
 
     const jump = container.querySelector<HTMLButtonElement>('[aria-label="Jump to latest"]');
     await act(async () => {
@@ -215,10 +254,8 @@ describe("MessagesScrollContainer latest-item following", () => {
     if (!region) throw new Error("expected external scroll region");
     const setHeight = setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
 
-    region.scrollTop = 100;
-    act(() => {
-      region.dispatchEvent(new Event("scroll"));
-    });
+    scrollTo(region, 500);
+    scrollTo(region, 100);
     setHeight(900);
     renderExternal("approval-1", "Approval card");
 
@@ -293,12 +330,11 @@ describe("MessagesScrollContainer latest-item following", () => {
     const region = scrollContainerRef.current;
     const footer = scrollFooterRef.current;
     if (!region || !footer) throw new Error("expected external scroll elements");
-    setScrollMetrics(region, { height: 700, top: 100, viewport: 200 });
+    setScrollMetrics(region, { height: 700, top: 500, viewport: 200 });
     vi.spyOn(footer, "getBoundingClientRect").mockReturnValue({ height: 74 } as DOMRect);
 
-    act(() => {
-      region.dispatchEvent(new Event("scroll"));
-    });
+    scrollTo(region, 500);
+    scrollTo(region, 100);
     triggerResize(footer);
 
     const jumpButton = container.querySelector<HTMLElement>('[aria-label="Jump to latest"]');

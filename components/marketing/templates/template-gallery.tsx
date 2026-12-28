@@ -3,7 +3,8 @@
 import type { TemplateCardData } from "./template-card";
 
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { FOCUS_FRAME_CLASS, FOCUS_IN_FRAME_CLASS } from "@/components/ui/focus-line";
@@ -42,22 +43,33 @@ function keepInAddress(name: "area" | "search", value: string) {
   window.history.replaceState(null, "", address);
 }
 
+function AddressReader({ onAddress }: { onAddress: (address: URLSearchParams) => void }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => onAddress(new URLSearchParams(window.location.search)), [searchParams]);
+
+  return null;
+}
+
 export function TemplateGallery({ families, items, labels }: Props) {
   const [family, setFamily] = useState<string>(ALL);
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const address = new URLSearchParams(window.location.search);
+  function showWhatTheAddressSays(address: URLSearchParams) {
     const area = address.get("area") ?? ALL;
-    if (families.some(({ id }) => id === area)) setFamily(area);
+    setFamily(families.some(({ id }) => id === area) ? area : ALL);
     setQuery(address.get("search") ?? "");
-  }, []);
+  }
 
   const shown = items.filter((item) => (family === ALL || item.family === family) && matches(item, query));
   const filters = [{ id: ALL, label: labels.all }, ...families];
 
   return (
     <div data-template-gallery="">
+      <Suspense>
+        <AddressReader onAddress={showWhatTheAddressSays} />
+      </Suspense>
+
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div aria-label={labels.filterLabel} className="flex flex-wrap gap-2" role="group">
           {filters.map((filter) => (

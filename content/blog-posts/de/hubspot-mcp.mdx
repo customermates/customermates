@@ -128,12 +128,12 @@ Ein Punkt zum Datenschutz: Was der KI-Client aus HubSpot liest, verarbeitet der 
 
 ## Wenn das CRM selbst einen MCP-Server mitbringt
 
-Stehen Sie vor der Wahl eines CRM, statt ein bestehendes anzubinden, ist ein im CRM eingebauter MCP-Server die Alternative. Customermates ist ein Beispiel für einen solchen [CRM-MCP-Server](/features/claude-crm): Der Endpunkt unter `/api/v1/mcp` gehört zu jedem Cloud-Tarif und zu jeder selbst gehosteten Installation. In Claude und ChatGPT fügen Sie ihn als Custom Connector hinzu und melden sich an ([Einrichtung](/docs/connect-custom-connector)); Claude Code, Codex, Cursor und Gemini CLI verbinden sich mit einem API-Key ([CLI-Einrichtung](/docs/connect-cli)). Ein verbundener Client findet bis zu [[derived.mcp.tools.total]] Werkzeuge, und über einen URL-Parameter lässt sich die Auswahl eingrenzen, wie die [MCP-Referenz](/docs/mcp) beschreibt. Andere CRMs zeigt der [Vergleich der CRMs mit MCP-Server](/blog/crm-mcp-servers).
+Stehen Sie vor der Wahl eines CRM, statt ein bestehendes anzubinden, ist ein im CRM eingebauter MCP-Server die Alternative. Customermates ist ein Beispiel für einen solchen [CRM-MCP-Server](/features/claude-crm): Der Endpunkt unter `/api/v1/mcp` gehört zu jedem Cloud-Tarif und zu jeder selbst gehosteten Installation. In Claude und ChatGPT fügen Sie ihn als benutzerdefinierten Connector hinzu und melden sich an ([Einrichtung](/docs/connect-custom-connector)); Claude Code, Codex, Cursor und Gemini CLI verbinden sich mit einem API-Schlüssel ([CLI-Einrichtung](/docs/connect-cli)). Ein verbundener Client findet bis zu [[derived.mcp.tools.total]] Werkzeuge, und über einen URL-Parameter lässt sich die Auswahl eingrenzen, wie die [MCP-Referenz](/docs/mcp) beschreibt. Andere CRMs zeigt der [Vergleich der CRMs mit MCP-Server](/blog/crm-mcp-servers).
 
 | Frage | Remote HubSpot MCP-Server | Customermates MCP |
 | --- | --- | --- |
-| Verbindung in Claude oder ChatGPT | Eigener Connector von HubSpot | Custom Connector mit Endpunkt-URL, Anmeldung per OAuth |
-| Andere Clients | MCP-Connector in HubSpot anlegen, OAuth mit PKCE | API-Key im Header `x-api-key` |
+| Verbindung in Claude oder ChatGPT | Eigener Connector von HubSpot | Benutzerdefinierter Connector mit Endpunkt-URL, Anmeldung per OAuth |
+| Andere Clients | MCP-Connector in HubSpot anlegen, OAuth mit PKCE | API-Schlüssel im Header `x-api-key` |
 | Datensätze löschen | Nicht im dokumentierten Schreibzugriff | Möglich, im Rahmen der Nutzerrechte |
 | Marketinginhalte | Landingpages, Blogbeiträge, Kampagnen, Marketing-E-Mails | Nicht Teil des Produkts |
 | Kundenkonversationen | Liest Konversationen aus dem HubSpot-Postfach | Liest, entwirft und sendet Nachrichten über E-Mail, LinkedIn, WhatsApp, Instagram und Telegram ab Pro, nur in der Cloud |

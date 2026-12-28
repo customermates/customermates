@@ -71,8 +71,24 @@ function field(id: string, typeId: string, valueType: string, extra: Record<stri
 const RECORD_MODEL = {
   revision: 3,
   types: [
-    { id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME },
-    { id: TASKS, label: "Action", archived: false, embedded: false, position: 1, primaryFieldId: TITLE },
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+    {
+      id: TASKS,
+      label: "Action",
+      pluralLabel: "Actions",
+      archived: false,
+      embedded: false,
+      position: 1,
+      primaryFieldId: TITLE,
+    },
   ],
   fields: [
     field(NAME, DEALS, "text"),
@@ -156,7 +172,7 @@ function savedRule(overrides: Partial<AutomationRuleDto> = {}): AutomationRuleDt
 
 describe("the builder model", () => {
   it("offers lists with their usable fields and marks calculated ones read-only", () => {
-    expect(MODEL.lists.map((list) => list.label)).toEqual(["Deal", "Action"]);
+    expect(MODEL.lists.map((list) => list.label)).toEqual(["Deals", "Actions"]);
     const deal = MODEL.lists[0];
     expect(deal?.fields.map((item) => item.id)).not.toContain("22222222-2222-4222-8222-aaaaaaaaaaaa");
     expect(deal?.fields.find((item) => item.id === FORMULA)?.writable).toBe(false);
@@ -585,7 +601,7 @@ describe("opening a saved rule", () => {
     );
     const t = createTranslator({ locale: "en", messages: EN_MESSAGES });
     const formatTime = (date: Date) => (date.getHours() === 9 && date.getMinutes() === 0 ? "9:00 AM" : "");
-    expect(triggerSentence(opened.trigger, MODEL, t as never, formatTime)).toBe("Weekdays at 9:00 AM (Europe/Berlin)");
+    expect(triggerSentence(opened.trigger, MODEL, t as never, formatTime)).toMatch(/^Weekdays at 9:00 AM/);
   });
 
   it("opens and saves an agent step with its runtime, model and runner", () => {

@@ -275,6 +275,42 @@ describe("TooltipContent", () => {
     act(() => root.unmount());
   });
 
+  it("stays closed for a control that comes up under a pointer at rest, and opens once the pointer moves", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    act(() => {
+      root.render(
+        createElement(
+          TooltipProvider,
+          null,
+          createElement("p", { id: "page" }, "Deals"),
+          createElement(
+            Tooltip,
+            null,
+            createElement(TooltipTrigger, { id: "close" }, "x"),
+            createElement(TooltipContent, null, "Close"),
+          ),
+        ),
+      );
+    });
+    const pointerAt = (id: string, clientX: number) =>
+      act(async () => {
+        document
+          .getElementById(id)
+          ?.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX, clientY: 20 }));
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      });
+
+    await pointerAt("page", 40);
+    await pointerAt("close", 40);
+    expect(shownTexts()).toEqual([]);
+
+    await pointerAt("close", 41);
+    expect(shownTexts()).toEqual(["Close"]);
+    act(() => root.unmount());
+  });
+
   it("opens the outer tooltip when the nested trigger has nothing to show", async () => {
     const host = document.createElement("div");
     document.body.append(host);
@@ -343,6 +379,21 @@ describe("fitWrappedTooltip", () => {
     fitWrappedTooltip(content, content.firstElementChild as HTMLElement);
     const width = Number.parseFloat(content.style.width);
     expect(Math.abs(width - (180 + 20))).toBeLessThanOrEqual(8);
+  });
+
+  it("measures the text at full size while the tooltip still grows into view", () => {
+    const content = tooltip([rect(9.5, 0, 171), rect(9.5, 15.2, 161.5)], 30.4);
+    content.style.width = "320px";
+    vi.spyOn(content, "getBoundingClientRect").mockReturnValue(rect(0, 0, 304, 30.4));
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({
+      width: "320px",
+      lineHeight: "16px",
+      paddingLeft: "10px",
+      paddingRight: "10px",
+    } as CSSStyleDeclaration);
+    fitWrappedTooltip(content, content.firstElementChild as HTMLElement);
+    vi.mocked(window.getComputedStyle).mockRestore();
+    expect(Number.parseFloat(content.style.width)).toBeGreaterThanOrEqual(200);
   });
 
   it("leaves a single-line tooltip at its natural width", () => {

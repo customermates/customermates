@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { companyPath, pagePath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails, editFormattedText } from "./record-rows";
+import { openRecordDetails, editFormattedText, recordWindow } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { BrowserDiagnostics } from "./browser-diagnostics";
 import { invokesServerAction, serverActionIds } from "./server-actions";
@@ -87,10 +87,7 @@ test("persists personal detail pins, visibility and keyboard order without losin
   const nameId = presetId(companyId, "organization.name");
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill("Layout company");
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
@@ -263,7 +260,7 @@ test("shows pinned fields as a chip row under the title that pins, edits the dra
   const firstName = `Chip row ${randomUUID().slice(0, 6)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "First name", exact: false }).fill(firstName);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
@@ -392,10 +389,7 @@ test("closes pinned single-select editors after picking without saving the drawe
     )).rows[0]?.lexicalValue;
   await page.goto(pagePath(page, `/records/${typeId}`));
   await openRecordDetails(page, "Pinned selection organization");
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   await drawer
     .getByRole("button", { name: "Pin or unpin fields", exact: true })
     .click();
@@ -510,17 +504,14 @@ test("edits header links with the card picker, keeps contact values outside edit
   const firstName = `Picker ${suffix}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
   await page.locator("#records-add").click();
-  const organizationDrawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const organizationDrawer = recordWindow(page);
   await organizationDrawer.getByRole("textbox", { name: "Name", exact: false }).fill(organization);
   await organizationDrawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(organizationDrawer).not.toBeVisible();
 
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", { name: "Contact", exact: true });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "First name", exact: false }).fill(firstName);
   await drawer.getByRole("textbox", { name: "Avatar", exact: false }).fill("https://example.test/avatar.png");
   await drawer.getByRole("button", { name: "Save", exact: true }).click();

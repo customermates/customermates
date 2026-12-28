@@ -169,8 +169,9 @@ test("the bar covers no control the keyboard reaches in the window of a new entr
   await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "organization")}`));
   await page.locator("#records-add").click();
-  const dialog = page.getByRole("dialog", { name: "Organization", exact: true });
-  await dialog.getByRole("textbox", { name: "Name", exact: false }).fill("Keyboard company");
+  const dialog = page.getByRole("dialog", { name: "New Organization", exact: true });
+  await expect(dialog.getByRole("textbox", { name: "Name", exact: false })).toBeFocused();
+  await page.keyboard.type("Keyboard company");
   const bar = dialog.locator('[data-slot="unsaved-changes-bar"]');
   await expect(bar).toBeVisible();
 

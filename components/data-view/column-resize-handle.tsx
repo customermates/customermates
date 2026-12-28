@@ -189,7 +189,7 @@ export function ColumnResizeHandle({
         </button>
       </TooltipTrigger>
 
-      <TooltipContent>{t("DataView.resizeHint")}</TooltipContent>
+      <TooltipContent aria-label={t("DataView.resizeColumnHelp")}>{t("DataView.resizeHint")}</TooltipContent>
     </Tooltip>
   );
 }

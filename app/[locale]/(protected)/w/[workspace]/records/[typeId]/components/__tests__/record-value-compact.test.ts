@@ -19,18 +19,19 @@ const rendered = (field: RecordFieldView, result: CalculatedValue, compact?: boo
   renderToStaticMarkup(createElement(RecordValue, { field, result, compact }));
 const amount = (text: string) => `<span class="font-mono tabular-nums">${text}</span>`;
 
-describe("compact money on cards", () => {
-  it("shortens money only in the compact variant", () => {
-    expect(rendered(money, decimal("342000", "EUR"), true)).toBe(amount("€342K"));
-    expect(rendered(money, decimal("1200000", "EUR"), true)).toBe(amount("€1.2M"));
-    expect(rendered(money, decimal("342000", "EUR"))).toBe(amount("€342,000.00"));
+describe("money on cards", () => {
+  it("is the same amount in a chip as in the row", () => {
+    for (const compact of [true, false]) {
+      expect(rendered(money, decimal("342000", "EUR"), compact)).toBe(amount("€342,000.00"));
+      expect(rendered(money, decimal("1249500.5", "EUR"), compact)).toBe(amount("€1,249,500.50"));
+    }
   });
 
   it("never shows more decimals than the field allows", () => {
     const whole = { ...money, format: { decimalPlaces: 0 } } as unknown as RecordFieldView;
     expect(rendered(whole, decimal("19.8765", "EUR"), true)).toBe(amount("€20"));
-    expect(rendered(whole, decimal("1250000", "EUR"), true)).toBe(amount("€1M"));
-    expect(rendered(money, decimal("19.8765", "EUR"), true)).toBe(amount("€19.9"));
+    expect(rendered(whole, decimal("1250000", "EUR"), true)).toBe(amount("€1,250,000"));
+    expect(rendered(money, decimal("19.8765", "EUR"), true)).toBe(amount("€19.88"));
   });
 
   it("keeps plain numbers in full even when compact", () => {

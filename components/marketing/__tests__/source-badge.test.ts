@@ -20,7 +20,7 @@ describe("SourceBadge", () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
 
-    await SourceBadge({});
+    await SourceBadge();
 
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -30,7 +30,7 @@ describe("SourceBadge", () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ stargazers_count: 42 }) });
     vi.stubGlobal("fetch", fetch);
 
-    await SourceBadge({});
+    await SourceBadge();
 
     expect(fetch).toHaveBeenCalledWith("https://api.github.com/repos/customermates/customermates", expect.anything());
   });

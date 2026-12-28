@@ -9,11 +9,11 @@ const AI_BADGE_LOGOS = [
   { id: "cursor", provider: "cursor" },
 ] as const;
 
-export async function AiBadge({ className }: { className?: string }) {
+export async function AiBadge() {
   const t = await getTranslations();
 
   return (
-    <p className={`homepage-hero-badge ${className ?? ""}`} data-ai-badge="">
+    <p className="homepage-hero-badge" data-ai-badge="">
       <span aria-hidden className="homepage-ai-stack">
         {AI_BADGE_LOGOS.map((logo) => (
           <span key={logo.id} data-ai-logo={logo.id}>

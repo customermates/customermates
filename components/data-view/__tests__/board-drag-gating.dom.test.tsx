@@ -142,6 +142,7 @@ function store(grouping: Partial<GroupingResult>, moveItemBetweenGroups = vi.fn(
     isGrouped: true,
     isRefreshing: false,
     items: ITEMS,
+    itemName: () => null,
     groupingResult: {
       grouping: { field: "stage" },
       kind: "customSingleSelect",

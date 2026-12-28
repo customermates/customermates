@@ -288,7 +288,7 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
             </InfoRow>
 
             <InfoRow label={t("Common.table.columns.createdAt")}>
-              {intlStore.formatNumericalShortDateTime(workspace.createdAt)}
+              {intlStore.formatDescriptiveShortDateTime(workspace.createdAt)}
             </InfoRow>
 
             <InfoRow label={t("OperatorWorkspaces.modal.workspaceId")}>{workspace.id}</InfoRow>
@@ -492,13 +492,13 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
 
                 <InfoRow label={t("OperatorWorkspaces.stats.lastActive")}>
                   {stats.lastActiveAt
-                    ? intlStore.formatNumericalShortDateTime(stats.lastActiveAt)
+                    ? intlStore.formatDescriptiveShortDateTime(stats.lastActiveAt)
                     : t("OperatorWorkspaces.stats.never")}
                 </InfoRow>
 
                 <InfoRow label={t("OperatorWorkspaces.stats.lastActivity")}>
                   {stats.lastActivityAt
-                    ? intlStore.formatNumericalShortDateTime(stats.lastActivityAt)
+                    ? intlStore.formatDescriptiveShortDateTime(stats.lastActivityAt)
                     : t("OperatorWorkspaces.stats.never")}
                 </InfoRow>
               </div>

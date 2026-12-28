@@ -57,7 +57,7 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
 
         <span className="flex min-w-0 flex-1 flex-col">
           {job.rule ? (
-            <span className="truncate text-sm" data-agent-run-rule={job.rule.id}>
+            <span className="line-clamp-2 text-sm wrap-anywhere" data-agent-run-rule={job.rule.id}>
               {job.rule.name}
             </span>
           ) : (
@@ -66,19 +66,26 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
 
           {outcome ? (
             <span
-              className={cn("truncate text-xs", failed ? "text-destructive-soft-foreground" : "text-muted-foreground")}
+              className={cn(
+                "text-xs",
+                failed
+                  ? "line-clamp-3 wrap-anywhere text-destructive-soft-foreground"
+                  : "truncate text-muted-foreground",
+              )}
             >
               {outcome}
             </span>
           ) : null}
         </span>
 
-        <AppChip size="sm" variant="secondary">
-          {runnerName ?? agentRuntimeName(t, job.runtime)}
-        </AppChip>
+        <span className="flex max-w-[50%] shrink-0 flex-col items-end gap-1 lg:flex-row lg:items-center lg:gap-3">
+          <AppChip size="sm" variant="secondary">
+            {runnerName ?? agentRuntimeName(t, job.runtime)}
+          </AppChip>
 
-        <span className="hidden w-28 shrink-0 text-end text-xs text-muted-foreground sm:block">
-          {intlStore.formatNumericalShortDateTime(new Date(job.createdAt))}
+          <span className="hidden shrink-0 text-end text-xs text-muted-foreground sm:block lg:w-40">
+            {intlStore.formatDescriptiveShortDateTime(new Date(job.createdAt))}
+          </span>
         </span>
       </button>
 

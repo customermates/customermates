@@ -15,7 +15,7 @@ const intl = vi.hoisted(() => ({
     values?.count !== undefined ? `${key}:${values.count}` : values?.name ? `${key}:${values.name}` : key,
   store: {
     formatRelativeTime: () => "just now",
-    formatNumericalShortDateTime: () => "16 Nov",
+    formatDescriptiveShortDateTime: () => "16 Nov",
     formatTime: () => "08:00",
     resolvedFormattingLanguageTag: "en",
   },

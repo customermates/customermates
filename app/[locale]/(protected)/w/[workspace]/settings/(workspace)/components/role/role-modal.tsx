@@ -90,6 +90,7 @@ export const RoleModal = observer(({ store }: Props) => {
             row.access.manage.includes(action) ? (
               <FormCheckbox
                 key={action}
+                ariaLabel={`${row.label} — ${manageLabels[action]}`}
                 disabled={isSystemRole}
                 id={`${row.path}.${action}`}
                 label={<span className="sm:sr-only">{manageLabels[action]}</span>}
@@ -104,12 +105,12 @@ export const RoleModal = observer(({ store }: Props) => {
           {row.access.manage.length === 0 && <span className="sm:hidden">{dash}</span>}
         </div>
 
-        <div className="space-y-2 sm:space-y-0">
-          <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground sm:hidden">
-            {t("RoleModal.readAccess")}
-          </p>
+        {row.access.read.length ? (
+          <div className="space-y-2 sm:space-y-0">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground sm:hidden">
+              {t("RoleModal.readAccess")}
+            </p>
 
-          {row.access.read.length ? (
             <FormRadioGroup
               ariaLabel={`${row.label} — ${t("RoleModal.readAccess")}`}
               className="gap-3"
@@ -121,10 +122,10 @@ export const RoleModal = observer(({ store }: Props) => {
                 disabled: row.lockedRead && value !== "all",
               }))}
             />
-          ) : (
-            dash
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="hidden sm:block">{dash}</div>
+        )}
       </div>
     );
   }
@@ -156,7 +157,7 @@ export const RoleModal = observer(({ store }: Props) => {
       <span>{t("RoleModal.readAccess")}</span>
     </div>
   );
-  const tableClass = "grid grid-cols-1 sm:grid-cols-[minmax(7rem,1fr)_repeat(3,minmax(3.5rem,auto))_auto] sm:gap-x-4";
+  const tableClass = "grid grid-cols-1 sm:grid-cols-[minmax(9rem,1fr)_repeat(3,minmax(3.5rem,auto))_auto] sm:gap-x-4";
 
   return (
     <AppModal

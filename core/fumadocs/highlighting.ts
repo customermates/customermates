@@ -19,12 +19,12 @@ const createHighlighter = createBundledHighlighter({
   },
   themes: {
     "github-dark": () => import("shiki/themes/github-dark.mjs"),
-    "github-light": () => import("shiki/themes/github-light.mjs"),
+    "github-light-default": () => import("shiki/themes/github-light-default.mjs"),
   },
   engine: () => createJavaScriptRegexEngine(),
 });
 
 export const highlighting = defineShikiConfig({
-  defaultThemes: { themes: { light: "github-light", dark: "github-dark" } },
+  defaultThemes: { themes: { light: "github-light-default", dark: "github-dark" } },
   createHighlighter: () => createHighlighter({ langs: [], themes: [] }),
 });

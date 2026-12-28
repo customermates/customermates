@@ -42,6 +42,16 @@ export function AppModalTitle({ className, children }: { className?: string; chi
   return <Title className={className}>{children}</Title>;
 }
 
+export function AppModalName({ children }: { children: ReactNode }) {
+  const surface = useContext(AppModalSurfaceContext);
+  const Title = surface === "sheet" ? SheetTitle : surface === "drawer" ? DrawerTitle : DialogTitle;
+  return (
+    <Title asChild>
+      <span className="sr-only">{children}</span>
+    </Title>
+  );
+}
+
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "3xl" | "5xl";
 
 const sizeClassMap: Record<ModalSize, string> = {
@@ -67,6 +77,7 @@ type SharedProps = {
   sheet?: boolean;
   bodyClassName?: string;
   focusContentOnOpen?: boolean;
+  initialFocus?: string;
   titleInContent?: boolean;
   visibleTitle?: boolean;
   guardsUnsavedChanges?: boolean;
@@ -128,9 +139,12 @@ export const AppModal = observer((props: Props) => {
 
   function handleOpenAutoFocus(event: Event) {
     focusReturn.onOpenAutoFocus();
-    if (props.focusContentOnOpen) {
+    if (props.focusContentOnOpen || props.initialFocus) {
       event.preventDefault();
-      if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
+      const content = event.currentTarget;
+      if (!(content instanceof HTMLElement)) return;
+      const first = props.initialFocus ? content.querySelector<HTMLElement>(props.initialFocus) : null;
+      (first ?? content).focus({ preventScroll: true });
       return;
     }
     if (hasActions) focusFirstContentControl(event);

@@ -15,7 +15,7 @@ const harness = vi.hoisted(() => ({
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDateTime: () => "" }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDateTime: () => "" }),
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ operatorUsersStore: {} }) }));
 vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: harness.report }));

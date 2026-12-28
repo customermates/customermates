@@ -35,11 +35,16 @@ vi.mock("@/components/channels/connect-channel-menu", () => ({ ConnectChannelBut
 vi.mock("@/components/page-state/page-state", () => ({ PageState: () => null }));
 vi.mock("@/components/ui/icon-button", () => ({ IconButton: () => null }));
 vi.mock("@/components/ui/segmented-control", () => ({ SegmentedControl: () => null }));
-vi.mock("@/components/ui/calendar", () => ({ Calendar: () => null, focusCalendarDay: () => undefined }));
+vi.mock("@/components/ui/calendar", () => ({
+  Calendar: ({ ISOWeek }: { ISOWeek?: boolean }) =>
+    createElement("table", { "data-first-day": ISOWeek ? "monday" : "locale" }),
+  focusCalendarDay: () => undefined,
+}));
 vi.mock("@/components/ui/popover", () => ({
   Popover: ({ children }: { children: ReactNode }) => createElement(Fragment, null, children),
   PopoverTrigger: ({ children }: { children: ReactNode }) => createElement(Fragment, null, children),
-  PopoverContent: () => null,
+  PopoverContent: ({ children, "aria-label": label }: { children: ReactNode; "aria-label"?: string }) =>
+    createElement("div", { "aria-label": label, role: "dialog" }, children),
 }));
 vi.mock("../../actions", () => ({ readPlannerAction: harness.read, savePlannerAction: vi.fn() }));
 vi.mock("../../schedule-actions", () => ({ moveMeetingAction: vi.fn() }));
@@ -156,6 +161,31 @@ describe("PlannerPageView", () => {
     await vi.waitFor(() => expect(document.activeElement?.id).toBe("planner-time-zone"));
   });
 
+  it.each([
+    ["what a date source is while no list has a date field", [], false, "Planner.emptyBody"],
+    [
+      "the same for a date field of a list that is gone",
+      [{ id: "type-1", archived: true }],
+      false,
+      "Planner.emptyBody",
+    ],
+    ["to choose dates once a list has a date field", [{ id: "type-1", archived: false }], true, "Planner.noSources"],
+  ])("says %s", async (_title, types, offered, words) => {
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    const page = plannerPage("America/New_York");
+    const fields = types.length ? [{ id: "field-1", typeId: "type-1", valueType: "date", archived: false }] : [];
+    page.props.options.model = { types, fields } as never;
+    await act(async () => {
+      root.render(page);
+      await Promise.resolve();
+    });
+    act(() => host.querySelector<HTMLButtonElement>("[data-planner-time-zone]")?.click());
+
+    const add = [...host.querySelectorAll("button")].find((button) => button.textContent === "Planner.addSource");
+    expect(add?.disabled).toBe(!offered);
+    expect(host.textContent).toContain(words);
+  });
+
   it.each(["Europe/Berlin", null])("names no zone when the saved one is %s, as on the computer", async (saved) => {
     harness.browserTimeZone.mockReturnValue("Europe/Berlin");
     await openedMonth(saved);
@@ -190,6 +220,15 @@ describe("PlannerPageView", () => {
     const heading = document.getElementById(calendar.getAttribute("aria-labelledby") ?? "");
     expect(heading?.tagName).toBe("H2");
     expect(heading?.textContent).toBe("January 2027");
+  });
+
+  it("names the choice of a date and begins its week on the day the calendar begins with", async () => {
+    harness.browserTimeZone.mockReturnValue("Europe/Berlin");
+    await openedMonth("Europe/Berlin");
+
+    const choice = host.querySelector('[role="dialog"]:has([data-first-day])');
+    expect(choice?.getAttribute("aria-label")).toBe("Common.inputs.datePlaceholder");
+    expect(choice?.querySelector("[data-first-day]")?.getAttribute("data-first-day")).toBe("monday");
   });
 
   it.each([

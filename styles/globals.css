@@ -1118,6 +1118,10 @@ path:focus {
     @apply px-1.5 py-0.5 text-[0.9em] before:content-none after:content-none max-md:wrap-break-word;
   }
 
+  :not(pre) > .markdown-code {
+    @apply rounded-md border border-border-strong bg-muted;
+  }
+
   .text-subdued {
     @apply relative text-muted-foreground;
   }
@@ -1140,6 +1144,18 @@ path:focus {
       :where([class~="not-prose"], [class~="not-prose"] *)
     ) {
     padding-inline-end: 1em !important;
+  }
+}
+
+/* outside the layers: the typography plugin sets the pale bullet in the utilities, for light and dark apart */
+.prose {
+  --tw-prose-bullets: var(--muted-foreground);
+}
+
+/* phones: the numbers stand left of the line, so the list keeps room for a whole circle */
+@media (max-width: 39.99rem) {
+  [data-process-steps] {
+    margin-inline-start: 1rem;
   }
 }
 
@@ -1943,7 +1959,9 @@ path:focus {
   }
 
   .homepage-pa-row > .mk-badge {
+    flex-shrink: 1;
     margin-left: 1.625rem;
+    white-space: normal;
   }
 }
 

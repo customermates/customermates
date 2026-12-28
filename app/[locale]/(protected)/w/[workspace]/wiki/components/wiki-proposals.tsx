@@ -200,7 +200,7 @@ const ProposalList = observer(({ store }: { store: WikiProposalsStore }) => {
 
                 {" · "}
 
-                {intlStore.formatNumericalShortDateTime(proposal.createdAt)}
+                {intlStore.formatDescriptiveShortDateTime(proposal.createdAt)}
               </span>
             </span>
 

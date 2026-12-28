@@ -1,11 +1,13 @@
 "use client";
 
 import { CircleCheckIcon, InfoIcon, OctagonXIcon, TriangleAlertIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { ButtonSpinner } from "./spinner";
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const t = useTranslations();
   const { theme = "system" } = useTheme();
 
   return (
@@ -13,6 +15,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       closeButton
       richColors
       className="toaster group"
+      containerAriaLabel={t("Common.ariaLabels.notifications")}
       icons={{
         success: <CircleCheckIcon className="size-4" />,
         info: <InfoIcon className="size-4" />,
@@ -39,6 +42,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-border": "var(--border)",
           "--border-radius": "var(--radius)",
           "--width": "min(480px, calc(100dvw - 2 * var(--viewport-gutter)))",
+          fontFamily: "inherit",
         } as React.CSSProperties
       }
       theme={theme as ToasterProps["theme"]}
@@ -47,6 +51,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           toast: "whitespace-pre-line leading-relaxed items-start",
           content: "max-h-[calc(var(--overlay-block-budget)/2)] overflow-y-auto overscroll-contain",
         },
+        closeButtonAriaLabel: t("Common.actions.close"),
       }}
       {...props}
     />

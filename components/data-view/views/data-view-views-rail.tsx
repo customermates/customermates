@@ -277,6 +277,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
 
         {store.isReady && (
           <ViewChip
+            className="max-w-72 sm:max-w-72"
             focusKey={`view:${ALL_VIEW_KEY}`}
             href={viewHref(
               store.viewPathname ?? pathname,

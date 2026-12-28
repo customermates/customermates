@@ -21,6 +21,7 @@ type Props = {
   id: string;
   inputId?: string;
   label?: string | null;
+  ariaLabel?: string;
   description?: ReactNode;
   placeholder?: string;
   required?: boolean;
@@ -43,6 +44,7 @@ export const FormIsoDatePicker = observer(
     id,
     inputId,
     label,
+    ariaLabel,
     description,
     placeholder,
     required,
@@ -91,6 +93,7 @@ export const FormIsoDatePicker = observer(
         invalid={hasError}
         min={parseLocalDay(min)}
         open={canEdit && open}
+        panelLabel={label ?? ariaLabel}
         placeholder={placeholder ?? t("Common.inputs.datePlaceholder")}
         readOnly={isReadOnly}
         selected={parsed}
@@ -105,6 +108,7 @@ export const FormIsoDatePicker = observer(
       return (
         <div
           aria-describedby={fieldDescribedBy(domId, message, description)}
+          aria-label={label ?? ariaLabel}
           data-inline-date-picker=""
           data-invalid={hasError || undefined}
           role="group"

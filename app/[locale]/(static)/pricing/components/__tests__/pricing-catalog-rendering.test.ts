@@ -181,6 +181,28 @@ describe("catalog-backed pricing rendering", () => {
     ]);
   });
 
+  it("names the storage of a plan in the same unit in every language", () => {
+    const plans = Object.fromEntries(
+      ["free", "starter", "pro", "business", "max", "enterprise"].map((plan) => [
+        plan,
+        { name: plan, button: "Choisir", buttonHref: "/auth/signup" },
+      ]),
+    );
+    const presentation = pricingComparisonPresentation({
+      apiLimitValue: "",
+      customValue: "Sur devis",
+      locale: "fr",
+      plans: plans as Parameters<typeof pricingComparisonPresentation>[0]["plans"],
+      sections: [{ title: "", rows: [{ label: "Stockage", catalogFact: "fileStoragePerActiveUser" }] }],
+      unlimitedValue: "",
+      workspaceStorageValue: "{size} par espace",
+    });
+
+    expect(presentation.sections[0].rows).toEqual([
+      { label: "Stockage", values: ["100 MB par espace", "1 GB", "5 GB", "20 GB", "50 GB", "Sur devis"] },
+    ]);
+  });
+
   it("renders localized picker prices and submits an explicit monthly offer from each plan's own button", () => {
     const onSelect = vi.fn();
     const element = (PlanPicker as unknown as (props: ComponentProps<typeof PlanPicker>) => PlanPickerElement)({

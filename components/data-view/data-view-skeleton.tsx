@@ -74,15 +74,11 @@ function PhoneRowsSkeleton({ animated, member }: { animated: boolean; member: bo
     >
       {PHONE_ROWS.map((row) => (
         <div key={row} className="space-y-1 px-4 py-3" data-skeleton-group={row % 4}>
-          <div className={cn("flex items-center justify-between gap-3", member ? "h-9" : "h-5")}>
+          <div className={cn("flex items-center justify-between gap-3", member ? "h-6" : "h-5")}>
             <div className="flex min-w-0 flex-1 items-center gap-2">
               {member && <Shape animated={animated} className="size-6 shrink-0 rounded-md" motionPhase={1} />}
 
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <Shape breathe animated={animated} className="h-3 w-3/5" motionPhase={1} />
-
-                {member && <Shape animated={animated} className="h-2.5 w-4/5" motionPhase={2} />}
-              </div>
+              <Shape breathe animated={animated} className="h-3 w-3/5" motionPhase={1} />
             </div>
 
             <Shape animated={animated} className="h-5 w-14 shrink-0 rounded-full" motionPhase={2} />
@@ -110,7 +106,6 @@ function TableSkeleton({
 }) {
   const hasSelection = variant === "contact" || variant === "entity";
   const hasIdentity = variant === "contact" || variant === "member";
-  const rowHeight = variant === "member" ? "h-13" : "h-10";
   const columns = hasSelection
     ? "grid-cols-[2.5rem_minmax(12rem,2fr)_repeat(3,minmax(7rem,1fr))]"
     : "grid-cols-[minmax(12rem,2fr)_repeat(3,minmax(7rem,1fr))]";
@@ -135,7 +130,7 @@ function TableSkeleton({
         {TABLE_ROWS.map((row) => (
           <div
             key={row}
-            className={cn("grid items-center border-b last:border-b-0", columns, rowHeight)}
+            className={cn("grid h-10 items-center border-b last:border-b-0", columns)}
             data-skeleton-group={row % 4}
           >
             {hasSelection && (
@@ -147,11 +142,7 @@ function TableSkeleton({
             <div className="flex items-center gap-2 px-3">
               {hasIdentity && <Shape animated={animated} className="size-6 shrink-0 rounded-md" motionPhase={1} />}
 
-              <div className={cn("flex min-w-0 flex-1 flex-col", variant === "member" && "gap-1")}>
-                <Shape breathe animated={animated} className="h-3 w-28" motionPhase={1} />
-
-                {variant === "member" && <Shape animated={animated} className="h-2.5 w-36" motionPhase={2} />}
-              </div>
+              <Shape breathe animated={animated} className="h-3 w-28" motionPhase={1} />
             </div>
 
             {TABLE_COLUMNS.map((cell) => (

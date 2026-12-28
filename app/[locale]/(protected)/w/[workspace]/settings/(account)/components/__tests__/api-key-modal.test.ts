@@ -86,7 +86,7 @@ function renderModal(
     apiKeysStore: { delete: vi.fn(), refresh: vi.fn() },
     intlStore: {
       formatDescriptiveLongDate: vi.fn(),
-      formatNumericalShortDateTime: vi.fn(),
+      formatDescriptiveShortDateTime: vi.fn(),
     },
     registerModalStore: vi.fn(),
     recordWorkspaceStore: { navigation: null },
@@ -113,7 +113,7 @@ function renderViewModal(name = "Gemini", canManage = true) {
     apiKeysStore: { delete: vi.fn(), refresh: vi.fn() },
     intlStore: {
       formatDescriptiveLongDate: vi.fn(),
-      formatNumericalShortDateTime: vi.fn(() => "date"),
+      formatDescriptiveShortDateTime: vi.fn(() => "date"),
     },
     registerModalStore: vi.fn(),
     recordWorkspaceStore: { navigation: null },

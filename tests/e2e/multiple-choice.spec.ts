@@ -4,6 +4,7 @@ import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { addFromConfigure, openConfigure, openDrawerTab, saveDrawer } from "./configure";
 import { test, expect, desktopOnly } from "./fixtures";
 import { companyPath } from "./app-paths";
+import { recordWindow } from "./record-rows";
 
 
 test("creates a multiple choice field and edits, filters, bulk edits and groups its values", async ({
@@ -38,7 +39,7 @@ test("creates a multiple choice field and edits, filters, bulk edits and groups 
   const optionId = (name: string) => field.options.find((option) => option.label === name)?.id ?? "";
 
   await page.goto(companyPath(companyId, `/records/${typeId}`));
-  const recordDrawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const recordDrawer = recordWindow(page);
   const create = async (name: string, options: string[]) => {
     await page.locator("#records-add").click();
     await recordDrawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);

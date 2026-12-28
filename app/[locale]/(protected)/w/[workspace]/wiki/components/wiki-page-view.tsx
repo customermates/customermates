@@ -42,6 +42,7 @@ import { wikiGraphVisibleIds } from "./wiki-graph-model";
 import { WikiGraphView } from "./wiki-graph-view";
 import { WikiPageActions } from "./wiki-page-actions";
 import { WikiPageList } from "./wiki-page-list";
+import { WikiPageSearch } from "./wiki-page-search";
 import { WikiPageDocument, WikiPageSheet } from "./wiki-page-sheet";
 import { WikiPageSkeleton } from "./wiki-page-skeleton";
 import { resolveWikiPageState, resolveWikiSheetState } from "./wiki-page-state";
@@ -216,7 +217,7 @@ const WikiPageViewContent = observer(function WikiPageView({
     () => (
       <WikiPageActions
         proposals={canReviewProposals ? <WikiProposalsEntry store={proposals} /> : undefined}
-        search={pageCount > 0 ? search : null}
+        search={wide && pageCount > 0 ? search : null}
         store={store}
         view={canSwitchView ? view : null}
         onCreate={create}
@@ -224,7 +225,19 @@ const WikiPageViewContent = observer(function WikiPageView({
         onViewChange={changeView}
       />
     ),
-    [canReviewProposals, canSwitchView, changeView, create, openFirstMatch, pageCount, proposals, search, store, view],
+    [
+      canReviewProposals,
+      canSwitchView,
+      changeView,
+      create,
+      openFirstMatch,
+      pageCount,
+      proposals,
+      search,
+      store,
+      view,
+      wide,
+    ],
   );
   useSetTopBarActions(topBar);
 
@@ -343,7 +356,13 @@ const WikiPageViewContent = observer(function WikiPageView({
               onSelect={selectPage}
             />
           ) : (
-            <WikiPageList nodes={graph.nodes} truncated={graph.truncated} visible={visible} onSelect={selectPage} />
+            <>
+              <div className="shrink-0 px-4 pt-3">
+                <WikiPageSearch store={search} onOpenFirst={openFirstMatch} />
+              </div>
+
+              <WikiPageList nodes={graph.nodes} truncated={graph.truncated} visible={visible} onSelect={selectPage} />
+            </>
           )}
         </>
       );

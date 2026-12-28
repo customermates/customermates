@@ -97,12 +97,12 @@ export const AgentKeysCard = observer(({ planAllowed }: Props) => {
                   key.defaultModel && chooseAgentProviderModel(key.provider, null, key.defaultModel).modelId,
                   t("AgentsPage.keyChecked", {
                     date: key.validatedAt
-                      ? intlStore.formatNumericalShortDateTime(new Date(key.validatedAt))
+                      ? intlStore.formatDescriptiveShortDateTime(new Date(key.validatedAt))
                       : t("Common.never"),
                   }),
                   t("AgentsPage.keyLastUsed", {
                     date: key.lastUsedAt
-                      ? intlStore.formatNumericalShortDateTime(new Date(key.lastUsedAt))
+                      ? intlStore.formatDescriptiveShortDateTime(new Date(key.lastUsedAt))
                       : t("Common.never"),
                   }),
                 ]

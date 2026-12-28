@@ -12,7 +12,10 @@ const harness = vi.hoisted(() => ({ rootStore: {} as Record<string, unknown> }))
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatTime: () => "10:00", formatNumericalShortDateTime: () => "26/12/2026, 10:00" }),
+  useHydratedIntlStore: () => ({
+    formatTime: () => "10:00",
+    formatDescriptiveShortDateTime: () => "26/12/2026, 10:00",
+  }),
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 

@@ -1864,6 +1864,7 @@
       "breadcrumb": "Ścieżka nawigacji",
       "explainField": "Informacje o: {field}",
       "hidePassword": "Ukryj hasło",
+      "notifications": "Powiadomienia",
       "selectOption": "Wybierz opcję",
       "showPassword": "Pokaż hasło",
       "suggestions": "Sugestie",
@@ -3354,7 +3355,8 @@
     "hideEmptyColumns": "Ukryj puste kolumny",
     "kanbanCount": "{count, plural, one {# {singular}} few {{plural}: #} many {{plural}: #} other {{plural}: #}}",
     "noValue": "Brak wartości",
-    "resizeColumn": "Zmień szerokość kolumny {column}. Przeciągnij lub użyj klawiszy strzałek; stuknij dwukrotnie lub naciśnij Enter, aby zresetować.",
+    "resizeColumn": "Zmień szerokość kolumny {column}",
+    "resizeColumnHelp": "Przeciągnij lub użyj klawiszy strzałek; stuknij dwukrotnie lub naciśnij Enter, aby zresetować.",
     "resizeHint": "Przeciągnij, aby zmienić szerokość. Kliknij dwukrotnie, aby zresetować.",
     "rowActions": "Działania wiersza",
     "selectAllRows": "Zaznacz wszystkie wiersze",
@@ -4953,6 +4955,10 @@
   "PageState": {
     "loading": "Wczytywanie strony"
   },
+  "PasswordRemovedNotice": {
+    "body": "Logowanie powiodło się. Hasło z rejestracji już nie działa, ponieważ adres nie był jeszcze potwierdzony.",
+    "setPassword": "Ustaw nowe hasło"
+  },
   "PendingCard": {
     "body": "Będziesz mieć dostęp do tej przestrzeni roboczej, gdy administrator zatwierdzi Twoją prośbę.",
     "subtitle": "Administrator rozpatruje Twoją prośbę o dołączenie do przestrzeni roboczej {workspace}",
@@ -6423,6 +6429,15 @@
     "thursday": "Czwartek",
     "tuesday": "Wtorek",
     "wednesday": "Środa"
+  },
+  "RoutineWeekdayInSentence": {
+    "friday": "piątek",
+    "monday": "poniedziałek",
+    "saturday": "sobota",
+    "sunday": "niedziela",
+    "thursday": "czwartek",
+    "tuesday": "wtorek",
+    "wednesday": "środa"
   },
   "Runners": {
     "actions": "Opcje: {name}",

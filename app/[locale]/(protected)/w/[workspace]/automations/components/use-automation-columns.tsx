@@ -16,12 +16,15 @@ import { Avatar } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 import { memberName } from "@/core/utils/member-name";
 import { ROUTINE_RUN_STATUS_CHIP_COLOR } from "@/ee/routines/routine-run-chip-colors";
 
 import { automationItemSentence } from "./automation-item-sentence";
 import { automationItemShape } from "./automation-item-shape";
 import { AutomationSwitch } from "./automation-switch";
+
+const TWO_LINES_CLASS = "line-clamp-2 whitespace-normal wrap-anywhere max-sm:line-clamp-3";
 
 type Options = {
   model: AutomationBuilderModel;
@@ -39,7 +42,9 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         accessorKey: "name",
         id: "name",
         header: t("Common.table.columns.name"),
-        cell: ({ row }) => <span className="block truncate text-sm font-medium">{row.original.name}</span>,
+        cell: ({ row }) => (
+          <span className={cn("block text-sm font-medium", TWO_LINES_CLASS)}>{row.original.name}</span>
+        ),
       },
       {
         id: "starts",
@@ -57,7 +62,7 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
                 >
                   <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 
-                  <span className="truncate text-sm">{shape.start.text}</span>
+                  <span className={cn("min-w-0 text-sm", TWO_LINES_CLASS)}>{shape.start.text}</span>
                 </span>
               </TooltipTrigger>
 
@@ -190,7 +195,7 @@ export function useAutomationColumns({ model, store, canToggle }: Options): Colu
         id: "createdAt",
         header: t("Common.table.columns.createdAt"),
         cell: ({ row }) => (
-          <span className="text-sm">{intlStore.formatNumericalShortDateTime(row.original.createdAt)}</span>
+          <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(row.original.createdAt)}</span>
         ),
       },
     ],

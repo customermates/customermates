@@ -44,6 +44,7 @@ export function MessagesScrollContainer({
   const contentRef = useRef<HTMLDivElement>(null);
   const loadOlderButtonRef = useRef<HTMLButtonElement>(null);
   const stickToBottom = useRef(true);
+  const lastScrollTop = useRef(0);
   const topReachInFlight = useRef(false);
   const scrollVersion = useRef(0);
   const [isAwayFromLatest, setIsAwayFromLatest] = useState(false);
@@ -51,6 +52,10 @@ export function MessagesScrollContainer({
   const [scrollFooterHeight, setScrollFooterHeight] = useState(0);
   const getScrollElement = useCallback(() => scrollContainerRef?.current ?? ref.current, [scrollContainerRef]);
   const usesExternalScroll = scrollable && Boolean(scrollContainerRef);
+  const placeAt = useCallback((el: HTMLElement, top: number) => {
+    el.scrollTop = top;
+    lastScrollTop.current = el.scrollTop;
+  }, []);
 
   useEffect(() => {
     if (!scrollable) return;
@@ -62,16 +67,16 @@ export function MessagesScrollContainer({
     scrollVersion.current += 1;
     setIsAwayFromLatest(false);
     setIsLoadingOlder(false);
-    el.scrollTop = el.scrollHeight;
-  }, [getScrollElement, scrollKey, scrollable]);
+    placeAt(el, el.scrollHeight);
+  }, [getScrollElement, placeAt, scrollKey, scrollable]);
 
   useLayoutEffect(() => {
     if (!scrollable) return;
     const el = getScrollElement();
     if (!el || latestItemKey === undefined || !stickToBottom.current) return;
 
-    el.scrollTop = el.scrollHeight;
-  }, [getScrollElement, latestItemKey, scrollable]);
+    placeAt(el, el.scrollHeight);
+  }, [getScrollElement, latestItemKey, placeAt, scrollable]);
 
   useEffect(() => {
     if (!scrollable) return;
@@ -85,12 +90,9 @@ export function MessagesScrollContainer({
       setScrollFooterHeight((currentHeight) => (currentHeight === nextHeight ? currentHeight : nextHeight));
     };
 
-    const followBottom = () => {
-      el.scrollTop = el.scrollHeight;
-    };
     const observer = new ResizeObserver(() => {
       syncFooterHeight();
-      if (stickToBottom.current) followBottom();
+      if (stickToBottom.current) placeAt(el, el.scrollHeight);
     });
 
     syncFooterHeight();
@@ -100,7 +102,7 @@ export function MessagesScrollContainer({
     return () => {
       observer.disconnect();
     };
-  }, [getScrollElement, scrollable, scrollFooterRef, usesExternalScroll]);
+  }, [getScrollElement, placeAt, scrollable, scrollFooterRef, usesExternalScroll]);
 
   const loadOlder = useCallback(() => {
     const el = getScrollElement();
@@ -120,7 +122,7 @@ export function MessagesScrollContainer({
             return;
           }
           const grown = el.scrollHeight - prevHeight;
-          if (grown > 0) el.scrollTop = prevTop + grown;
+          if (grown > 0) placeAt(el, prevTop + grown);
           const isNearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
           stickToBottom.current = isNearBottom;
           setIsAwayFromLatest(!isNearBottom);
@@ -130,15 +132,18 @@ export function MessagesScrollContainer({
         });
       })
       .catch(reportApplicationError);
-  }, [getScrollElement, onTopReach]);
+  }, [getScrollElement, onTopReach, placeAt]);
 
   const handleScroll = useCallback(() => {
     const el = getScrollElement();
     if (!el) return;
     const isNearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+    const movedUp = el.scrollTop < lastScrollTop.current;
+    lastScrollTop.current = el.scrollTop;
 
-    stickToBottom.current = isNearBottom;
-    setIsAwayFromLatest(!isNearBottom);
+    if (isNearBottom) stickToBottom.current = true;
+    else if (movedUp) stickToBottom.current = false;
+    setIsAwayFromLatest(!stickToBottom.current);
 
     if (el.scrollTop < 100) loadOlder();
   }, [getScrollElement, loadOlder]);

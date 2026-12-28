@@ -7,17 +7,20 @@ import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
+import { cn } from "@/core/utils/cn";
 
 export const WikiPageSearch = observer(function WikiPageSearch({
+  className,
   store,
   onOpenFirst,
 }: {
+  className?: string;
   store: WikiSearchStore;
   onOpenFirst: () => void;
 }) {
   const t = useTranslations();
   return (
-    <div className="relative w-32 sm:w-56" data-wiki-page-search="">
+    <div className={cn("relative", className)} data-wiki-page-search="">
       <Search
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"

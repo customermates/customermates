@@ -36,15 +36,15 @@ test("configures a role for a new type, preserves granular rights after rename a
   const projectGrant = role.locator(`[data-record-permission="${typeId}"]`);
   await expect(projectGrant.getByRole("radio", { name: "None", exact: true })).toBeChecked();
   await projectGrant.getByRole("radio", { name: "Assigned", exact: true }).check();
-  await projectGrant.getByRole("checkbox", { name: "Create", exact: true }).check();
+  await projectGrant.getByRole("checkbox", { name: "Projects — Create", exact: true }).check();
   const dataModel = role.locator('[data-resource-permission="dataModel"]');
   await expect(dataModel.getByRole("checkbox")).toHaveCount(1);
-  await dataModel.getByRole("checkbox", { name: "Edit", exact: true }).check();
+  await dataModel.getByRole("checkbox", { name: "Data model — Edit", exact: true }).check();
   const activityLog = role.locator('[data-resource-permission="activityLog"]');
   await expect(activityLog.getByRole("checkbox")).toHaveCount(0);
   const api = role.locator('[data-resource-permission="api"]');
-  await api.getByRole("checkbox", { name: "Create", exact: true }).check();
-  await api.getByRole("checkbox", { name: "Delete", exact: true }).check();
+  await api.getByRole("checkbox", { name: "API & Webhooks — Create", exact: true }).check();
+  await api.getByRole("checkbox", { name: "API & Webhooks — Delete", exact: true }).check();
   await role.getByRole("button", { name: "Save", exact: true }).click();
   await expect(role).not.toBeVisible();
   const saved = await database.query('SELECT id FROM "UserRole" WHERE "companyId"=$1 AND name=$2', [
@@ -77,9 +77,9 @@ test("configures a role for a new type, preserves granular rights after rename a
   ).toEqual(["readAll", "readOwn", "update", "create", "delete"]);
   await page.reload();
   await page.getByRole("button", { name: "Project coordinators", exact: true }).click();
-  await expect(projectGrant.getByRole("checkbox", { name: "Create", exact: true })).toBeChecked();
-  await expect(projectGrant.getByRole("checkbox", { name: "Edit", exact: true })).not.toBeChecked();
-  await expect(projectGrant.getByRole("checkbox", { name: "Delete", exact: true })).not.toBeChecked();
+  await expect(projectGrant.getByRole("checkbox", { name: "Projects — Create", exact: true })).toBeChecked();
+  await expect(projectGrant.getByRole("checkbox", { name: "Projects — Edit", exact: true })).not.toBeChecked();
+  await expect(projectGrant.getByRole("checkbox", { name: "Projects — Delete", exact: true })).not.toBeChecked();
   const beforeRename = await page.request.post("/api/v1/roles/read", { data: { id: roleId } });
   expect(beforeRename.ok()).toBe(true);
   const before = await beforeRename.json();
@@ -107,7 +107,7 @@ test("configures a role for a new type, preserves granular rights after rename a
     expect((await projectGrant.getByText("Initiatives", { exact: true }).boundingBox())?.width).toBeGreaterThan(120);
   await expect(projectGrant.getByRole("radio", { name: "Assigned", exact: true })).toBeChecked();
   await projectGrant.getByRole("radio", { name: "All", exact: true }).check();
-  await projectGrant.getByRole("checkbox", { name: "Edit", exact: true }).check();
+  await projectGrant.getByRole("checkbox", { name: "Initiatives — Edit", exact: true }).check();
   await projectGrant.screenshot({ path: testInfo.outputPath("dynamic-role-permissions.png"), animations: "disabled" });
   await role.getByRole("button", { name: "Save", exact: true }).click();
   await expect(role).not.toBeVisible();

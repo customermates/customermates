@@ -9,7 +9,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => (key === "Common.filters.unavailableValue" ? "Unavailable" : key),
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDate: formatDate }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDate: formatDate }),
 }));
 vi.mock("../inputs/use-filter-select-items", () => ({
   useFilterSelectItems: selectItems,

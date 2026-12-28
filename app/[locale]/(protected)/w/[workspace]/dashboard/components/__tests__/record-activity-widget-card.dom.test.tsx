@@ -20,15 +20,16 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     },
   }),
 }));
+const timeline = vi.hoisted(() => ({ loaded: true }));
 vi.mock("@/components/activities/use-record-activities", () => ({
   useRecordActivities: () => ({
     available: [...ACTIVITY_KINDS],
     error: false,
     hasMore: false,
-    items: [{ id: "a" }, { id: "b" }],
+    items: timeline.loaded ? [{ id: "a" }, { id: "b" }] : [],
     load: vi.fn(),
-    loaded: true,
-    loading: false,
+    loaded: timeline.loaded,
+    loading: !timeline.loaded,
   }),
 }));
 vi.mock("@/components/activities/activities-list", () => ({
@@ -79,5 +80,13 @@ describe("RecordActivityWidgetCard", () => {
     expect(hidden).toContain("Latest activity");
     expect(hidden).not.toContain("Dashboard.activityWidget.activityCount");
     expect(hidden).not.toContain("Dashboard.widgetEditor.tabs.filtersLabel");
+  });
+
+  it("counts nothing while the activities are still on their way", () => {
+    timeline.loaded = false;
+    expect(card(true)).not.toContain("Dashboard.activityWidget.activityCount");
+
+    timeline.loaded = true;
+    expect(card(true)).toContain("Dashboard.activityWidget.activityCount:2");
   });
 });

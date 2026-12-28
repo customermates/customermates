@@ -1,3 +1,4 @@
+import { HeadingText } from "@/components/marketing/heading-text";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { FeatureIcon } from "@/components/shared/feature-icon";
 import { ICONS } from "@/components/shared/icons";
@@ -22,7 +23,9 @@ export function FeatureSection({ badge, features, subtitle, title }: Props) {
       <div className="mx-auto max-w-3xl text-center">
         <p className="mk-eyebrow leading-5">{badge}</p>
 
-        <h2 className="mk-display mt-5">{title}</h2>
+        <h2 className="mk-display mt-5">
+          <HeadingText text={title} />
+        </h2>
 
         <p className="mk-lede mx-auto mt-5">{subtitle}</p>
       </div>

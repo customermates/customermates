@@ -258,7 +258,9 @@ describe("BookingPanel", () => {
     await renderPanel(ready());
 
     await act(async () => {
-      row(MINE.id).querySelector<HTMLButtonElement>('button[aria-label="Common.actions.copy"]')?.click();
+      row(MINE.id)
+        .querySelector<HTMLButtonElement>('button[aria-label="Common.actions.copy: tok_abcdefghijklmnop"]')
+        ?.click();
       await Promise.resolve();
     });
 

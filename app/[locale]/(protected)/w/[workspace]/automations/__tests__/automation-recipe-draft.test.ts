@@ -43,6 +43,7 @@ function modelOf(types: Array<[string, string, string]>, fields: ReturnType<type
     types: types.map(([id, label, primaryFieldId], position) => ({
       id,
       label,
+      pluralLabel: label,
       archived: false,
       embedded: false,
       position,

@@ -21,7 +21,7 @@ const GetOperatorUsageSchema = GetOperatorBillingUsageSchema.extend({
     .max(500)
     .optional()
     .describe(
-      "Why this usage is read, in one sentence, e.g. 'Monthly invoice for September'. Stored with the audit event of this read; with a companyId the workspace's owner sees it in the workspace's activity log",
+      "Why this usage is read, in one sentence, e.g. 'Monthly invoice for September'. Stored with the audit event of this read; with a companyId the workspace's owner sees it in the workspace's audit log",
     ),
 });
 

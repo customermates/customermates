@@ -16,7 +16,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({ userModalStore: { loadById: vi.fn() }, timelineDetailModalStore: { openWith: vi.fn() } }),
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumericalShortDateTime: () => "date", formatRelativeTime: () => "now" }),
+  useHydratedIntlStore: () => ({ formatDescriptiveShortDateTime: () => "date", formatRelativeTime: () => "now" }),
 }));
 vi.mock("@/components/data-view/use-column-label", () => ({
   useCanonicalColumnLabel: () => (field: string) => field,

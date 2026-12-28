@@ -25,7 +25,9 @@ import {
 } from "@/core/marketing/ad-landing-pages";
 import { cn } from "@/core/utils/cn";
 
+import { FactLine } from "./fact-line";
 import { FAQSection } from "./faq-section";
+import { HeadingText } from "./heading-text";
 import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
 import { marketingButtonClassName } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
@@ -125,7 +127,7 @@ function PriceStrip({ locale, order }: { locale: string; order?: readonly AdLand
 
             <dd className="mt-0.5 text-xl font-semibold tracking-tight text-foreground tabular-nums">{plan.price}</dd>
 
-            <dd className="mt-1 text-micro leading-4 text-muted-foreground">{plan.note}</dd>
+            <dd className="mt-1 text-xs text-muted-foreground">{plan.note}</dd>
           </div>
         ))}
       </dl>
@@ -153,7 +155,9 @@ export function AdLandingPageView({ locale, slug }: Props) {
               {AD_LANDING_AUDIENCE}
             </p>
 
-            <h1 className="mk-display mt-3">{page.h1}</h1>
+            <h1 className="mk-display mt-3">
+              <HeadingText text={page.h1} />
+            </h1>
 
             <p className="mk-lede mt-4">{page.lede}</p>
 
@@ -163,11 +167,11 @@ export function AdLandingPageView({ locale, slug }: Props) {
               <SignupButton label={cta} position="hero" />
             </div>
 
-            <p className="mt-3 text-xs text-muted-foreground">{AD_LANDING_CTA_HINT}</p>
+            <FactLine className="mt-3 text-xs text-muted-foreground" text={AD_LANDING_CTA_HINT} />
 
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               <a
-                className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+                className="inline-flex min-h-6 items-center font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
                 data-ad-landing-demo="hero"
                 href={AD_LANDING_DEMO_HREF}
                 rel="nofollow noopener noreferrer"
@@ -177,7 +181,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
               </a>
 
               <a
-                className="text-muted-foreground underline decoration-foreground/20 underline-offset-4 hover:text-foreground"
+                className="inline-flex min-h-6 items-center text-muted-foreground underline decoration-foreground/20 underline-offset-4 hover:text-foreground"
                 data-ad-landing-self-host=""
                 href={AD_LANDING_SELF_HOST_HREF}
               >
@@ -207,7 +211,9 @@ export function AdLandingPageView({ locale, slug }: Props) {
               <Check aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
 
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                <h3 className="text-base font-semibold text-foreground">
+                  <HeadingText text={item.title} />
+                </h3>
 
                 <p className="mk-body mt-1.5">{item.text}</p>
               </div>
@@ -226,7 +232,9 @@ export function AdLandingPageView({ locale, slug }: Props) {
           className="mk-card-raised relative mx-auto max-w-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
           data-ad-landing-cta=""
         >
-          <h2 className="mk-display mx-auto max-w-xl">{page.ctaTitle}</h2>
+          <h2 className="mk-display mx-auto max-w-xl">
+            <HeadingText text={page.ctaTitle} />
+          </h2>
 
           <p className="mk-lede mx-auto mt-4">{AD_LANDING_CTA_DESCRIPTION}</p>
 
@@ -244,7 +252,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
             </a>
           </div>
 
-          <p className="mk-caption mt-5">{AD_LANDING_CTA_HINT}</p>
+          <FactLine className="mk-caption mt-5" text={AD_LANDING_CTA_HINT} />
         </div>
       </MarketingSection>
     </>

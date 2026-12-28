@@ -36,7 +36,7 @@ type Props = {
   initialUsers: GetResult<MemberDto>;
 };
 
-const phoneRow = { details: ["role"], status: "status" };
+const phoneRow = { details: ["email", "role"], status: "status" };
 
 const MembersPageViewContent = observer(function MembersPageView({ initialRoles, initialUsers }: Props) {
   const { companyInviteModalStore, rolesStore, subscriptionStore, userModalStore, usersStore, userStore } =

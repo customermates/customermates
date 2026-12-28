@@ -155,7 +155,13 @@ export const RecordInputField = observer(function RecordInputField({
   }
   if (field.valueType === "date" || field.valueType === "dateTime") {
     return (
-      <FormIsoDatePicker {...shared} dateOnly={field.valueType === "date"} inline={flush} onPicked={onDatePicked} />
+      <FormIsoDatePicker
+        {...shared}
+        ariaLabel={field.label}
+        dateOnly={field.valueType === "date"}
+        inline={flush}
+        onPicked={onDatePicked}
+      />
     );
   }
 
@@ -163,6 +169,7 @@ export const RecordInputField = observer(function RecordInputField({
     return (
       <FormIsoDateRangePicker
         {...shared}
+        ariaLabel={field.label}
         dateOnly={field.valueType === "dateRange"}
         inline={flush}
         onPicked={onDatePicked}

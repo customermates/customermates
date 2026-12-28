@@ -30,7 +30,7 @@ export const WikiPageActions = observer(
 
     return (
       <div className="flex items-center gap-1">
-        {search && <WikiPageSearch store={search} onOpenFirst={onOpenFirst} />}
+        {search && <WikiPageSearch className="w-56" store={search} onOpenFirst={onOpenFirst} />}
 
         {view && <WikiViewSwitch view={view} onChange={onViewChange} />}
 

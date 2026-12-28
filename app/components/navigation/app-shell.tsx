@@ -30,6 +30,8 @@ import {
 } from "@/core/di";
 import { env } from "@/env";
 import { demoWorkspacesForUiLocale } from "@/core/solutions/demo-workspace-filter";
+import { PasswordRemovedNotice } from "@/app/components/auth/password-removed-notice";
+import { PASSWORD_REMOVED_COOKIE_NAME, isPasswordRemovedMarkOf } from "@/features/auth/password-removed-mark";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { isAgentChatAvailable } from "@/ee/agent-chat/agent-availability";
 import { RootStoreProvider } from "@/app/stores/root-store.provider";
@@ -151,6 +153,10 @@ export async function AppShell({ children, displayLanguage }: Props) {
   const initialSidebarWidth = parseSidebarWidth(cookiesStore.get(SIDEBAR_WIDTH_COOKIE_NAME)?.value);
   const accountAllowed = account.state === "allowed";
   const appUser = accountAllowed ? account.user : null;
+  const passwordRemoved = isPasswordRemovedMarkOf(
+    cookiesStore.get(PASSWORD_REMOVED_COOKIE_NAME)?.value,
+    account.sessionUser?.id,
+  );
 
   return (
     <NextIntlClientProvider locale={displayLanguage} messages={messages} timeZone={TIME_ZONE}>
@@ -191,6 +197,8 @@ export async function AppShell({ children, displayLanguage }: Props) {
         >
           {children}
         </NavigationSwitch>
+
+        {passwordRemoved ? <PasswordRemovedNotice /> : null}
       </RootStoreProvider>
     </NextIntlClientProvider>
   );

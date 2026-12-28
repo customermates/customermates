@@ -288,6 +288,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
               return (
                 <TableHead
                   key={header.id}
+                  aria-label={canResize ? accessibleColumnLabel : undefined}
                   aria-sort={
                     canSort ? (sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none") : undefined
                   }

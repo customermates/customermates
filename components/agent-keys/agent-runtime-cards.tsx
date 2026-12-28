@@ -50,7 +50,7 @@ export function AgentRuntimeCards({ selected, statuses, onSelect }: Props) {
   }
 
   return (
-    <section aria-labelledby="agent-runtimes-title" className="flex flex-col gap-3" id="agent-runtimes">
+    <section aria-labelledby="agent-runtimes-title" className="@container flex flex-col gap-3" id="agent-runtimes">
       <div className="flex flex-col gap-0.5">
         <h2 className="text-x-lg" id="agent-runtimes-title">
           {t("AgentsPage.title")}
@@ -59,7 +59,7 @@ export function AgentRuntimeCards({ selected, statuses, onSelect }: Props) {
         <p className="text-sm text-muted-foreground">{t("AgentsPage.description")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-3">
         {AGENT_RUNTIMES.map((runtime) => {
           const status = statuses[runtime];
           const active = selected === runtime;
@@ -77,7 +77,7 @@ export function AgentRuntimeCards({ selected, statuses, onSelect }: Props) {
               type="button"
               onClick={() => onSelect(runtime)}
             >
-              <span className="flex items-start justify-between gap-2">
+              <span className="flex flex-wrap items-start justify-between gap-2">
                 <RuntimeIcon runtime={runtime} />
 
                 <AppChip size="sm" variant={agentRuntimeStatusVariant(status)}>

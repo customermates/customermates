@@ -30,7 +30,7 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
             ref={tabRef(index)}
             aria-controls={panelId(index)}
             aria-selected={index === active}
-            className={cn("homepage-tab truncate", index === active && "homepage-tab-active")}
+            className={cn("homepage-tab text-balance", index === active && "homepage-tab-active")}
             id={tabId(index)}
             role="tab"
             tabIndex={index === active ? 0 : -1}

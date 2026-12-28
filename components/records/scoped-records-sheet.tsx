@@ -26,6 +26,7 @@ import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import { actionData } from "@/core/utils/action-data";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { recordListHref } from "@/features/records/record-list-href";
 import { RecordExplorationStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-exploration.store";
@@ -48,7 +49,7 @@ export const ScopedRecordsTable = observer(function ScopedRecordsTable({
   const t = useTranslations();
   const root = useRootStore();
   useEffect(
-    () => (onOpen ? root.recordWorkspaceStore.subscribe(() => store.refresh()) : undefined),
+    () => (onOpen ? root.recordWorkspaceStore.subscribe(() => store.refresh(), store.versionReplaced) : undefined),
     [onOpen, root, store],
   );
   const openRecord = useCallback(
@@ -77,7 +78,10 @@ export const ScopedRecordsTable = observer(function ScopedRecordsTable({
       )}
 
       <div
-        className="relative min-h-44 flex-1 overflow-auto sm:overflow-hidden *:data-[slot=table-container]:h-full *:data-[slot=table-container]:overflow-auto [&_:is(th,td):first-child]:pl-6 [&_:is(th,td):last-child]:pr-6 [&_li[data-row-id]]:px-6"
+        className={cn(
+          "relative min-h-44 flex-1 overflow-auto sm:overflow-hidden *:data-[slot=table-container]:h-full *:data-[slot=table-container]:overflow-auto [&_:is(th,td):first-child]:pl-6 [&_:is(th,td):last-child]:pr-6 [&_li[data-row-id]]:px-6",
+          "print:overflow-visible print:*:data-[slot=table-container]:h-auto print:*:data-[slot=table-container]:overflow-visible",
+        )}
         data-linked-records-table=""
       >
         {store.dataRequest.status === "refresh-error" ? (
@@ -291,7 +295,7 @@ export const ScopedRecordsSheetFrame = observer(function ScopedRecordsSheetFrame
         <AppModalTitle className="w-full truncate text-lg font-semibold">{title}</AppModalTitle>
 
         <p
-          className="w-full truncate text-sm text-muted-foreground"
+          className="line-clamp-2 w-full text-sm text-muted-foreground"
           data-linked-records-summary=""
           id={`${idPrefix}-summary`}
         >

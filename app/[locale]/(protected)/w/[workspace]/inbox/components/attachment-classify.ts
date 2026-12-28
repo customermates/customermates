@@ -5,7 +5,6 @@ import { classifyAttachment } from "@/ee/messaging/attachment-kind";
 import { FILE_KIND_ICON, fileKind, fileKindAccentClass, fileTypeLabelKey } from "@/components/files/file-kind";
 import { cn } from "@/core/utils/cn";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
-import { formatBytes, type FormatNumber } from "@/core/utils/format-bytes";
 
 export { classifyAttachment };
 
@@ -22,11 +21,10 @@ export function describeFile(input: { mime?: string | null; fileName?: string | 
 export function attachmentSubtitle(
   t: InboxT,
   input: { mime?: string | null; fileName?: string | null; size?: number | null },
-  formatNumber?: FormatNumber,
+  formatFileSize: (bytes: number) => string,
 ): string {
   const { typeLabelKey } = describeFile(input);
-  const size = formatBytes(input.size, formatNumber);
-  return size ? `${t(typeLabelKey)} · ${size}` : t(typeLabelKey);
+  return input.size ? `${t(typeLabelKey)} · ${formatFileSize(input.size)}` : t(typeLabelKey);
 }
 
 export function attachmentRowClass(interactive: boolean, extra?: string) {

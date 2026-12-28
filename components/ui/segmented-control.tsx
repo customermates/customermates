@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 import { Tabs as TabsPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
@@ -51,6 +51,15 @@ function Segments<Value extends string>({
   sidebar,
   onValueChange,
 }: Omit<Props<Value>, "orientation"> & { sidebar: boolean }) {
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = list.current;
+    const chosen = row?.querySelector<HTMLElement>('[data-state="active"]');
+    if (!row || !chosen) return;
+    const end = chosen.offsetLeft + chosen.offsetWidth;
+    if (chosen.offsetLeft < row.scrollLeft) row.scrollLeft = chosen.offsetLeft;
+    else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth;
+  }, [value]);
   return (
     <SegmentIdPrefixContext.Provider value={idPrefix}>
       <TabsPrimitive.Root
@@ -67,12 +76,13 @@ function Segments<Value extends string>({
         onValueChange={(next) => onValueChange(next as Value)}
       >
         <TabsPrimitive.List
+          ref={list}
           aria-describedby={describedBy}
           aria-label={label}
           className={cn(
             sidebar
               ? "flex w-full shrink-0 flex-col gap-0.5 text-muted-foreground"
-              : "grid h-8 w-full shrink-0 auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-border bg-muted p-0.5 text-muted-foreground",
+              : "relative grid h-8 w-full shrink-0 auto-cols-[minmax(max-content,1fr)] grid-flow-col gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-lg border border-border bg-muted p-0.5 text-muted-foreground",
             listClassName,
           )}
           data-slot="segmented-control-list"

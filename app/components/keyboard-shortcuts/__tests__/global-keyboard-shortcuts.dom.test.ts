@@ -71,6 +71,7 @@ vi.mock("@/core/stores/root-store.provider", () => {
   return { useRootStore: () => rootStore };
 });
 
+import { SHORTCUT_SEQUENCE_TIMEOUT_MS } from "@/components/keyboard/shortcut-registry";
 import { GlobalKeyboardShortcuts } from "../global-keyboard-shortcuts";
 
 let container: HTMLDivElement;
@@ -276,8 +277,32 @@ describe("global keyboard shortcuts", () => {
     });
     expect(state.toast).toHaveBeenCalledOnce();
     act(() => {
-      vi.advanceTimersByTime(700);
+      vi.advanceTimersByTime(SHORTCUT_SEQUENCE_TIMEOUT_MS);
     });
+    press("d");
+    expect(state.push).not.toHaveBeenCalled();
+  });
+
+  it("leaves time to read the hint before the second key, and ends with a click", () => {
+    press("g");
+    act(() => {
+      vi.advanceTimersByTime(4_000);
+    });
+    press("d");
+    expect(state.push).toHaveBeenCalledExactlyOnceWith("/dashboard");
+
+    press("g");
+    act(() => {
+      document.body.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    });
+    press("d");
+    expect(state.push).toHaveBeenCalledOnce();
+  });
+
+  it("takes a key after G that leads nowhere for the shortcut it is", () => {
+    press("g");
+    press("?", { shiftKey: true, code: "Slash" });
+    expect(state.openShortcuts).toHaveBeenCalledOnce();
     press("d");
     expect(state.push).not.toHaveBeenCalled();
   });

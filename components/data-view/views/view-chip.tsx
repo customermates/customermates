@@ -22,6 +22,7 @@ const VIEW_TAB_ACTIVE_CLASS =
 const VIEW_MODIFIED_DOT_CLASS = "absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary";
 
 type Props = {
+  className?: string;
   href: string;
   id?: string;
   isActive: boolean;
@@ -40,6 +41,7 @@ type Props = {
 };
 
 export function ViewChip({
+  className,
   href,
   id,
   isActive,
@@ -62,7 +64,7 @@ export function ViewChip({
         <ItemActions href={menu ? href : undefined} menu={menu} onCloseAutoFocus={onMenuCloseAutoFocus}>
           <a
             aria-current={isActive ? "page" : undefined}
-            className={cn(VIEW_TAB_CLASS, "relative", isActive && VIEW_TAB_ACTIVE_CLASS)}
+            className={cn(VIEW_TAB_CLASS, "relative", isActive && VIEW_TAB_ACTIVE_CLASS, className)}
             data-focus-target={focusKey}
             data-view-chip=""
             data-view-modified={isModified ? "" : undefined}

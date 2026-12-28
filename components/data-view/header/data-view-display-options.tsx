@@ -360,7 +360,7 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
             <div className="flex gap-1 w-full">
               <Select value={currentSortField} onValueChange={handleSortFieldChange}>
                 <SelectTrigger aria-label={t("Common.sort.field")} className="h-8 flex-1" size="sm">
-                  <SelectValue />
+                  <SelectValue placeholder={t("Common.none")} />
                 </SelectTrigger>
 
                 <SelectContent>

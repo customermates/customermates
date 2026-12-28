@@ -1487,7 +1487,7 @@
       "effect": {
         "agent": "ask your agent to {prompt}",
         "callWebhook": "call a webhook",
-        "createRecord": "create a {list}",
+        "createRecord": "create a record in {list}",
         "notifyAssignees": "notify the assignees",
         "notifyBoth": "notify the owner and the assignees",
         "notifyMembers": "notify the chosen members",
@@ -1864,6 +1864,7 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
+      "notifications": "Notifications",
       "selectOption": "Choose an option",
       "showPassword": "Show password",
       "suggestions": "Suggestions",
@@ -3354,7 +3355,8 @@
     "hideEmptyColumns": "Hide empty columns",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "No value",
-    "resizeColumn": "Resize {column} column. Drag or use arrow keys to resize; double-tap or press Enter to reset.",
+    "resizeColumn": "Resize {column} column",
+    "resizeColumnHelp": "Drag or use arrow keys to resize; double-tap or press Enter to reset.",
     "resizeHint": "Drag to resize. Double-click to reset.",
     "rowActions": "Row actions",
     "selectAllRows": "Select all rows",
@@ -4953,6 +4955,10 @@
   "PageState": {
     "loading": "Loading page"
   },
+  "PasswordRemovedNotice": {
+    "body": "You are signed in. The password from your sign-up no longer works, because the address was not confirmed yet.",
+    "setPassword": "Set a new password"
+  },
   "PendingCard": {
     "body": "You can work in this workspace once an admin approves your request.",
     "subtitle": "An admin is reviewing your request to join {workspace}",
@@ -6416,6 +6422,15 @@
     "schedule": "On a schedule"
   },
   "RoutineWeekday": {
+    "friday": "Friday",
+    "monday": "Monday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "thursday": "Thursday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday"
+  },
+  "RoutineWeekdayInSentence": {
     "friday": "Friday",
     "monday": "Monday",
     "saturday": "Saturday",

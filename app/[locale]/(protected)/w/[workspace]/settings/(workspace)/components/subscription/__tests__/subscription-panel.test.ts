@@ -55,6 +55,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     formatDescriptiveLongDate: (value: Date) => `date:${value.toISOString()}`,
+    formatFileSize: (bytes: number) => `${Math.round((bytes / 1024 ** 3) * 10) / 10} GB`,
     formatNumber: (value: number) => String(value),
     formattingLocale: "en-GB",
   }),

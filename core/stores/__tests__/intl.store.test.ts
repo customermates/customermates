@@ -56,6 +56,19 @@ describe("IntlStore zoned-value hydration gate", () => {
     expect(store.formatDescriptiveLongDateTime(date)).toBe("");
     expect(store.formatTime(date)).toBe("");
     expect(store.formatRelativeTime(date)).toBe("");
+    expect(store.formatDateTimeRange(date, date)).toBe("");
+    expect(store.formatDateRange(date, date)).toBe("");
+  });
+
+  it("writes the day once for a range within one day", () => {
+    const store = createStore();
+    store.markClientHydrated();
+    const [ten, eleven] = [new Date(2026, 11, 31, 10, 0), new Date(2026, 11, 31, 11, 30)];
+    const [first, second] = [new Date("2026-12-31"), new Date("2027-01-02")];
+
+    expect(store.formatDateTimeRange(ten, eleven).match(/Dec 31/g)).toHaveLength(1);
+    expect(store.formatDateRange(first, first)).toBe("Dec 31, 2026");
+    expect(store.formatDateRange(first, second).replace(/\s/gu, " ")).toBe("Dec 31, 2026 – Jan 2, 2027");
   });
 
   it("renders zoned values once the client has mounted", () => {

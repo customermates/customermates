@@ -256,6 +256,14 @@ describe("data view rail", () => {
     expect(declared[0]).not.toBe(declared[1]);
   });
 
+  it("shortens the names people give their views, but not the name the app gives to all entries", () => {
+    const [all, own] = tabs(render(store({ activeViewKey: "v-a", views: THREE_VIEWS })));
+
+    expect(classesOf(all)).toContain("max-w-72");
+    expect(classesOf(all)).not.toContain("max-w-36");
+    expect(classesOf(own)).toContain("max-w-36");
+  });
+
   it("gives the view menu control the shared ghost icon button with its chevron under the top bar", () => {
     const html = render(store({ activeViewKey: "v-a", views: THREE_VIEWS }));
     const control = controlOf(html, "global-data-views-menu");

@@ -192,7 +192,7 @@ export const ConnectedAccountModal = observer(() => {
 
                 {account.statusCheckedAt && (
                   <InfoRow label={t("ConnectedAccountsCard.statusCheckedAt")}>
-                    {intlStore.formatNumericalShortDateTime(account.statusCheckedAt)}
+                    {intlStore.formatDescriptiveShortDateTime(account.statusCheckedAt)}
                   </InfoRow>
                 )}
 
@@ -220,12 +220,12 @@ export const ConnectedAccountModal = observer(() => {
                 )}
 
                 <InfoRow label={t("ConnectedAccountsCard.connectedAt")}>
-                  {intlStore.formatNumericalShortDateTime(account.createdAt)}
+                  {intlStore.formatDescriptiveShortDateTime(account.createdAt)}
                 </InfoRow>
 
                 {account.lastSyncedAt && (
                   <InfoRow label={t("ConnectedAccountsCard.lastSynced")}>
-                    {intlStore.formatNumericalShortDateTime(account.lastSyncedAt)}
+                    {intlStore.formatDescriptiveShortDateTime(account.lastSyncedAt)}
                   </InfoRow>
                 )}
               </div>

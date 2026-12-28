@@ -134,7 +134,7 @@ describe("public acquisition UI contract", () => {
     expect(section).toContain("<output");
     expect(section).toContain('htmlFor="pricing-user-count"');
     expect(section).toContain('id="pricing-user-count"');
-    expect(card).toContain("md:row-span-5 md:grid md:grid-rows-subgrid");
+    expect(card).toContain("lg:row-span-5 lg:grid lg:grid-rows-subgrid");
     expect(card).toContain("grid content-start gap-3");
     expect(card).not.toContain("divide-y divide-border");
     expect(card).not.toContain("border-t border-border");

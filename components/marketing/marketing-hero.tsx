@@ -44,8 +44,7 @@ export function MarketingHero({
   titleAccent,
   visual,
 }: Props) {
-  const hasEyebrow = Boolean(eyebrow) && !sourceBadge;
-  const hasChip = sourceBadge || (showOpenSourceBadge && !eyebrow);
+  const hasChip = sourceBadge || Boolean(eyebrow) || showOpenSourceBadge;
 
   return (
     <section className="mk-hero-section relative isolate w-full" data-marketing-hero="">
@@ -67,18 +66,16 @@ export function MarketingHero({
           {...CONSENT_KEEP_CLEAR}
         >
           {sourceBadge ? (
-            <SourceBadge className="mk-hero-chip" />
+            <SourceBadge />
           ) : eyebrow ? (
             <p className="homepage-hero-badge" data-plain="">
               {eyebrow}
             </p>
           ) : showOpenSourceBadge ? (
-            <AiBadge className="mk-hero-chip" />
+            <AiBadge />
           ) : null}
 
-          <h1
-            className={cn(visual ? "mk-display" : "mk-hero", hasChip && "mt-3 sm:mt-4", hasEyebrow && "mt-3 sm:mt-6")}
-          >
+          <h1 className={cn(visual ? "mk-display" : "mk-hero", hasChip && "mt-3 sm:mt-6")}>
             {titleAccent ? (
               <>
                 {`${title} `}

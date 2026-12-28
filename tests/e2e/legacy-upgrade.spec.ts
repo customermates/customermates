@@ -6,7 +6,7 @@ import { legacyRecordFixture } from "../helpers/legacy-record-fixture";
 import { appPath, appUrlPattern, publicPath, workspaceSlugOf } from "./app-paths";
 import { test as base, expect, collectPageErrors } from "./fixtures";
 import { removeBrowserWorkspace } from "./workspace";
-import { openRecordDetails, recordRows } from "./record-rows";
+import { openRecordDetails, recordRows, recordWindow } from "./record-rows";
 
 const test = base.extend({
   workspace: async ({ database }, use) => {
@@ -61,7 +61,7 @@ test("opens upgraded records with persisted values, totals and links", async ({
   await expect(page.locator("header")).toContainText("Deals");
   await expect(recordRows(page).filter({ has: page.getByRole("button", { name: "More actions for Synthetic deal", exact: true, includeHidden: true }) })).toHaveCount(2);
   await openRecordDetails(page, "Synthetic deal");
-  const drawer = page.getByRole("dialog", { name: "Deal", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer.getByRole("heading", { name: "Synthetic deal", exact: true })).toBeVisible();
   await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Synthetic deal");
   await expect(drawer.getByRole("textbox", { name: "Value", exact: true })).toHaveText("€2,600.00");

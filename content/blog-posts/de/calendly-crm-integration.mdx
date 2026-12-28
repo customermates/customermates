@@ -98,8 +98,8 @@ Customermates ist ein KI-CRM mit einsehbarem Quellcode für kleine Teams mit Kun
 Das funktioniert in jedem Customermates-Tarif und auch bei Self-Hosting. Die Webhooks von Calendly gibt es in jedem Tarif, Sie brauchen also nur eine Umgebung für den Workflow. Das Beispiel nutzt n8n; n8n läuft separat und gehört nicht zu Customermates.
 
 <Steps>
-<Step title="API-Key anlegen">
-Öffnen Sie in Customermates **Einstellungen › Verbindungen**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Schlüssel**. Der Key arbeitet mit Ihren Berechtigungen. Hinterlegen Sie ihn in n8n als Header-Auth-Credential mit dem Header-Namen `x-api-key`. Details unter [API-Keys](/docs/api-keys).
+<Step title="API-Schlüssel anlegen">
+Öffnen Sie in Customermates **Einstellungen › Verbindungen**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Schlüssel**. Der API-Schlüssel arbeitet mit Ihren Berechtigungen. Hinterlegen Sie ihn in n8n als Header-Auth-Credential mit dem Header-Namen `x-api-key`. Details unter [API-Schlüssel](/docs/api-keys).
 </Step>
 <Step title="Deal-Felder vorbereiten">
 Öffnen Sie Deals im **Datenmodell** und ergänzen Sie im Feld **Phase**, einem Feld vom Typ **Einzelauswahl**, die Optionen „Termin gebucht“ und „Storniert“. Legen Sie ein Feld vom Typ **Datum und Uhrzeit** namens „Termin“ an, ein **Einzelauswahl**-Feld „Lead-Quelle“ mit einer Option je Ereignistyp und ein **Text**-Feld „Calendly-Buchung“. `POST /api/v1/model/discover` findet die Typ-IDs von Kontakten und Deals, und `POST /api/v1/model/read` liefert die Schema-Revision sowie die Feld-, Options- und Beziehungs-IDs, die die API erwartet. Diese IDs bleiben gültig, wenn jemand eine Liste oder ein Feld umbenennt.

@@ -9,7 +9,7 @@ import { companyPath, companyUrlPattern, pagePath } from "./app-paths";
 import { expectBlockedEmailScripts } from "./browser-diagnostics";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { postOk } from "./api";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordWindow } from "./record-rows";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
 test("opens a list-qualified inbox and preserves, saves, edits and sends channel drafts locally", async ({
@@ -469,7 +469,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await expect(conversation.getByRole("button", { name: "Edit", exact: true })).not.toBeVisible();
   await navigateType(typeId);
   await openRecordDetails(page, "Channel company 1");
-  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const drawer = recordWindow(page);
   await expect(drawer).toBeVisible();
   await waitForRelationshipReads(drawer);
   await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Channel company 1");

@@ -16,6 +16,7 @@ import { DataColumnPhoneRows, type PhoneRowLayout } from "./data-column-phone-ro
 import { DataKanbanView } from "./data-kanban-view";
 import { DataPhoneRows } from "./data-phone-rows";
 import { useIsWiderThan } from "@/hooks/use-media-query";
+import { useWorkspaceSlug, workspaceHref } from "@/i18n/navigation";
 import { DataTable, type DataTableColumnStyle } from "./data-table";
 
 type Props<E extends HasId> = {
@@ -52,6 +53,13 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
   const interactive = useClientReady();
   const wide = useIsWiderThan("sm");
   const columnLabel = useColumnLabel();
+  const workspace = useWorkspaceSlug();
+  const href = rowHref
+    ? (item: E) => {
+        const target = rowHref(item);
+        return target && workspaceHref(target, workspace);
+      }
+    : undefined;
   const byId = new Map(columns.map((column) => [column.id ?? "", column]));
   const resolvedColumns = store.orderedColumns
     .map((tableColumn) => byId.get(tableColumn.uid))
@@ -71,7 +79,7 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
       rowLabel,
       store,
       onRowClick: interactive ? onRowClick : undefined,
-      onRowHref: rowHref,
+      onRowHref: href,
     };
     return (
       <>
@@ -98,7 +106,7 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
         store={store}
         totals={totals}
         onRowClick={interactive ? onRowClick : undefined}
-        onRowHref={rowHref}
+        onRowHref={href}
       />
     );
   }
@@ -107,7 +115,7 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
     <>
       <DataKanbanView
         cardActions={rowActions}
-        cardHref={rowHref}
+        cardHref={href}
         className="animate-page-result-in motion-reduce:animate-none"
         renderCard={renderCard}
         store={store}

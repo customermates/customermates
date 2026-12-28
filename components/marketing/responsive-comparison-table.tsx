@@ -39,7 +39,7 @@ function CellValue({ align = "center", value }: { align?: "center" | "start"; va
       <Icon
         className={cn(
           "size-4.5",
-          align === "center" && "mx-auto",
+          align === "center" ? "mx-auto" : "mt-0.75",
           value ? "text-foreground" : "text-muted-foreground/70",
         )}
         icon={value ? Check : X}
@@ -86,7 +86,7 @@ function MobileComparison({ columns, sections }: Pick<ResponsiveComparisonTableP
                             : "bg-transparent",
                         )}
                       >
-                        <dt className="pt-0.5 text-xs font-medium text-muted-foreground">
+                        <dt className="text-xs leading-6 font-medium text-muted-foreground">
                           {column?.label ?? column?.header}
                         </dt>
 

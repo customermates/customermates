@@ -12,6 +12,7 @@ import type {
   RecordOperationResult,
 } from "@/features/records/record-query.schema";
 import type { RecordFieldView, RecordScalarInput } from "@/features/records/record-model.schema";
+import type { ReplacedRecordVersion } from "./record-editor.store";
 import type { RecordFieldSaveOutcome } from "./record-field-value.store";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
@@ -416,7 +417,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
         await this.refresh();
         return { saved: false };
       }
-      if (result.data.status === "completed") this.versionReplaced(row.id, expectedVersion);
+      if (result.data.status === "completed") this.versionReplaced({ recordId: row.id, version: expectedVersion });
       onAccepted?.();
       await this.changeAccepted(result.data);
       const listed = this.listedRow(row.id);
@@ -445,9 +446,9 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   private listedRow(id: string) {
     return this.items.find((row) => row.id === id);
   }
-  private versionReplaced(id: string, version: number) {
-    this.replacedVersions.set(id, [...(this.replacedVersions.get(id) ?? []), version]);
-  }
+  versionReplaced = ({ recordId, version }: ReplacedRecordVersion) => {
+    this.replacedVersions.set(recordId, [...(this.replacedVersions.get(recordId) ?? []), version]);
+  };
   versionAfterOwnChanges(row: RecordRow) {
     const replaced = this.replacedVersions.get(row.id) ?? [];
     let version = row.version;
@@ -597,7 +598,8 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
         await this.refresh();
         return;
       }
-      if (crossing && result.data.status === "completed") this.versionReplaced(params.item.id, params.item.version);
+      if (crossing && result.data.status === "completed")
+        this.versionReplaced({ recordId: params.item.id, version: params.item.version });
       await this.changeAccepted(result.data);
     });
   }

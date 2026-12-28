@@ -5,6 +5,8 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { fileSizeLabel } from "@/core/utils/format-bytes";
+
 const downloaded = vi.hoisted(() => [] as unknown[]);
 const paused = vi.hoisted(() => vi.fn<() => void>());
 
@@ -14,7 +16,11 @@ vi.mock("next-intl", () => ({
     values ? `${key} ${JSON.stringify(values)}` : key,
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumber: (value: number) => String(value), formatRelativeTime: () => "2h ago" }),
+  useHydratedIntlStore: () => ({
+    formatFileSize: (bytes: number) => fileSizeLabel(bytes, "en"),
+    formatNumber: String,
+    formatRelativeTime: () => "2h ago",
+  }),
 }));
 vi.mock("../record-file-links", () => ({
   downloadRecordFile: (file: unknown) => downloaded.push(file),

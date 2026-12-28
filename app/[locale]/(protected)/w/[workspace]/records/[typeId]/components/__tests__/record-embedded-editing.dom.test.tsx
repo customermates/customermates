@@ -384,6 +384,24 @@ it.each([
   expect([...stored.keys()]).toEqual([other]);
 });
 
+it("deletes the line that was just saved in its own window, before the list has read it again", async () => {
+  await openLine(TRAINING);
+  await answerRead(lineContext);
+  await settle(() => {
+    lineEditor?.onChange(`values.${PHONE}`, "0621 10");
+    void lineEditor?.onSubmit();
+  });
+  await answerSave();
+  expect(stored.get(TRAINING)?.version).toBe(2);
+  expect(lineEditor?.isOpen).toBe(false);
+  await chooseDeletion(TRAINING);
+  await answerRead();
+  await confirmDeletion();
+  await answerSave();
+
+  expect([...stored.keys()]).toEqual([SETUP]);
+});
+
 describe("a list of more than two pages", () => {
   const lineOf = (index: number) => `20000000-0000-4000-8000-0000000001${String(index).padStart(2, "0")}`;
   const FIRST_OF_PAGE_3 = lineOf(2 * EMBEDDED_PAGE_SIZE);

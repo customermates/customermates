@@ -16,6 +16,7 @@ import type { AppLocale } from "@/i18n/locale-registry";
 
 import { appLocaleOrDefault, formattingTagFor, isFormattingLocale } from "@/i18n/locale-registry";
 import { resolveUserFormattingTag } from "@/i18n/user-locale";
+import { fileSizeLabel } from "@/core/utils/format-bytes";
 import {
   formatCanonicalDecimal,
   formatLocalizedNumber,
@@ -106,6 +107,12 @@ export class IntlStore {
     });
   }
 
+  formatFileSize(bytes: number): string {
+    return fileSizeLabel(bytes, appLocaleOrDefault(this.rootStore.localeStore.locale), (value, options) =>
+      this.formatNumber(value, options),
+    );
+  }
+
   formatList(items: readonly string[]): string {
     return new Intl.ListFormat(appLocaleOrDefault(this.rootStore.localeStore.locale), {
       style: "long",
@@ -159,6 +166,20 @@ export class IntlStore {
     return new Intl.DateTimeFormat(this.formattingLocale, timeZone ? { ...options, timeZone } : options).format(date);
   }
 
+  formatDateRange(start: Date, end: Date): string {
+    return this.formatZonedRange(start, end, DATE_TIME_FORMATS.descriptiveShortDate, "UTC");
+  }
+
+  formatDateTimeRange(start: Date, end: Date): string {
+    return this.formatZonedRange(start, end, DATE_TIME_FORMATS.descriptiveShortDateTime);
+  }
+
+  private formatZonedRange(start: Date, end: Date, options: Intl.DateTimeFormatOptions, timeZone?: string): string {
+    if (!this.clientHydrated) return "";
+
+    return new Intl.DateTimeFormat(this.formattingLocale, { ...options, timeZone }).formatRange(start, end);
+  }
+
   formatNumericalLongDate(date: Date | undefined): string {
     return this.formatZoned(date, DATE_TIME_FORMATS.numericalLongDate);
   }
@@ -189,12 +210,12 @@ export class IntlStore {
     return this.formatZoned(date, DATE_TIME_FORMATS.numericalLongDateTime);
   }
 
-  formatNumericalShortDateTime(date: Date | undefined, options?: { timeZone?: string }): string {
-    return this.formatZoned(date, DATE_TIME_FORMATS.numericalShortDateTime, options?.timeZone);
+  formatNumericalShortDateTime(date: Date | undefined): string {
+    return this.formatZoned(date, DATE_TIME_FORMATS.numericalShortDateTime);
   }
 
-  formatDescriptiveShortDateTime(date: Date | undefined): string {
-    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveShortDateTime);
+  formatDescriptiveShortDateTime(date: Date | undefined, options?: { timeZone?: string }): string {
+    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveShortDateTime, options?.timeZone);
   }
 
   formatDescriptiveLongDateTime(date: Date | undefined): string {

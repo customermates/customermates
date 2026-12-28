@@ -115,7 +115,7 @@ export const FieldModal = observer(function FieldModal({
               </p>
             )}
 
-            <div className={cn("grid gap-4", !store.isCalculated && "sm:grid-cols-2")}>
+            <div className={cn("grid gap-4 *:min-w-0", !store.isCalculated && "sm:grid-cols-2")}>
               {!store.isChannels && (
                 <FormSelect
                   id="source"

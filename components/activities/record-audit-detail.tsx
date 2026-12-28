@@ -78,7 +78,7 @@ export function RecordAuditDetail({ entry }: { entry: Entry }) {
           />
         }
         records={entry.records}
-        subtitle={`${eventLabel(t, entry.event)} · ${intl.formatNumericalShortDateTime(entry.at)}`}
+        subtitle={`${eventLabel(t, entry.event)} · ${intl.formatDescriptiveShortDateTime(entry.at)}`}
         title={actorDisplayName(entry.actor, systemActorLabel)}
         titleSuffix={actorViaLabel(entry.actor)}
       />

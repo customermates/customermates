@@ -81,7 +81,7 @@ export const AiAppsSection = observer(() => {
                 </span>
               </span>
 
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {app.device ? `${app.device} · ` : null}
 
                 {t("Connections.apps.detail", {

@@ -37,7 +37,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     formatRelativeTime: () => "2 minutes ago",
     formatDescriptiveShortDate: (date: Date) => date.toISOString().slice(0, 10),
-    formatNumericalShortDateTime: (date: Date) => date.toISOString().slice(0, 16),
+    formatDescriptiveShortDateTime: (date: Date) => date.toISOString().slice(0, 16),
   }),
 }));
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({

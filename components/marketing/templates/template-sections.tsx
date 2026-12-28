@@ -46,7 +46,7 @@ export async function TemplatePromptSection({ prompt }: { prompt: string }) {
 
   return (
     <MarketingSection
-      className="mk-section-tight"
+      className="mk-section-tight scroll-mt-[var(--toc-anchor-offset)]"
       description={t("promptLead")}
       headerAlign="start"
       id="prompt"
@@ -227,8 +227,9 @@ export async function TemplateLimitsSection({ page }: { page: TemplatePageText }
   );
 }
 
-function hostOf(url: string): string {
-  return new URL(url).hostname.replace(/^www\./u, "");
+function addressOf(url: string): string {
+  const { hostname, pathname } = new URL(url);
+  return `${hostname.replace(/^www\./u, "")}${pathname.replace(/\/$/u, "")}`;
 }
 
 export async function TemplateSourcesSection({ locale, spec }: { locale: string; spec: TemplateSpec }) {
@@ -251,8 +252,15 @@ export async function TemplateSourcesSection({ locale, spec }: { locale: string;
       <ul className="flex flex-col gap-2 text-sm" data-template-sources="">
         {spec.sources.map((source) => (
           <li key={source.url} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <AppLink external appearance="inline" href={source.url} rel="noopener noreferrer" target="_blank">
-              {hostOf(source.url)}
+            <AppLink
+              external
+              appearance="inline"
+              className="wrap-anywhere"
+              href={source.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {addressOf(source.url)}
             </AppLink>
 
             <time className="text-xs text-subdued" dateTime={source.checkedOn}>

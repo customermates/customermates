@@ -71,7 +71,17 @@ function field(id: string, valueType: string, extra: Record<string, unknown> = {
 
 const MODEL = toAutomationBuilderModel({
   revision: 1,
-  types: [{ id: DEALS, label: "Deal", archived: false, embedded: false, position: 0, primaryFieldId: NAME }],
+  types: [
+    {
+      id: DEALS,
+      label: "Deal",
+      pluralLabel: "Deals",
+      archived: false,
+      embedded: false,
+      position: 0,
+      primaryFieldId: NAME,
+    },
+  ],
   fields: [
     field(NAME, "text"),
     field(STAGE, "select", {

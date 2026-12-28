@@ -125,7 +125,7 @@ export const IncomingWebhookModal = observer(() => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex flex-col gap-3">
                 <FormSelect
                   id="mode"
                   inputId="incoming-webhook-mode"

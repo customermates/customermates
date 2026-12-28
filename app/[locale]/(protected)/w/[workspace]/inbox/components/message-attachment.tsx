@@ -78,7 +78,7 @@ export function MessageAttachment({ messageId, att, t }: Props) {
         fileIcon={FileTypeIcon}
         href={proxyUrl}
         name={name}
-        subtitle={attachmentSubtitle(t, att, (value, options) => intlStore.formatNumber(value, options))}
+        subtitle={attachmentSubtitle(t, att, (bytes) => intlStore.formatFileSize(bytes))}
       />
     );
   }

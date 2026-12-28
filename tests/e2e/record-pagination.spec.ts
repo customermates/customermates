@@ -2,7 +2,14 @@ import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { expect, test, collectPageErrors } from "./fixtures";
-import { linkedRecordNames, linkedRecordOpeners, recordRowName, recordRows, runNamedRowAction } from "./record-rows";
+import {
+  linkedRecordNames,
+  linkedRecordOpeners,
+  recordRowName,
+  recordRows,
+  recordWindow,
+  runNamedRowAction,
+} from "./record-rows";
 import { pagePath } from "./app-paths";
 
 test("returns to a valid relationship, path and embedded page after deleting its last row", async ({
@@ -127,10 +134,7 @@ test("returns to a valid relationship, path and embedded page after deleting its
   await rows.last().focus();
   await page.keyboard.press("Enter");
   await expect(drawer).toHaveCount(0);
-  const editor = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const editor = recordWindow(page);
   await expect(editor.getByRole("textbox", { name: "Name", exact: false })).toHaveValue(title);
   await editor.getByRole("button", { name: "Delete", exact: true }).click();
   await page.getByRole("alertdialog").locator("#confirm-delete").click();

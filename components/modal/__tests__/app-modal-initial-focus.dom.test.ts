@@ -21,7 +21,7 @@ vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, ...props }: { children: ReactNode; href: string }) => createElement("a", props, children),
 }));
 
-import { AppModal } from "@/components/modal/app-modal";
+import { AppModal, AppModalName } from "@/components/modal/app-modal";
 
 type TestAppModalProps = Omit<ComponentProps<typeof AppModal>, "children"> & { children?: ReactNode };
 const TestAppModal = AppModal as ComponentType<TestAppModalProps>;
@@ -76,6 +76,30 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("AppModalName", () => {
+  it.each([
+    ["sheet", true, true],
+    ["dialog", false, true],
+    ["drawer", false, false],
+  ])("names the %s and leaves the only heading to the content", (_surface, sheet, isWide) => {
+    surface.isWide = isWide;
+    act(() => {
+      reactRoot.render(
+        createElement(
+          TestAppModal,
+          { open: true, sheet, title: "Deal", titleInContent: true, onClose: vi.fn() },
+          createElement(AppModalName, null, "Deal"),
+          createElement("h2", null, "Deal"),
+        ),
+      );
+    });
+
+    const name = document.getElementById(dialog().getAttribute("aria-labelledby") ?? "");
+    expect(name?.textContent).toBe("Deal");
+    expect(dialog().querySelectorAll("h1, h2, h3, [role='heading']")).toHaveLength(1);
+  });
+});
+
 describe("AppModal initial focus with a header action rail", () => {
   it.each([
     ["dialog", true],
@@ -98,6 +122,24 @@ describe("AppModal initial focus with a header action rail", () => {
     renderModal(undefined, createElement("button", { id: "body-action", type: "button" }, "Body action"));
 
     expect(document.activeElement?.id).toBe("body-action");
+  });
+
+  it.each([
+    ["the named field", "#record-name", "record-name"],
+    ["the window itself while the named field is missing", "#not-there", null],
+  ])("starts on %s when the window begins with its own bar", (_, initialFocus, expected) => {
+    act(() => {
+      reactRoot.render(
+        createElement(
+          TestAppModal,
+          { focusContentOnOpen: true, initialFocus, open: true, title: "Deal", onClose: vi.fn() },
+          createElement("button", { type: "button" }, "Open"),
+          createElement("input", { "aria-label": "Name", id: "record-name" }),
+        ),
+      );
+    });
+
+    expect(document.activeElement).toBe(expected ? document.getElementById(expected) : dialog());
   });
 
   it("skips a field help tooltip trigger before the first field, so one Escape closes the dialog", () => {

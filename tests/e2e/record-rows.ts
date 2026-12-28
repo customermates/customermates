@@ -18,6 +18,11 @@ export async function openRecordDetails(page: Page, name: string) {
   await runRowAction(page, recordItem(page, name), name, "Open details");
 }
 
+/** The window with the details of a record or of a new one, whose name is that of the record. */
+export function recordWindow(page: Page) {
+  return page.getByRole("dialog").filter({ has: page.locator("[data-record-window]") });
+}
+
 export async function rowActionLabels(page: Page, item: Locator, name: string) {
   return itemMenuLabels(page, await openItemMenu(page, moreActions(item, name)));
 }

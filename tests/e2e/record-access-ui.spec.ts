@@ -36,7 +36,7 @@ import { BrowserDiagnostics, expectNotFoundDocuments } from "./browser-diagnosti
 import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk, readModel as readStoredModel } from "./api";
 import { saveViewChanges } from "./view-changes";
-import { openRecordDetails, recordItem, rowOpener, runRowAction } from "./record-rows";
+import { openRecordDetails, recordItem, recordWindow, rowOpener, runRowAction } from "./record-rows";
 import { chooseTopBarAction } from "./top-bar";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
@@ -269,10 +269,7 @@ test("admits an assigned-record writer and separately delegates schema configura
     await member.page.keyboard.press("Escape");
     await expect(memberMenuItems).toHaveCount(0);
     await openRecordDetails(member.page, "Assigned project");
-    const drawer = member.page.getByRole("dialog", {
-      name: "Project",
-      exact: true,
-    });
+    const drawer = recordWindow(member.page);
     await drawer
       .getByRole("textbox", { name: primaryField.label, exact: false })
       .fill("Edited assigned project");
@@ -305,10 +302,7 @@ test("admits an assigned-record writer and separately delegates schema configura
       ).rows.map((row: { userId: string }) => row.userId);
     await page.goto(companyPath(companyId, `/records/${type.id}`));
     await openRecordDetails(page, "Other member project");
-    const administratorEditor = page.getByRole("dialog", {
-      name: "Project",
-      exact: true,
-    });
+    const administratorEditor = recordWindow(page);
     const assignmentControl = administratorEditor.getByRole("combobox", {
       name: "Assigned to",
       exact: true,
@@ -352,10 +346,7 @@ test("admits an assigned-record writer and separately delegates schema configura
     await assignmentField
       .locator('[data-slot="badge"]')
       .filter({ hasText: "Secondary Browser User" })
-      .getByRole("button", {
-        name: englishMessages.Common.actions.remove,
-        exact: true,
-      })
+      .locator("[data-remove-selection]")
       .click();
     await administratorEditor
       .getByRole("button", { name: "Save", exact: true })
@@ -590,10 +581,7 @@ test("admits an assigned-record writer and separately delegates schema configura
       ).rows,
     ).toEqual([{ actions: ["create", "readOwn", "update"] }]);
     await member.page.locator("#records-add").click();
-    const approvedDrawer = member.page.getByRole("dialog", {
-      name: approved.label,
-      exact: true,
-    });
+    const approvedDrawer = recordWindow(member.page);
     await approvedDrawer
       .getByRole("textbox", { name: approved.label, exact: false })
       .fill("Own approved record");
@@ -1375,13 +1363,12 @@ async function relationshipEditUi(page: Page, typeId: string, label: string) {
 async function relationshipOpenRecordUi(
   page: Page,
   typeId: string,
-  typeLabel: string,
   title: string,
 ) {
   await page.waitForLoadState("networkidle");
   await page.goto(pagePath(page, `/records/${typeId}`));
   await openRecordDetails(page, title);
-  const editor = page.getByRole("dialog", { name: typeLabel, exact: true });
+  const editor = page.getByRole("dialog", { name: title, exact: true });
   await expect(editor).toBeVisible();
   await expect(
     editor.getByRole("heading", { name: title, exact: true }),
@@ -1391,30 +1378,28 @@ async function relationshipOpenRecordUi(
 
 function relationshipFieldUi(
   page: Page,
-  typeLabel: string,
   relationId: string,
   direction: "incoming" | "outgoing",
 ) {
-  return page
-    .getByRole("dialog", { name: typeLabel, exact: true })
-    .locator(`[data-entity-field="relationship:${relationId}:${direction}"]`);
+  return recordWindow(page).locator(
+    `[data-entity-field="relationship:${relationId}:${direction}"]`,
+  );
 }
 
 async function relationshipStageUi(
   page: Page,
-  typeLabel: string,
   relationId: string,
   direction: "incoming" | "outgoing",
   title: string,
 ) {
-  const field = relationshipFieldUi(page, typeLabel, relationId, direction);
+  const field = relationshipFieldUi(page, relationId, direction);
   await expect(field.getByRole("combobox")).toBeEnabled();
   await field.getByRole("combobox").click();
   await page.getByRole("option", { name: title, exact: true }).click();
 }
 
-async function relationshipSaveUi(page: Page, typeLabel: string) {
-  const editor = page.getByRole("dialog", { name: typeLabel, exact: true });
+async function relationshipSaveUi(page: Page) {
+  const editor = recordWindow(page);
   await editor
     .getByRole("button", {
       name: englishMessages.Common.actions.save,
@@ -1424,13 +1409,9 @@ async function relationshipSaveUi(page: Page, typeLabel: string) {
   await expect(editor).not.toBeVisible();
 }
 
-async function relationshipCloseRecordUi(page: Page, typeLabel: string) {
-  while (
-    await page.getByRole("dialog", { name: typeLabel, exact: true }).count()
-  ) {
-    const editor = page
-      .getByRole("dialog", { name: typeLabel, exact: true })
-      .last();
+async function relationshipCloseRecordUi(page: Page) {
+  while (await recordWindow(page).count()) {
+    const editor = recordWindow(page).last();
     await expect(editor.locator('[aria-busy="true"]')).toHaveCount(0);
     const id = await editor.getAttribute("id");
     if (!id) throw new Error("Expected the owned record drawer's DOM identity");
@@ -1524,18 +1505,17 @@ test("configures self-type singular and many relationships, edits from both ends
       .sort();
   const pair = (source: string, target: string) => `${source}:${target}`;
 
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await relationshipStageUi(
     page,
-    type.label,
     parent.id,
     "outgoing",
     "Beta node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   expect(await links(parent.id)).toEqual([pair(alpha.recordId, beta.recordId)]);
-  await relationshipOpenRecordUi(page, type.id, type.label, "Beta node");
-  const children = relationshipFieldUi(page, type.label, parent.id, "incoming");
+  await relationshipOpenRecordUi(page, type.id, "Beta node");
+  const children = relationshipFieldUi(page, parent.id, "incoming");
   await expect(
     children.getByRole("button", {
       name: relationshipOpenName("Alpha node"),
@@ -1544,59 +1524,54 @@ test("configures self-type singular and many relationships, edits from both ends
   ).toBeVisible();
   await relationshipStageUi(
     page,
-    type.label,
     parent.id,
     "incoming",
     "Gamma node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   expect(await links(parent.id)).toEqual(
     [
       pair(alpha.recordId, beta.recordId),
       pair(gamma.recordId, beta.recordId),
     ].sort(),
   );
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await relationshipStageUi(
     page,
-    type.label,
     parent.id,
     "outgoing",
     "Gamma node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   expect(await links(parent.id)).toEqual(
     [
       pair(alpha.recordId, gamma.recordId),
       pair(gamma.recordId, beta.recordId),
     ].sort(),
   );
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await relationshipStageUi(
     page,
-    type.label,
     related.id,
     "outgoing",
     "Beta node",
   );
   await relationshipStageUi(
     page,
-    type.label,
     related.id,
     "outgoing",
     "Gamma node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   expect(await links(related.id)).toEqual(
     [
       pair(alpha.recordId, beta.recordId),
       pair(alpha.recordId, gamma.recordId),
     ].sort(),
   );
-  await relationshipOpenRecordUi(page, type.id, type.label, "Beta node");
+  await relationshipOpenRecordUi(page, type.id, "Beta node");
   const incoming = relationshipFieldUi(
     page,
-    type.label,
     related.id,
     "incoming",
   );
@@ -1606,24 +1581,22 @@ test("configures self-type singular and many relationships, edits from both ends
       exact: true,
     })
     .click();
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   expect(await links(related.id)).toEqual([
     pair(alpha.recordId, gamma.recordId),
   ]);
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await relationshipStageUi(
     page,
-    type.label,
     related.id,
     "outgoing",
     "Beta node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
 
   const alphaEditor = await relationshipOpenRecordUi(
     page,
     type.id,
-    type.label,
     "Alpha node",
   );
   await alphaEditor
@@ -1631,7 +1604,6 @@ test("configures self-type singular and many relationships, edits from both ends
     .fill("Unsaved Alpha");
   const openGamma = relationshipFieldUi(
     page,
-    type.label,
     parent.id,
     "outgoing",
   ).getByRole("button", {
@@ -1662,7 +1634,7 @@ test("configures self-type singular and many relationships, edits from both ends
     .click();
   await expect(
     page
-      .getByRole("dialog", { name: type.label, exact: true })
+      .getByRole("dialog", { name: "Gamma node", exact: true })
       .getByRole("heading", { name: "Gamma node", exact: true }),
   ).toBeVisible();
   expect(
@@ -1673,7 +1645,7 @@ test("configures self-type singular and many relationships, edits from both ends
       )
     ).rows,
   ).toEqual([{ textValue: "Alpha node" }]);
-  await relationshipCloseRecordUi(page, type.label);
+  await relationshipCloseRecordUi(page);
 
   await relationshipEditUi(page, type.id, related.sourceLabel);
   await deleteFromDrawer(page, "Delete relationship");
@@ -1688,21 +1660,20 @@ test("configures self-type singular and many relationships, edits from both ends
       pair(alpha.recordId, gamma.recordId),
     ].sort(),
   );
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await expect(
-    relationshipFieldUi(page, type.label, related.id, "outgoing"),
+    relationshipFieldUi(page, related.id, "outgoing"),
   ).toHaveCount(0);
-  await relationshipCloseRecordUi(page, type.label);
+  await relationshipCloseRecordUi(page);
   await restoreFromTrash(page, `${type.pluralLabel} → ${type.pluralLabel}`);
   expect(
     (await readStoredModel(database, companyId)).relationships.find(
       (relation) => relation.id === related.id,
     )?.archived,
   ).toBe(false);
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   const restored = relationshipFieldUi(
     page,
-    type.label,
     related.id,
     "outgoing",
   );
@@ -1722,12 +1693,11 @@ test("configures self-type singular and many relationships, edits from both ends
     path: testInfo.outputPath("restored-self-relationships.png"),
     animations: "disabled",
   });
-  await relationshipCloseRecordUi(page, type.label);
+  await relationshipCloseRecordUi(page);
 
   let gammaEditor = await relationshipOpenRecordUi(
     page,
     type.id,
-    type.label,
     "Gamma node",
   );
   await gammaEditor
@@ -1748,7 +1718,7 @@ test("configures self-type singular and many relationships, edits from both ends
       )
     ).rows,
   ).toEqual([{ id: gamma.recordId }]);
-  await relationshipCloseRecordUi(page, type.label);
+  await relationshipCloseRecordUi(page);
   await relationshipEditUi(page, type.id, parent.sourceLabel);
   await relationshipOptionUi(
     page,
@@ -1759,7 +1729,6 @@ test("configures self-type singular and many relationships, edits from both ends
   gammaEditor = await relationshipOpenRecordUi(
     page,
     type.id,
-    type.label,
     "Gamma node",
   );
   await gammaEditor
@@ -1776,15 +1745,14 @@ test("configures self-type singular and many relationships, edits from both ends
   expect(await links(related.id)).toEqual([
     pair(alpha.recordId, beta.recordId),
   ]);
-  await relationshipOpenRecordUi(page, type.id, type.label, "Alpha node");
+  await relationshipOpenRecordUi(page, type.id, "Alpha node");
   await relationshipStageUi(
     page,
-    type.label,
     parent.id,
     "outgoing",
     "Beta node",
   );
-  await relationshipSaveUi(page, type.label);
+  await relationshipSaveUi(page);
   await relationshipEditUi(page, type.id, parent.sourceLabel);
   await relationshipOptionUi(
     page,
@@ -1795,7 +1763,6 @@ test("configures self-type singular and many relationships, edits from both ends
   const deleting = await relationshipOpenRecordUi(
     page,
     type.id,
-    type.label,
     "Alpha node",
   );
   await deleting
@@ -1934,7 +1901,6 @@ test("configures a two-hop relationship path and lets a genuine read-only user n
     const editor = await relationshipOpenRecordUi(
       reader.page,
       type.id,
-      type.label,
       "Individual contributor",
     );
     const path = editor.getByRole("region", {
@@ -1973,7 +1939,7 @@ test("configures a two-hop relationship path and lets a genuine read-only user n
       })
       .click();
     const manager = reader.page.getByRole("dialog", {
-      name: type.label,
+      name: "Executive manager",
       exact: true,
     });
     await expect(
@@ -3007,10 +2973,7 @@ test("keeps retained values restricted after a delegated manager converts fields
       await expect(row).not.toContainText(emailCanary);
       await expect(row).not.toContainText("€41.25");
       await openRecordDetails(reader.page, "Readable archive summary");
-      const editor = reader.page.getByRole("dialog", {
-        name: summaryType.label,
-        exact: true,
-      });
+      const editor = recordWindow(reader.page);
       await expect(editor.getByRole("textbox", { name: summaryType.label, exact: false })).toBeEditable();
       for (const field of [total, memo, linkedEmail]) {
         const value = editor.locator(`[data-entity-field="${field.id}"]`);
@@ -3320,7 +3283,7 @@ test("publishes and withdraws a private-input summary through the field UI witho
   const openReader = async () => {
     await member.page.goto(companyPath(companyId, `/records/${deal.typeId}`));
     await openRecordDetails(member.page, "Summary publication deal");
-    return member.page.getByRole("dialog", { name: "Deal", exact: true });
+    return recordWindow(member.page);
   };
   const privateInputsStayPrivate = async () => {
     const response = await member.page.request.post("/api/v1/records/read", {
@@ -3885,7 +3848,7 @@ test("lets a read-only member pin and unpin header fields with the pin menu", as
     await reader.page.goto(companyPath(companyId, `/records/${contactTypeId}`));
     await expect(reader.page.getByRole("button", { name: "Edit Assigned to", exact: true })).toHaveCount(0);
     await openRecordDetails(reader.page, `${firstName} Reader`);
-    const drawer = reader.page.getByRole("dialog", { name: "Contact", exact: true });
+    const drawer = recordWindow(reader.page);
     const menu = drawer.getByRole("button", { name: "Pin or unpin fields", exact: true });
     const lastName = drawer.locator("[data-record-chip-row]").getByRole("group", { name: "Last name", exact: true });
     await menu.click();

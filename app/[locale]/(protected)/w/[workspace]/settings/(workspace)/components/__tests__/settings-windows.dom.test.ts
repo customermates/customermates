@@ -148,7 +148,7 @@ beforeEach(() => {
   visit = new WorkspaceVisit((rootStore) => ({
     navigationGuard: new NavigationGuardController(),
     localeStore: { getTranslation: (key: string) => key },
-    intlStore: { formatNumericalShortDateTime: () => "" },
+    intlStore: { formatDescriptiveShortDateTime: () => "" },
     userStore: { user: { id: "me", role: { isSystemRole: true } }, can: () => true, canAccess: () => true },
     agentRunnersStore: list([]),
     rolesStore: list([ROLE]),

@@ -44,8 +44,8 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
 
   return (
     <ShellHeader actions={override ?? actions} navigationDisabled={navigationDisabled}>
-      <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0">
-        <BreadcrumbList className="flex-nowrap sm:gap-2">
+      <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0 flex-1">
+        <BreadcrumbList className="flex-nowrap gap-1 sm:gap-2">
           {crumbs.map((c, i) => {
             const isLeaf = i === crumbs.length - 1;
             const page = (
@@ -77,10 +77,12 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
               <Fragment key={i}>
                 {i > 0 && <BreadcrumbSeparator className="shrink-0" />}
 
-                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "shrink-0")}>
+                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "max-w-max min-w-0 shrink-0 grow basis-6")}>
                   {c.href && !isLeaf ? (
-                    <BreadcrumbLink asChild>
-                      <IntlLink href={c.href}>{c.label}</IntlLink>
+                    <BreadcrumbLink asChild className="min-w-0">
+                      <IntlLink href={c.href}>
+                        <span className="block truncate">{c.label}</span>
+                      </IntlLink>
                     </BreadcrumbLink>
                   ) : isLeaf && !c.isLoading && !layoutStore.headedByPage ? (
                     <h1 className="min-w-0">{page}</h1>

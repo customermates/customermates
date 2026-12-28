@@ -66,7 +66,7 @@ export const RoutineRunDetail = observer(({ run, scrollContainerRef, store }: Pr
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm">{intlStore.formatNumericalShortDateTime(run.createdAt)}</span>
+        <span className="text-sm">{intlStore.formatDescriptiveShortDateTime(run.createdAt)}</span>
 
         <AppChip size="sm" variant={ROUTINE_RUN_STATUS_CHIP_COLOR[run.status]}>
           {t(`RoutineRunStatus.${run.status}`)}

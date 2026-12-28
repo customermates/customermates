@@ -13,6 +13,7 @@ import { getTransactionClient } from "@/core/decorators/transaction-context";
 import { env } from "@/env";
 import { callbackUrlSchema } from "@/features/auth/callback-url.schema";
 import { magicLinkWithSignup, signupOfMagicLink } from "@/features/auth/magic-link-signup";
+import { PASSWORD_REMOVED_COOKIE_NAME, passwordRemovedCookie } from "@/features/auth/password-removed-mark";
 import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
@@ -500,6 +501,14 @@ export const auth = betterAuth({
           });
           if (!authUser || authUser.emailVerified) return;
           await handOverToProvenOwner({ id: account.userId, email: authUser.email });
+        },
+      },
+      delete: {
+        before: (account, context) => {
+          if (context?.path !== MAGIC_LINK_VERIFY_PATH || account.providerId !== "credential") return Promise.resolve();
+          const { value, options } = passwordRemovedCookie(account.userId);
+          context.setCookie(PASSWORD_REMOVED_COOKIE_NAME, value, options);
+          return Promise.resolve();
         },
       },
     },

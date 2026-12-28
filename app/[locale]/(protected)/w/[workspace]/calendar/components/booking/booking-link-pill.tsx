@@ -38,7 +38,7 @@ export function BookingLinkPill({ url }: { url: string }) {
       <span className="max-w-[45%] shrink-0 truncate font-medium">{slug}</span>
 
       <Button
-        aria-label={t("Common.actions.copy")}
+        aria-label={`${t("Common.actions.copy")}: ${slug}`}
         size="icon-xs"
         type="button"
         variant="ghost"

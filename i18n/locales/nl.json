@@ -1864,6 +1864,7 @@
       "breadcrumb": "Kruimelpad",
       "explainField": "Over {field}",
       "hidePassword": "Wachtwoord verbergen",
+      "notifications": "Meldingen",
       "selectOption": "Selecteer een optie",
       "showPassword": "Wachtwoord tonen",
       "suggestions": "Suggesties",
@@ -3354,7 +3355,8 @@
     "hideEmptyColumns": "Lege kolommen verbergen",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Geen waarde",
-    "resizeColumn": "Formaat van kolom {column} wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbeltik of druk op Enter om te resetten.",
+    "resizeColumn": "Formaat van kolom {column} wijzigen",
+    "resizeColumnHelp": "Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbeltik of druk op Enter om te resetten.",
     "resizeHint": "Sleep om het formaat te wijzigen. Dubbelklik om te resetten.",
     "rowActions": "Rijacties",
     "selectAllRows": "Alle rijen selecteren",
@@ -4953,6 +4955,10 @@
   "PageState": {
     "loading": "Pagina wordt geladen"
   },
+  "PasswordRemovedNotice": {
+    "body": "Je bent ingelogd. Het wachtwoord van je registratie werkt niet meer, omdat het adres nog niet was bevestigd.",
+    "setPassword": "Nieuw wachtwoord instellen"
+  },
   "PendingCard": {
     "body": "Je kunt in deze werkruimte werken zodra een beheerder je verzoek goedkeurt.",
     "subtitle": "Een beheerder beoordeelt je verzoek om lid te worden van {workspace}",
@@ -6423,6 +6429,15 @@
     "thursday": "Donderdag",
     "tuesday": "Dinsdag",
     "wednesday": "Woensdag"
+  },
+  "RoutineWeekdayInSentence": {
+    "friday": "vrijdag",
+    "monday": "maandag",
+    "saturday": "zaterdag",
+    "sunday": "zondag",
+    "thursday": "donderdag",
+    "tuesday": "dinsdag",
+    "wednesday": "woensdag"
   },
   "Runners": {
     "actions": "Opties voor {name}",

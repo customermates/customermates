@@ -419,8 +419,11 @@
 
 @media screen and (width >= 64rem) and (height >= 40rem) {
   .mk-fan-card {
+    --fan-top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--fan-index, 0) * 1rem);
+
     position: sticky;
-    top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--fan-index, 0) * 1rem);
+    top: var(--fan-top);
+    scroll-margin-top: var(--fan-top);
   }
 
   .mk-fan-card:has(:focus-visible) {
@@ -700,10 +703,6 @@ button.mk-chip[aria-pressed="true"]:hover {
   height: 40rem;
   background: radial-gradient(50% 55% at 50% 0%, color-mix(in oklab, var(--card) 90%, transparent), transparent 70%);
   filter: none;
-}
-
-.mk-hero-chip {
-  margin-bottom: 1.25rem;
 }
 
 .mk-play {

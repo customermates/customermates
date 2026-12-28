@@ -4,6 +4,7 @@ import { addFromConfigure, openConfigure, saveDrawer } from "./configure";
 import { test, expect, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { companyPath, pagePath } from "./app-paths";
+import { recordWindow } from "./record-rows";
 
 test("copies contact details, opens links and edits them from empty cell space", async ({
   page,
@@ -42,7 +43,7 @@ test("copies contact details, opens links and edits them from empty cell space",
   const email = `billing-${suffix}@example.test`;
   const site = `https://example.test/${suffix}`;
   await page.goto(companyPath(companyId, `/records/${typeId}?viewMode=table`));
-  const recordDrawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const recordDrawer = recordWindow(page);
   await page.locator("#records-add").click();
   await recordDrawer.getByRole("textbox", { name: "Name", exact: false }).fill(`Contact ${suffix}`);
   const addContact = recordDrawer.getByRole("combobox", { name: "Add phone, email or profile", exact: true });

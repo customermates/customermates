@@ -11,8 +11,8 @@ vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     formatNumber: () => "",
-    formatNumericalShortDate: () => "",
-    formatNumericalShortDateTime: () => "",
+    formatDescriptiveShortDate: () => "",
+    formatDescriptiveShortDateTime: () => "",
   }),
 }));
 

@@ -15,9 +15,12 @@ function px(value: string) {
 export function fitWrappedTooltip(content: HTMLElement, text: HTMLElement) {
   content.style.width = "";
   const style = getComputedStyle(content);
+  const shown = content.getBoundingClientRect();
+  const layoutWidth = px(style.width) || shown.width;
+  const zoom = shown.width / layoutWidth || 1;
   const lineHeight = px(style.lineHeight) || px(style.fontSize) * 1.5;
   const inner =
-    content.getBoundingClientRect().height -
+    shown.height / zoom -
     px(style.paddingTop) -
     px(style.paddingBottom) -
     px(style.borderTopWidth) -
@@ -37,17 +40,32 @@ export function fitWrappedTooltip(content: HTMLElement, text: HTMLElement) {
     });
   }
   if (lines.size < 2) return;
-  const longest = Math.max(...Array.from(lines.values(), (line) => line.right - line.left));
+  const longest = Math.max(...Array.from(lines.values(), (line) => line.right - line.left)) / zoom;
   const frame = px(style.paddingLeft) + px(style.paddingRight) + px(style.borderLeftWidth) + px(style.borderRightWidth);
   const width = Math.ceil(longest + frame) + 1;
-  if (width < content.getBoundingClientRect().width) content.style.width = `${width}px`;
+  if (width < layoutWidth) content.style.width = `${width}px`;
 }
 
-const TooltipProviderContext = React.createContext(false);
+type Pointer = { x: number; y: number; atRest: boolean };
+
+const TooltipProviderContext = React.createContext<React.RefObject<Pointer> | null>(null);
+
+function usePointer() {
+  const pointer = React.useRef<Pointer>({ x: Number.NaN, y: Number.NaN, atRest: false });
+  React.useEffect(() => {
+    const track = ({ clientX: x, clientY: y }: PointerEvent) => {
+      pointer.current = { x, y, atRest: x === pointer.current.x && y === pointer.current.y };
+    };
+    window.addEventListener("pointermove", track, { capture: true, passive: true });
+    return () => window.removeEventListener("pointermove", track, { capture: true });
+  }, []);
+  return pointer;
+}
 
 function TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+  const pointer = usePointer();
   return (
-    <TooltipProviderContext.Provider value>
+    <TooltipProviderContext.Provider value={pointer}>
       <TooltipPrimitive.Provider
         disableHoverableContent
         data-slot="tooltip-provider"
@@ -109,6 +127,7 @@ function Tooltip({ children, ...props }: React.ComponentProps<typeof TooltipPrim
 
 function TooltipTrigger({ onFocus, onPointerMove, ...props }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   const { hasContent, waitForFocusScroll } = React.useContext(TooltipRootContext);
+  const pointer = React.useContext(TooltipProviderContext);
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
@@ -120,12 +139,29 @@ function TooltipTrigger({ onFocus, onPointerMove, ...props }: React.ComponentPro
         onFocus?.(event);
       }}
       onPointerMove={(event) => {
-        if (eventsClaimedByTooltip.has(event.nativeEvent)) event.preventDefault();
+        if (pointer?.current.atRest || eventsClaimedByTooltip.has(event.nativeEvent)) event.preventDefault();
         if (hasContent) eventsClaimedByTooltip.add(event.nativeEvent);
         onPointerMove?.(event);
       }}
       {...props}
     />
+  );
+}
+
+function TooltipText({ children }: { children: React.ReactNode }) {
+  const textRef = React.useRef<HTMLSpanElement>(null);
+  React.useLayoutEffect(() => {
+    const text = textRef.current;
+    const content = text?.parentElement;
+    if (!text || !content || content.role === "tooltip") return;
+    const observer = new ResizeObserver(() => fitWrappedTooltip(content, text));
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [children]);
+  return (
+    <span ref={textRef} className="contents" data-tooltip-text="">
+      {children}
+    </span>
   );
 }
 
@@ -137,16 +173,10 @@ function TooltipContent({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   const { isScrollingToFocus } = React.useContext(TooltipRootContext);
-  const contentRef = React.useRef<HTMLDivElement>(null);
-  const textRef = React.useRef<HTMLSpanElement>(null);
-  React.useLayoutEffect(() => {
-    if (contentRef.current && textRef.current) fitWrappedTooltip(contentRef.current, textRef.current);
-  }, [children]);
   if (isScrollingToFocus) return null;
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
-        ref={contentRef}
         className={cn(
           "pointer-events-none z-50 w-fit max-w-[min(20rem,var(--radix-tooltip-content-available-width))] origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md border border-border bg-tooltip px-2.5 py-1.5 text-xs text-balance break-words text-tooltip-foreground shadow-md fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 motion-reduce:animate-none",
           className,
@@ -156,9 +186,7 @@ function TooltipContent({
         sideOffset={sideOffset}
         {...props}
       >
-        <span ref={textRef} className="contents" data-tooltip-text="">
-          {children}
-        </span>
+        <TooltipText>{children}</TooltipText>
 
         <TooltipPrimitive.Arrow className="z-50 size-2 translate-y-[calc(-50%_-_2px)] rotate-45 bg-tooltip fill-tooltip" />
       </TooltipPrimitive.Content>

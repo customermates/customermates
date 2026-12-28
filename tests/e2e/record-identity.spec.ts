@@ -1,5 +1,5 @@
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails, recordItem, rowActionFocusTarget } from "./record-rows";
+import { openRecordDetails, recordItem, recordWindow, rowActionFocusTarget } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
 
@@ -13,7 +13,7 @@ test("edits identity channels in the generic drawer and searches persisted chann
   const typeId = presetId(companyId, "contact");
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await page.locator("#records-add").click();
-  const dialog = page.getByRole("dialog", { name: "Contact", exact: true });
+  const dialog = recordWindow(page);
   await dialog.getByRole("textbox", { name: "First name", exact: false }).fill("Identity");
   await dialog.getByRole("textbox", { name: "Last name", exact: false }).fill("Person");
   const channel = dialog.getByRole("combobox", { name: "Add phone, email or profile", exact: true });
@@ -31,7 +31,7 @@ test("edits identity channels in the generic drawer and searches persisted chann
   const recordId = stored.rows[0].recordId;
   await page.reload();
   if (!test.info().project.use.isMobile) {
-    await expect(page.getByRole("columnheader", { name: /^Contact details / })).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Contact details", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Email", exact: true }).click();
     await expect(page.getByRole("menu").getByText("person@example.test", { exact: true })).toBeVisible();
     await page.keyboard.press("Escape");

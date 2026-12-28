@@ -54,7 +54,7 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
             className="text-muted-foreground hover:text-foreground hover:bg-accent w-auto gap-1 border-0 bg-transparent px-2 shadow-none"
             size="sm"
           >
-            <SelectValue />
+            <SelectValue>{pageSize}</SelectValue>
           </SelectTrigger>
 
           <SelectContent align="end">

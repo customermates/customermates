@@ -36,7 +36,7 @@ export function AutomationStepPanel({
             {step.label}
           </span>
 
-          <span className="truncate text-sm font-semibold">{step.sentence}</span>
+          <span className="line-clamp-2 text-sm font-semibold">{step.sentence}</span>
         </div>
 
         <Button

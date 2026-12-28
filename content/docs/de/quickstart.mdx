@@ -4,7 +4,7 @@ heading: "Customermates-Workspace einrichten"
 description: "In wenigen Minuten zum ersten KI-aktualisierten Datensatz: Konto erstellen, Claude oder ChatGPT verbinden oder einen API-Schlüssel nutzen."
 ---
 
-Erstellen Sie ein Konto, verbinden Sie einen KI-Client und legen Sie los. Claude und ChatGPT verbinden sich per Custom Connector ohne API-Schlüssel; CLI-Clients und Editoren nutzen einen API-Schlüssel.
+Erstellen Sie ein Konto, verbinden Sie einen KI-Client und legen Sie los. Claude und ChatGPT verbinden sich per benutzerdefiniertem Connector ohne API-Schlüssel; CLI-Clients und Editoren nutzen einen API-Schlüssel.
 
 ## Wie registriere ich mich, und wie lange dauert die Testphase? [#how-do-i-sign-up-and-how-long-is-the-free-trial]
 
@@ -16,12 +16,12 @@ Endet die Testphase, wechselt der Workspace in den kostenlosen Free-Tarif für e
 
 ## Wie verbinde ich Claude oder ChatGPT? [#how-do-i-connect-claude-or-chatgpt]
 
-Fügen Sie einen Custom Connector hinzu:
+Fügen Sie einen benutzerdefinierten Connector hinzu:
 
 - **Claude** (Web, Desktop, Mobile): **Customize → Connectors → Add → Add custom connector**.
 - **ChatGPT** im Browser: **Plugins → + → Add custom MCP server**, mit **Authentication** auf OAuth. In der Desktop-App: **Settings → MCP servers → Add server** mit **Streamable HTTP**.
 
-Fügen Sie die MCP-URL ein. Customermates zeigt sie unter [Verbindungen](app:settings/api-keys) mit einer Schaltfläche zum Kopieren: Klicken Sie auf **App verbinden**, dann auf **Claude** und **Claude-Konto** oder auf **ChatGPT & Codex** und **ChatGPT-App**. Die Schaltfläche sehen Sie nur, wenn Ihre Rolle **Erstellen** in der Zeile **API & Webhooks** hat; die Rolle **Admin** hat es. Melden Sie sich an und klicken Sie auf dem Zustimmungsbildschirm auf **Freigeben**. Die URL ist die Adresse, unter der Sie Customermates öffnen, gefolgt von `/api/v1/mcp`, und ein Connector deckt alle Ihre Workspaces ab: Ihre KI nennt den Workspace bei jedem Aufruf. Alle Schritte: [Mit einem Custom Connector verbinden](/docs/connect-custom-connector#the-url).
+Fügen Sie die MCP-URL ein. Customermates zeigt sie unter [Verbindungen](app:settings/api-keys) mit einer Schaltfläche zum Kopieren: Klicken Sie auf **App verbinden**, dann auf **Claude** und **Claude-Konto** oder auf **ChatGPT & Codex** und **ChatGPT-App**. Die Schaltfläche sehen Sie nur, wenn Ihre Rolle **Erstellen** in der Zeile **API & Webhooks** hat; die Rolle **Admin** hat es. Melden Sie sich an und klicken Sie auf dem Zustimmungsbildschirm auf **Freigeben**. Die URL ist die Adresse, unter der Sie Customermates öffnen, gefolgt von `/api/v1/mcp`, und ein Connector deckt alle Ihre Workspaces ab: Ihre KI nennt den Workspace bei jedem Aufruf. Alle Schritte: [Mit einem benutzerdefinierten Connector verbinden](/docs/connect-custom-connector#the-url).
 
 Beim Verbinden brieft der Server den Client über seine Tools und Ihren Workspace. In Clients mit MCP-Prompts, etwa Claude, ergänzt der eingebaute `get-started`-Prompt einen persönlichen Start: Ihr Name, Ihre Rolle und eine erste Zusammenfassung Ihres Workspace.
 

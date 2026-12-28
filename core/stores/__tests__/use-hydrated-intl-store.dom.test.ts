@@ -104,8 +104,8 @@ describe("useHydratedIntlStore", () => {
     if (!root) throw new Error("Expected hydration to create a React root");
     mountedRoots.push(root);
 
-    expect(container.querySelector("[data-zoned-value]")?.textContent).toBe("");
-    expect(container.querySelector("[data-month-value]")?.textContent).toBe("");
+    expect(container.querySelector("[data-zoned-value]")?.textContent).toMatch(/^\u2007+$/);
+    expect(container.querySelector("[data-month-value]")?.textContent).toMatch(/^\u2007+$/);
     expect(container.querySelector("[data-number-value]")?.textContent).toBe("1.234,5");
 
     await act(async () => {
@@ -115,7 +115,7 @@ describe("useHydratedIntlStore", () => {
     });
 
     await vi.waitFor(() => {
-      expect(container.querySelector("[data-zoned-value]")?.textContent).not.toBe("");
+      expect(container.querySelector("[data-zoned-value]")?.textContent?.trim()).not.toBe("");
       expect(container.querySelector("[data-month-value]")?.textContent).toContain("2025");
     });
     expect(container.querySelector("[data-number-value]")?.textContent).toBe("1.234,5");

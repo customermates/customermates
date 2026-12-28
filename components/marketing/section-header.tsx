@@ -2,19 +2,23 @@ import type { ElementType, ReactNode } from "react";
 
 import { cn } from "@/core/utils/cn";
 
+import { HeadingText } from "./heading-text";
+
 type TwoToneProps = {
   title: string;
 };
 
 export function TwoToneTitle({ title }: TwoToneProps) {
   const split = title.indexOf(". ");
-  if (split < 0 || split === title.length - 2) return <>{title}</>;
+  if (split < 0 || split === title.length - 2) return <HeadingText text={title} />;
 
   return (
     <>
-      {`${title.slice(0, split + 1)} `}
+      <HeadingText text={title.slice(0, split + 2)} />
 
-      <span className="mk-quiet">{title.slice(split + 2)}</span>
+      <span className="mk-quiet">
+        <HeadingText text={title.slice(split + 2)} />
+      </span>
     </>
   );
 }

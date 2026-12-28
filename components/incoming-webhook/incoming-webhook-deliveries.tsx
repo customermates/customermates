@@ -78,7 +78,7 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
             {deliveries.map((delivery) => (
               <li key={delivery.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 text-sm">
                 <time className="text-xs text-muted-foreground" dateTime={delivery.createdAt}>
-                  {intl.formatNumericalShortDateTime(new Date(delivery.createdAt))}
+                  {intl.formatDescriptiveShortDateTime(new Date(delivery.createdAt))}
                 </time>
 
                 <span className="font-medium">{outcomeText(t, delivery.outcome)}</span>

@@ -176,6 +176,7 @@ function CalendarDayDataDrawer({
                 data={widget.data}
                 loadWindow={(window) => readCalendarWindow(widget.id, window)}
                 query={query}
+                selectedDate={date}
                 onSelectDay={(day, dayLabel) => onSelectDay(day, dayLabel)}
               />
             ) : (

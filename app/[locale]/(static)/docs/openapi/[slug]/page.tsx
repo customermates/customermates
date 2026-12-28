@@ -20,6 +20,12 @@ import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
 
+const REFERENCE_CLASS = cn(
+  "[&_code]:before:content-none [&_code]:after:content-none [&_:is(h2,h3,h4)_a]:no-underline [--color-red-400:var(--destructive)]",
+  "[&_[role=tablist]]:flex-wrap [&_.overflow-auto.text-nowrap]:flex-wrap [&_.overflow-auto.text-nowrap]:text-wrap [&_.overflow-auto.text-nowrap]:wrap-anywhere",
+  "[&_.fd-scroll-container:not(:focus-visible)]:max-md:mask-r-from-[calc(100%-var(--padding-right))]",
+);
+
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return localizedSlugParams(apiDocsSource, params.locale, "slug");
 }
@@ -104,6 +110,7 @@ export default async function OpenApiDocPage({ params }: { params: Promise<{ loc
             <div
               className={cn(
                 "prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full print:[&_pre]:w-auto print:[&_pre]:whitespace-pre-wrap print:[&_pre]:wrap-anywhere",
+                REFERENCE_CLASS,
                 FOCUS_PARTS_CLASS,
               )}
             >

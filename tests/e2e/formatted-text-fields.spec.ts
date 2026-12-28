@@ -5,6 +5,7 @@ import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import {
   openRecordDetails,
   recordItem,
+  recordWindow,
   editFormattedText,
 } from "./record-rows";
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
@@ -53,10 +54,7 @@ test("edits two formatted text fields inline in the overview, collapses long tex
   const name = `Formatted ${randomUUID().slice(0, 6)}`;
   await page.reload();
   await page.locator("#records-add").click();
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill(name);
   await expect(
     drawer.getByRole("tab", { name: "Notes", exact: true }),
@@ -284,20 +282,14 @@ test("keeps a bulk-edited formatted text on Escape and follows links in display 
   await expect(page.locator("[data-record-mass-actions]")).not.toBeVisible();
 
   await openRecordDetails(page, names[0]);
-  const bulkDrawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const bulkDrawer = recordWindow(page);
   await expect(
     bulkDrawer.getByRole("textbox", { name: "Notes", exact: true }),
   ).toContainText("Renewal agreed for the brief");
   await bulkDrawer.getByRole("button", { name: "Close", exact: true }).click();
 
   await openRecordDetails(page, linked);
-  const drawer = page.getByRole("dialog", {
-    name: "Organization",
-    exact: true,
-  });
+  const drawer = recordWindow(page);
   const field = drawer.locator("[data-formatted-text-field]").filter({
     has: page.getByRole("textbox", { name: "Notes", exact: true }),
   });

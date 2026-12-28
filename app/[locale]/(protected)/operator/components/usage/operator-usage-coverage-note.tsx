@@ -19,10 +19,10 @@ export function OperatorUsageCoverageNote({ coverage, kind, monthStart }: Props)
         <span>
           {kind === "seats"
             ? t("OperatorUsage.coverage.seatsRecordedFrom", {
-                date: intlStore.formatNumericalShortDateTime(coverage.recordedFrom, { timeZone: "UTC" }),
+                date: intlStore.formatDescriptiveShortDateTime(coverage.recordedFrom, { timeZone: "UTC" }),
               })
             : t("OperatorUsage.coverage.channelsRecordedFrom", {
-                date: intlStore.formatNumericalShortDateTime(coverage.recordedFrom, { timeZone: "UTC" }),
+                date: intlStore.formatDescriptiveShortDateTime(coverage.recordedFrom, { timeZone: "UTC" }),
               })}
         </span>
       ) : null}

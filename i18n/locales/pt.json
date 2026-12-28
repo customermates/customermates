@@ -1864,6 +1864,7 @@
       "breadcrumb": "Trilha de navegação",
       "explainField": "Sobre {field}",
       "hidePassword": "Ocultar senha",
+      "notifications": "Notificações",
       "selectOption": "Selecione uma opção",
       "showPassword": "Mostrar senha",
       "suggestions": "Sugestões",
@@ -3354,7 +3355,8 @@
     "hideEmptyColumns": "Ocultar colunas vazias",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Sem valor",
-    "resizeColumn": "Redimensionar a coluna {column}. Arraste ou use as setas para redimensionar; toque duas vezes ou pressione Enter para redefinir.",
+    "resizeColumn": "Redimensionar a coluna {column}",
+    "resizeColumnHelp": "Arraste ou use as setas para redimensionar; toque duas vezes ou pressione Enter para redefinir.",
     "resizeHint": "Arraste para redimensionar. Clique duas vezes para redefinir.",
     "rowActions": "Ações da linha",
     "selectAllRows": "Selecionar todas as linhas",
@@ -4953,6 +4955,10 @@
   "PageState": {
     "loading": "Carregando página"
   },
+  "PasswordRemovedNotice": {
+    "body": "Você entrou na sua conta. A senha do seu cadastro não vale mais, porque o endereço ainda não estava confirmado.",
+    "setPassword": "Definir uma nova senha"
+  },
   "PendingCard": {
     "body": "Você poderá trabalhar neste espaço de trabalho assim que um administrador aprovar sua solicitação.",
     "subtitle": "Um administrador está analisando sua solicitação de acesso a {workspace}",
@@ -6423,6 +6429,15 @@
     "thursday": "Quinta-feira",
     "tuesday": "Terça-feira",
     "wednesday": "Quarta-feira"
+  },
+  "RoutineWeekdayInSentence": {
+    "friday": "sexta-feira",
+    "monday": "segunda-feira",
+    "saturday": "sábado",
+    "sunday": "domingo",
+    "thursday": "quinta-feira",
+    "tuesday": "terça-feira",
+    "wednesday": "quarta-feira"
   },
   "Runners": {
     "actions": "Opções de {name}",

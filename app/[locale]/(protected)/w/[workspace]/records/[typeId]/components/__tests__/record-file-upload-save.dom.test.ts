@@ -23,7 +23,7 @@ vi.mock("../../../actions", () => ({ ...mocks, lookupAddressAction: vi.fn(), ver
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => current.root }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatNumber: (value: number) => String(value), formatRelativeTime: () => "now" }),
+  useHydratedIntlStore: () => ({ formatFileSize: (bytes: number) => `${bytes} B`, formatRelativeTime: () => "now" }),
 }));
 vi.mock("@/i18n/navigation", () => ({ IntlLink: () => null, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({

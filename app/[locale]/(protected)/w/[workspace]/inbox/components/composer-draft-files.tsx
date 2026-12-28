@@ -32,7 +32,7 @@ export function ComposerDraftFiles({ draftMessageId, files, onRemove }: Props) {
             fileIcon={FileTypeIcon}
             name={file.fileName?.trim() || file.name?.trim() || t("Inbox.attachmentFile")}
             removeLabel={t("Inbox.compose.attachRemove")}
-            subtitle={attachmentSubtitle(t, file, (value, options) => intlStore.formatNumber(value, options))}
+            subtitle={attachmentSubtitle(t, file, (bytes) => intlStore.formatFileSize(bytes))}
             onOpen={() => window.open(attachmentProxyUrl(draftMessageId, file.id, workspaceSlug), "_blank", "noopener")}
             onRemove={() => file.fileId && onRemove(file.fileId)}
           />

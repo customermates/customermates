@@ -49,6 +49,10 @@ export function useRecordValueFormat() {
       dateOnly
         ? intl.formatDescriptiveShortDate(new Date(value), { timeZone: "UTC" })
         : intl.formatDescriptiveShortDateTime(new Date(value)),
+    isoRange: (start: string, end: string, dateOnly: boolean) =>
+      dateOnly
+        ? intl.formatDateRange(new Date(start), new Date(end))
+        : intl.formatDateTimeRange(new Date(start), new Date(end)),
   };
 }
 
@@ -157,20 +161,11 @@ export const RecordValue = observer(function RecordValue({
   if (value.kind === "decimal") {
     return (
       <span className="font-mono tabular-nums">
-        {valueFormat.decimal(
-          value.value,
-          compact && value.currency
-            ? {
-                currency: value.currency,
-                compact: true,
-                maximumFractionDigits: Math.min(1, field.format?.decimalPlaces ?? 1),
-              }
-            : {
-                currency: value.currency,
-                maximumFractionDigits:
-                  field.format?.decimalPlaces ?? (value.currency ? currencyFractionDigits(value.currency) : 10),
-              },
-        )}
+        {valueFormat.decimal(value.value, {
+          currency: value.currency,
+          maximumFractionDigits:
+            field.format?.decimalPlaces ?? (value.currency ? currencyFractionDigits(value.currency) : 10),
+        })}
       </span>
     );
   }
@@ -178,15 +173,11 @@ export const RecordValue = observer(function RecordValue({
     return <time dateTime={value.value}>{valueFormat.isoDate(value.value, value.kind === "date")}</time>;
 
   if (value.kind === "range") {
-    return (
-      <span>
-        {[value.start, value.end]
-          .filter(Boolean)
-          .map((value) => valueFormat.isoDate(value ?? "", field.valueType === "dateRange"))
-          .filter(Boolean)
-          .join(" – ")}
-      </span>
-    );
+    const dateOnly = field.valueType === "dateRange";
+    const { start, end } = value;
+    if (start && end) return <span>{valueFormat.isoRange(start, end, dateOnly)}</span>;
+    const onlyDate = start ?? end;
+    return <span>{onlyDate && valueFormat.isoDate(onlyDate, dateOnly)}</span>;
   }
   if (value.kind === "richText") {
     const excerpt = formattedTextExcerpt(value.documentJson);
