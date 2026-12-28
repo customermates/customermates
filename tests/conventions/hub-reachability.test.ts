@@ -121,7 +121,10 @@ vi.mock("@/components/marketing/cta-section", () => ({
 vi.mock("@/components/marketing/landing-hero", () => ({
   LandingHero: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
 }));
-vi.mock("@/components/marketing/related-section", () => ({ RelatedSection: () => null }));
+vi.mock("@/components/marketing/related-section", () => ({
+  RelatedSection: ({ hrefs }: { hrefs: readonly string[] }) =>
+    hrefs.map((href) => createElement("a", { "data-related": "", href, key: href })),
+}));
 vi.mock("@/components/seo/json-ld", () => ({ JsonLd: () => null }));
 vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
   const { createElement } = await import("react");
@@ -602,6 +605,25 @@ describe("hub pagination and rendered reachability", () => {
     expect(topicLinks(document)).toEqual([["/blog/claude-crm", "Claude CRM"]]);
     expect(topicLinks(new JSDOM(await renderProductionHub("/blog", 2)).window.document)).toEqual([]);
   });
+
+  it.each([
+    ["/compare", ["/blog/crm-comparison", "/blog/crm-cost"]],
+    ["/for", ["/blog/crm-for-small-business", "/blog/best-crm-startups"]],
+  ] as const)(
+    "shows the related pages of %s on its first page only, each in every language",
+    async (hubPath, hrefs) => {
+      const related = async (page: number) =>
+        hrefsIn(new JSDOM(await renderProductionHub(hubPath, page)).window.document, "[data-related]");
+
+      expect(await related(1)).toEqual(hrefs);
+      expect(await related(2)).toEqual([]);
+      for (const locale of CONTENT_LOCALES)
+        expect(
+          hrefs.filter((href) => !isMarketingPathPublished(locale, href)),
+          locale,
+        ).toEqual([]);
+    },
+  );
 
   it("reserves every static public route from landing-page slug collisions", () => {
     const problems: string[] = [];

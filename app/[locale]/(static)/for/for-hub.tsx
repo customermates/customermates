@@ -16,15 +16,8 @@ import {
   type MarketingLocale,
   formattingTagFor,
   isContentLocale,
-  isMarketingPathPublished,
   marketingLocaleOrDefault,
 } from "@/i18n/locale-registry";
-
-const AUDIENCE_ARTICLES = [
-  "/blog/crm-for-independent-consultants",
-  "/blog/crm-for-small-business",
-  "/blog/best-crm-startups",
-] as const;
 
 const INDUSTRY_SOLUTIONS: ReadonlySet<SolutionId> = new Set(["agencies", "consultants"]);
 
@@ -133,7 +126,7 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
       />
 
       {paginated.page === 1 ? (
-        <RelatedSection hrefs={AUDIENCE_ARTICLES.filter((href) => isMarketingPathPublished(locale, href))} />
+        <RelatedSection hrefs={["/blog/crm-for-small-business", "/blog/best-crm-startups"]} />
       ) : null}
 
       <CTASection {...page.data.cta} />

@@ -4,22 +4,24 @@ import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
+import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
 type Dataset = { anchor: string; description: string; file: string; measuredOn: string; name: string };
 
-const FIGURES: Record<string, readonly string[]> = {
-  "crm-cost": ["paid_monthly_per_month", "paid_yearly_per_month", "three_people_first_year"],
-  "crm-mcp-servers": ["mcp_server", "tools_shown_before_sign_in"],
-  "open-source-crm": [
-    "version",
-    "containers",
-    "memory_at_rest_mib",
-    "download_compressed_mb",
-    "start_to_login_page_seconds",
-  ],
+// The columns of the file and the column of the table that shows each.
+const FIGURES: Record<string, Record<string, number>> = {
+  "crm-cost": { paid_monthly_per_month: 2, paid_yearly_per_month: 3, three_people_first_year: 5 },
+  "crm-mcp-servers": { mcp_server: 1, tools_shown_before_sign_in: 2 },
+  "open-source-crm": {
+    version: 0,
+    containers: 1,
+    memory_at_rest_mib: 2,
+    download_compressed_mb: 3,
+    start_to_login_page_seconds: 4,
+  },
 };
 
 function datasets(locale: string) {
@@ -40,9 +42,17 @@ function csvRows(file: string): Record<string, string>[] {
   return rows.map((row) => Object.fromEntries(head.map((name, index) => [name, row[index]])));
 }
 
-function tableRows(source: string, anchor: string): string[] {
+function tableRows(source: string, anchor: string): string[][] {
   const section = source.split(`[#${anchor}]`)[1].split(/^## /mu)[0];
-  return section.split("\n").filter((line) => /^\| (?!---)/u.test(line));
+  return section
+    .split("\n")
+    .filter((line) => /^\| (?!---)/u.test(line))
+    .map((line) => line.slice(2, -2).split(" | "));
+}
+
+// 1,411.20, 1.411,20 and 1 411,20 are one figure; a round amount stands without its cents.
+function figure(value: string): string {
+  return value.startsWith("http") ? value : value.replace(/\.00$/u, "").replace(/\D/gu, "");
 }
 
 describe("articles with figures of our own", () => {
@@ -68,10 +78,14 @@ describe("articles with figures of our own", () => {
         expect(source, where).toMatch(new RegExp(`^## .+ \\[#${dataset.anchor}\\]$`, "mu"));
         expect(source, where).toMatch(/^### .+ \[#cite\]$/mu);
         expect(
-          tableRows(source, dataset.anchor).filter((row) => row.includes("[[derived.")),
+          tableRows(source, dataset.anchor).filter((row) => row.join().includes("[[derived.")),
           `${where}: a measured figure never follows the product`,
         ).toEqual([]);
-        expect(dataset.description, where).toContain(dataset.measuredOn.slice(0, 4));
+        expect(dataset.description.replaceAll("\u00a0", " "), where).toContain(
+          new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, { dateStyle: "long", timeZone: "UTC" }).format(
+            new Date(dataset.measuredOn),
+          ),
+        );
         expect(
           source.split("\n").find((line) => line.startsWith("> Customermates, ")),
           where,
@@ -80,28 +94,24 @@ describe("articles with figures of our own", () => {
     }
   });
 
-  it("offers in the file the figures of the table", () => {
-    for (const { dataset, slug, source } of datasets("en")) {
-      const table = tableRows(source, dataset.anchor);
-      const rows = csvRows(dataset.file);
+  it("offers in the file the figures each language shows, and no figure where the table has none", () => {
+    for (const locale of CONTENT_LOCALES) {
+      for (const { dataset, slug, source } of datasets(locale)) {
+        const [, ...table] = tableRows(source, dataset.anchor);
+        const rows = csvRows(dataset.file);
 
-      expect(rows.length, slug).toBe(table.length - 1);
-      for (const row of rows) {
-        const [system] = Object.values(row);
-        const [name] = system.split(" (");
-        const line = table.find((entry) =>
-          entry
-            .replace(/^\| \[?/u, "")
-            .split(/\]| \||,/u)[0]
-            .startsWith(name),
-        );
-        // Our own prices stand in the table as facts the product fills in.
-        if (line?.includes("[[commercial.price.")) continue;
+        expect(rows.length, `${locale}/${slug}`).toBe(table.length);
+        for (const row of rows) {
+          const [system] = Object.values(row)[0].split(" (");
+          const cells = table.find(([name]) => name.replace("[", "").startsWith(system)) ?? [];
 
-        for (const column of FIGURES[slug])
-          expect(line?.replaceAll(",", ""), `${slug}: ${system}, ${column}`).toContain(
-            row[column].replace(/\.00$/u, ""),
-          );
+          for (const [column, index] of Object.entries(FIGURES[slug])) {
+            const shown = resolveCommercialTokens(cells[index] ?? "missing", locale).replaceAll("`", "");
+            expect(figure(shown.replaceAll("&nbsp;", "")), `${locale}/${slug}: ${system}, ${column}`).toBe(
+              figure(row[column]),
+            );
+          }
+        }
       }
     }
   });

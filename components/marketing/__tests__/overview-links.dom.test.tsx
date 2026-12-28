@@ -8,7 +8,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 
+import { shortTitle } from "@/core/content/short-title";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
+import en from "@/i18n/locales/en.json";
 
 const page = vi.hoisted(() => ({ locale: "en" }));
 
@@ -50,12 +52,15 @@ async function links(locale: string, path: string, relatedHrefs: string[] = []) 
 
 describe("the links from a page to its overview", () => {
   it("names each overview by the short title of its page", async () => {
+    const title = (collection: string, slug: string, locale: string) =>
+      shortTitle(frontmatter(collection).getPage([slug], locale).data.title);
+
     expect(await links("en", "/compare/pipedrive-alternative")).toEqual([
-      ["/compare", "CRM alternatives"],
-      ["/blog/crm-comparison", "CRM Comparison Chart"],
+      ["/compare", en.ComparePage.overviewTitle],
+      ["/blog/crm-comparison", title("blog-posts", "crm-comparison", "en")],
     ]);
-    expect(await links("de", "/features/api")).toEqual([["/n8n-crm", "n8n CRM-Integration"]]);
-    expect(await links("fr", "/for/agencies")).toEqual([["/for", "Solutions CRM par équipe et par usage"]]);
+    expect(await links("de", "/features/api")).toEqual([["/n8n-crm", title("automation", "automation", "de")]]);
+    expect(await links("fr", "/for/agencies")).toEqual([["/for", title("for", "for", "fr")]]);
   });
 
   it.each(CONTENT_LOCALES)("gives two overviews on one page two names in %s", async (locale) => {
@@ -67,7 +72,7 @@ describe("the links from a page to its overview", () => {
 
   it("does not repeat a page that already stands among the related pages", async () => {
     expect(await links("en", "/compare/hubspot-vs-monday", ["/blog/crm-comparison"])).toEqual([
-      ["/compare", "CRM alternatives"],
+      ["/compare", en.ComparePage.overviewTitle],
     ]);
   });
 
