@@ -56,9 +56,9 @@ export default async function DocsOverviewPage({ params }: StaticLocaleProps) {
           title={headline}
         />
 
-        <TocDisclosure items={page.data.toc} />
-
         {page.data.demo && <LiveDemo {...page.data.demo} />}
+
+        <TocDisclosure items={page.data.toc} />
 
         <Toc items={page.data.toc}>
           <div className="-mx-1 min-w-0 overflow-x-clip px-1 print:overflow-visible [--table-sticky-top:-1rem] md:[--table-sticky-top:-1.5rem] prose prose-sm prose-neutral dark:prose-invert max-w-none [&_.fd-codeblock]:mx-0 [&_.fd-codeblock]:w-full [&_pre]:mx-0 [&_pre]:w-full">
