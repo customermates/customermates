@@ -8,6 +8,7 @@ import { appPath, appUrlPattern } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { localStripePrices, localStripeWebhookSecret } from "./local-stripe-provider.mjs";
+import { rowOpener } from "./record-rows";
 import {
   billingWithStripe,
   changeStripeSubscription,
@@ -66,8 +67,8 @@ async function expectBilling(page: Page, slug: string, plan: string, status: str
 
 async function approveMember(page: Page, slug: string, name: string, status: "Active" | "Inactive") {
   await page.goto(appPath(slug, "/settings/members"));
-  await clickHydrated(page.locator('[data-slot="data-row-open"]').filter({ hasText: name }));
-  const member = page.getByRole("dialog", { name: "User", exact: true });
+  await clickHydrated(rowOpener(page, name));
+  const member = page.getByRole("dialog", { name, exact: true });
   if (status === "Active") {
     await member.locator("#member-modal-role").click();
     await page.getByRole("option", { name: "Admin", exact: true }).click();
