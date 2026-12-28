@@ -151,6 +151,10 @@ export function migrationSummary(steps: MigrationStep[]): Record<MigrationAction
   return summary;
 }
 
+export function toolkitMayStart(summary: Record<MigrationAction, number>): boolean {
+  return summary["administrator-must-accept"] === 0 && summary["check-by-hand"] === 0;
+}
+
 export function parseMigrationMapping(
   csv: string,
   columns: { lemonSqueezy?: string; stripe?: string } = {},

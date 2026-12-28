@@ -1,11 +1,17 @@
 import type { SubscriptionMoveRoute } from "@/constants/legal-documents";
-import type { ContentLocale } from "@/i18n/locale-registry";
+
+import { z } from "zod";
+
+import { BACKUP_PROVIDER_NOTICE_DAYS } from "@/constants/legal-documents";
+import { DAY_MS } from "@/core/utils/date";
+import { LOCALE_REGISTRY, type ContentLocale } from "@/i18n/locale-registry";
 
 import texts from "./stripe-move-texts.json";
 
 export const MOVE_DOCUMENTS = ["terms", "privacy", "subprocessors"] as const;
 export type MoveDocument = (typeof MOVE_DOCUMENTS)[number];
 export type MoveDocuments = Record<MoveDocument, string>;
+export type MoveDates = { publication: string; backupStart: string };
 
 export const PREPARED_FROM: Record<MoveDocument, string> = {
   terms: "2026-09-01",
@@ -14,27 +20,12 @@ export const PREPARED_FROM: Record<MoveDocument, string> = {
 };
 
 export const DATE_PLACEHOLDER = "YYYY-MM-DD";
-export const OPEN_WORDING_MARK = "OPEN WORDING";
 
-const BOTH: readonly SubscriptionMoveRoute[] = ["managed", "plain"];
-
-const OPEN_WORDING: ReadonlyArray<{ place: string; routes: readonly SubscriptionMoveRoute[] }> = [
-  { place: "terms 4, paragraphs 3 and 5: the defined term for the payment provider", routes: BOTH },
-  { place: "terms 4a, paragraph 1: refunds only through the payment provider", routes: BOTH },
-  { place: "terms 5, paragraph 3, and terms 9: the defined term for the payment provider", routes: BOTH },
-  { place: "terms 7: the two paragraphs that name the payment provider", routes: BOTH },
-  { place: "terms 11: the reference to section 4", routes: BOTH },
-  { place: "terms and privacy: subscriptions that still run on Lemon Squeezy until their transfer", routes: BOTH },
-  { place: "privacy 3: the payment paragraph", routes: BOTH },
-  { place: "privacy 5: heading, legal bases and transfer paragraph of the payment service", routes: BOTH },
-  { place: "privacy 5: the payment service itself", routes: ["plain"] },
-  { place: "privacy 5: the affiliate section calls Lemon Squeezy our payment provider", routes: BOTH },
-  { place: "subprocessors: location cell of the Stripe row", routes: BOTH },
-  { place: "subprocessors: the name in the Stripe row, which also names Sold through Link", routes: ["plain"] },
-  { place: "subprocessors: the Lemon Squeezy row still describes self-service purchases", routes: BOTH },
-  { place: "subprocessors: start of the backups and role of OVHcloud", routes: BOTH },
-  { place: "subprocessors: the change notes at the top and at the end, the date in the Dutch summary", routes: BOTH },
-];
+const PLACEHOLDER_DATES: MoveDates = { publication: DATE_PLACEHOLDER, backupStart: DATE_PLACEHOLDER };
+const STRIPE_NAME_MANAGED = "**Stripe / Sold through Link, LLC**";
+const LEMON_SQUEEZY_SUFFIX = " (Lemon Squeezy)";
+const LONG_DATE_TAG: Partial<Record<ContentLocale, string>> = { en: "en-GB" };
+const FIRST_OF_MONTH: Partial<Record<ContentLocale, string>> = { fr: "1er" };
 
 const PAYMENT_SERVICE_HEADING: Record<ContentLocale, RegExp> = {
   de: /^### Zahlungsdienste /,
@@ -47,11 +38,19 @@ const PAYMENT_SERVICE_HEADING: Record<ContentLocale, RegExp> = {
   pt: /^### Serviços de pagamento /,
 };
 
-export function openWording(route: SubscriptionMoveRoute): string[] {
-  return OPEN_WORDING.filter(({ routes }) => routes.includes(route)).map(({ place }) => place);
+type Section = { heading: string; blocks: string[] };
+
+function replaceOnce(document: string, find: string, value: string): string {
+  const parts = document.split(find);
+  if (parts.length !== 2) throw new Error(`Expected one place with ${find}, found ${parts.length - 1}`);
+  return parts.join(value);
 }
 
-function editBlocks(document: string, heading: RegExp, edit: (blocks: string[]) => string[]): string {
+function replaceEach(document: string, replacements: string[][]): string {
+  return replacements.reduce((content, [find, value]) => replaceOnce(content, find, value), document);
+}
+
+function editSection(document: string, heading: RegExp, edit: (section: Section) => Section): string {
   const blocks = document.split("\n\n");
   const starts = blocks.flatMap((block, index) => (heading.test(block) ? [index] : []));
   if (starts.length !== 1) throw new Error(`Expected one section ${heading}, found ${starts.length}`);
@@ -59,18 +58,47 @@ function editBlocks(document: string, heading: RegExp, edit: (blocks: string[]) 
   const start = starts[0] + 1;
   const length = blocks.slice(start).findIndex((block) => /^#{2,3} /.test(block));
   const end = length < 0 ? blocks.length : start + length;
-  return [...blocks.slice(0, start), ...edit(blocks.slice(start, end)), ...blocks.slice(end)].join("\n\n");
+  const edited = edit({ heading: blocks[start - 1], blocks: blocks.slice(start, end) });
+  return [...blocks.slice(0, start - 1), edited.heading, ...edited.blocks, ...blocks.slice(end)].join("\n\n");
 }
 
 function firstSentence(paragraph: string): string {
   return paragraph.slice(0, paragraph.indexOf(". ") + 1);
 }
 
-function insertRow(document: string, after: string, cells: string[]): string {
+function editRow(document: string, name: string, edit: (cells: string[]) => string[][]): string {
   const lines = document.split("\n");
-  const rows = lines.flatMap((line, index) => (line.startsWith("| **") && line.includes(after) ? [index] : []));
-  if (rows.length !== 1) throw new Error(`Expected one table row with ${after}, found ${rows.length}`);
-  lines.splice(rows[0] + 1, 0, `| ${cells.join(" | ")} |`);
+  const rows = lines.flatMap((line, index) => (line.startsWith("| **") && line.includes(name) ? [index] : []));
+  if (rows.length !== 1) throw new Error(`Expected one table row with ${name}, found ${rows.length}`);
+
+  const cells = lines[rows[0]].slice(2, -2).split(" | ");
+  lines.splice(rows[0], 1, ...edit(cells).map((row) => `| ${row.join(" | ")} |`));
+  return lines.join("\n");
+}
+
+function longDate(locale: ContentLocale, date: string): string {
+  if (date === DATE_PLACEHOLDER) return date;
+  const tag = LONG_DATE_TAG[locale] ?? LOCALE_REGISTRY[locale].formattingTag;
+  const text = new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
+  return text.replace(/^1(?= )/, FIRST_OF_MONTH[locale] ?? "1");
+}
+
+function likeLastDate(line: string, locale: ContentLocale, date: string): string {
+  if (/\d{4}-\d{2}-\d{2}_$/.test(line)) return date;
+  const separator = /\d{2}([./])\d{2}\1\d{4}_$/.exec(line)?.[1];
+  return separator ? date.split("-").reverse().join(separator) : longDate(locale, date);
+}
+
+function withChangeNotes(document: string, locale: ContentLocale, date: string): string {
+  const lines = document.split("\n");
+  const notes = lines.flatMap((line, index) => (/^_.*;.*\d_$/.test(line) ? [index] : []));
+  if (notes.length !== 2) throw new Error(`Expected two lines with change notes, found ${notes.length}`);
+
+  for (const index of notes) {
+    const line = lines[index];
+    const note = texts[locale].changeNote.replace("{date}", likeLastDate(line, locale, date));
+    lines[index] = `${line.slice(0, -1)}${note}_`;
+  }
   return lines.join("\n");
 }
 
@@ -83,82 +111,126 @@ function withVersion(document: string, date: string): string {
     .replace(/^(_[^\n;]*?)\d{2}\.\d{2}\.\d{4}_$/m, (_match, before: string) => `${before}${day}.${month}.${year}_`);
 }
 
+function preparedTerms(locale: ContentLocale, route: SubscriptionMoveRoute, current: string): string {
+  const text = texts[locale];
+  const managed = route === "managed";
+
+  const prices = editSection(current, /^## 4\. /, ({ heading, blocks: [price, billing, invoice, , ...rest] }) => ({
+    heading,
+    blocks: [
+      price,
+      `${firstSentence(billing)} ${managed ? text.contractManaged : text.contractPlain}`,
+      invoice,
+      ...rest,
+      text.untilTransfer,
+    ],
+  }));
+  const payments = editSection(prices, /^## 11\. /, () => ({
+    heading: `## 11. ${text.paymentsHeading}`,
+    blocks: [text.paymentsReference],
+  }));
+  const terms = replaceEach(payments, managed ? text.termsManaged : text.termsPlain);
+  if (!managed) return terms;
+
+  return editSection(terms, /^## 4a\. /, ({ heading, blocks: [refunds, billedPeriods, ...rest] }) => ({
+    heading,
+    blocks: [refunds, `${billedPeriods} ${text.refundManaged}`, ...rest],
+  }));
+}
+
+function preparedPrivacy(locale: ContentLocale, route: SubscriptionMoveRoute, current: string): string {
+  const text = texts[locale];
+  const managed = route === "managed";
+
+  const formerName = /Sold through Link, LLC \([^)]*\)/g;
+  if (current.match(formerName)?.length !== 1) throw new Error("Expected one payment paragraph in section 3");
+  const provider = current.replace(formerName, managed ? "Sold through Link, LLC" : "Stripe");
+
+  const affiliate = replaceEach(provider, [text.affiliateProvider]);
+  return editSection(
+    affiliate,
+    PAYMENT_SERVICE_HEADING[locale],
+    ({ heading, blocks: [, , , legalBasis, legalBases] }) => ({
+      heading: replaceOnce(heading, LEMON_SQUEEZY_SUFFIX, ""),
+      blocks: managed
+        ? [text.privacyManaged, legalBasis, legalBases, text.privacyManagedTransfer, text.untilTransfer]
+        : [text.privacyPlain, text.untilTransfer],
+    }),
+  );
+}
+
+function preparedSubprocessors(
+  locale: ContentLocale,
+  route: SubscriptionMoveRoute,
+  current: string,
+  dates: MoveDates,
+): string {
+  const text = texts[locale];
+  const managed = route === "managed";
+
+  const withStripe = editRow(current, "**Lemon Squeezy**", ([name, role, location]) => [
+    [name, `${text.lemonSqueezyRole}${role.slice(firstSentence(role).length)}`, location],
+    [
+      managed ? STRIPE_NAME_MANAGED : text.stripeNamePlain,
+      text.stripeRole,
+      managed ? text.stripeLocationManaged : text.stripeLocationPlain,
+    ],
+  ]);
+  const withBackups = editRow(withStripe, "(Neon)", (database) => [
+    database,
+    [
+      text.backupProvider,
+      text.backupPurpose.replace("{date}", longDate(locale, dates.backupStart)),
+      `${text.backupLocation}. ${text.backupTransfer}`,
+    ],
+  ]);
+  const summaryDate = longDate(locale, PREPARED_FROM.subprocessors);
+  const withSummary = withBackups.replace(/^description: .*$/m, (summary) =>
+    summary.replace(summaryDate, longDate(locale, dates.publication)),
+  );
+  return withChangeNotes(withSummary, locale, dates.publication);
+}
+
 export function preparedDocuments(
   locale: ContentLocale,
   route: SubscriptionMoveRoute,
   current: MoveDocuments,
-  date: string = DATE_PLACEHOLDER,
+  dates: MoveDates = PLACEHOLDER_DATES,
 ): MoveDocuments {
-  const text = texts[locale];
-
-  let terms = editBlocks(current.terms, /^## 4\. /, ([price, billing, invoice, , ...rest]) => [
-    price,
-    `${firstSentence(billing)} ${route === "managed" ? text.contractManaged : text.contractPlain}`,
-    invoice,
-    ...rest,
-  ]);
-  if (route === "managed") {
-    terms = editBlocks(terms, /^## 4a\. /, ([provider, billedPeriods, ...rest]) => [
-      provider,
-      `${billedPeriods} ${text.refundManaged}`,
-      ...rest,
-    ]);
-  }
-
-  const privacy =
-    route === "managed"
-      ? editBlocks(current.privacy, PAYMENT_SERVICE_HEADING[locale], ([, , , ...rest]) => [
-          text.privacyManaged,
-          ...rest,
-        ])
-      : current.privacy;
-
-  const withStripe = insertRow(current.subprocessors, "**Lemon Squeezy**", [
-    "**Stripe / Sold through Link, LLC**",
-    text.stripeRole,
-    OPEN_WORDING_MARK,
-  ]);
-  const subprocessors = insertRow(withStripe, "(Neon)", [
-    text.backupProvider,
-    text.backupPurpose,
-    `${text.backupLocation}. ${text.backupTransfer}`,
-  ]);
-
   return {
-    terms: withVersion(terms, date),
-    privacy: withVersion(privacy, date),
-    subprocessors: withVersion(subprocessors, date),
+    terms: withVersion(preparedTerms(locale, route, current.terms), dates.publication),
+    privacy: withVersion(preparedPrivacy(locale, route, current.privacy), dates.publication),
+    subprocessors: withVersion(preparedSubprocessors(locale, route, current.subprocessors, dates), dates.publication),
   };
 }
 
 export function preparedConstants(source: string, route: SubscriptionMoveRoute, date: string): string {
-  const replace = (content: string, find: string, value: string) => {
-    if (content.split(find).length !== 2) throw new Error(`Expected one line ${find}`);
-    return content.replace(find, value);
-  };
-
   const versions = MOVE_DOCUMENTS.reduce(
-    (content, document) => replace(content, `${document}: "${PREPARED_FROM[document]}"`, `${document}: "${date}"`),
+    (content, document) => replaceOnce(content, `${document}: "${PREPARED_FROM[document]}"`, `${document}: "${date}"`),
     source,
   );
-  const moved = replace(
+  const moved = replaceOnce(
     versions,
     "SUBSCRIPTION_MOVE: SubscriptionMove | null = null;",
     `SUBSCRIPTION_MOVE: SubscriptionMove | null = { route: "${route}", termsVersion: "${date}" };`,
   );
-  return replace(
+  return replaceOnce(
     moved,
     "BACKUP_PROVIDER_NOTICE_VERSION: string | null = null;",
     `BACKUP_PROVIDER_NOTICE_VERSION: string | null = "${date}";`,
   );
 }
 
-export function publicationRefusal(route: SubscriptionMoveRoute, date: string | undefined): string | null {
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)))
-    return "Give the day of publication with --date YYYY-MM-DD.";
+function isDay(date: string | undefined): date is string {
+  return z.iso.date().safeParse(date).success;
+}
+
+export function publicationRefusal({ publication, backupStart }: Partial<MoveDates>): string | null {
+  if (!isDay(publication)) return "Give the day of publication with --date YYYY-MM-DD.";
   const latest = Object.values(PREPARED_FROM).reduce((a, b) => (a > b ? a : b));
-  if (date <= latest) return `The day of publication must be later than ${latest}.`;
-  const open = openWording(route);
-  if (open.length > 0) return `Wording is still open:\n${open.map((place) => `- ${place}`).join("\n")}`;
+  if (publication <= latest) return `The day of publication must be later than ${latest}.`;
+  if (!isDay(backupStart)) return "Give the first day of the backups with --backup-start YYYY-MM-DD.";
+  if (Date.parse(backupStart) - Date.parse(publication) <= BACKUP_PROVIDER_NOTICE_DAYS * DAY_MS)
+    return `The backups must start more than ${BACKUP_PROVIDER_NOTICE_DAYS} days after the day of publication.`;
   return null;
 }

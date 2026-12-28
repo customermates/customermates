@@ -11,6 +11,7 @@ import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { DAY_MS } from "@/core/utils/date";
 import {
+  BACKUP_PROVIDER_NOTICE_DAYS,
   BACKUP_PROVIDER_NOTICE_VERSION,
   CONTRACT_LEGAL_DOCUMENTS,
   INFORMATION_LEGAL_DOCUMENTS,
@@ -27,8 +28,6 @@ import { getTranslator } from "@/i18n/get-translator";
 import { buildLocalePath } from "@/i18n/locale-paths";
 import { resolveUserFormattingTag, resolveUserLocale } from "@/i18n/user-locale";
 import { env } from "@/env";
-
-const BACKUP_PROVIDER_NOTICE_DAYS = 30;
 
 type VersionEvidence = {
   createdAt: Date;

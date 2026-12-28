@@ -17,6 +17,7 @@ import {
   migrationStep,
   migrationSummary,
   parseMigrationMapping,
+  toolkitMayStart,
   type LemonSqueezyFacts,
   type MigrationWorkspace,
 } from "@/ee/subscription/migration-plan";
@@ -156,8 +157,10 @@ async function main() {
     );
   }
 
+  const summary = migrationSummary(steps);
+  const mayStart = !values.offline && toolkitMayStart(summary);
   if (values.json) {
-    console.log(JSON.stringify({ summary: migrationSummary(steps), steps }, null, 2));
+    console.log(JSON.stringify({ summary, toolkitMayStart: mayStart, steps }, null, 2));
     return;
   }
   for (const step of steps) {
@@ -165,7 +168,12 @@ async function main() {
     console.log(`${step.action.padEnd(26)} ${name} [${step.companyId}] ${step.subscriptionId ?? ""}`);
     for (const note of step.notes) console.log(`${" ".repeat(27)}- ${note}`);
   }
-  console.log("\nSummary:", JSON.stringify(migrationSummary(steps)));
+  console.log("\nSummary:", JSON.stringify(summary));
+  console.log(
+    mayStart
+      ? "The toolkit may start: administrator-must-accept and check-by-hand are both 0."
+      : "Do not start the toolkit: administrator-must-accept and check-by-hand must both be 0 in a run that reads Lemon Squeezy.",
+  );
   console.log("Nothing was written.");
 }
 

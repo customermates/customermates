@@ -17,7 +17,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { SUBSCRIPTION_MOVE_PROCESSOR } from "@/constants/legal-documents";
+import { SUBSCRIPTION_MOVE, SUBSCRIPTION_MOVE_PROCESSOR } from "@/constants/legal-documents";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -42,13 +42,15 @@ const LegalUpdateViewContent = observer(({ status }: Props) => {
     ? intlStore.formatDescriptiveLongDate(new Date(status.effectiveAt), { timeZone: "UTC" })
     : null;
   const move = status.subscriptionMove;
+  const subtitle = deadline
+    ? SUBSCRIPTION_MOVE && status.isSystemAdministrator
+      ? t("LegalUpdateView.moveSubtitle", { date: deadline })
+      : t("LegalUpdateView.subtitle", { date: deadline })
+    : undefined;
 
   return (
     <AppCard className="max-w-2xl">
-      <CardHeroHeader
-        subtitle={deadline ? t("LegalUpdateView.subtitle", { date: deadline }) : undefined}
-        title={t("LegalUpdateView.title")}
-      />
+      <CardHeroHeader subtitle={subtitle} title={t("LegalUpdateView.title")} />
 
       <AppCardBody>
         <p className="text-sm text-subdued">

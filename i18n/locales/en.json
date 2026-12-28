@@ -4150,7 +4150,8 @@
     "adminDescription": "Accept by {date}.",
     "contractReview": "Review Terms and DPA",
     "contractTitle": "Legal documents updated",
-    "memberDescription": "A company administrator must accept by {date}."
+    "memberDescription": "A company administrator must accept by {date}.",
+    "moveDescription": "Please accept by {date}."
   },
   "LegalUpdateView": {
     "accept": "Accept and continue",
@@ -4160,6 +4161,7 @@
     "dpa": "DPA",
     "memberWaiting": "A company administrator must accept the updated Terms and DPA. You can retry after they have done so or sign out.",
     "moveAcceptance": "Lemon Squeezy stops processing payments on 31 March 2027. In future, payment runs through {processor}. Your contracting partner remains Benjamin Wagner; plan, price and billing day stay the same. I accept the amended Terms (version of {date}) for {company} and agree that the subscription, including the stored payment method, is transferred.",
+    "moveSubtitle": "Please review and accept by {date}.",
     "privacy": "Privacy Policy",
     "retry": "Retry",
     "subprocessors": "Subprocessors",

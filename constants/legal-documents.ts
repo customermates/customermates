@@ -22,6 +22,7 @@ export const SUBSCRIPTION_MOVE_PROCESSOR: Record<SubscriptionMoveRoute, string> 
 export const SUBSCRIPTION_MOVE: SubscriptionMove | null = null;
 
 export const BACKUP_PROVIDER_NOTICE_VERSION: string | null = null;
+export const BACKUP_PROVIDER_NOTICE_DAYS = 30;
 
 export type LegalDocument = keyof typeof LEGAL_DOCUMENT_VERSIONS;
 export type LegalDocumentVersions = Record<LegalDocument, string>;

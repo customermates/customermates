@@ -4150,7 +4150,8 @@
     "adminDescription": "Acceptez au plus tard le {date}.",
     "contractReview": "Examiner les conditions générales et le DPA",
     "contractTitle": "Documents juridiques mis à jour",
-    "memberDescription": "Un administrateur de l’entreprise doit accepter au plus tard le {date}."
+    "memberDescription": "Un administrateur de l’entreprise doit accepter au plus tard le {date}.",
+    "moveDescription": "Merci d’accepter au plus tard le {date}."
   },
   "LegalUpdateView": {
     "accept": "Accepter et continuer",
@@ -4160,6 +4161,7 @@
     "dpa": "DPA",
     "memberWaiting": "Un administrateur de l’entreprise doit accepter les conditions générales et le DPA mis à jour. Vous pourrez réessayer après leur acceptation ou vous déconnecter.",
     "moveAcceptance": "Lemon Squeezy cesse de traiter les paiements le 31 mars 2027. À l’avenir, le paiement passera par {processor}. Votre cocontractant reste Benjamin Wagner\u00a0; l’offre, le prix et le jour de facturation restent inchangés. J’accepte les conditions générales modifiées (version du {date}) pour {company} et je consens au transfert de l’abonnement, y compris du moyen de paiement enregistré.",
+    "moveSubtitle": "Merci d’examiner et d’accepter au plus tard le {date}.",
     "privacy": "Politique de confidentialité",
     "retry": "Réessayer",
     "subprocessors": "Sous-traitants",

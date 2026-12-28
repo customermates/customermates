@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import { PLAN_CATALOG } from "@/core/commercial/plan-catalog";
 
-import { migrationStep, migrationSummary, parseMigrationMapping, type LemonSqueezyFacts } from "../migration-plan";
+import {
+  migrationStep,
+  migrationSummary,
+  parseMigrationMapping,
+  toolkitMayStart,
+  type LemonSqueezyFacts,
+} from "../migration-plan";
 
 const VARIANTS = { "910001": PLAN_CATALOG.starter.offers.monthly, "910003": PLAN_CATALOG.business.offers.monthly };
 const offerOfVariant = (id: string) => VARIANTS[id as keyof typeof VARIANTS] ?? null;
@@ -103,6 +109,14 @@ describe("migration dry run", () => {
     [{ provider: { status: "expired" } }, "nothing-to-move"],
   ])("classifies %j as %s", (overrides, action) => {
     expect(step(overrides).action).toBe(action);
+  });
+
+  it("lets the toolkit start only when nobody must accept and nothing is left to check by hand", () => {
+    const summary = migrationSummary([step({})]);
+
+    expect(toolkitMayStart(summary)).toBe(true);
+    expect(toolkitMayStart({ ...summary, "administrator-must-accept": 1 })).toBe(false);
+    expect(toolkitMayStart({ ...summary, "check-by-hand": 1 })).toBe(false);
   });
 
   it("counts every action", () => {

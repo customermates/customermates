@@ -4150,7 +4150,8 @@
     "adminDescription": "Accepteer uiterlijk {date}.",
     "contractReview": "Voorwaarden en DPA bekijken",
     "contractTitle": "Juridische documenten bijgewerkt",
-    "memberDescription": "Een bedrijfsbeheerder moet uiterlijk {date} accepteren."
+    "memberDescription": "Een bedrijfsbeheerder moet uiterlijk {date} accepteren.",
+    "moveDescription": "Accepteer alsjeblieft uiterlijk {date}."
   },
   "LegalUpdateView": {
     "accept": "Accepteren en doorgaan",
@@ -4160,6 +4161,7 @@
     "dpa": "DPA",
     "memberWaiting": "Een bedrijfsbeheerder moet de bijgewerkte Voorwaarden en DPA accepteren. Je kunt het opnieuw proberen nadat de beheerder dat heeft gedaan, of uitloggen.",
     "moveAcceptance": "Lemon Squeezy stopt op 31 maart 2027 met het verwerken van betalingen. Voortaan loopt de betaling via {processor}. Je contractpartner blijft Benjamin Wagner; abonnement, prijs en factuurdag blijven gelijk. Ik accepteer de gewijzigde Voorwaarden (versie van {date}) voor {company} en ga ermee akkoord dat het abonnement, inclusief de opgeslagen betaalmethode, wordt overgedragen.",
+    "moveSubtitle": "Bekijk en accepteer alsjeblieft uiterlijk {date}.",
     "privacy": "Privacybeleid",
     "retry": "Opnieuw proberen",
     "subprocessors": "Subverwerkers",

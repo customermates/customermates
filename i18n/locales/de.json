@@ -4150,7 +4150,8 @@
     "adminDescription": "Bis zum {date} akzeptieren.",
     "contractReview": "AGB und AVV prüfen",
     "contractTitle": "Rechtsdokumente aktualisiert",
-    "memberDescription": "Ein Unternehmensadministrator muss bis zum {date} akzeptieren."
+    "memberDescription": "Ein Unternehmensadministrator muss bis zum {date} akzeptieren.",
+    "moveDescription": "Bitte bis zum {date} akzeptieren."
   },
   "LegalUpdateView": {
     "accept": "Akzeptieren und fortfahren",
@@ -4160,6 +4161,7 @@
     "dpa": "AVV",
     "memberWaiting": "Ein Unternehmensadministrator muss die aktualisierten AGB und den AVV akzeptieren. Danach kannst du es erneut versuchen oder dich abmelden.",
     "moveAcceptance": "Lemon Squeezy stellt die Zahlungsabwicklung zum 31. März 2027 ein. Künftig läuft die Bezahlung über {processor}. Ihr Vertragspartner bleibt Benjamin Wagner; Tarif, Preis und Abrechnungstag bleiben gleich. Ich nehme die geänderten AGB (Fassung {date}) für {company} an und bin einverstanden, dass das Abonnement einschließlich der hinterlegten Zahlungsart übertragen wird.",
+    "moveSubtitle": "Bitte prüfe und akzeptiere bis zum {date}.",
     "privacy": "Datenschutzerklärung",
     "retry": "Erneut versuchen",
     "subprocessors": "Unterauftragsverarbeiter",

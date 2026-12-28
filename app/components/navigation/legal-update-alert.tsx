@@ -12,6 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { SUBSCRIPTION_MOVE } from "@/constants/legal-documents";
 import { cn } from "@/core/utils/cn";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { IntlLink } from "@/i18n/navigation";
@@ -30,9 +31,13 @@ export function LegalUpdateAlert({ status, onNavigate }: Props) {
     : null;
   const description = formattedEffectiveAt
     ? status.isSystemAdministrator
-      ? t("LegalUpdateAlert.adminDescription", {
-          date: formattedEffectiveAt,
-        })
+      ? SUBSCRIPTION_MOVE
+        ? t("LegalUpdateAlert.moveDescription", {
+            date: formattedEffectiveAt,
+          })
+        : t("LegalUpdateAlert.adminDescription", {
+            date: formattedEffectiveAt,
+          })
       : t("LegalUpdateAlert.memberDescription", {
           date: formattedEffectiveAt,
         })

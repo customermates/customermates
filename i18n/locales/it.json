@@ -4150,7 +4150,8 @@
     "adminDescription": "Accetta entro il {date}.",
     "contractReview": "Esamina Termini e DPA",
     "contractTitle": "Documenti legali aggiornati",
-    "memberDescription": "Un amministratore dell’azienda deve accettare entro il {date}."
+    "memberDescription": "Un amministratore dell’azienda deve accettare entro il {date}.",
+    "moveDescription": "Ti preghiamo di accettare entro il {date}."
   },
   "LegalUpdateView": {
     "accept": "Accetta e continua",
@@ -4160,6 +4161,7 @@
     "dpa": "DPA",
     "memberWaiting": "Un amministratore dell’azienda deve accettare i Termini e il DPA aggiornati. Potrai riprovare dopo l’accettazione oppure uscire.",
     "moveAcceptance": "Lemon Squeezy cessa l’elaborazione dei pagamenti il 31 marzo 2027. In futuro il pagamento avverrà tramite {processor}. La tua controparte contrattuale resta Benjamin Wagner; piano, prezzo e giorno di fatturazione restano invariati. Accetto i Termini modificati (versione del {date}) per {company} e acconsento al trasferimento dell’abbonamento, incluso il metodo di pagamento salvato.",
+    "moveSubtitle": "Ti preghiamo di esaminare e accettare entro il {date}.",
     "privacy": "Informativa sulla privacy",
     "retry": "Riprova",
     "subprocessors": "Sub-responsabili",
