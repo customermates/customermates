@@ -239,5 +239,10 @@ test("touch layouts show no key hints and keys do not break the page", async ({ 
   await page.keyboard.press("c");
   await page.keyboard.press("?");
   await expect(page.locator("#sidebar-trigger")).toBeVisible();
+
+  await openApp(page, appPath(slug, "/dashboard"));
+  await page.keyboard.press("?");
+  const search = shortcutsDialog(page).locator("[data-shortcut-row=search]");
+  await expect(search).toHaveText("Search", { useInnerText: true });
   expect(errors).toEqual([]);
 });

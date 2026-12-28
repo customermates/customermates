@@ -7,6 +7,7 @@ import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
 type AppTopbarCrumb = {
   label: string;
   href?: string;
+  leadsToOpenPage?: boolean;
   pictureUrl?: string | null;
   isEntity?: boolean;
   isLoading?: boolean;
@@ -93,7 +94,11 @@ function crumbsOfPath(
   const crumbs: AppTopbarCrumb[] = [];
   const sectionHref =
     first === "settings" ? SETTINGS_ENTRY_HREF : first === "operator" ? "/operator/overview" : `/${first}`;
-  crumbs.push({ label: t(labelKey), href: sectionHref });
+  crumbs.push({
+    label: t(labelKey),
+    href: sectionHref,
+    ...(parts.length > 1 && sectionHref === `/${parts.join("/")}` ? { leadsToOpenPage: true } : {}),
+  });
 
   if (parts.length > 1) {
     const leaf = parts[1];

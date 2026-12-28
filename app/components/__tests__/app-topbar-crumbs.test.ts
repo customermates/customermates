@@ -45,6 +45,17 @@ describe("app topbar crumbs", () => {
     ]);
   });
 
+  it("marks the section that leads to the page already open", () => {
+    expect(buildAppTopbarCrumbs("/en/settings/profile", translate, null).crumbs).toEqual([
+      { label: "NavigationBar.settings", href: "/settings/profile", leadsToOpenPage: true },
+      { label: "SettingsNav.profile" },
+    ]);
+    expect(buildAppTopbarCrumbs("/en/inbox", translate, null, "thread").crumbs[0]).toEqual({
+      label: "NavigationBar.inbox",
+      href: "/inbox",
+    });
+  });
+
   it("titles settings pages under Settings, including Deliveries as its own page", () => {
     expect(buildAppTopbarCrumbs("/en/settings/members", translate, null).crumbs).toEqual([
       { label: "NavigationBar.settings", href: "/settings/profile" },
@@ -60,13 +71,13 @@ describe("app topbar crumbs", () => {
   });
 
   it.each([
-    ["overview", "OperatorOverview.navigation"],
-    ["users", "OperatorUsers.navigation"],
-    ["workspaces", "OperatorWorkspaces.navigation"],
-    ["audit", "OperatorAudit.navigation"],
-  ])("renders the operator and %s crumbs when the operator console is visible", (route, leafLabel) => {
+    ["overview", "OperatorOverview.navigation", { leadsToOpenPage: true }],
+    ["users", "OperatorUsers.navigation", {}],
+    ["workspaces", "OperatorWorkspaces.navigation", {}],
+    ["audit", "OperatorAudit.navigation", {}],
+  ])("renders the operator and %s crumbs when the operator console is visible", (route, leafLabel, section) => {
     expect(buildAppTopbarCrumbs(`/en/operator/${route}`, translate, null, null, true)).toEqual({
-      crumbs: [{ href: "/operator/overview", label: "NavigationBar.operator" }, { label: leafLabel }],
+      crumbs: [{ href: "/operator/overview", label: "NavigationBar.operator", ...section }, { label: leafLabel }],
     });
   });
 

@@ -62,6 +62,11 @@ test("the way back in the top bar is a named arrow on a phone and a word from a 
   await page.setViewportSize({ width: 390, height: 844 });
   await back.click();
   await expect(page).toHaveURL(/\/settings\/profile$/);
+  await expect(page.locator("h1")).toHaveText([englishMessages.SettingsNav.profile]);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(back).toBeHidden();
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(back).toBeVisible();
   expect(errors).toEqual([]);
 });
 
