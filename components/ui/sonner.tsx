@@ -48,8 +48,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={theme as ToasterProps["theme"]}
       toastOptions={{
         classNames: {
-          toast: "whitespace-pre-line leading-relaxed items-start",
-          content: "max-h-[calc(var(--overlay-block-budget)/2)] overflow-y-auto overscroll-contain",
+          toast: "group/toast whitespace-pre-line leading-relaxed items-start",
+          content:
+            "max-h-[calc(var(--overlay-block-budget)/2)] overflow-y-auto overscroll-contain group-data-[type=warning]/toast:text-popover-foreground",
         },
         closeButtonAriaLabel: t("Common.actions.close"),
       }}
