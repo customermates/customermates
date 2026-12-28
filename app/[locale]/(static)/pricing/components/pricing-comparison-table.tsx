@@ -26,6 +26,7 @@ export function pricingComparisonPresentation({
 
   const mappedSections: ComparisonSection[] = sections.map((section, sectionIndex) => ({
     title: sectionIndex === 0 ? undefined : section.title,
+    phoneTitle: section.title,
     rows: section.rows.map((row) => {
       if (!("catalogFact" in row)) {
         return {
@@ -85,9 +86,9 @@ export function pricingComparisonPresentation({
           case "sharedAccounts":
             return definition.entitlements.sharedAccounts;
           case "fileStoragePerActiveUser": {
-            if (limits) return workspaceStorageValue.replace("{size}", fileSizeLabel(limits.fileStorageBytes, "en"));
+            if (limits) return workspaceStorageValue.replace("{size}", fileSizeLabel(limits.fileStorageBytes, locale));
             const bytes = definition.entitlements.fileStorageBytesPerActiveUser;
-            return typeof bytes === "number" ? fileSizeLabel(bytes, "en") : customValue;
+            return typeof bytes === "number" ? fileSizeLabel(bytes, locale) : customValue;
           }
         }
       });
@@ -123,7 +124,11 @@ export function PricingComparisonTable({
     <MarketingSection className="mk-section" id="compare">
       <SectionHeader title={header} />
 
-      <ResponsiveComparisonTable header={<span className="sr-only">{header}</span>} {...presentation} />
+      <ResponsiveComparisonTable
+        sectionsClosedOnPhone
+        header={<span className="sr-only">{header}</span>}
+        {...presentation}
+      />
     </MarketingSection>
   );
 }

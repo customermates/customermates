@@ -1,3 +1,4 @@
+import { fileSizeLabel } from "@/core/utils/format-bytes";
 import {
   MARKETING_LOCALES,
   isMarketingLocale,
@@ -11,9 +12,7 @@ import {
   formatCommercialAmount,
   getCommercialOfferOrThrow,
   getPlanDefinition,
-  GIB,
   isPlanId,
-  MIB,
   totalPriceAmountMinor,
   type PlanEntitlements,
   type PlanUsageLimits,
@@ -108,7 +107,7 @@ function resolveStorageToken(parts: string[], locale: string): string {
   const bytes = getPlanDefinition(rawPlan).entitlements.fileStorageBytesPerActiveUser;
   if (bytes === "contract") return allowanceLabels(locale).contract;
   if (bytes === null) return allowanceLabels(locale).unlimited;
-  return `${new Intl.NumberFormat(locale).format(bytes / GIB)} GB`;
+  return fileSizeLabel(bytes, locale);
 }
 
 const USAGE_LIMITS = [
@@ -130,7 +129,7 @@ function resolveLimitToken(parts: string[], locale: string): string {
   const limits = getPlanDefinition(rawPlan).entitlements.usageLimits;
   if (!limits) throw new Error(`Plan has no usage limits: ${parts.join(".")}`);
   const value = limits[limit];
-  if (limit === "fileStorageBytes") return `${new Intl.NumberFormat(locale).format(value / MIB)} MB`;
+  if (limit === "fileStorageBytes") return fileSizeLabel(value, locale);
   return new Intl.NumberFormat(locale).format(value);
 }
 
