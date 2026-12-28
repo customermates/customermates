@@ -39,7 +39,7 @@ const STALE_CLAIMS = [
     id: "channels-field",
     pattern:
       /\bChannels field\b|\bFeld (?:\*\*)?Kanäle\b|\bKanäle-Feld|\bFile (?:and|or) Channels\b|\bDatei (?:und|oder) Kanäle\b/iu,
-    why: "The field is called Contact details (type Phone, email & social); Channels are the inbox's connected accounts",
+    why: "The field is called Contact details; Channels are the inbox's connected accounts",
   },
   {
     id: "old-field-type-count",

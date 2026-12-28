@@ -64,9 +64,7 @@ test("adds contact details as a field, keeps its settings, deletes, restores and
   const before = await channelsOf(contactTypeId);
   expect(before).toMatchObject({ valueType: "channels", archived: false, format: { providerAvatar: true } });
   await openConfigureRow(page, "Fields", "Contact details");
-  await expect(dialog.getByRole("combobox", { name: "Value type", exact: true })).toContainText(
-    "Phone, email & social",
-  );
+  await expect(dialog.getByRole("combobox", { name: "Value type", exact: true })).toContainText("Contact details");
   await expect(dialog.getByRole("combobox", { name: "Value type", exact: true })).toBeDisabled();
   await dialog.getByRole("switch", { name: "Use a social profile's picture", exact: true }).uncheck();
   await saveDrawer(page);

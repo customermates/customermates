@@ -56,7 +56,7 @@ Les champs date et date-heure prennent en charge les comparaisons ordonnées app
 
 ### Quels opérateurs fonctionnent sur les champs texte ? [#which-operators-work-on-text-fields]
 
-Les champs texte et URL prennent en charge les opérateurs de texte adaptés à leur type de valeur. Les numéros de téléphone et les adresses e-mail se trouvent dans le champ de coordonnées d’une liste (type de valeur `channels`, **Téléphone, e-mail et réseaux sociaux** dans l’application), qui prend en charge `contains`, `startsWith`, `empty` et `notEmpty` sur ses identifiants mais ne peut être ni trié ni regroupé ; la recherche de la liste le parcourt aussi : chercher un numéro ou une adresse retrouve donc son enregistrement. Un champ qui stocke plusieurs valeurs est recherché élément par élément. Les termes de recherche traitent les signes pourcentage et les tirets bas comme des caractères littéraux, pas comme des jokers SQL.
+Les champs texte et URL prennent en charge les opérateurs de texte adaptés à leur type de valeur. Les numéros de téléphone et les adresses e-mail se trouvent dans le champ de coordonnées d’une liste (type de valeur `channels`, **Coordonnées** dans l’application), qui prend en charge `contains`, `startsWith`, `empty` et `notEmpty` sur ses identifiants mais ne peut être ni trié ni regroupé ; la recherche de la liste le parcourt aussi : chercher un numéro ou une adresse retrouve donc son enregistrement. Un champ qui stocke plusieurs valeurs est recherché élément par élément. Les termes de recherche traitent les signes pourcentage et les tirets bas comme des caractères littéraux, pas comme des jokers SQL.
 
 ### Quels opérateurs de relation existent, par exemple pour trouver les contacts sans organisation ? [#which-relationship-operators-exist]
 

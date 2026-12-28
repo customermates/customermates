@@ -20,7 +20,7 @@ describe("search catalog corpus", () => {
       (entry) => entry.locale === "de" && entry.targetId === "cmd:setting.profile.theme",
     );
     expect(german?.text).toBe(
-      "Profil & Einstellungen > Darstellung. Aussehen, dunkel, hell, dunkler Modus, heller Modus, Farben, Theme",
+      "Profil > Darstellung. Aussehen, dunkel, hell, dunkler Modus, heller Modus, Farben, Theme",
     );
     expect((await staticSearchCatalog()).buildHash).toBe(catalog.buildHash);
   });

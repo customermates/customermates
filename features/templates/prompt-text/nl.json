@@ -16,7 +16,7 @@
     "rule": "een automatiseringsregel",
     "unavailable": "nog niet beschikbaar, niet instellen"
   },
-  "contactDetails": "E-mailadressen, telefoonnummers en sociale profielen komen alleen in het ingebouwde veld contactgegevens (veldtype channels, in de app Telefoon, e-mail en social media), nooit in een tekst- of linkveld. Zo worden berichten en gesprekken vanzelf aan het juiste record gekoppeld.",
+  "contactDetails": "E-mailadressen, telefoonnummers en sociale profielen komen alleen in het ingebouwde veld contactgegevens (veldtype channels, in de app Contactgegevens), nooit in een tekst- of linkveld. Zo worden berichten en gesprekken vanzelf aan het juiste record gekoppeld.",
   "defaultView": {
     "marker": "standaardweergave",
     "rule": "Een weergave die als standaard is gemarkeerd, is de ingebouwde weergave van de lijst die alle records toont: stel die daar in in plaats van een tweede weergave te maken, en selecteer hem aan het einde zodat de lijst erop opent."
