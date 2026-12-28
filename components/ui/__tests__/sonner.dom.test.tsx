@@ -37,4 +37,19 @@ describe("the notifications", () => {
     expect(document.querySelector("section")?.getAttribute("aria-label")).toContain("Common.ariaLabels.notifications");
     expect(document.querySelector("[data-close-button]")?.getAttribute("aria-label")).toBe("Common.actions.close");
   });
+
+  it("write a warning in the ordinary text colour and leave the colour of the sign alone", async () => {
+    act(() => root.render(<Toaster />));
+    await act(async () => {
+      toast.warning("The password no longer works");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const warning = document.querySelector('[data-sonner-toast][data-type="warning"]');
+    expect(warning?.classList).toContain("group/toast");
+    expect(warning?.querySelector("[data-content]")?.classList).toContain(
+      "group-data-[type=warning]/toast:text-popover-foreground",
+    );
+    expect(warning?.querySelector("[data-icon]")?.getAttribute("class") ?? "").not.toContain("text-");
+  });
 });

@@ -79,6 +79,10 @@ export const ROUTE_SOURCE_MAP = {
     source: legalSource,
     path: ["dpa"],
   },
+  "/business-contacts": {
+    source: legalSource,
+    path: ["business-contacts"],
+  },
   "/auth/signin": {
     source: authSource,
     path: ["signin"],

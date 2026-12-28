@@ -29,6 +29,7 @@ export const PUBLIC_ROUTES_SEO = [
   "/terms",
   "/subprocessors",
   "/dpa",
+  "/business-contacts",
   "/blog",
   "/blog/:slug",
   "/features",
