@@ -2,11 +2,14 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { BlogPostCard } from "./blog-post-card";
+import { BLOG_TOPICS, BLOG_TOPIC_ORDER } from "./blog-topics";
 
 import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { PostGridShell } from "@/components/marketing/post-grid-shell";
+import { TopicIndex } from "@/components/marketing/topic-index";
+import { shortTitle } from "@/core/content/short-title";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
 import { hubPageCountForSource, paginateLocalizedHubPages, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import {
@@ -93,6 +96,20 @@ export async function renderBlogHub(rawLocale: string, pageNumber: number) {
         pageCount={paginated.pageCount}
         previousLabel={t("previousPage")}
       />
+
+      {paginated.page === 1 ? (
+        <TopicIndex
+          groups={BLOG_TOPIC_ORDER.map((topic) => ({
+            id: topic,
+            items: BLOG_TOPICS[topic].flatMap((slug) => {
+              const post = blogPostsSource.getPage([slug], locale);
+              return post ? [{ href: `/blog/${slug}`, name: shortTitle(post.data.title) }] : [];
+            }),
+            title: page.data.topics.groups[topic],
+          }))}
+          title={page.data.topics.title}
+        />
+      ) : null}
 
       <CTASection {...page.data.cta} />
 

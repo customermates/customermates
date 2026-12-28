@@ -12,6 +12,7 @@ import { FAQSection } from "@/components/marketing/faq-section";
 import { FeatureSection } from "@/components/marketing/feature-section";
 import { Footer } from "@/app/components/footer/footer";
 import { JsonLd } from "@/components/seo/json-ld";
+import { OverviewLinks } from "@/components/marketing/overview-links";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { automationSource } from "@/core/fumadocs/source";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
@@ -50,6 +51,10 @@ export default async function AutomationPage({ params }: StaticLocaleProps) {
       <FeatureSection {...features} />
 
       <FAQSection {...faq} />
+
+      <div className="px-5">
+        <OverviewLinks path="/n8n-crm" />
+      </div>
 
       <CTASection {...cta} />
 

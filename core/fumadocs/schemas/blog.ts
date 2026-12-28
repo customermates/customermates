@@ -32,4 +32,16 @@ export const blogSchema = frontmatterSchema.extend({
     selfhosted: articleOfferSchema,
   }),
   title: z.string(),
+  topics: z.strictObject({
+    groups: z.strictObject({
+      agents: z.string(),
+      choosing: z.string(),
+      claude: z.string(),
+      contacts: z.string(),
+      followup: z.string(),
+      pricing: z.string(),
+      sales: z.string(),
+    }),
+    title: z.string(),
+  }),
 });

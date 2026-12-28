@@ -130,7 +130,9 @@ export const ctaSchema = z.object({
 
 export const relatedHrefsSchema = z
   .array(z.string().regex(/^\/(?:blog|compare|docs|features|for|templates)\/[a-z0-9]+(?:-[a-z0-9]+)*$/u))
-  .length(4)
+  .min(4)
+  .max(8)
+  .refine((items) => items.length % 2 === 0, "Related page links must fill rows of two")
   .refine((items) => new Set(items).size === items.length, "Related page links must be unique");
 
 export const acquisitionPageSchema = z.strictObject({

@@ -7,6 +7,10 @@ relatedHrefs:
   - /compare/twenty-alternative
   - /compare/espocrm-alternative
   - /blog/crm-mcp-servers
+  - /compare/vtiger-alternative
+  - /compare/odoo
+  - /blog/free-crm
+  - /blog/customizable-crm
 
 hero:
   title: "Open Source CRM: 13 Systeme im Vergleich nach Lizenz, Grenzen und KI-Zugang"
@@ -22,6 +26,12 @@ blogPost:
     - Selbst hosten
     - CRM-Vergleich
     - MCP
+
+dataset:
+  anchor: measured-memory
+  file: /downloads/self-hosted-crm-resources-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "Arbeitsspeicher, Download und Startzeit von sechs selbst gehosteten CRM-Systemen"
 ---
 
 # Open Source CRM: 13 Systeme im Vergleich nach Lizenz, Grenzen und KI-Zugang
@@ -83,7 +93,7 @@ Krayin CRM widerspricht sich selbst: In der Lizenzdatei steht MIT, auf der Hosti
 
 „Nicht gefunden“ und „Nicht dokumentiert“ heißen: Wir haben Repository, Dokumentation und Website durchsucht und nichts dazu gefunden.
 
-## Wie viel Server braucht jedes System?
+## Wie viel Server braucht jedes System? [#measured-memory]
 
 Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customermates, unser eigenes quellverfügbares CRM. Am 23. Dezember 2026 haben wir jeweils die neueste Version mit den Docker-Images und dem Setup des Projekts installiert, auf Servern mit 16 Kernen und ohne Kundendaten. Beim Arbeitsspeicher zählt, was alle Container eines Systems nach fünf Minuten ohne Nutzung zusammen belegen. Eine Schicht, die sich zwei Images teilen, zählt beim Download einmal. Die Startzeit läuft ab `docker compose up -d`, die Images waren schon heruntergeladen.
 
@@ -97,6 +107,14 @@ Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customerm
 | Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 Sekunden |
 
 Am wenigsten brauchen EspoCRM, Dolibarr und Odoo Community. Unser System belegt sieben- bis achtmal so viel Arbeitsspeicher und ist der größte Download der sechs. Zwei Einschränkungen: EspoCRM und Dolibarr belegen für jede Anfrage zusätzlichen Speicher, und unter Last haben wir kein System gemessen. Dolibarr und Relaticle liefen auf einem stärker ausgelasteten Rechner, ihre Startzeit lässt sich deshalb nicht vergleichen. Für den Hoster Simafri [empfiehlt die Anleitung von Relaticle einen Server mit mindestens 6 GB Arbeitsspeicher](https://relaticle.com/developers/self-hosting).
+
+[Tabelle als CSV herunterladen](/downloads/self-hosted-crm-resources-2026-12-23.csv): auf Englisch, mit Version, Containern, Arbeitsspeicher, Downloadgröße und Startzeit der sechs Systeme.
+
+### So zitieren Sie diese Zahlen [#cite]
+
+Sie dürfen die Zahlen zitieren und die Tabelle weiterverwenden, auch gewerblich, wenn Sie Customermates als Quelle nennen und verlinken ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Text zum Kopieren:
+
+> Customermates, "Arbeitsspeicher, Download und Startzeit von sechs selbst gehosteten CRM-Systemen", gemessen am 23. Dezember 2026. https://customermates.com/de/blog/open-source-crm#measured-memory
 
 ## Welches CRM auf dem eigenen Server passt, wenn KI-Agenten darin arbeiten sollen?
 

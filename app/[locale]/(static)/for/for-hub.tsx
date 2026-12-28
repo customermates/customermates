@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { HubPagination } from "@/components/marketing/hub-pagination";
+import { OverviewLinks } from "@/components/marketing/overview-links";
 import { HubGrid, type HubGridGroup, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -123,6 +124,8 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
         pageCount={paginated.pageCount}
         previousLabel={t("Common.table.previousPage")}
       />
+
+      <div className="px-5">{paginated.page === 1 ? <OverviewLinks path="/for" /> : null}</div>
 
       <CTASection {...page.data.cta} />
 

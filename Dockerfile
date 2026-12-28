@@ -53,6 +53,7 @@ COPY --from=builder /app/core/config/public-form-frame.ts ./core/config/public-f
 COPY --from=builder /app/core/config/image-source-report.ts ./core/config/image-source-report.ts
 COPY --from=builder /app/core/seo/permanent-redirects.ts ./core/seo/permanent-redirects.ts
 COPY --from=builder /app/core/seo/route-aliases.ts ./core/seo/route-aliases.ts
+COPY --from=builder /app/core/seo/trailing-punctuation-redirect.ts ./core/seo/trailing-punctuation-redirect.ts
 COPY --from=builder /app/core/navigation/workspace-paths.ts ./core/navigation/workspace-paths.ts
 COPY --from=builder /app/features/record-file-index/record-file-parser-packages.ts ./features/record-file-index/record-file-parser-packages.ts
 COPY --from=builder /app/i18n ./i18n

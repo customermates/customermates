@@ -7,6 +7,10 @@ relatedHrefs:
   - /blog/claude-crm
   - /blog/what-is-an-mcp-server
   - /docs/mcp
+  - /blog/hubspot-mcp
+  - /blog/salesforce-mcp
+  - /blog/mcp-vs-api
+  - /features/api
 
 hero:
   title: "CRM MCP servers compared: 33 CRMs for Claude and ChatGPT"
@@ -22,6 +26,12 @@ blogPost:
     - Claude
     - ChatGPT
     - CRM comparison
+
+dataset:
+  anchor: server-answers
+  file: /downloads/crm-mcp-servers-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "What 26 CRM MCP servers answer before sign-in"
 ---
 
 # CRM MCP servers compared: 33 CRMs for Claude and ChatGPT
@@ -82,7 +92,7 @@ A high number of tools is not a quality mark. Salesforce covers its whole platfo
 
 Most of these vendors describe the setup for both Claude and ChatGPT. Day.ai, Lightfield and Zoho CRM describe it for Claude but not for ChatGPT, Bitrix24 for ChatGPT but not for Claude, and EspoCRM names neither. For Dynamics 365 Microsoft lists ChatGPT and Claude Code, but says that [Claude Desktop is not supported](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
 
-## What do the servers answer before you sign in?
+## What do the servers answer before you sign in? [#server-answers]
 
 Vendors describe their servers; we also asked them. On 23 December 2026 we sent one connection request without a sign-in to each of the 26 servers that have one fixed public address, and read the sign-in documents they publish for AI clients.
 
@@ -121,6 +131,14 @@ Vendors describe their servers; we also asked them. On 23 December 2026 we sent 
 | Streak | `https://api.streak.com/mcp` | Sign-in first | Yes |
 
 Insightly appears only here: its website refuses automated reading, so we could not check its plan and its list of actions. Zoho CRM, Dynamics 365, NetHunt, Twenty, Odoo and EspoCRM give every customer an address of their own, and ActiveCampaign and GoHighLevel hand theirs out per account or per client, so there is no single server to ask.
+
+[Download the table as CSV](/downloads/crm-mcp-servers-2026-12-23.csv): address, first answer, number of tools shown and sign-in for new AI clients.
+
+### How to cite these figures [#cite]
+
+You may quote the figures and reuse the table, also commercially, if you name Customermates as the source and link to it ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Text to copy:
+
+> Customermates, "What 26 CRM MCP servers answer before sign-in", measured on 23 December 2026. https://customermates.com/en/blog/crm-mcp-servers#server-answers
 
 ## Which CRMs have no MCP server yet?
 

@@ -7,6 +7,10 @@ relatedHrefs:
   - /blog/claude-crm
   - /blog/what-is-an-mcp-server
   - /docs/mcp
+  - /blog/hubspot-mcp
+  - /blog/salesforce-mcp
+  - /blog/mcp-vs-api
+  - /features/api
 
 hero:
   title: "Server MCP per CRM a confronto: 33 CRM per Claude e ChatGPT"
@@ -22,6 +26,12 @@ blogPost:
     - Claude
     - ChatGPT
     - Confronto CRM
+
+dataset:
+  anchor: server-answers
+  file: /downloads/crm-mcp-servers-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "Che cosa rispondono 26 server MCP di CRM prima dell’accesso"
 ---
 
 # Server MCP per CRM a confronto: 33 CRM per Claude e ChatGPT
@@ -82,7 +92,7 @@ Un numero alto di strumenti non è un segno di qualità. Salesforce copre tutta 
 
 La maggior parte di questi fornitori descrive la configurazione sia per Claude sia per ChatGPT. Day.ai, Lightfield e Zoho CRM la descrivono per Claude ma non per ChatGPT, Bitrix24 per ChatGPT ma non per Claude, ed EspoCRM non nomina nessuno dei due. Per Dynamics 365 Microsoft elenca ChatGPT e Claude Code, ma precisa che [Claude Desktop non è supportato](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
 
-## Che cosa rispondono i server prima dell’accesso?
+## Che cosa rispondono i server prima dell’accesso? [#server-answers]
 
 I fornitori descrivono i loro server; noi li abbiamo anche interrogati. Il 23 dicembre 2026 abbiamo inviato una richiesta di collegamento senza accesso a ciascuno dei 26 server che hanno un indirizzo pubblico fisso, e abbiamo letto i documenti di accesso che pubblicano per i client IA.
 
@@ -121,6 +131,14 @@ I fornitori descrivono i loro server; noi li abbiamo anche interrogati. Il 23 di
 | Streak | `https://api.streak.com/mcp` | Prima l’accesso | Sì |
 
 Insightly compare solo qui: il suo sito rifiuta la lettura automatica, quindi non abbiamo potuto controllare il piano e l’elenco delle azioni. Zoho CRM, Dynamics 365, NetHunt, Twenty, Odoo ed EspoCRM danno a ogni cliente un indirizzo proprio, mentre ActiveCampaign e GoHighLevel ne assegnano uno per account o per applicazione client, quindi non c’è un unico server da interrogare.
+
+[Scarica la tabella in CSV](/downloads/crm-mcp-servers-2026-12-23.csv): in inglese, con indirizzo, prima risposta, numero di strumenti mostrati e accesso per i nuovi client IA.
+
+### Come citare questi dati [#cite]
+
+Puoi citare i dati e riutilizzare la tabella, anche a fini commerciali, se indichi Customermates come fonte con un link ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Testo da copiare:
+
+> Customermates, "Che cosa rispondono 26 server MCP di CRM prima dell’accesso", misurato il 23 dicembre 2026. https://customermates.com/it/blog/crm-mcp-servers#server-answers
 
 ## Quali CRM non hanno ancora un server MCP?
 

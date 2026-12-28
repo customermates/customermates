@@ -54,6 +54,7 @@ function isQuestion(text: string): boolean {
 
 function withoutQuestionsAndIds(text: string): string {
   return text
+    .replace(/https:\/\/customermates\.com\/\S*/gu, "")
     .replace(/\[#[^\]]*\]/gu, "")
     .replace(/\b(?:question|title)=(?:"[^"]*\?"|'[^']*\?')/gu, "")
     .replace(/^\s*-?\s*id:\s*\S+\s*$/u, "");

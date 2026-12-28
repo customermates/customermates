@@ -38,7 +38,7 @@ const routeFixtures = vi.hoisted(() => {
       hero: { title: slug },
       title: slug,
     })),
-    compare: pages("/compare", 31, (slug) => ({
+    compare: pages("/compare", 50, (slug) => ({
       competitorName: slug,
       description: slug,
     })),
@@ -58,7 +58,7 @@ vi.mock("@/core/fumadocs/source", () => {
     getPage: ([slug]: string[]) => pages.find((page) => page.url.endsWith(`/${slug}`)),
     getPages: () => pages,
   });
-  const hub = (title: string) => ({
+  const hub = (title: string, data: Record<string, unknown> = {}) => ({
     getPage: () => ({
       data: {
         cta: {
@@ -72,13 +72,14 @@ vi.mock("@/core/fumadocs/source", () => {
         },
         hero: { title },
         title,
+        ...data,
       },
     }),
   });
 
   return {
     blogPostsSource: collection(routeFixtures.blog),
-    blogSource: hub("Blog"),
+    blogSource: hub("Blog", { topics: { groups: {}, title: "All articles by topic" } }),
     comparePagesSource: collection(routeFixtures.compare),
     compareSource: hub("Compare"),
     featurePagesSource: collection(routeFixtures.features),
@@ -115,6 +116,7 @@ vi.mock("@/components/marketing/cta-section", () => ({
 vi.mock("@/components/marketing/landing-hero", () => ({
   LandingHero: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
 }));
+vi.mock("@/components/marketing/overview-links", () => ({ OverviewLinks: () => null }));
 vi.mock("@/components/seo/json-ld", () => ({ JsonLd: () => null }));
 vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
   const { createElement } = await import("react");
@@ -136,7 +138,7 @@ import {
   paginateLocalizedHubPages,
   resolveHubPageSegment,
 } from "@/core/seo/hub-pagination";
-import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
+import { HUB_PAGE_SEGMENT, HUB_PAGE_SIZE } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import { isRetiredRoutePath } from "@/core/seo/route-aliases";
 import {
@@ -497,9 +499,9 @@ describe("hub pagination and rendered reachability", () => {
       ...Array.from({ length: pageCount }, (_, index) => renderedPagerHrefs("/blog", index + 1, pageCount).length),
     );
 
-    expect(pageCount).toBe(94);
+    expect(pageCount).toBe(63);
     expect(maximumLinks).toBeLessThanOrEqual(2 * Math.ceil(Math.sqrt(pageCount)) + 2);
-    expect(hubPagerModel(1, pageCount).pageNumbers).toContain(91);
+    expect(hubPagerModel(1, pageCount).pageNumbers).toContain(57);
   });
 
   it("uses the default sequence to keep localized page membership aligned", () => {
@@ -537,16 +539,16 @@ describe("hub pagination and rendered reachability", () => {
     expect(() => paginate(pagesOf("a"))).toThrow("Localized hub content is missing slug c");
   });
 
-  it("partitions collections into complete, non-overlapping 24-card pages", () => {
-    const slugs = Array.from({ length: 50 }, (_, index) => `slug-${index}`);
+  it("partitions collections into complete, non-overlapping pages", () => {
+    const slugs = Array.from({ length: 2 * HUB_PAGE_SIZE + 2 }, (_, index) => `slug-${index}`);
     const pages = Array.from({ length: hubPageCount(slugs.length) }, (_, index) => paginateHub(slugs, index + 1));
 
     expect(pages.flatMap(({ items }) => items)).toEqual(slugs);
-    expect(pages.map(({ items }) => items.length)).toEqual([24, 24, 2]);
+    expect(pages.map(({ items }) => items.length)).toEqual([HUB_PAGE_SIZE, HUB_PAGE_SIZE, 2]);
     expect(() => paginateHub(slugs, 4)).toThrow(RangeError);
   });
 
-  it("renders the real four hub page modules into complete 24-card slices and pager edges", async () => {
+  it("renders the real four hub page modules into complete slices and pager edges", async () => {
     const fixturePages = new Map<string, readonly { url: string }[]>([
       ["/blog", routeFixtures.blog],
       ["/compare", routeFixtures.compare],
@@ -566,7 +568,7 @@ describe("hub pagination and rendered reachability", () => {
         const cards = hrefsIn(document, HUB_CARD_LINKS).filter((href) => href.startsWith(`${detailPath}/`));
         const pager = hrefsIn(document, "nav a[href]").filter((href) => isPagerHref(href, hubPath));
 
-        expect(cards.length, `${hubPath} page ${page} card count`).toBeLessThanOrEqual(24);
+        expect(cards.length, `${hubPath} page ${page} card count`).toBeLessThanOrEqual(HUB_PAGE_SIZE);
         expect(new Set(cards).size, `${hubPath} page ${page} repeats a card`).toBe(cards.length);
         for (const href of cards) {
           expect(renderedCards.has(href), `${hubPath} repeats ${href} across pages`).toBe(false);
@@ -607,7 +609,7 @@ describe("hub pagination and rendered reachability", () => {
       ...Array.from({ length: pageCount }, (_, index) => depths.get(hubPageHref("/blog", index + 1)) ?? Infinity),
     );
 
-    expect(pageCount).toBe(94);
+    expect(pageCount).toBe(63);
     expect(worstListPage).toBe(2);
     // Home -> hub (1), at most two actual pager hops, then detail card (1).
     expect(1 + worstListPage + 1).toBe(CLICK_BOUND);
@@ -806,7 +808,7 @@ describe("hub pagination and rendered reachability", () => {
               .filter((href): href is string => Boolean(href && isPagerHref(href, buildLocalePath(locale, hubPath))));
 
             expect(cards.length, `${route} card count`).toBeGreaterThan(0);
-            expect(cards.length, `${route} card count`).toBeLessThanOrEqual(24);
+            expect(cards.length, `${route} card count`).toBeLessThanOrEqual(HUB_PAGE_SIZE);
             expect(new Set(cards).size, `${route} duplicate cards`).toBe(cards.length);
             maxCards = Math.max(maxCards, cards.length);
             for (const card of cards) {
@@ -953,7 +955,7 @@ describe("hub pagination and rendered reachability", () => {
       const hostname = new URL(E2E_BASE_URL as string).hostname;
       if (hostname === "localhost" || /^127(?:\.\d{1,3}){3}$/u.test(hostname)) expect(robots).toContain("Allow: /");
       else expect(robots).toContain("Disallow: /");
-      expect(maxCards).toBe(24);
+      expect(maxCards).toBe(HUB_PAGE_SIZE);
       expect(maxHtmlBytes).toBeGreaterThan(0);
     },
     480_000,

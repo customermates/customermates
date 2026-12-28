@@ -118,6 +118,7 @@ export default async function ForIndustryPage({ params }: Props) {
 
       <PageEnding
         cta={page.data.acquisition?.cta ?? page.data.cta}
+        path={`/for/${industry}`}
         relatedHrefs={page.data.acquisition?.relatedHrefs ?? page.data.relatedHrefs ?? []}
       />
 

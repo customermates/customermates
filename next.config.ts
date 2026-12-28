@@ -17,6 +17,7 @@ import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/confi
 import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";
 import { permanentAliasRedirects } from "@/core/seo/permanent-redirects";
 import { PERMANENT_ROUTE_ALIASES, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
+import { TRAILING_PUNCTUATION_REDIRECT } from "@/core/seo/trailing-punctuation-redirect";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
@@ -165,6 +166,7 @@ const nextConfig: NextConfig = {
     return Promise.resolve([
       ...permanentAliasRedirects(PERMANENT_ROUTE_ALIASES, CONTENT_LOCALES),
       ...retiredAppRouteRedirects(),
+      TRAILING_PUNCTUATION_REDIRECT,
     ]);
   },
 

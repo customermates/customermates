@@ -19,7 +19,7 @@ async function getRaw(locale: string, source: string, slug: string) {
   const response = await GET(new Request(`https://crm.example.com/${locale}/raw/${source}/${slug}`) as NextRequest, {
     params: Promise.resolve({ locale, slug, source }),
   });
-  return { status: response.status, text: await response.text() };
+  return { location: response.headers.get("location"), status: response.status, text: await response.text() };
 }
 
 describe("raw markdown twin route", () => {
@@ -91,8 +91,16 @@ describe("raw markdown twin route", () => {
     expect(named.sort()).toEqual([...WEBHOOK_EVENTS].sort());
   });
 
+  it("leads the markdown of a retired docs page to the markdown of the page that took over", async () => {
+    const { location, status } = await getRaw("de", "docs", "integrations-intro.md");
+
+    expect(status).toBe(308);
+    expect(location).toBe("/de/raw/docs/mcp.md");
+  });
+
   it.each([
     ["en", "docs", "does-not-exist.md"],
+    ["en", "docs", "comparison.md"],
     ["en", "blog", "connect-cli.md"],
     ["xx", "docs", "connect-cli.md"],
     ["en", "docs", "constructor.md"],
