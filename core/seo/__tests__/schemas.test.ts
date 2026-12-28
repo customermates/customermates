@@ -170,7 +170,7 @@ describe("datasetSchema", () => {
     ).toMatchObject({
       "@type": "Dataset",
       creator: { "@id": organization["@id"] },
-      datePublished: "2026-12-23",
+      temporalCoverage: "2026-12-23",
       distribution: {
         contentUrl: `${organization.url}/downloads/self-hosted-crm-resources-2026-12-23.csv`,
         encodingFormat: "text/csv",

@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { HubPagination } from "@/components/marketing/hub-pagination";
-import { OverviewLinks } from "@/components/marketing/overview-links";
+import { RelatedSection } from "@/components/marketing/related-section";
 import { HubGrid, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -83,7 +83,7 @@ export async function renderCompareHub(rawLocale: string, pageNumber: number) {
         previousLabel={t("Common.table.previousPage")}
       />
 
-      <div className="px-5">{paginated.page === 1 ? <OverviewLinks path="/compare" /> : null}</div>
+      {paginated.page === 1 ? <RelatedSection hrefs={["/blog/crm-comparison", "/blog/crm-cost"]} /> : null}
 
       <CTASection {...page.data.cta} />
 

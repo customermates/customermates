@@ -236,10 +236,12 @@ describe("public acquisition UI contract", () => {
 
   it("uses one route-owned related-content and CTA ending across acquisition and blog pages", () => {
     const ending = source("components/marketing/page-ending.tsx");
+    const section = source("components/marketing/related-section.tsx");
     const related = source("components/marketing/related-pages.tsx");
-    expect(ending).toContain("<RelatedPages>");
-    expect(ending).toContain("relatedHrefs.map");
-    expect(ending.indexOf("<RelatedPages>")).toBeLessThan(
+    expect(section).toContain("<RelatedPages>");
+    expect(section).toContain("hrefs.map");
+    expect(ending).toContain("<RelatedSection hrefs={relatedHrefs}>");
+    expect(ending.indexOf("<RelatedSection")).toBeLessThan(
       ending.indexOf("<CTASection"),
     );
     expect(related).not.toContain("presentation");

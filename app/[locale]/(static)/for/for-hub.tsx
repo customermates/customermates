@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { HubPagination } from "@/components/marketing/hub-pagination";
-import { OverviewLinks } from "@/components/marketing/overview-links";
+import { RelatedSection } from "@/components/marketing/related-section";
 import { HubGrid, type HubGridGroup, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -16,8 +16,15 @@ import {
   type MarketingLocale,
   formattingTagFor,
   isContentLocale,
+  isMarketingPathPublished,
   marketingLocaleOrDefault,
 } from "@/i18n/locale-registry";
+
+const AUDIENCE_ARTICLES = [
+  "/blog/crm-for-independent-consultants",
+  "/blog/crm-for-small-business",
+  "/blog/best-crm-startups",
+] as const;
 
 const INDUSTRY_SOLUTIONS: ReadonlySet<SolutionId> = new Set(["agencies", "consultants"]);
 
@@ -125,7 +132,9 @@ export async function renderForHub(rawLocale: string, pageNumber: number) {
         previousLabel={t("Common.table.previousPage")}
       />
 
-      <div className="px-5">{paginated.page === 1 ? <OverviewLinks path="/for" /> : null}</div>
+      {paginated.page === 1 ? (
+        <RelatedSection hrefs={AUDIENCE_ARTICLES.filter((href) => isMarketingPathPublished(locale, href))} />
+      ) : null}
 
       <CTASection {...page.data.cta} />
 

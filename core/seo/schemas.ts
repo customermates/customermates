@@ -136,7 +136,7 @@ export function datasetSchema(params: {
     description: params.description,
     url: `${env.BASE_URL}${buildLocalePath(params.locale, `/blog/${params.slug}`)}#${params.anchor}`,
     creator: ORGANIZATION_REFERENCE,
-    datePublished: params.measuredOn,
+    temporalCoverage: params.measuredOn,
     isAccessibleForFree: true,
     license: DATASET_LICENCE,
     distribution: {

@@ -5,12 +5,11 @@ import { overviewHrefs } from "../overview-hrefs";
 describe("overview links", () => {
   it("leads every comparison to the list and to the comparison of all systems", () => {
     expect(overviewHrefs("/compare/pipedrive-alternative")).toEqual(["/compare", "/blog/crm-comparison"]);
-    expect(overviewHrefs("/compare")).toEqual(["/blog/crm-comparison"]);
   });
 
-  it("leads every audience page to the list, and the list to the articles for audiences", () => {
+  it("leads every audience page and the articles for audiences to the list", () => {
     expect(overviewHrefs("/for/agencies")).toEqual(["/for"]);
-    for (const article of overviewHrefs("/for")) expect(overviewHrefs(article)).toEqual(["/for"]);
+    expect(overviewHrefs("/blog/crm-for-small-business")).toEqual(["/for"]);
   });
 
   it("adds nothing to a page without an overview", () => {

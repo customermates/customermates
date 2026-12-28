@@ -31,13 +31,18 @@ const routeFixtures = vi.hoisted(() => {
       return { data: data(slug), url: `${basePath}/${slug}` };
     });
 
+  const article = (slug: string) => ({
+    blogPost: { date: "2026-01-01" },
+    description: slug,
+    hero: { title: slug },
+    title: slug,
+  });
+
   return {
-    blog: pages("/blog", 71, (slug) => ({
-      blogPost: { date: "2026-01-01" },
-      description: slug,
-      hero: { title: slug },
-      title: slug,
-    })),
+    blog: [
+      ...pages("/blog", 70, article),
+      { data: { ...article("claude-crm"), title: "Claude CRM: What It Does" }, url: "/blog/claude-crm" },
+    ],
     compare: pages("/compare", 50, (slug) => ({
       competitorName: slug,
       description: slug,
@@ -79,7 +84,7 @@ vi.mock("@/core/fumadocs/source", () => {
 
   return {
     blogPostsSource: collection(routeFixtures.blog),
-    blogSource: hub("Blog", { topics: { groups: {}, title: "All articles by topic" } }),
+    blogSource: hub("Blog", { topics: { groups: { claude: "Claude and MCP" }, title: "All articles by topic" } }),
     comparePagesSource: collection(routeFixtures.compare),
     compareSource: hub("Compare"),
     featurePagesSource: collection(routeFixtures.features),
@@ -116,7 +121,7 @@ vi.mock("@/components/marketing/cta-section", () => ({
 vi.mock("@/components/marketing/landing-hero", () => ({
   LandingHero: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
 }));
-vi.mock("@/components/marketing/overview-links", () => ({ OverviewLinks: () => null }));
+vi.mock("@/components/marketing/related-section", () => ({ RelatedSection: () => null }));
 vi.mock("@/components/seo/json-ld", () => ({ JsonLd: () => null }));
 vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
   const { createElement } = await import("react");
@@ -583,6 +588,19 @@ describe("hub pagination and rendered reachability", () => {
         expect(depths.get(href), `${href} is not reachable through the production pager`).toBeLessThanOrEqual(3);
       }
     }
+  });
+
+  it("lists on the first page of the blog every published article under its topic, and no other", async () => {
+    const { document } = new JSDOM(await renderProductionHub("/blog", 1)).window;
+    const topicLinks = (page: Document) =>
+      [...page.querySelectorAll('section[aria-labelledby^="topic-"] a')].map((link) => [
+        link.getAttribute("href"),
+        link.textContent,
+      ]);
+
+    expect(document.getElementById("topic-claude")?.textContent).toBe("Claude and MCP");
+    expect(topicLinks(document)).toEqual([["/blog/claude-crm", "Claude CRM"]]);
+    expect(topicLinks(new JSDOM(await renderProductionHub("/blog", 2)).window.document)).toEqual([]);
   });
 
   it("reserves every static public route from landing-page slug collisions", () => {

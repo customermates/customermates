@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
         <JsonLd
           schema={datasetSchema({
             anchor: dataset.anchor,
-            description: hero.description,
+            description: dataset.description,
             file: dataset.file,
             locale,
             measuredOn: new Date(dataset.measuredOn).toISOString().slice(0, 10),

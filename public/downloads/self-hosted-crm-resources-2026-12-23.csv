@@ -1,7 +1,7 @@
 system,version,measured_on,containers,memory_at_rest_mib,download_compressed_mb,start_to_login_page_seconds,note
 Customermates,1.8.0,2026-12-23,2,1663,1154,20,published by the makers of this table; source-available
-Dolibarr,24.0.4,2026-12-23,2,226,465,,
+Dolibarr,24.0.4,2026-12-23,2,226,465,,start time not comparable: ran on a busier machine
 EspoCRM,10.1.8,2026-12-23,4,202,379,13,
 Odoo Community,20.0,2026-12-23,2,232,981,27,
-Relaticle,3.21.3,2026-12-23,6,2807,498,,
+Relaticle,3.21.3,2026-12-23,6,2807,498,,start time not comparable: ran on a busier machine
 Twenty,2.74.0,2026-12-23,4,1577,456,89,

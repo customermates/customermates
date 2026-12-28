@@ -15,9 +15,9 @@ import { fullyQualifiedHostAliases } from "@/core/config/request-origin";
 import { PAGE_HEADERS } from "@/core/config/page-headers";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";
+import { BROKEN_LINK_REDIRECTS } from "@/core/seo/broken-link-redirects";
 import { permanentAliasRedirects } from "@/core/seo/permanent-redirects";
 import { PERMANENT_ROUTE_ALIASES, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
-import { TRAILING_PUNCTUATION_REDIRECT } from "@/core/seo/trailing-punctuation-redirect";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
@@ -161,12 +161,13 @@ const nextConfig: NextConfig = {
   // Next runs config redirects before the proxy middleware, so a retired URL answers with a single
   // clean 308 rather than chaining through locale negotiation. The public entries come from
   // PERMANENT_ROUTE_ALIASES, which the sitemap and its test read from the same declaration; the app
-  // entries send the URLs of the pre-record-model app to their current pages.
+  // entries send the URLs of the pre-record-model app to their current pages. The last ones repair addresses
+  // other sites link wrongly; one of those can lead to a retired URL or one without a locale, and then takes a second hop.
   redirects() {
     return Promise.resolve([
       ...permanentAliasRedirects(PERMANENT_ROUTE_ALIASES, CONTENT_LOCALES),
       ...retiredAppRouteRedirects(),
-      TRAILING_PUNCTUATION_REDIRECT,
+      ...BROKEN_LINK_REDIRECTS,
     ]);
   },
 

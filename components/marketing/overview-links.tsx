@@ -1,34 +1,26 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { AppLink } from "@/components/shared/app-link";
 import { shortTitle } from "@/core/content/short-title";
-import {
-  automationSource,
-  blogPostsSource,
-  compareSource,
-  featurePagesSource,
-  forSource,
-} from "@/core/fumadocs/source";
-import { isMarketingPathPublished } from "@/i18n/locale-registry";
+import { automationSource, blogPostsSource, forSource } from "@/core/fumadocs/source";
 import { type OverviewHref, overviewHrefs } from "./overview-hrefs";
 
-const OVERVIEW_NAMES: Record<OverviewHref, (locale: string) => string | undefined> = {
-  "/blog/best-crm-startups": (locale) => blogPostsSource.getPage(["best-crm-startups"], locale)?.data.title,
-  "/blog/crm-comparison": (locale) => blogPostsSource.getPage(["crm-comparison"], locale)?.data.title,
-  "/blog/crm-for-independent-consultants": (locale) =>
-    blogPostsSource.getPage(["crm-for-independent-consultants"], locale)?.data.title,
-  "/blog/crm-for-small-business": (locale) => blogPostsSource.getPage(["crm-for-small-business"], locale)?.data.title,
-  "/compare": (locale) => compareSource.getPage(["compare"], locale)?.data.title,
-  "/features/api": (locale) => featurePagesSource.getPage(["api"], locale)?.data.featureName,
-  "/for": (locale) => forSource.getPage(["for"], locale)?.data.title,
-  "/n8n-crm": (locale) => automationSource.getPage(["automation"], locale)?.data.title,
+type Props = {
+  path: string;
+  relatedHrefs: readonly string[];
 };
 
-export async function OverviewLinks({ path }: { path: string }) {
-  const locale = await getLocale();
+export async function OverviewLinks({ path, relatedHrefs }: Props) {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("ComparePage")]);
+  const titles: Record<OverviewHref, string | undefined> = {
+    "/blog/crm-comparison": blogPostsSource.getPage(["crm-comparison"], locale)?.data.title,
+    "/compare": t("overviewTitle"),
+    "/for": forSource.getPage(["for"], locale)?.data.title,
+    "/n8n-crm": automationSource.getPage(["automation"], locale)?.data.title,
+  };
   const links = overviewHrefs(path).flatMap((href) => {
-    const name = isMarketingPathPublished(locale, href) ? OVERVIEW_NAMES[href](locale) : undefined;
-    return name ? [{ href, name: shortTitle(name) }] : [];
+    const title = relatedHrefs.includes(href) ? undefined : titles[href];
+    return title ? [{ href, name: shortTitle(title) }] : [];
   });
 
   if (links.length === 0) return null;

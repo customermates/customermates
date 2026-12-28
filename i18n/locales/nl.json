@@ -2754,7 +2754,8 @@
     "activeUserWarning": "Je kunt je eigen gebruikersaccount bewerken in je <settingsLink>instellingen</settingsLink>."
   },
   "ComparePage": {
-    "alternativeTitle": "Alternatief voor {competitor}"
+    "alternativeTitle": "Alternatief voor {competitor}",
+    "overviewTitle": "CRM-alternatieven"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Je hebt de limiet voor gekoppelde accounts van dit abonnement bereikt. Neem contact met ons op over Enterprise voor onbeperkte accounts.",
