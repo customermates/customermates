@@ -48,6 +48,15 @@ describe("planner settings", () => {
     expect(save).toHaveBeenCalledOnce();
   });
 
+  it("applies a change without saving it where nothing can be saved", () => {
+    const store = new PlannerSettingsStore(config, false);
+    store.setConfig((current) => ({ ...current, mode: "week" }));
+    expect(store.config.mode).toBe("week");
+    vi.runAllTimers();
+    store.flush();
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it("sends a change again on the next occasion when saving it failed", async () => {
     const store = new PlannerSettingsStore(config);
     save.mockRejectedValueOnce(new Error("offline"));

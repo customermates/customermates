@@ -7,6 +7,7 @@ import type { ManageCalendarSubscriptionsSchema } from "@/features/planner/calen
 import {
   getReadPlannerInteractor,
   getExportPlannerInteractor,
+  getGetCalendarSubscriptionsInteractor,
   getManageCalendarSubscriptionsInteractor,
   getUpsertP13nInteractor,
 } from "@/core/di";
@@ -21,6 +22,9 @@ export async function savePlannerAction(config: PlannerConfig) {
 }
 export async function exportPlannerAction(input: PlannerQuery & { includePersonalEvents: boolean }) {
   return serializeTypedResult(getExportPlannerInteractor().invoke(input));
+}
+export async function getCalendarSubscriptionsAction() {
+  return serializeTypedResult(getGetCalendarSubscriptionsInteractor().invoke());
 }
 export async function calendarSubscriptionsAction(input: z.infer<typeof ManageCalendarSubscriptionsSchema>) {
   return serializeTypedResult(getManageCalendarSubscriptionsInteractor().invoke(input));

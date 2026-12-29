@@ -18,7 +18,10 @@ export class PlannerSettingsStore {
   private unsaved = false;
   private readonly saver = new Debouncer(SAVE_DELAY_MS);
 
-  constructor(config: PlannerConfig) {
+  constructor(
+    config: PlannerConfig,
+    private readonly persistable = true,
+  ) {
     this.config = config;
     makeObservable(this, {
       config: observable.ref,
@@ -31,7 +34,7 @@ export class PlannerSettingsStore {
 
   setConfig = (update: (current: PlannerConfig) => PlannerConfig, { persist = true }: { persist?: boolean } = {}) => {
     this.config = update(this.config);
-    if (!persist) return;
+    if (!persist || !this.persistable) return;
     this.unsaved = true;
     this.saver.run(this.flush);
   };

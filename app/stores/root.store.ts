@@ -85,6 +85,7 @@ import {
   updateAgentRunnerAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-runner-actions";
 import {
+  getIncomingWebhookFieldsAction,
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-actions";
@@ -207,7 +208,11 @@ export class RootStore {
     revokeAgentRunnerAction,
     updateAgentRunnerAction,
   };
-  public readonly incomingWebhookActions = { getIncomingWebhooksAction, manageIncomingWebhookAction };
+  public readonly incomingWebhookActions = {
+    getIncomingWebhookFieldsAction,
+    getIncomingWebhooksAction,
+    manageIncomingWebhookAction,
+  };
   public readonly wikiActions = { getWikiHomepageSetupStateAction };
 
   private _apiKeysStore?: ApiKeysStore;

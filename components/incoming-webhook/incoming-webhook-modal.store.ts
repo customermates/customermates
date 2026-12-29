@@ -2,8 +2,8 @@ import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
 import type {
   IncomingWebhookDto,
+  IncomingWebhookFields,
   IncomingWebhookPreview,
-  IncomingWebhookResult,
 } from "@/features/incoming-webhook/incoming-webhook.schema";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
@@ -22,7 +22,7 @@ import {
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-export type IncomingWebhookField = NonNullable<IncomingWebhookResult["fields"]>[number];
+export type IncomingWebhookField = IncomingWebhookFields["fields"][number];
 
 export type IncomingWebhookList = { id: string; label: string };
 
@@ -106,12 +106,9 @@ export class IncomingWebhookModalStore extends BaseModalStore<IncomingWebhookFor
     const { typeId } = this.form;
     const request = ++this.fieldsRequest;
     if (!typeId) return;
-    const result = await this.rootStore.incomingWebhookActions.manageIncomingWebhookAction({
-      action: "fields",
-      typeId,
-    });
+    const result = await this.rootStore.incomingWebhookActions.getIncomingWebhookFieldsAction({ typeId });
     if (request !== this.fieldsRequest) return;
-    if (result.ok) runInAction(() => (this.fields = result.data.fields ?? []));
+    if (result.ok) runInAction(() => (this.fields = result.data.fields));
     else toastZodErrorTree(result.error);
   };
 
