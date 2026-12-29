@@ -26,7 +26,7 @@ import { MessagingThreadsStore } from "@/app/[locale]/(protected)/w/[workspace]/
 import { ThreadComposeStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/thread-compose.store";
 import { ThreadParticipantsStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/thread-participants.store";
 import { DraftReviewStore } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/draft-review.store";
-import { LegalUpdateStore } from "@/app/[locale]/(protected)/legal-update/components/legal-update.store";
+import { LegalUpdateStore } from "@/app/[locale]/(protected)/w/[workspace]/legal-update/components/legal-update.store";
 import { OnboardingWizardStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/onboarding-wizard.store";
 import { StepProfileStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/step-profile.store";
 import { WorkspaceSetupStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/setup/workspace-setup.store";

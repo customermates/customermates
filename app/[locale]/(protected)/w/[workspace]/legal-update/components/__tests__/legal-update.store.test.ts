@@ -7,7 +7,7 @@ const legalActions = vi.hoisted(() => ({
 }));
 const toasts = vi.hoisted(() => ({ toastZodErrorTree: vi.fn() }));
 
-vi.mock("@/app/[locale]/(protected)/legal-update/actions", () => legalActions);
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/legal-update/actions", () => legalActions);
 vi.mock("@/core/utils/toast-zod-error-tree", () => toasts);
 
 import { LoadingOverlayStore } from "@/components/shared/loading-overlay.store";

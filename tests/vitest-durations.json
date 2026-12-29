@@ -29,8 +29,6 @@
     "app/[locale]/(entry)/auth/verify-email/__tests__/page.test.ts": 14,
     "app/[locale]/(protected)/__tests__/actions.test.ts": 6,
     "app/[locale]/(protected)/connect-agent/__tests__/connect-agent-card.test.tsx": 57,
-    "app/[locale]/(protected)/legal-update/__tests__/legal-update-page.test.ts": 7,
-    "app/[locale]/(protected)/legal-update/components/__tests__/legal-update.store.test.ts": 15,
     "app/[locale]/(protected)/onboarding/__tests__/actions.test.ts": 6,
     "app/[locale]/(protected)/onboarding/__tests__/onboarding-ui.test.ts": 38,
     "app/[locale]/(protected)/onboarding/wizard/__tests__/actions.test.ts": 12,

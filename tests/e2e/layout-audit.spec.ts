@@ -182,7 +182,7 @@ test.describe("layout audit", () => {
     for (const [name, path] of [
       ["app-shell", appPath(workspace.slug, "/dashboard")],
       ["onboarding", publicPath("/onboarding")],
-      ["legal-update", publicPath("/legal-update")],
+      ["legal-update", appPath(workspace.slug, "/legal-update")],
       ["booking-panel", appPath(workspace.slug, "/calendar?panel=booking")],
     ] as const)
       await capture(page, testInfo, name, path, problems);

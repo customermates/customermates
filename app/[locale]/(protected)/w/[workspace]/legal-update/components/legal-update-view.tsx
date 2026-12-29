@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 
+import { workspaceListName } from "@/app/components/workspaces/workspace-identity";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
@@ -26,9 +27,15 @@ type Props = { status: LegalUpdateStatus };
 const LegalUpdateViewContent = observer(({ status }: Props) => {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
-  const { legalUpdateStore: store, loadingOverlayStore } = useRootStore();
+  const { legalUpdateStore: store, loadingOverlayStore, workspacesStore } = useRootStore();
 
   useEffect(() => store.onInitOrRefresh(), [store]);
+
+  const { current, items } = workspacesStore;
+  const fallback = t("Workspaces.fallbackName");
+  const workspace = current
+    ? workspaceListName(current, items, fallback, (date) => t("Workspaces.unnamedCreated", { name: fallback, date }))
+    : fallback;
 
   const deadline = status.effectiveAt
     ? intlStore.formatDescriptiveLongDate(new Date(status.effectiveAt), { timeZone: "UTC" })
@@ -61,6 +68,10 @@ const LegalUpdateViewContent = observer(({ status }: Props) => {
           </AppLink>
           .
         </p>
+
+        {status.isSystemAdministrator ? (
+          <p className="text-sm font-medium">{t("LegalUpdateView.workspace", { workspace })}</p>
+        ) : null}
 
         {status.isSystemAdministrator ? (
           <Label className="cursor-pointer gap-3 font-normal leading-normal" htmlFor="legal-acceptance">

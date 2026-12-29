@@ -95,6 +95,7 @@ describe("workspace path helpers", () => {
       `/dashboard?open=${encodeURIComponent(RECORD)}&tab=notes`,
     );
     expect(legacyWorkspaceEntryHref("/settings/profile", "")).toBe("/dashboard?open=%2Fsettings%2Fprofile");
+    expect(legacyWorkspaceEntryHref("/legal-update", "")).toBe("/dashboard?open=%2Flegal-update");
     for (const path of ["/dashboard", "/onboarding/wizard", `/w/acme${RECORD}`, "/pricing", "/auth/signin", "/inboxes"])
       expect(legacyWorkspaceEntryHref(path, ""), path).toBeNull();
   });

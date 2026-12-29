@@ -11,7 +11,13 @@ const PROTECTED = "app/[locale]/(protected)";
 const WORKSPACE = `${PROTECTED}/w/[workspace]`;
 const SHELL_AREAS = [WORKSPACE, `${PROTECTED}/operator`];
 
-const PAGES_WITH_THEIR_OWN_HEADING = ["/[[...missing]]", "/onboarding/wizard", "/subscription-expired", "/test/overlays"];
+const PAGES_WITH_THEIR_OWN_HEADING = [
+  "/[[...missing]]",
+  "/legal-update",
+  "/onboarding/wizard",
+  "/subscription-expired",
+  "/test/overlays",
+];
 const REDIRECTS = ["/routines", "/settings/api-keys", "/settings/booking", "/settings/channels"];
 
 function source(path: string): string {

@@ -4153,7 +4153,8 @@
     "subprocessors": "Subprocessadores",
     "subtitle": "Um administrador autorizado da empresa precisa aceitar até {date}.",
     "terms": "Termos",
-    "title": "Documentos legais atualizados"
+    "title": "Documentos legais atualizados",
+    "workspace": "Você está aceitando para o espaço de trabalho {workspace}."
   },
   "Loading": {
     "text": "Carregando…"

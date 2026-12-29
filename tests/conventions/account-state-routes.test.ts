@@ -18,7 +18,10 @@ describe("guarded account-state route contract", () => {
     ["app/[locale]/(public)/auth/pending/page.tsx", /requireAccountState\(\s*"pending"\s*\)/],
     ["app/[locale]/(protected)/onboarding/page.tsx", /requireAccountState\(\s*"unregistered"(?:\s*,|\s*\))/],
     ["app/[locale]/(protected)/onboarding/join/page.tsx", /requireAccountState\(\s*"unregistered"(?:\s*,|\s*\))/],
-    ["app/[locale]/(protected)/legal-update/page.tsx", /requireAccountState\(\s*\[\s*"allowed",\s*"legal"\s*\]\s*\)/],
+    [
+      "app/[locale]/(protected)/w/[workspace]/legal-update/page.tsx",
+      /requireAccountState\(\s*\[\s*"allowed",\s*"legal"\s*\]\s*\)/,
+    ],
     [
       "app/[locale]/(protected)/w/[workspace]/subscription-expired/page.tsx",
       /requireAccountState\(\s*"subscription",\s*settingsHref\("billing"\),?\s*\)/,
@@ -91,7 +94,7 @@ describe("guarded account-state route contract", () => {
       "return next && !onboardingIntent ? leavePage(next) : reloadPage();",
     );
     expect(source("app/[locale]/(protected)/onboarding/wizard/actions.ts")).toContain("refresh()");
-    expect(source("app/[locale]/(protected)/legal-update/actions.ts")).toContain("refresh()");
+    expect(source("app/[locale]/(protected)/w/[workspace]/legal-update/actions.ts")).toContain("refresh()");
   });
 
   it("keeps tenant enhancements and keyboard shortcuts unmounted for restricted shells", () => {
@@ -150,9 +153,9 @@ describe("guarded account-state route contract", () => {
     expect(sidebar).toContain("useAccountActions(restricted)");
     expect(accountActions).toContain("signOutAction()");
     expect(accountActions).toContain("if (!restricted) runUserAction(() => userStore.updateTheme(next))");
-    expect(source("app/[locale]/(protected)/legal-update/components/legal-update-view.tsx")).not.toContain(
-      "signOutAction",
-    );
+    expect(
+      source("app/[locale]/(protected)/w/[workspace]/legal-update/components/legal-update-view.tsx"),
+    ).not.toContain("signOutAction");
     expect(
       source("app/[locale]/(protected)/w/[workspace]/subscription-expired/components/subscription-expired-view.tsx"),
     ).not.toContain("signOutAction");
