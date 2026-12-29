@@ -28,7 +28,7 @@ import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
 import { ThemedImage } from "@/components/shared/themed-image";
-import { articleSchema } from "@/core/seo/schemas";
+import { articleSchema, datasetSchema } from "@/core/seo/schemas";
 import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
   if (!page || !blog) notFound();
 
   const MDX = page.data.body;
-  const { hero, blogPost } = page.data;
+  const { hero, blogPost, dataset } = page.data;
   const { date, by, tags } = blogPost;
   const updated = resolvePostUpdate(page.data);
   const offer = blog.data.offers[articleOfferTopic(slug)];
@@ -118,6 +118,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           slug,
         })}
       />
+
+      {dataset ? (
+        <JsonLd
+          schema={datasetSchema({
+            anchor: dataset.anchor,
+            description: dataset.description,
+            file: dataset.file,
+            locale,
+            measuredOn: new Date(dataset.measuredOn).toISOString().slice(0, 10),
+            name: dataset.name,
+            slug,
+          })}
+        />
+      ) : null}
 
       <section className="relative isolate w-full overflow-hidden bg-background">
         <div aria-hidden className="mk-hero-light" data-align="start" />
@@ -210,6 +224,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
       <PageEnding
         cta={page.data.acquisition?.cta ?? blog.data.cta}
+        path={`/blog/${slug}`}
         relatedHrefs={page.data.relatedHrefs ?? page.data.acquisition?.relatedHrefs ?? fallbackRelatedHrefs}
       />
 

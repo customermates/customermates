@@ -114,7 +114,7 @@ export default async function CompetitorComparePage({ params }: Props) {
         <MDX components={components} />
       </LandingArticle>
 
-      <PageEnding cta={page.data.cta} relatedHrefs={page.data.relatedHrefs} />
+      <PageEnding cta={page.data.cta} path={`/compare/${competitor}`} relatedHrefs={page.data.relatedHrefs} />
 
       <Footer />
     </div>

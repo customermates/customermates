@@ -78,6 +78,8 @@ const RETIRED_ROUTE_ALIASES = {
   "/for/travel-agents": "/for",
   "/features/all/page/2": "/features/all",
   "/for/page/2": "/for",
+  "/compare/page/2": "/compare",
+  "/blog/page/4": "/blog",
   "/compare/monday-vs-hubspot": "/compare/hubspot-vs-monday",
   "/compare/pipedrive-vs-hubspot": "/compare/hubspot-vs-pipedrive",
   "/compare/zoho-vs-hubspot": "/compare/hubspot-vs-zoho",
@@ -156,6 +158,10 @@ export const RETIRED_ROUTE_PATHS = Object.keys(PERMANENT_ROUTE_ALIASES) as Retir
 
 export function isRetiredRoutePath(routePath: string): routePath is RetiredRoutePath {
   return routePath in PERMANENT_ROUTE_ALIASES;
+}
+
+export function permanentRouteSuccessor(routePath: string): string | null {
+  return isRetiredRoutePath(routePath) ? PERMANENT_ROUTE_ALIASES[routePath] : null;
 }
 
 const RETIRED_APP_ROUTE_ALIASES = {

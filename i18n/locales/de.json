@@ -2754,7 +2754,8 @@
     "activeUserWarning": "Du kannst dein eigenes Konto in deinen <settingsLink>Einstellungen</settingsLink> bearbeiten."
   },
   "ComparePage": {
-    "alternativeTitle": "Alternative zu {competitor}"
+    "alternativeTitle": "Alternative zu {competitor}",
+    "overviewTitle": "CRM-Alternativen"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Du hast das Limit für verbundene Konten in diesem Tarif erreicht. Kontaktiere uns für unbegrenzte Konten im Enterprise-Tarif.",

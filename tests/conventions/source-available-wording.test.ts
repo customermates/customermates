@@ -63,6 +63,12 @@ describe("source-available wording", () => {
       scanWording("content/blog-posts/en/x.mdx", page("## Is it open source? [#is-customermates-open-source]")),
     ).toEqual([]);
     expect(
+      scanWording(
+        "content/blog-posts/en/x.mdx",
+        page('> Customermates, "Memory of six CRMs". https://customermates.com/en/blog/open-source-crm#measured-memory'),
+      ),
+    ).toEqual([]);
+    expect(
       scanWording("content/homepage/en/x.mdx", page("SuiteCRM, EspoCRM and Twenty are open source CRMs.")),
     ).toEqual([]);
     expect(

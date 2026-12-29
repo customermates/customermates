@@ -51,6 +51,7 @@ COPY --from=builder /app/core/config/request-origin.ts ./core/config/request-ori
 COPY --from=builder /app/core/config/page-headers.ts ./core/config/page-headers.ts
 COPY --from=builder /app/core/config/public-form-frame.ts ./core/config/public-form-frame.ts
 COPY --from=builder /app/core/config/image-source-report.ts ./core/config/image-source-report.ts
+COPY --from=builder /app/core/seo/broken-link-redirects.ts ./core/seo/broken-link-redirects.ts
 COPY --from=builder /app/core/seo/permanent-redirects.ts ./core/seo/permanent-redirects.ts
 COPY --from=builder /app/core/seo/route-aliases.ts ./core/seo/route-aliases.ts
 COPY --from=builder /app/core/navigation/workspace-paths.ts ./core/navigation/workspace-paths.ts

@@ -1,0 +1,27 @@
+crm,mcp_server,asked_on,first_request_without_sign_in,tools_shown_before_sign_in,open_to_new_ai_clients
+Affinity,https://mcp.affinity.co/mcp,2026-12-23,answers without sign-in,113,yes
+Attio,https://mcp.attio.com/mcp,2026-12-23,sign-in first,,yes
+Bitrix24,https://mcp.bitrix24.com/mcp/,2026-12-23,sign-in first,,yes
+Breakcold,https://mcp.breakcold.com/mcp/v1,2026-12-23,sign-in first,,yes
+Brevo,https://mcp.brevo.com/v1/brevo/mcp,2026-12-23,sign-in first,,yes
+Capsule,https://mcp-server.capsulecrm.com/mcp,2026-12-23,sign-in first,,no
+Clarify,https://api.clarify.ai/mcp,2026-12-23,sign-in first,,yes
+Close,https://mcp.close.com/mcp,2026-12-23,sign-in first,,yes
+Customermates,https://customermates.com/api/v1/mcp,2026-12-23,answers without sign-in,66,yes
+Day.ai,https://day.ai/api/mcp,2026-12-23,sign-in first,,yes
+Dex,https://mcp.getdex.com/mcp,2026-12-23,answers without sign-in,92,yes
+Fluid CRM,https://mcp.fluidcrm.io/mcp,2026-12-23,sign-in first,,yes
+folk,https://mcp.folk.app/mcp,2026-12-23,sign-in first,,yes
+HubSpot,https://mcp.hubspot.com,2026-12-23,sign-in first,,no
+Insightly,https://mcp.insightly.com/mcp,2026-12-23,sign-in first,,yes
+Kommo,https://mcp.kommo.com/mcp,2026-12-23,sign-in first,,yes
+Lightfield,https://mcp.lightfield.app/mcp,2026-12-23,sign-in first,,yes
+monday CRM,https://mcp.monday.com/mcp,2026-12-23,sign-in first,,yes
+noCRM.io,https://mcp.nocrm.io/mcp,2026-12-23,sign-in first,,yes
+Nutshell,https://app.nutshell.com/mcp,2026-12-23,sign-in first,,yes
+OnePageCRM,https://app.onepagecrm.com/mcp,2026-12-23,sign-in first,,yes
+Pipedrive,https://mcp.pipedrive.ai/mcp,2026-12-23,sign-in first,,yes
+Relaticle,https://mcp.relaticle.com,2026-12-23,sign-in first,,yes
+Salesflare,https://mcp.salesflare.com/mcp,2026-12-23,sign-in first,,yes
+Salesforce,https://api.salesforce.com/platform/mcp/v1/platform/headless,2026-12-23,sign-in first,,yes
+Streak,https://api.streak.com/mcp,2026-12-23,sign-in first,,yes

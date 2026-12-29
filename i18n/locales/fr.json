@@ -2754,7 +2754,8 @@
     "activeUserWarning": "Vous pouvez modifier votre propre compte dans vos <settingsLink>paramètres</settingsLink>."
   },
   "ComparePage": {
-    "alternativeTitle": "Alternative à {competitor}"
+    "alternativeTitle": "Alternative à {competitor}",
+    "overviewTitle": "Alternatives CRM"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Vous avez atteint la limite de comptes connectés de cette formule. Contactez-nous au sujet de la formule Enterprise pour un nombre illimité de comptes.",

@@ -7,6 +7,10 @@ relatedHrefs:
   - /compare/twenty-alternative
   - /compare/espocrm-alternative
   - /blog/crm-mcp-servers
+  - /compare/vtiger-alternative
+  - /compare/odoo
+  - /blog/free-crm
+  - /blog/customizable-crm
 
 hero:
   title: "CRM open source: 13 sistemi a confronto per licenza, limiti e accesso IA"
@@ -22,6 +26,13 @@ blogPost:
     - Self-hosted
     - Confronto CRM
     - MCP
+
+dataset:
+  anchor: measured-memory
+  description: "Sei CRM self-hosted, tra cui Customermates, installati e misurati il 23 dicembre 2026: numero di container, memoria a riposo, dimensione del download compresso e, per quattro di essi, tempo dall’avvio alla pagina di accesso."
+  file: /downloads/self-hosted-crm-resources-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "Memoria, download e tempo di avvio di sei CRM self-hosted"
 ---
 
 # CRM open source: 13 sistemi a confronto per licenza, limiti e accesso IA
@@ -83,7 +94,7 @@ Krayin CRM si contraddice: il file di licenza dice MIT, la pagina dell’hosting
 
 «Non trovato» e «Non documentato» significano che abbiamo cercato nel repository, nella documentazione e sul sito senza trovarlo.
 
-## Di quale server ha bisogno ogni sistema?
+## Di quale server ha bisogno ogni sistema? [#measured-memory]
 
 Lo abbiamo misurato noi stessi per cinque dei 13 e, come confronto, per Customermates, il nostro CRM source-available. Il 23 dicembre 2026 abbiamo installato la versione più recente di ciascuno con le immagini Docker e la configurazione pubblicate dal progetto, su server con 16 core e senza dati di clienti. La memoria è quella che tutti i container di un sistema occupavano insieme dopo cinque minuti senza utilizzo. Uno strato condiviso da due immagini conta una sola volta nel download. Il tempo di avvio parte da `docker compose up -d`, con le immagini già scaricate.
 
@@ -97,6 +108,14 @@ Lo abbiamo misurato noi stessi per cinque dei 13 e, come confronto, per Customer
 | Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 secondi |
 
 EspoCRM, Dolibarr e Odoo Community sono quelli che chiedono meno. Il nostro occupa da sette a otto volte più memoria ed è il download più grande dei sei. Due limiti: EspoCRM e Dolibarr occupano altra memoria per ogni richiesta, e non abbiamo misurato nessun sistema sotto carico. Dolibarr e Relaticle giravano su una macchina più occupata, quindi il loro tempo di avvio non è confrontabile. Per il provider Simafri, la guida di Relaticle [consiglia un server con almeno 6 GB di memoria](https://relaticle.com/developers/self-hosting).
+
+[Scarica la tabella in CSV](/downloads/self-hosted-crm-resources-2026-12-23.csv): in inglese, con versione, container, memoria, dimensione del download e tempo di avvio dei sei sistemi.
+
+### Come citare questi dati [#cite]
+
+Puoi citare i dati e riutilizzare la tabella, anche a fini commerciali, se indichi Customermates come fonte con un link ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Testo da copiare:
+
+> Customermates, "Memoria, download e tempo di avvio di sei CRM self-hosted", misurato il 23 dicembre 2026. https://customermates.com/it/blog/open-source-crm#measured-memory
 
 ## Quale CRM self-hosted scegliere in un piccolo team se devono lavorarci agenti IA?
 

@@ -6,21 +6,35 @@ import { buildLocalePath } from "@/i18n/locale-paths";
 
 export const WEBSITE_ALTERNATE_NAME = "Customermates CRM";
 const ORGANIZATION_LOGO = `${env.BASE_URL}/images/light/customermates-square.svg`;
+const SOURCE_REPOSITORY = "https://github.com/customermates/customermates";
 const ORGANIZATION_SAME_AS = [
-  "https://github.com/customermates/customermates",
+  "https://github.com/customermates",
   "https://www.linkedin.com/company/customermates/",
-  "https://x.com/benjiwagn",
+  "https://www.capterra.com/p/10036425/Customermates/",
 ];
 const FOUNDER_NAME = "Benjamin Wagner";
-const FOUNDER_URL = "https://www.linkedin.com/in/wagner-benjamin/";
+const FOUNDER_SAME_AS = ["https://www.linkedin.com/in/wagner-benjamin/", "https://x.com/benjiwagn"];
+const DATASET_LICENCE = "https://creativecommons.org/licenses/by/4.0/";
 
-export function organizationSchema() {
+const ORGANIZATION_REFERENCE = {
+  "@type": "Organization",
+  "@id": `${env.BASE_URL}/#organization`,
+  name: BRAND_NAME,
+  url: env.BASE_URL,
+} as const;
+
+const SOFTWARE_ID = `${env.BASE_URL}/#software`;
+const WEBSITE_ID = `${env.BASE_URL}/#website`;
+
+export function organizationSchema(params: { description: string }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: BRAND_NAME,
-    url: env.BASE_URL,
+    ...ORGANIZATION_REFERENCE,
+    alternateName: WEBSITE_ALTERNATE_NAME,
+    description: params.description,
     logo: ORGANIZATION_LOGO,
+    founder: { "@type": "Person", name: FOUNDER_NAME, sameAs: FOUNDER_SAME_AS },
+    address: { "@type": "PostalAddress", addressCountry: "DE" },
     sameAs: ORGANIZATION_SAME_AS,
   };
 }
@@ -29,15 +43,12 @@ export function webSiteSchema(params: { locale: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: BRAND_NAME,
     alternateName: WEBSITE_ALTERNATE_NAME,
     url: env.BASE_URL,
     inLanguage: params.locale,
-    publisher: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      url: env.BASE_URL,
-    },
+    publisher: ORGANIZATION_REFERENCE,
   };
 }
 
@@ -62,17 +73,15 @@ export function softwareApplicationSchema(params: { description: string; locale:
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": SOFTWARE_ID,
     name: BRAND_NAME,
     url: `${env.BASE_URL}${buildLocalePath(params.locale, "/")}`,
+    sameAs: SOURCE_REPOSITORY,
     description: params.description,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, macOS, Windows, Linux",
     ...(offers ? { offers } : {}),
-    publisher: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      url: env.BASE_URL,
-    },
+    publisher: ORGANIZATION_REFERENCE,
   };
 }
 
@@ -101,19 +110,39 @@ export function articleSchema(params: {
       "@type": "Person",
       name: params.authorName ?? FOUNDER_NAME,
       url: params.authorUrl ?? `${env.BASE_URL}${buildLocalePath(params.locale, "/about")}`,
-      ...((params.authorName ?? FOUNDER_NAME) === FOUNDER_NAME ? { sameAs: [FOUNDER_URL] } : {}),
+      ...((params.authorName ?? FOUNDER_NAME) === FOUNDER_NAME ? { sameAs: FOUNDER_SAME_AS } : {}),
     },
-    publisher: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      logo: {
-        "@type": "ImageObject",
-        url: ORGANIZATION_LOGO,
-      },
-    },
+    publisher: { ...ORGANIZATION_REFERENCE, logo: { "@type": "ImageObject", url: ORGANIZATION_LOGO } },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
+    },
+  };
+}
+
+export function datasetSchema(params: {
+  anchor: string;
+  description: string;
+  file: string;
+  locale: string;
+  measuredOn: string;
+  name: string;
+  slug: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: params.name,
+    description: params.description,
+    url: `${env.BASE_URL}${buildLocalePath(params.locale, `/blog/${params.slug}`)}#${params.anchor}`,
+    creator: ORGANIZATION_REFERENCE,
+    temporalCoverage: params.measuredOn,
+    isAccessibleForFree: true,
+    license: DATASET_LICENCE,
+    distribution: {
+      "@type": "DataDownload",
+      contentUrl: `${env.BASE_URL}${params.file}`,
+      encodingFormat: "text/csv",
     },
   };
 }
@@ -136,19 +165,15 @@ export function webPageSchema(params: {
     description: params.description,
     inLanguage: params.locale,
     ...(params.dateModified ? { dateModified: params.dateModified.toISOString() } : {}),
-    isPartOf: { "@type": "WebSite", name: BRAND_NAME, url: env.BASE_URL },
+    isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: BRAND_NAME, url: env.BASE_URL },
     about: {
       "@type": "SoftwareApplication",
+      "@id": SOFTWARE_ID,
       name: BRAND_NAME,
       url: `${env.BASE_URL}${buildLocalePath(params.locale, "/")}`,
       applicationCategory: "BusinessApplication",
     },
-    publisher: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      url: env.BASE_URL,
-      logo: { "@type": "ImageObject", url: ORGANIZATION_LOGO },
-    },
+    publisher: { ...ORGANIZATION_REFERENCE, logo: { "@type": "ImageObject", url: ORGANIZATION_LOGO } },
   };
 }
 
@@ -204,8 +229,8 @@ export function founderProfileSchema(locale: string) {
       "@type": "Person",
       name: FOUNDER_NAME,
       jobTitle: "Founder",
-      sameAs: [FOUNDER_URL, "https://github.com/customermates/customermates"],
-      worksFor: { "@type": "Organization", name: BRAND_NAME, url: env.BASE_URL },
+      sameAs: FOUNDER_SAME_AS,
+      worksFor: ORGANIZATION_REFERENCE,
     },
   };
 }

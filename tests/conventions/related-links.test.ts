@@ -17,7 +17,7 @@ import { CONTENT_LOCALES, isMarketingPathPublished } from "@/i18n/locale-registr
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const OUTBOUND_PER_PAGE = 4;
+const OUTBOUND_PER_PAGE = [4, 6, 8];
 const EXPLICIT_BLOG_CLUSTERS = [
   "agentic-crm",
   "ai-in-sales",
@@ -170,7 +170,7 @@ describe("related links", () => {
     }
   });
 
-  it("gives every detail page four distinct, non-self links to published content", () => {
+  it("gives every detail page four, six or eight distinct, non-self links to published content", () => {
     for (const [collection, base] of Object.entries(COLLECTIONS)) {
       for (const locale of CONTENT_LOCALES) {
         const all = entries(collection, locale);
@@ -179,9 +179,9 @@ describe("related links", () => {
 
         for (const entry of all) {
           const where = `${collection}/${locale}/${entry.slug}`;
-          if (entry.hrefs.length !== OUTBOUND_PER_PAGE)
+          if (!OUTBOUND_PER_PAGE.includes(entry.hrefs.length))
             problems.push(
-              `${where}: ${entry.hrefs.length} links, expected ${OUTBOUND_PER_PAGE}`,
+              `${where}: ${entry.hrefs.length} links, expected ${OUTBOUND_PER_PAGE.join(" or ")}`,
             );
           if (new Set(entry.hrefs).size !== entry.hrefs.length)
             problems.push(`${where}: repeats a link`);
@@ -216,9 +216,9 @@ describe("related links", () => {
 
       for (const entry of blogEntries.filter(({ isAuthored }) => isAuthored)) {
         const where = `blog-posts/${locale}/${entry.slug}`;
-        if (entry.hrefs.length !== OUTBOUND_PER_PAGE)
+        if (!OUTBOUND_PER_PAGE.includes(entry.hrefs.length))
           problems.push(
-            `${where}: ${entry.hrefs.length} links, expected ${OUTBOUND_PER_PAGE}`,
+            `${where}: ${entry.hrefs.length} links, expected ${OUTBOUND_PER_PAGE.join(" or ")}`,
           );
         if (new Set(entry.hrefs).size !== entry.hrefs.length)
           problems.push(`${where}: repeats a link`);
@@ -263,10 +263,14 @@ describe("related links", () => {
       "/docs/mcp",
       "/for/agencies",
     ];
+    const six = [...valid, "/compare/folk", "/blog/ai-crm"];
     expect(relatedHrefsSchema.safeParse(valid).success).toBe(true);
+    expect(relatedHrefsSchema.safeParse(six).success).toBe(true);
 
     for (const invalid of [
       valid.slice(0, 3),
+      six.slice(0, 5),
+      [...six, "/blog/free-crm", "/blog/crm-cost", "/blog/crm-roi", "/blog/crm-types"],
       [...valid.slice(0, 3), valid[0]],
       ["/de/blog/agentic-crm", ...valid.slice(1)],
       ["https://customermates.com/en/blog/agentic-crm", ...valid.slice(1)],
@@ -283,8 +287,8 @@ describe("related links", () => {
     expect(relatedHrefsSchema.safeParse([...valid.slice(0, 3), "/templates"]).success).toBe(false);
   });
 
-  it("gives every blog article the same four-link and localized CTA shell", () => {
-    expect(RELATED_LINK_COUNT).toBe(OUTBOUND_PER_PAGE);
+  it("gives every blog article a related block and the same localized CTA shell", () => {
+    expect(OUTBOUND_PER_PAGE).toContain(RELATED_LINK_COUNT);
 
     const route = readFileSync(
       join(REPO_ROOT, "app/[locale]/(static)/blog/[slug]/page.tsx"),

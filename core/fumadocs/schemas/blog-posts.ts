@@ -17,9 +17,18 @@ const heroSchema = z.object({
   title: z.string(),
 });
 
+const datasetSchema = z.strictObject({
+  anchor: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u),
+  description: z.string().min(50).max(5000),
+  file: z.string().regex(/^\/downloads\/[a-z0-9-]+\.csv$/u),
+  measuredOn: z.date().or(z.iso.date()),
+  name: z.string(),
+});
+
 export const blogPostsSchema = frontmatterSchema.extend({
   acquisition: acquisitionPageSchema.optional(),
   blogPost: blogPostSchema,
+  dataset: datasetSchema.optional(),
   description: z.string(),
   hero: heroSchema,
   relatedHrefs: relatedHrefsSchema.optional(),

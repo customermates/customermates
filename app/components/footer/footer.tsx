@@ -3,13 +3,9 @@ import { getLocale } from "next-intl/server";
 import { FooterContent } from "./footer-content";
 
 import { env } from "@/env";
-import {
-  type FooterCollection,
-  FOOTER_RENDERED_COLLECTION_SIZE,
-  footerPostLabel,
-  selectFooterSlugs,
-} from "./footer-selection";
+import { type FooterCollection, FOOTER_RENDERED_COLLECTION_SIZE, selectFooterSlugs } from "./footer-selection";
 
+import { shortTitle } from "@/core/content/short-title";
 import { blogPostsSource, featurePagesSource, forPagesSource } from "@/core/fumadocs/source";
 import { contentLocaleOrDefault, marketingLocaleOrDefault } from "@/i18n/locale-registry";
 
@@ -66,7 +62,7 @@ export async function Footer({ className, directoryListings }: Props) {
   );
 
   const blogPosts = selectPages("blog-posts", blogPostsSource.getPages(locale)).map(({ page, slug }) => ({
-    displayName: footerPostLabel(page.data.hero.title),
+    displayName: shortTitle(page.data.hero.title),
     slug,
   }));
 

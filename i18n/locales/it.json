@@ -2754,7 +2754,8 @@
     "activeUserWarning": "Puoi modificare il tuo account nelle tue <settingsLink>impostazioni</settingsLink>."
   },
   "ComparePage": {
-    "alternativeTitle": "Alternativa a {competitor}"
+    "alternativeTitle": "Alternativa a {competitor}",
+    "overviewTitle": "Alternative CRM"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Hai raggiunto il limite di account collegati per questo piano. Contattaci per il piano Enterprise con account illimitati.",

@@ -131,6 +131,7 @@ export default async function FeaturePage({ params }: Props) {
 
       <PageEnding
         cta={page.data.acquisition?.cta ?? page.data.cta}
+        path={`/features/${slug}`}
         relatedHrefs={page.data.acquisition?.relatedHrefs ?? page.data.relatedHrefs ?? []}
       />
 

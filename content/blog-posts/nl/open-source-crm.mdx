@@ -7,6 +7,10 @@ relatedHrefs:
   - /compare/twenty-alternative
   - /compare/espocrm-alternative
   - /blog/crm-mcp-servers
+  - /compare/vtiger-alternative
+  - /compare/odoo
+  - /blog/free-crm
+  - /blog/customizable-crm
 
 hero:
   title: "Open source CRM: 13 systemen vergeleken op licentie, beperkingen en AI-toegang"
@@ -22,6 +26,13 @@ blogPost:
     - Zelf hosten
     - CRM-vergelijking
     - MCP
+
+dataset:
+  anchor: measured-memory
+  description: "Zes zelf gehoste CRM-systemen, waaronder Customermates, geïnstalleerd en gemeten op 23 december 2026: aantal containers, geheugen in rust, grootte van de gecomprimeerde download en, voor vier ervan, de tijd van start tot inlogpagina."
+  file: /downloads/self-hosted-crm-resources-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "Geheugen, download en starttijd van zes zelf gehoste CRM-systemen"
 ---
 
 # Open source CRM: 13 systemen vergeleken op licentie, beperkingen en AI-toegang
@@ -83,7 +94,7 @@ Krayin CRM spreekt zichzelf tegen: het licentiebestand zegt MIT, de hostingpagin
 
 "Geen gevonden" en "Niet gedocumenteerd" betekenen dat we de repository, de documentatie en de website hebben doorzocht en het niet hebben gevonden.
 
-## Welke server heeft elk systeem nodig?
+## Welke server heeft elk systeem nodig? [#measured-memory]
 
 We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op servers met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit. Een laag die twee images delen, telt bij de download één keer. De starttijd telt vanaf `docker compose up -d`, met de images al gedownload.
 
@@ -97,6 +108,14 @@ We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Custome
 | Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 seconden |
 
 EspoCRM, Dolibarr en Odoo Community hebben het minst nodig. Ons systeem gebruikt zeven tot acht keer zoveel geheugen en is de grootste download van de zes. Twee beperkingen: EspoCRM en Dolibarr gebruiken extra geheugen voor elk verzoek, en we hebben geen enkel systeem onder belasting gemeten. Dolibarr en Relaticle draaiden op een drukkere machine, dus hun starttijd is niet te vergelijken. Voor hostingprovider Simafri [raadt de handleiding van Relaticle een server met minstens 6 GB geheugen aan](https://relaticle.com/developers/self-hosting).
+
+[Download de tabel als CSV](/downloads/self-hosted-crm-resources-2026-12-23.csv): in het Engels, met versie, containers, geheugen, downloadgrootte en starttijd van de zes systemen.
+
+### Zo citeer je deze cijfers [#cite]
+
+Je mag de cijfers citeren en de tabel hergebruiken, ook commercieel, als je Customermates als bron noemt en ernaar linkt ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Tekst om te kopiëren:
+
+> Customermates, "Geheugen, download en starttijd van zes zelf gehoste CRM-systemen", gemeten op 23 december 2026. https://customermates.com/nl/blog/open-source-crm#measured-memory
 
 ## Welk zelf gehost CRM past bij een klein team als AI-agenten erin moeten werken?
 

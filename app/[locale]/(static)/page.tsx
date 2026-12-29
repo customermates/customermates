@@ -65,7 +65,7 @@ export default async function HomePage({ params }: StaticLocaleProps) {
       className="flex w-full flex-col items-center overflow-x-clip bg-background text-foreground"
       data-homepage="marketing"
     >
-      <JsonLd schema={organizationSchema()} />
+      <JsonLd schema={organizationSchema({ description: homepagePage.data.description })} />
 
       <JsonLd schema={webSiteSchema({ locale })} />
 

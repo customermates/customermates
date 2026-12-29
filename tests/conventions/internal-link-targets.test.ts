@@ -9,10 +9,10 @@ import {
   FOOTER_COLUMN_SIZE,
   FOOTER_PREFERRED_SLUGS,
   type FooterCollection,
-  footerPostLabel,
   selectFooterSlugs,
 } from "@/app/components/footer/footer-selection";
 import { PUBLIC_ROUTE_SOURCES } from "@/app/public-route-sources";
+import { shortTitle } from "@/core/content/short-title";
 import { HUB_PAGE_PARAM, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { HUB_PAGE_SEGMENT } from "@/core/seo/hub-pagination.config";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";
@@ -387,9 +387,9 @@ describe("internal link targets", () => {
   });
 
   it("labels a footer post with the part of its headline before the colon", () => {
-    expect(footerPostLabel("Wiedervorlage: Bedeutung, Anleitung für Outlook und Umsetzung im CRM")).toBe("Wiedervorlage");
-    expect(footerPostLabel("E-mail de relance commerciale : 8 modèles")).toBe("E-mail de relance commerciale");
-    expect(footerPostLabel("Client database software")).toBe("Client database software");
+    expect(shortTitle("Wiedervorlage: Bedeutung, Anleitung für Outlook und Umsetzung im CRM")).toBe("Wiedervorlage");
+    expect(shortTitle("E-mail de relance commerciale : 8 modèles")).toBe("E-mail de relance commerciale");
+    expect(shortTitle("Client database software")).toBe("Client database software");
   });
 
   it("tops up a footer column deterministically when a preferred page disappears", () => {

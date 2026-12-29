@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { aggregateOfferSchema, articleSchema, organizationSchema, webPageSchema, webSiteSchema } from "../schemas";
+import {
+  aggregateOfferSchema,
+  articleSchema,
+  datasetSchema,
+  founderProfileSchema,
+  organizationSchema,
+  softwareApplicationSchema,
+  webPageSchema,
+  webSiteSchema,
+} from "../schemas";
 
 import { CONTENT_LOCALES, DEFAULT_LOCALE } from "@/i18n/locale-registry";
+
+const organization = organizationSchema({ description: "A CRM for small teams" });
 
 describe("aggregateOfferSchema", () => {
   it("spans the cheapest and dearest plan", () => {
@@ -29,9 +40,9 @@ describe("aggregateOfferSchema", () => {
 
 describe("publisher logo", () => {
   it("uses the public logo asset for organization and article structured data", () => {
-    const expected = `${organizationSchema().url}/images/light/customermates-square.svg`;
+    const expected = `${organization.url}/images/light/customermates-square.svg`;
 
-    expect(organizationSchema().logo).toBe(expected);
+    expect(organization.logo).toBe(expected);
     expect(
       articleSchema({
         datePublished: "2026-08-26",
@@ -111,7 +122,61 @@ describe("webSiteSchema", () => {
       alternateName: "Customermates CRM",
       inLanguage: "de",
       name: "Customermates",
-      url: organizationSchema().url,
+      url: organization.url,
+    });
+  });
+});
+
+describe("our name in structured data", () => {
+  it("names one company on every page, so its profiles belong to all of them", () => {
+    const page = { description: "A page", locale: "en", name: "A page", path: "/en/pricing" };
+    const references = [
+      articleSchema({ datePublished: "2026-08-26", description: "", headline: "", locale: "en", slug: "a" }).publisher,
+      founderProfileSchema("en").mainEntity.worksFor,
+      softwareApplicationSchema({ description: "", locale: "en" }).publisher,
+      webPageSchema(page).publisher,
+      webSiteSchema({ locale: "en" }).publisher,
+    ];
+
+    expect(organization["@id"]).toBe(`${organization.url}/#organization`);
+    for (const reference of references) expect(reference["@id"]).toBe(organization["@id"]);
+    expect(webPageSchema(page).about["@id"]).toBe(softwareApplicationSchema({ description: "", locale: "de" })["@id"]);
+    expect(webPageSchema(page).isPartOf["@id"]).toBe(webSiteSchema({ locale: "de" })["@id"]);
+  });
+
+  it("keeps the company, the product and the founder apart", () => {
+    const product = softwareApplicationSchema({ description: "", locale: "en" });
+    const founder = founderProfileSchema("en").mainEntity;
+
+    expect(organization.sameAs).toContain("https://github.com/customermates");
+    expect(organization.sameAs).not.toContain(product.sameAs);
+    expect(founder.sameAs).not.toContain(product.sameAs);
+    expect(organization.sameAs.filter((profile) => founder.sameAs.includes(profile))).toEqual([]);
+  });
+});
+
+describe("datasetSchema", () => {
+  it("leads to the measured section and offers the table under its licence", () => {
+    expect(
+      datasetSchema({
+        anchor: "measured-memory",
+        description: "Six systems measured",
+        file: "/downloads/self-hosted-crm-resources-2026-12-23.csv",
+        locale: "de",
+        measuredOn: "2026-12-23",
+        name: "Memory of six CRMs",
+        slug: "open-source-crm",
+      }),
+    ).toMatchObject({
+      "@type": "Dataset",
+      creator: { "@id": organization["@id"] },
+      temporalCoverage: "2026-12-23",
+      distribution: {
+        contentUrl: `${organization.url}/downloads/self-hosted-crm-resources-2026-12-23.csv`,
+        encodingFormat: "text/csv",
+      },
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      url: `${organization.url}/de/blog/open-source-crm#measured-memory`,
     });
   });
 });

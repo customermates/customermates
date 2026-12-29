@@ -1,24 +1,21 @@
 import type { ComponentProps } from "react";
 
 import { CTASection } from "./cta-section";
-import { MarketingSection } from "./marketing-section";
-import { RelatedPage, RelatedPages } from "./related-pages";
+import { OverviewLinks } from "./overview-links";
+import { RelatedSection } from "./related-section";
 
 type Props = {
   cta: ComponentProps<typeof CTASection>;
+  path: string;
   relatedHrefs: readonly string[];
 };
 
-export function PageEnding({ cta, relatedHrefs }: Props) {
+export function PageEnding({ cta, path, relatedHrefs }: Props) {
   return (
     <>
-      <MarketingSection className="mk-section-tight">
-        <RelatedPages>
-          {relatedHrefs.map((href) => (
-            <RelatedPage key={href} href={href} />
-          ))}
-        </RelatedPages>
-      </MarketingSection>
+      <RelatedSection hrefs={relatedHrefs}>
+        <OverviewLinks path={path} relatedHrefs={relatedHrefs} />
+      </RelatedSection>
 
       <CTASection {...cta} />
     </>

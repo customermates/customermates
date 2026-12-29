@@ -7,6 +7,10 @@ relatedHrefs:
   - /blog/claude-crm
   - /blog/what-is-an-mcp-server
   - /docs/mcp
+  - /blog/hubspot-mcp
+  - /blog/salesforce-mcp
+  - /blog/mcp-vs-api
+  - /features/api
 
 hero:
   title: "Serwery MCP w CRM: porównanie 33 CRM dla Claude i ChatGPT"
@@ -22,6 +26,13 @@ blogPost:
     - Claude
     - ChatGPT
     - Porównanie CRM
+
+dataset:
+  anchor: server-answers
+  description: "Co serwery MCP 26 systemów CRM odpowiadają na pierwsze żądanie bez logowania, wysłane 23 grudnia 2026: adres, czy najpierw wymagają logowania, ile narzędzi pokazują przed nim i czy przyjmują nowych klientów AI."
+  file: /downloads/crm-mcp-servers-2026-12-23.csv
+  measuredOn: 2026-12-23
+  name: "Co odpowiada 26 serwerów MCP systemów CRM przed zalogowaniem"
 ---
 
 # Serwery MCP w CRM: porównanie 33 CRM dla Claude i ChatGPT
@@ -82,14 +93,14 @@ Duża liczba narzędzi nie świadczy o jakości. Salesforce obejmuje pięcioma n
 
 Większość tych dostawców opisuje konfigurację zarówno dla Claude, jak i dla ChatGPT. Day.ai, Lightfield i Zoho CRM opisują ją dla Claude, ale nie dla ChatGPT, Bitrix24 dla ChatGPT, ale nie dla Claude, a EspoCRM nie wymienia żadnego z nich. W przypadku Dynamics 365 Microsoft wymienia ChatGPT i Claude Code, ale zaznacza, że [Claude Desktop nie jest obsługiwany](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
 
-## Co odpowiadają serwery przed zalogowaniem?
+## Co odpowiadają serwery przed zalogowaniem? [#server-answers]
 
 Dostawcy opisują swoje serwery; my je także zapytaliśmy. 23 grudnia 2026 wysłaliśmy po jednym żądaniu połączenia bez logowania do każdego z 26 serwerów, które mają stały publiczny adres, i przeczytaliśmy dokumenty logowania, które publikują dla klientów AI.
 
 - **23 z 26 odrzucają pierwsze żądanie**, a 22 z nich podają w odpowiedzi swój dokument logowania. Affinity, Customermates i Dex je przyjmują i pokazują listę narzędzi; dane klientów także tam wymagają zalogowania.
 - **Wszystkie 26 serwerów publikuje dokumenty OAuth**, których wymaga standard MCP, więc Claude lub ChatGPT znajdzie stronę logowania bez Twojej pomocy.
 - **24 z 26 pozwalają nowemu klientowi AI zarejestrować się lub przedstawić bez pomocy dostawcy.** HubSpot i Capsule nie publikują takiej możliwości, więc asystent spoza ich własnych konektorów potrzebuje najpierw danych dostępowych od dostawcy.
-- **Dwa serwery wymieniają więcej narzędzi niż ich dokumentacja:** Affinity 113 zamiast 91, Dex 92 zamiast 47. Tabela powyżej podaje zmierzone liczby.
+- **Dwa serwery wymieniają więcej narzędzi niż ich dokumentacja:** Affinity 113 zamiast 91, Dex 92 zamiast 47. Tabela powyżej podaje dla obu zmierzone liczby.
 
 | CRM | Adres serwera MCP | Pierwsze żądanie bez logowania | Otwarty na nowych klientów AI |
 | --- | --- | --- | --- |
@@ -101,7 +112,7 @@ Dostawcy opisują swoje serwery; my je także zapytaliśmy. 23 grudnia 2026 wys�
 | Capsule | `https://mcp-server.capsulecrm.com/mcp` | Najpierw logowanie | Nie |
 | Clarify | `https://api.clarify.ai/mcp` | Najpierw logowanie | Tak |
 | Close | `https://mcp.close.com/mcp` | Najpierw logowanie | Tak |
-| Customermates | `https://customermates.com/api/v1/mcp` | Odpowiada, pokazuje [[derived.mcp.tools.total]] narzędzi | Tak |
+| Customermates | `https://customermates.com/api/v1/mcp` | Odpowiada, pokazuje 66 narzędzi | Tak |
 | Day.ai | `https://day.ai/api/mcp` | Najpierw logowanie | Tak |
 | Dex | `https://mcp.getdex.com/mcp` | Odpowiada, pokazuje 92 narzędzia | Tak |
 | Fluid CRM | `https://mcp.fluidcrm.io/mcp` | Najpierw logowanie | Tak |
@@ -121,6 +132,14 @@ Dostawcy opisują swoje serwery; my je także zapytaliśmy. 23 grudnia 2026 wys�
 | Streak | `https://api.streak.com/mcp` | Najpierw logowanie | Tak |
 
 Insightly pojawia się tylko tutaj: jego strona odrzuca automatyczny odczyt, więc nie mogliśmy sprawdzić planu ani listy akcji. Zoho CRM, Dynamics 365, NetHunt, Twenty, Odoo i EspoCRM dają każdemu klientowi osobny adres, a ActiveCampaign i GoHighLevel przydzielają adresy osobno dla każdego konta lub aplikacji klienckiej, więc nie ma jednego serwera, który można zapytać.
+
+[Pobierz tabelę w formacie CSV](/downloads/crm-mcp-servers-2026-12-23.csv): po angielsku, z adresem, pierwszą odpowiedzią, liczbą pokazanych narzędzi i dostępem dla nowych klientów AI.
+
+### Jak cytować te dane [#cite]
+
+Możesz cytować te dane i wykorzystać tabelę, także komercyjnie, jeśli podasz Customermates jako źródło i dodasz link ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Tekst do skopiowania:
+
+> Customermates, "Co odpowiada 26 serwerów MCP systemów CRM przed zalogowaniem", pomiar z 23 grudnia 2026. https://customermates.com/pl/blog/crm-mcp-servers#server-answers
 
 ## Które CRM nie mają jeszcze serwera MCP?
 

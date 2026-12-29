@@ -4,7 +4,7 @@ import { isMissingContentPage, type ContentSlugManifest } from "../missing-conte
 
 const manifest: ContentSlugManifest = {
   api: { en: ["list-contacts"], de: ["list-contacts"] },
-  "blog-posts": { en: Array.from({ length: 30 }, (_, index) => `post-${index}`), de: ["post-0"] },
+  "blog-posts": { en: Array.from({ length: 40 }, (_, index) => `post-${index}`), de: ["post-0"] },
   "compare-pages": { en: ["pipedrive-alternative"], de: ["pipedrive-alternative"] },
   docs: { en: ["mcp"], de: ["mcp"] },
   "feature-pages": { en: ["pipeline"], de: ["pipeline"] },

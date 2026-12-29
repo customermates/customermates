@@ -2754,7 +2754,8 @@
     "activeUserWarning": "Własne konto możesz edytować w swoich <settingsLink>ustawieniach</settingsLink>."
   },
   "ComparePage": {
-    "alternativeTitle": "Alternatywa dla {competitor}"
+    "alternativeTitle": "Alternatywa dla {competitor}",
+    "overviewTitle": "Alternatywy CRM"
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Osiągnięto limit połączonych kont w tym planie. Skontaktuj się z nami w sprawie planu Enterprise, aby mieć nielimitowaną liczbę kont.",

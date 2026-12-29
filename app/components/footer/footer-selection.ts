@@ -30,10 +30,6 @@ export const FOOTER_RENDERED_COLLECTION_SIZE: Record<FooterCollection, number> =
   "for-pages": FOOTER_COLUMN_SIZE,
 };
 
-export function footerPostLabel(title: string): string {
-  return title.split(/\s*:\s/u)[0];
-}
-
 export function selectFooterSlugs(
   collection: FooterCollection,
   available: readonly string[],
