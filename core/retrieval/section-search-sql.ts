@@ -151,7 +151,8 @@ export function sectionTypoCorrectionsSql(corpus: SectionCorpusSql, terms: reado
     documents AS MATERIALIZED (
       SELECT s."pageTitle" || E'\n' || array_to_string(s."headingPath", E'\n') || E'\n' || s."text" AS "content"
       FROM (${scopedSections(corpus)}) s
-      WHERE lower(s."pageTitle" || E'\n' || s."text") LIKE ANY (${prefixes}::text[])
+      WHERE lower(s."pageTitle" || E'\n' || array_to_string(s."headingPath", E'\n') || E'\n' || s."text")
+        LIKE ANY (${prefixes}::text[])
       ORDER BY ${corpus.order}
       LIMIT ${RETRIEVAL_TYPO_DOCUMENT_LIMIT}
     ),
