@@ -29,14 +29,14 @@ blogPost:
 
 Salesforce Agentforce to platforma Salesforce dla agentów AI, którzy pracują na danych w Twojej org Salesforce. Agenci obsługujący klientów odpowiadają na Twojej stronie, w kanałach wiadomości i przez telefon. Agenci dla pracowników działają wewnątrz Salesforce, na przykład aktualizując rekord albo podsumowując zgłoszenie. Płacisz za każdą akcję agenta we Flex Credits, za każdą rozmowę z klientem albo za użytkownika przez dodatki i edycje Max.
 
-Agentforce nie działa samodzielnie. Potrzebuje org Salesforce, a darmowym wejściem jest Salesforce Foundations, dodatek za 0 $ do Enterprise Edition i wyższych. Einstein, starsza marka, oznacza dziś głównie warstwę pod spodem: Einstein Trust Layer maskuje dane i ocenia odpowiedzi pod kątem toksyczności, a asystent, który kiedyś nazywał się Einstein Copilot, jest częścią Agentforce.
+Agentforce nie działa samodzielnie. Potrzebuje org Salesforce, a darmowym wejściem jest Salesforce Foundations, dodatek za 0 USD do Enterprise Edition i wyższych. Einstein, starsza marka, oznacza dziś głównie warstwę pod spodem: Einstein Trust Layer maskuje dane i ocenia odpowiedzi pod kątem toksyczności, a asystent, który kiedyś nazywał się Einstein Copilot, jest częścią Agentforce.
 
 Ten poradnik publikuje Customermates, CRM source-available. Fakty o Salesforce pochodzą ze stron samego Salesforce, sprawdzonych 24 grudnia 2026 r. i podlinkowanych na końcu. Customermates pojawia się tylko raz, we własnej, oznaczonej sekcji.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Czym jest">Platforma Salesforce dla agentów AI, którzy odpowiadają i działają na danych Salesforce, dla klientów i dla pracowników.</SummaryItem>
   <SummaryItem label="Czego wymaga">Org Salesforce. Strona cennika Salesforce Sales mówi, że AI można dodać od Core wzwyż, a jej tabela porównawcza oznacza funkcje Agentforce jako niezawarte w mniejszych pakietach.</SummaryItem>
-  <SummaryItem label="Ceny katalogowe">0,10 $ za standardową akcję we Flex Credits, 2 $ za rozmowę dla agentów obsługujących klientów, 150 $ za użytkownika miesięcznie za dodatki dla pracowników, edycje Max od 550 $ za użytkownika miesięcznie.</SummaryItem>
+  <SummaryItem label="Ceny katalogowe">0,10 USD za standardową akcję we Flex Credits, 2 USD za rozmowę dla agentów obsługujących klientów, 150 USD za użytkownika miesięcznie za dodatki dla pracowników, edycje Max od 550 USD za użytkownika miesięcznie.</SummaryItem>
   <SummaryItem label="Einstein">Einstein Copilot został przemianowany i włączony do Agentforce. Einstein Trust Layer, nazywany teraz także Salesforce Trust Layer, odpowiada za maskowanie, oceny toksyczności i ścieżkę audytu.</SummaryItem>
   <SummaryItem label="Dla kogo">Dla organizacji, które już korzystają z Salesforce, dbają o porządek w rekordach i artykułach Knowledge i mają kogoś, kto zbuduje i przetestuje agentów.</SummaryItem>
 </ArticleSummary>
@@ -72,7 +72,7 @@ Salesforce wymienia web, telefon, aplikacje, portale samoobsługowe i kanały wi
 
 Klient wpisuje w czacie na Twojej stronie: „Gdzie jest moje zamówienie 4711?”. Agent wybiera subagenta „Status zamówienia”, a silnik rozumowania wywołuje trzy akcje: jedna znajduje klienta, druga wyszukuje zamówienie, trzecia odczytuje status wysyłki. Zanim prompt trafi do modelu językowego, Trust Layer może zastąpić imię i nazwisko oraz adres e-mail klienta symbolami zastępczymi. Gdy wraca odpowiedź, jest sprawdzana pod kątem toksyczności, prawdziwe wartości wracają na miejsce, a wymiana trafia do ścieżki audytu.
 
-Rozliczone we Flex Credits, te trzy standardowe akcje zużywają 60 kredytów, czyli 0,30 $. Rozliczona za rozmowę, ta sama wymiana kosztuje 2 $. Ta różnica to główna decyzja cenowa: cena za rozmowę wychodzi taniej dopiero wtedy, gdy przeciętna rozmowa obejmuje więcej niż 20 standardowych akcji.
+Rozliczone we Flex Credits, te trzy standardowe akcje zużywają 60 kredytów, czyli 0,30 USD. Rozliczona za rozmowę, ta sama wymiana kosztuje 2 USD. Ta różnica to główna decyzja cenowa: cena za rozmowę wychodzi taniej dopiero wtedy, gdy przeciętna rozmowa obejmuje więcej niż 20 standardowych akcji.
 
 ## Einstein Trust Layer i jego ocena toksyczności
 
@@ -86,27 +86,27 @@ To ceny katalogowe Salesforce ze [strony cennika Agentforce](https://www.salesfo
 
 | Opcja | Cena katalogowa | Co dostajesz |
 |---|---|---|
-| Salesforce Foundations | Dodatek za 0 $ | Agentforce Builder, Prompt Builder, Agent Script, Agentforce Coworker, Agentforce Vibes i startowa pula Flex Credits. Dla Enterprise Edition i wyższych; dostępność zależy od edycji i regionu |
-| Flex Credits | 500 $ za 100 000 kredytów | 20 kredytów (0,10 $) za standardową akcję, 30 kredytów (0,15 $) za akcję głosową |
-| Rozmowy | 2 $ za rozmowę | Tylko agenci obsługujący klientów. Flex Credits i Rozmowy nie są obsługiwane w tej samej org |
-| Agentforce User License | 5 $ za użytkownika miesięcznie plus Flex Credits | Dostęp do Agentforce dla każdego pracownika, ograniczone obiekty CRM, zużycie mierzone licznikiem |
-| Dodatki Agentforce dla Sales, Service, Field Service | 150 $ za użytkownika miesięcznie | Korzystanie z Agentforce przez pracowników bez licznika oraz Prompt Builder i analityka AI |
-| Edycje Max | od 550 $ za użytkownika miesięcznie | Dodatek w cenie oraz 2,75 mln Flex Credits na org rocznie |
+| Salesforce Foundations | Dodatek za 0 USD | Agentforce Builder, Prompt Builder, Agent Script, Agentforce Coworker, Agentforce Vibes i startowa pula Flex Credits. Dla Enterprise Edition i wyższych; dostępność zależy od edycji i regionu |
+| Flex Credits | 500 USD za 100 000 kredytów | 20 kredytów (0,10 USD) za standardową akcję, 30 kredytów (0,15 USD) za akcję głosową |
+| Rozmowy | 2 USD za rozmowę | Tylko agenci obsługujący klientów. Flex Credits i Rozmowy nie są obsługiwane w tej samej org |
+| Agentforce User License | 5 USD za użytkownika miesięcznie plus Flex Credits | Dostęp do Agentforce dla każdego pracownika, ograniczone obiekty CRM, zużycie mierzone licznikiem |
+| Dodatki Agentforce dla Sales, Service, Field Service | 150 USD za użytkownika miesięcznie | Korzystanie z Agentforce przez pracowników bez licznika oraz Prompt Builder i analityka AI |
+| Edycje Max | od 550 USD za użytkownika miesięcznie | Dodatek w cenie oraz 2,75 mln Flex Credits na org rocznie |
 
 [Strona Foundations](https://www.salesforce.com/crm/foundations/) podaje obecnie 450 000 Flex Credits dla Agentforce i Data 360 „to get started (restrictions apply)”. Starsze strony Salesforce podają mniejsze liczby, więc potwierdź wartość dla swojej org.
 
 Zużycie kupujesz z góry na okres umowy (Pre-Purchase), zobowiązujesz się do poziomu bazowego bez płatności z góry (Pre-Commit, który według Salesforce będzie szeroko dostępny w ciągu 2026 roku) albo płacisz tylko za to, co zużyjesz, bez zobowiązań (PayGo).
 
-Wszystko to leży na wierzchu edycji Salesforce. Na [stronie cennika Sales](https://www.salesforce.com/sales/pricing/) Starter Suite kosztuje 25 $, Pro Suite 100 $, Core 195 $, Advanced 395 $ i Max 550 $ za użytkownika miesięcznie. Starter Suite można rozliczać miesięcznie lub rocznie; pozostałe cztery rozlicza się rocznie.
+Wszystko to leży na wierzchu edycji Salesforce. Na [stronie cennika Sales](https://www.salesforce.com/sales/pricing/) Starter Suite kosztuje 25 USD, Pro Suite 100 USD, Core 195 USD, Advanced 395 USD i Max 550 USD za użytkownika miesięcznie. Starter Suite można rozliczać miesięcznie lub rocznie; pozostałe cztery rozlicza się rocznie.
 
 ### Zespół sprzedaży z 10 osób, policzony krok po kroku
 
 | Konfiguracja | Miesięcznie | Rocznie |
 |---|---:|---:|
-| Core plus dodatek Agentforce for Sales: 10 × 195 $ + 10 × 150 $ | 3450 $ | 41 400 $ |
-| Max, który zawiera Agentforce for Sales i Agentforce Coworker: 10 × 550 $ | 5500 $ | 66 000 $ |
-| Agent obsługi z 2000 rozmów z klientami miesięcznie, wyceniony za rozmowę | 4000 $ | 48 000 $ |
-| Te same 2000 rozmów we Flex Credits, przy średnio trzech standardowych akcjach | 600 $ | 7200 $ |
+| Core plus dodatek Agentforce for Sales: 10 × 195 USD + 10 × 150 USD | 3450 USD | 41 400 USD |
+| Max, który zawiera Agentforce for Sales i Agentforce Coworker: 10 × 550 USD | 5500 USD | 66 000 USD |
+| Agent obsługi z 2000 rozmów z klientami miesięcznie, wyceniony za rozmowę | 4000 USD | 48 000 USD |
+| Te same 2000 rozmów we Flex Credits, przy średnio trzech standardowych akcjach | 600 USD | 7200 USD |
 
 Dwa ostatnie wiersze to alternatywy, bo jedna org używa Flex Credits albo Rozmów, nie obu naraz. Żadna z tych kwot nie obejmuje zużycia Data 360 ponad wliczone kredyty (Salesforce zaznacza, że obowiązują opłaty za przekroczenie), prac wdrożeniowych ani rabatów w Twojej umowie. Każda edycja i każdy dodatek Salesforce są wymienione w [poradniku o cenach Salesforce](/blog/salesforce-pricing).
 
@@ -191,11 +191,11 @@ Tak. Salesforce to platforma CRM w chmurze, sprzedawana w abonamencie: kontakty,
 </FaqItem>
 
 <FaqItem question="Ile kosztuje licencja Salesforce?">
-Według strony cennika Sales (sprawdzonej 24 grudnia 2026 r.) Starter Suite kosztuje 25 $, Pro Suite 100 $, Core 195 $, Advanced 395 $ i Max 550 $ za użytkownika miesięcznie. Starter Suite można rozliczać miesięcznie lub rocznie, pozostałe cztery rocznie. Agentforce dochodzi osobno (Flex Credits, rozmowy albo dodatek za użytkownika), a [poradnik o cenach Salesforce](/blog/salesforce-pricing) opisuje każdą edycję.
+Według strony cennika Sales (sprawdzonej 24 grudnia 2026 r.) Starter Suite kosztuje 25 USD, Pro Suite 100 USD, Core 195 USD, Advanced 395 USD i Max 550 USD za użytkownika miesięcznie. Starter Suite można rozliczać miesięcznie lub rocznie, pozostałe cztery rocznie. Agentforce dochodzi osobno (Flex Credits, rozmowy albo dodatek za użytkownika), a [poradnik o cenach Salesforce](/blog/salesforce-pricing) opisuje każdą edycję.
 </FaqItem>
 
 <FaqItem question="Czy Agentforce jest darmowy w Salesforce?">
-Częściowo. Salesforce Foundations to dodatek za 0 $ dla org w Enterprise Edition i wyższych, z Agentforce Builder, Prompt Builder, Agent Script i startową pulą Flex Credits, na określonych limitach i warunkach. Potem akcje kosztują 0,10 $ każda we Flex Credits albo przechodzisz na cenę za rozmowę lub dodatek za użytkownika.
+Częściowo. Salesforce Foundations to dodatek za 0 USD dla org w Enterprise Edition i wyższych, z Agentforce Builder, Prompt Builder, Agent Script i startową pulą Flex Credits, na określonych limitach i warunkach. Potem akcje kosztują 0,10 USD każda we Flex Credits albo przechodzisz na cenę za rozmowę lub dodatek za użytkownika.
 </FaqItem>
 
 <FaqItem question="Czy Salesforce zmienił nazwę na Agentforce?">

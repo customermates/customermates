@@ -29,14 +29,14 @@ blogPost:
 
 Salesforce Agentforce is het platform van Salesforce voor AI-agents die werken met de gegevens in je Salesforce-org. Agents voor klanten antwoorden op je website, in berichtenkanalen en aan de telefoon. Agents voor medewerkers werken binnen Salesforce, bijvoorbeeld door een record bij te werken of een case samen te vatten. Je betaalt per actie van een agent met Flex Credits, per klantgesprek, of per gebruiker via add-ons en de Max-edities.
 
-Agentforce draait niet op zichzelf. Je hebt een Salesforce-org nodig, en de gratis ingang is Salesforce Foundations, een add-on van $ 0 voor Enterprise Edition en hoger. Einstein, het oudere merk, staat nu vooral voor de laag eronder: de Einstein Trust Layer maskeert gegevens en geeft antwoorden een score voor toxiciteit, terwijl de assistent die vroeger Einstein Copilot heette onderdeel is van Agentforce.
+Agentforce draait niet op zichzelf. Je hebt een Salesforce-org nodig, en de gratis ingang is Salesforce Foundations, een add-on van $0 voor Enterprise Edition en hoger. Einstein, het oudere merk, staat nu vooral voor de laag eronder: de Einstein Trust Layer maskeert gegevens en geeft antwoorden een score voor toxiciteit, terwijl de assistent die vroeger Einstein Copilot heette onderdeel is van Agentforce.
 
 Customermates, een source-available CRM, publiceert deze gids. De feiten over Salesforce komen van de eigen pagina's van Salesforce, gecontroleerd op 24 december 2026 en onderaan gelinkt. Customermates komt één keer voor, in een eigen, duidelijk gemarkeerde sectie.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Wat het is">Het platform van Salesforce voor AI-agents die antwoorden en handelen op Salesforce-gegevens, voor klanten en voor medewerkers.</SummaryItem>
   <SummaryItem label="Wat je nodig hebt">Een Salesforce-org. Op de prijspagina voor Sales zegt Salesforce dat AI kan worden toegevoegd vanaf Core, en in de vergelijkingstabel staan de Agentforce-functies als niet inbegrepen bij de kleinere suites.</SummaryItem>
-  <SummaryItem label="Lijstprijzen">$ 0,10 per standaardactie in Flex Credits, $ 2 per gesprek voor agents voor klanten, $ 150 per gebruiker per maand voor de add-ons voor medewerkers, Max-edities vanaf $ 550 per gebruiker per maand.</SummaryItem>
+  <SummaryItem label="Lijstprijzen">$0,10 per standaardactie in Flex Credits, $2 per gesprek voor agents voor klanten, $150 per gebruiker per maand voor de add-ons voor medewerkers, Max-edities vanaf $550 per gebruiker per maand.</SummaryItem>
   <SummaryItem label="Einstein">Einstein Copilot is hernoemd en opgegaan in Agentforce. De Einstein Trust Layer, nu ook Salesforce Trust Layer genoemd, verzorgt het maskeren, de toxiciteitsscores en het auditspoor.</SummaryItem>
   <SummaryItem label="Voor wie het past">Organisaties die al met Salesforce werken, hun records en Knowledge-artikelen op orde houden en iemand hebben om agents te bouwen en te testen.</SummaryItem>
 </ArticleSummary>
@@ -62,7 +62,7 @@ Salesforce noemt het web, de telefoon, apps, selfserviceportalen en berichtenkan
 
 Een klant typt in je webchat: "Waar is mijn bestelling 4711?" De agent koppelt dat aan de subagent "Orderstatus", en de redeneer-engine roept drie acties aan: één zoekt de klant op, één zoekt de bestelling op, één leest de verzendstatus uit. Voordat de prompt naar het taalmodel gaat, kan de Trust Layer de naam en het e-mailadres van de klant door plaatshouders vervangen. Als het antwoord terugkomt, wordt het op toxiciteit gecontroleerd, worden de echte waarden teruggezet en wordt de uitwisseling in het auditspoor vastgelegd.
 
-Gefactureerd in Flex Credits verbruiken die drie standaardacties 60 credits, wat $ 0,30 is. Gefactureerd per gesprek kost dezelfde uitwisseling $ 2. Dat verschil is de belangrijkste prijsbeslissing: prijzen per gesprek zijn pas goedkoper zodra een gemiddeld gesprek uit meer dan 20 standaardacties bestaat.
+Gefactureerd in Flex Credits verbruiken die drie standaardacties 60 credits, wat $0,30 is. Gefactureerd per gesprek kost dezelfde uitwisseling $2. Dat verschil is de belangrijkste prijsbeslissing: prijzen per gesprek zijn pas goedkoper zodra een gemiddeld gesprek uit meer dan 20 standaardacties bestaat.
 
 ## De Einstein Trust Layer en de toxiciteitsscore
 
@@ -76,27 +76,27 @@ Dit zijn de lijstprijzen van Salesforce van de [prijspagina van Agentforce](http
 
 | Optie | Lijstprijs | Wat je krijgt |
 |---|---|---|
-| Salesforce Foundations | Add-on van $ 0 | Agentforce Builder, Prompt Builder, Agent Script, Agentforce Coworker, Agentforce Vibes en een startbudget aan Flex Credits. Voor Enterprise Edition en hoger; beschikbaarheid verschilt per editie en regio |
-| Flex Credits | $ 500 per 100.000 credits | 20 credits ($ 0,10) per standaardactie, 30 credits ($ 0,15) per spraakactie |
-| Conversations | $ 2 per gesprek | Alleen agents voor klanten. Flex Credits en Conversations worden niet in dezelfde org ondersteund |
-| Agentforce User License | $ 5 per gebruiker per maand, plus Flex Credits | Agentforce-toegang voor elke medewerker, beperkte CRM-objecten, gemeten gebruik |
-| Agentforce-add-ons voor Sales, Service, Field Service | $ 150 per gebruiker per maand | Ongemeten Agentforce-gebruik voor medewerkers, plus Prompt Builder en AI-analyses |
-| Max-edities | vanaf $ 550 per gebruiker per maand | De add-on is inbegrepen, plus 2,75 miljoen Flex Credits per org per jaar |
+| Salesforce Foundations | Add-on van $0 | Agentforce Builder, Prompt Builder, Agent Script, Agentforce Coworker, Agentforce Vibes en een startbudget aan Flex Credits. Voor Enterprise Edition en hoger; beschikbaarheid verschilt per editie en regio |
+| Flex Credits | $500 per 100.000 credits | 20 credits ($0,10) per standaardactie, 30 credits ($0,15) per spraakactie |
+| Conversations | $2 per gesprek | Alleen agents voor klanten. Flex Credits en Conversations worden niet in dezelfde org ondersteund |
+| Agentforce User License | $5 per gebruiker per maand, plus Flex Credits | Agentforce-toegang voor elke medewerker, beperkte CRM-objecten, gemeten gebruik |
+| Agentforce-add-ons voor Sales, Service, Field Service | $150 per gebruiker per maand | Ongemeten Agentforce-gebruik voor medewerkers, plus Prompt Builder en AI-analyses |
+| Max-edities | vanaf $550 per gebruiker per maand | De add-on is inbegrepen, plus 2,75 miljoen Flex Credits per org per jaar |
 
 De [Foundations-pagina](https://www.salesforce.com/crm/foundations/) noemt momenteel 450.000 Flex Credits voor Agentforce en Data 360 "om te beginnen (er gelden beperkingen)". Oudere pagina's van Salesforce noemen kleinere aantallen, dus bevestig het aantal voor jouw org.
 
 Je koopt gebruik vooraf voor de contractduur (Pre-Purchase), verbindt je aan een basisniveau zonder vooruitbetaling (Pre-Commit, dat volgens Salesforce in de loop van 2026 breed beschikbaar komt) of betaalt alleen voor wat je gebruikt, zonder verplichting (PayGo).
 
-Alle Agentforce kosten komen bovenop een Salesforce-editie. Op de [prijspagina voor Sales](https://www.salesforce.com/sales/pricing/) kost Starter Suite $ 25, Pro Suite $ 100, Core $ 195, Advanced $ 395 en Max $ 550 per gebruiker per maand. Starter Suite kan maandelijks of jaarlijks worden gefactureerd; de andere vier worden jaarlijks gefactureerd.
+Alle Agentforce kosten komen bovenop een Salesforce-editie. Op de [prijspagina voor Sales](https://www.salesforce.com/sales/pricing/) kost Starter Suite $25, Pro Suite $100, Core $195, Advanced $395 en Max $550 per gebruiker per maand. Starter Suite kan maandelijks of jaarlijks worden gefactureerd; de andere vier worden jaarlijks gefactureerd.
 
 ### Een verkoopteam van 10 personen, doorgerekend
 
 | Opzet | Per maand | Per jaar |
 |---|---:|---:|
-| Core plus de add-on Agentforce for Sales: 10 × $ 195 + 10 × $ 150 | $ 3.450 | $ 41.400 |
-| Max, dat Agentforce for Sales en Agentforce Coworker bevat: 10 × $ 550 | $ 5.500 | $ 66.000 |
-| Een serviceagent met 2.000 klantgesprekken per maand, geprijsd per gesprek | $ 4.000 | $ 48.000 |
-| Dezelfde 2.000 gesprekken op Flex Credits, bij gemiddeld drie standaardacties | $ 600 | $ 7.200 |
+| Core plus de add-on Agentforce for Sales: 10 × $195 + 10 × $150 | $3.450 | $41.400 |
+| Max, dat Agentforce for Sales en Agentforce Coworker bevat: 10 × $550 | $5.500 | $66.000 |
+| Een serviceagent met 2.000 klantgesprekken per maand, geprijsd per gesprek | $4.000 | $48.000 |
+| Dezelfde 2.000 gesprekken op Flex Credits, bij gemiddeld drie standaardacties | $600 | $7.200 |
 
 De laatste twee rijen zijn alternatieven, omdat een org Flex Credits of Conversations gebruikt, niet beide. Geen van deze bedragen bevat Data 360-gebruik boven de inbegrepen credits (Salesforce meldt dat overschrijdingskosten gelden), implementatiewerk of kortingen in je contract. Elke Salesforce-editie en add-on staat in de [gids over Salesforce-prijzen](/blog/salesforce-pricing).
 
@@ -200,7 +200,7 @@ Je legt in Agentforce Builder een rol, subagents, instructies en acties vast. De
 </FaqItem>
 
 <FaqItem question="Is Agentforce gratis bij Salesforce?">
-Gedeeltelijk. Salesforce Foundations is een add-on van $ 0 voor orgs op Enterprise Edition en hoger, met Agentforce Builder, Prompt Builder, Agent Script en een startbudget aan Flex Credits, onder limieten en voorwaarden. Daarna kosten acties $ 0,10 per stuk in Flex Credits, of stap je over op prijzen per gesprek of een add-on per gebruiker.
+Gedeeltelijk. Salesforce Foundations is een add-on van $0 voor orgs op Enterprise Edition en hoger, met Agentforce Builder, Prompt Builder, Agent Script en een startbudget aan Flex Credits, onder limieten en voorwaarden. Daarna kosten acties $0,10 per stuk in Flex Credits, of stap je over op prijzen per gesprek of een add-on per gebruiker.
 </FaqItem>
 
 <FaqItem question="Is Salesforce hernoemd naar Agentforce?">
@@ -232,7 +232,7 @@ Je legt klantgegevens vast in één org: contacten, bedrijven, deals en cases, m
 </FaqItem>
 
 <FaqItem question="Hoe duur is Salesforce?">
-Op de prijspagina voor Sales, gecontroleerd op 24 december 2026, kost Starter Suite $ 25, Pro Suite $ 100, Core $ 195, Advanced $ 395 en Max $ 550 per gebruiker per maand. Agentforce komt daar bovenop, of is bij Max inbegrepen. Alle edities en add-ons staan in de [gids over Salesforce-prijzen](/blog/salesforce-pricing).
+Op de prijspagina voor Sales, gecontroleerd op 24 december 2026, kost Starter Suite $25, Pro Suite $100, Core $195, Advanced $395 en Max $550 per gebruiker per maand. Agentforce komt daar bovenop, of is bij Max inbegrepen. Alle edities en add-ons staan in de [gids over Salesforce-prijzen](/blog/salesforce-pricing).
 </FaqItem>
 
 <FaqItem question="Wie is de eigenaar van Salesforce?">
