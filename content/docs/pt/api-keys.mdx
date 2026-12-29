@@ -31,11 +31,11 @@ O conector personalizado para Claude e ChatGPT entra por OAuth e não precisa de
 
 ## Qual permissão cada ação com chaves de API exige? [#which-permission-does-each-api-key-action-need]
 
-Toda forma de gerenciar chaves verifica a linha **API e webhooks** da sua função: criar uma chave exige **Criar**, excluí-la exige **Excluir**, e ler ou listar suas chaves exige **Acesso de leitura** **Todos**; uma chave não pode ser alterada. Um membro cujo **Status** é **Inativo** não pode gerenciar chaves. As chaves são gerenciadas só na página Conexões; os endpoints internos `/api/auth/api-key/` respondem `404` a requisições diretas, de modo que cada chave pertence ao espaço de trabalho em que foi criada. Essas verificações valem apenas para o gerenciamento de chaves; o que uma chamada feita com uma chave pode fazer segue a função do proprietário dela, veja [Quais permissões uma chave tem](#what-permissions-does-a-key-have).
+Toda forma de gerenciar chaves verifica a linha **API e webhooks** da sua função: criar uma chave exige **Criar**, excluí-la exige **Excluir**, e ler ou listar suas chaves exige **Acesso de leitura** **Todos**; uma chave não pode ser alterada. Um membro cujo **Status** é **Inativo** não pode gerenciar chaves. As chaves são gerenciadas só na página Conexões; os endpoints internos `/api/auth/api-key/` respondem `404` a solicitações diretas, de modo que cada chave pertence ao espaço de trabalho em que foi criada. Essas verificações valem apenas para o gerenciamento de chaves; o que uma chamada feita com uma chave pode fazer segue a função do proprietário dela, veja [Quais permissões uma chave tem](#what-permissions-does-a-key-have).
 
 ## Como uso uma chave e em qual cabeçalho ela vai? [#how-do-i-use-a-key]
 
-Envie-a no cabeçalho `x-api-key` em todas as requisições; aqui, para o endpoint MCP `<BASE_URL>/api/v1/mcp`, em que `<BASE_URL>` é o endereço em que você abre o Customermates:
+Envie-a no cabeçalho `x-api-key` em todas as solicitações; aqui, para o endpoint MCP `<BASE_URL>/api/v1/mcp`, em que `<BASE_URL>` é o endereço em que você abre o Customermates:
 
 ```bash
 curl -H "x-api-key: $CUSTOMERMATES_API_KEY" \
@@ -56,7 +56,7 @@ curl -H "x-api-key: $CUSTOMERMATES_API_KEY" \
      -d '{}'
 ```
 
-Todas as operações REST, com a requisição e a resposta de cada uma, estão na [referência da API](/docs/openapi).
+Todas as operações REST, com a solicitação e a resposta de cada uma, estão na [referência da API](/docs/openapi).
 
 ## O que uma chamada REST com falha devolve? [#what-does-a-failed-rest-call-return]
 
@@ -105,9 +105,9 @@ Uma chave, assim como um token OAuth do MCP, também só funciona enquanto a fun
 
 No Customermates Cloud, um espaço de trabalho que ainda aguarda o primeiro plano, como um espaço de trabalho adicional criado sem período de teste, recusa suas chaves e as conexões OAuth [presas a um único espaço de trabalho](/docs/mcp#the-endpoint): o MCP responde `403` com `error: plan_required` e um `choosePlanUrl`, um link absoluto para a página de [Faturamento](app:settings/billing) desse espaço de trabalho, e o REST responde `403` com `kind` `authorization` e `customCode` `workspacePlanRequired`. Uma conexão OAuth da conta inteira não é recusada como um todo: a tela de consentimento e `list_workspaces` mostram esse espaço de trabalho como um que a conexão não pode usar, e só uma chamada que o indica é recusada, com um erro de ferramenta dizendo que ele não tem uma assinatura ativa, enquanto os outros espaços de trabalho continuam funcionando. Para criar uma chave também é preciso ter um plano utilizável. Quando um administrador escolhe um plano, as chaves existentes voltam a funcionar. Um espaço de trabalho que teve o período de teste passa para o plano Free quando o teste ou um plano pago posterior termina e mantém as chaves funcionando; qualquer outro espaço de trabalho cuja assinatura paga venceu mantém funcionando as chaves existentes e as conexões presas a ele até que os membros sejam definidos como **Inativo**, enquanto uma conexão que cobre toda a sua conta não pode mais usá-lo; veja [O que acontece quando o período de teste termina?](/docs/app-company#what-happens-when-the-trial-ends-or-a-payment-fails).
 
-### Existe um limite de requisições no plano Free? [#is-there-a-request-limit-on-the-free-plan]
+### Existe um limite de solicitações no plano Free? [#is-there-a-request-limit-on-the-free-plan]
 
-Sim. No plano Free, as requisições REST e MCP juntas são limitadas a [[commercial.limit.free.apiRequestsPerMinute]] por minuto e [[commercial.limit.free.apiRequestsPerDay]] por dia e por espaço de trabalho. Acima disso, a requisição recebe HTTP `429` com um cabeçalho `Retry-After`: o REST responde com `kind` `rate_limit` e `customCode` `apiRateLimitReached`, e as chamadas de ferramentas MCP com um erro de ferramenta que traz `error: rate_limited` (as demais requisições MCP, com `429`). Só contam as chamadas de ferramentas MCP, não a conexão nem a listagem das ferramentas, e cada chamada conta separadamente quando uma requisição contém várias; se juntas passarem do limite, nenhuma é executada. A mensagem informa que o espaço de trabalho está no Free e cita o Starter, o preço dele e o link de cobrança, para que um agente possa repassar isso ao usuário. Os planos pagos e as instalações com hospedagem própria não têm limite de requisições. Em todos os planos, uma requisição MCP pode conter até 20 mensagens JSON-RPC, ou dez sem credenciais.
+Sim. No plano Free, as solicitações REST e MCP juntas são limitadas a [[commercial.limit.free.apiRequestsPerMinute]] por minuto e [[commercial.limit.free.apiRequestsPerDay]] por dia e por espaço de trabalho. Acima disso, a solicitação recebe HTTP `429` com um cabeçalho `Retry-After`: o REST responde com `kind` `rate_limit` e `customCode` `apiRateLimitReached`, e as chamadas de ferramentas MCP com um erro de ferramenta que traz `error: rate_limited` (as demais solicitações MCP, com `429`). Só contam as chamadas de ferramentas MCP, não a conexão nem a listagem das ferramentas, e cada chamada conta separadamente quando uma solicitação contém várias; se juntas passarem do limite, nenhuma é executada. A mensagem informa que o espaço de trabalho está no Free e cita o Starter, o preço dele e o link de cobrança, para que um agente possa repassar isso ao usuário. Os planos pagos e as instalações com hospedagem própria não têm limite de solicitações. Em todos os planos, uma solicitação MCP pode conter até 20 mensagens JSON-RPC, ou dez sem credenciais.
 
 ## Próximos passos [#next]
 

@@ -5,7 +5,7 @@ description: "As automações agendadas, também chamadas de rotinas, deixam o M
 
 Uma automação agendada é uma instrução salva para o Mate mais um gatilho: um horário ou um evento, como a alteração de um negócio. Quando o gatilho dispara, o Customermates abre um novo chat, envia a sua instrução ao Mate e deixa o Mate trabalhar sozinho. Na API, nas ferramentas MCP e em algumas das nossas páginas, ela se chama rotina, que é a mesma coisa. As automações agendadas existem apenas no Customermates Cloud, porque usam os créditos de IA mensais do proprietário. Para executar uma instrução agendada com a sua própria chave de provedor ou o seu próprio runner, use em vez disso uma [automação em uma programação](/docs/app-automations#on-a-schedule) com uma etapa **Pedir a um agente**.
 
-Quem as vê depende da linha **Automações** da própria função em [Funções](app:settings/roles): **Acesso de leitura** **Todos** mostra todas as automações agendadas do espaço de trabalho, **Atribuídos** só as da própria pessoa, e **Nenhum** oculta a página [Automações](app:automations). Criar exige **Criar**, e editar a própria exige **Editar**. Todos que podem ver uma automação agendada veem os resumos das execuções dela; a transcrição completa fica com a pessoa em nome de quem a execução rodou.
+Quem as vê depende da linha **Automações** da própria função em [Funções](app:settings/roles): **Acesso de leitura** **Todos** mostra todas as automações agendadas do espaço de trabalho, **Atribuídos** só as da própria pessoa, e **Nenhum** oculta a página [Automações](app:automations). Criar exige **Criar**, e editar a própria exige **Editar**. Todos que podem ver uma automação agendada veem os resumos das execuções dela; a transcrição completa fica com a pessoa em nome de quem a execução foi feita.
 
 ## Como crio uma automação agendada? [#how-do-i-create-a-routine]
 
@@ -38,7 +38,7 @@ Membros com a função **Administrador** podem pausar a automação agendada de 
 
 Cada usuário tem a própria cota: o Starter inclui [[commercial.entitlement.starter.includedRoutinesPerUser]] automação agendada por usuário, o Pro [[commercial.entitlement.pro.includedRoutinesPerUser]], e o Business, o Max e o Enterprise [[commercial.entitlement.business.includedRoutinesPerUser]]. Pausar uma não libera uma vaga; movê-la para a [Lixeira](/docs/app-trash) libera a vaga na hora. No limite, uma nova é recusada com um convite para fazer upgrade em [Faturamento](app:settings/billing), e restaurar uma da Lixeira a mantém lá, com o aviso de que o proprietário dela já tem todas as automações agendadas que o plano inclui; mova antes outra do mesmo proprietário para a Lixeira. Pelo REST e pelo MCP, o resultado da restauração a lista em `blocked` com o motivo `routineLimitReached` e o `limit` do plano. O limite só é verificado quando uma automação agendada é criada ou restaurada, então as que passam do limite de um plano menor são mantidas após um downgrade. A cota que as execuções usam é descrita em [Planos e uso do Mate](/docs/app-assistant#plans-and-credits).
 
-No plano Free, as automações agendadas não estão incluídas: as existentes são mantidas, mostram **Pausada, plano Free** e não são executadas, e criar ou ativar uma é recusado com o preço do Starter. Elas voltam a rodar por conta própria quando o espaço de trabalho escolhe um plano pago.
+No plano Free, as automações agendadas não estão incluídas: as existentes são mantidas, mostram **Pausada, plano Free** e não são executadas, e criar ou ativar uma é recusado com o preço do Starter. Elas voltam a ser executadas por conta própria quando o espaço de trabalho escolhe um plano pago.
 
 ## Quais são os limites, como execuções por hora e uso por execução? [#what-are-the-limits]
 
@@ -69,10 +69,10 @@ Depois, em **Eventos**, escolha um ou mais eventos: todo evento de registro e de
 
 Dois campos opcionais evitam que uma automação gaste créditos de IA em casos que não interessam a você:
 
-- **Campos alterados** (somente eventos de atualização): ela só roda quando um destes campos realmente mudou. O campo fica oculto quando nenhum evento de atualização está selecionado.
+- **Campos alterados** (somente eventos de atualização): ela só é executada quando um destes campos realmente mudou. O campo fica oculto quando nenhum evento de atualização está selecionado.
 - **Filtros de registros**: só os registros correspondentes contam. Criações e atualizações são comparadas com o resultado salvo, exclusões com o registro completo logo antes da remoção, inclusive seus relacionamentos.
 
-Deixe os dois vazios para rodar a cada evento correspondente. Um evento só inicia uma execução para um registro ou uma conversa que o proprietário pode ver, então, com acesso de leitura **Atribuídos**, os registros de outras pessoas nunca a disparam. Um evento também é ignorado, sem registro de execução, quando uma execução dessa automação já está na fila ou em andamento, dentro do tempo de espera ou acima do limite por hora. Quando a execução começa, o acesso do proprietário e os filtros são verificados de novo.
+Deixe os dois vazios para ser executada a cada evento correspondente. Um evento só inicia uma execução para um registro ou uma conversa que o proprietário pode ver, então, com acesso de leitura **Atribuídos**, os registros de outras pessoas nunca a disparam. Um evento também é ignorado, sem registro de execução, quando uma execução dessa automação já está na fila ou em andamento, dentro do tempo de espera ou acima do limite por hora. Quando a execução começa, o acesso do proprietário e os filtros são verificados de novo.
 
 O Mate é informado do que aconteceu antes das suas instruções: o evento, o tipo de registro e o ID dele, os campos alterados em uma atualização e, em um evento da caixa de entrada, a conversa. Ele pode ler o registro a partir daí, mas não recebe os valores anteriores.
 
@@ -80,7 +80,7 @@ O Mate é informado do que aconteceu antes das suas instruções: o evento, o ti
 
 Abra uma automação agendada para ver as **Execuções** dela, da mais recente para a mais antiga; **Configurações** é a outra aba. Cada execução mostra o que a iniciou, a parte dela no uso mensal do Mate do proprietário (custo exato do provedor, mostrado como porcentagem), **Executada como** com o nome do proprietário, um resultado curto ou o motivo de ter parado antes da hora, o horário e o status. Quando a execução propôs alterações na Base de conhecimento, ela informa quantas.
 
-Clique em uma execução para abri-la. Você vê o que a iniciou (**Registro**, **Campos alterados**, **Conversa**), **Revisar** quando há alterações propostas e a transcrição completa. **Voltar à edição**, no alto, a fecha. Só a pessoa em nome de quem ela rodou pode abrir uma execução que tem transcrição; os demais veem a linha dela. Depois que a execução termina, essa pessoa pode responder abaixo dela para continuar o chat com o Mate, o que usa os créditos de IA da própria pessoa.
+Clique em uma execução para abri-la. Você vê o que a iniciou (**Registro**, **Campos alterados**, **Conversa**), **Revisar** quando há alterações propostas e a transcrição completa. **Voltar à edição**, no alto, a fecha. Só a pessoa em nome de quem ela foi executada pode abrir uma execução que tem transcrição; os demais veem a linha dela. Depois que a execução termina, essa pessoa pode responder abaixo dela para continuar o chat com o Mate, o que usa os créditos de IA da própria pessoa.
 
 | Status | Significado |
 | --- | --- |

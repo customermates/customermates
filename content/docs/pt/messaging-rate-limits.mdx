@@ -3,14 +3,14 @@ title: Limites de taxa de mensagens e canais conectados
 description: "Por que os canais conectados têm limites de taxa, quais são os limites de leitura e de envio de cada provedor e o que acontece quando você atinge um deles."
 ---
 
-Os canais conectados (LinkedIn, WhatsApp, e-mail e outros) conversam com o provedor por meio do Unipile. Cada provedor aplica os próprios limites de requisições, e ultrapassá-los pode fazer a conta ser limitada ou suspensa. Por isso o Customermates aplica a cada canal um orçamento de requisições conservador e pausa antes que o provedor reaja. Uma sincronização em pausa é esperada: ela mantém a conta dentro dos limites do provedor e retoma sozinha.
+Os canais conectados (LinkedIn, WhatsApp, e-mail e outros) conversam com o provedor por meio do Unipile. Cada provedor aplica os próprios limites de solicitações, e ultrapassá-los pode fazer a conta ser limitada ou suspensa. Por isso o Customermates aplica a cada canal um orçamento de solicitações conservador e pausa antes que o provedor reaja. Uma sincronização em pausa é esperada: ela mantém a conta dentro dos limites do provedor e retoma sozinha.
 
 ## Como os limites funcionam? [#how-do-the-limits-work]
 
 Os limites são configurados no painel do Unipile e aplicados pelo Unipile. Eles valem **por conta conectada** e em três níveis ao mesmo tempo:
 
 - **Por endpoint:** um teto para cada operação individual (listar chats, ler mensagens) em um minuto e em um dia corridos. São os limites de leitura abaixo.
-- **Por método sensível:** um teto mais rígido para as operações de maior risco (consultar perfis, enviar uma mensagem ou um pedido de conexão). São os limites sensíveis abaixo.
+- **Por método sensível:** um teto mais rígido para as operações de maior risco (consultar perfis, enviar uma mensagem ou uma solicitação de conexão). São os limites sensíveis abaixo.
 - **Por conta:** um teto geral para todas as chamadas da conta.
 
 Quando uma janela enche, as chamadas seguintes são rejeitadas até que ela seja renovada.
@@ -39,7 +39,7 @@ A consulta de perfis (que os provedores tratam como sensível a scraping) e toda
 | --- | --- | --- |
 | LinkedIn | Obter o perfil de uma empresa | 1 / segundo |
 | LinkedIn | Obter o perfil de um usuário | 1 / segundo |
-| LinkedIn | Enviar um pedido de conexão | 50 / dia, 1 / 10 segundos |
+| LinkedIn | Enviar uma solicitação de conexão | 50 / dia, 1 / 10 segundos |
 | WhatsApp | Iniciar um chat | 3 / minuto, 30 / dia |
 | Telegram | Iniciar um chat | 3 / minuto, 30 / dia |
 | Instagram | Iniciar um chat | 3 / minuto, 30 / dia |
@@ -65,4 +65,4 @@ O tempo de espera vem do valor `Retry-After` da resposta de limite de taxa que o
 
 ## A importação do histórico é retomada sozinha? [#does-the-history-import-resume-by-itself]
 
-Sim. Importar o histórico completo de mensagens pode exigir aproximadamente uma requisição por conversa. Se um limite for atingido no meio da importação, o importador em segundo plano **pausa e retoma automaticamente** quando a janela se libera; uma espera maior que dez minutos adia a importação para uma varredura posterior. Com **Editar** em **Mensagens da caixa de entrada**, rolar até o início de uma conversa ou clicar em **Ressincronizar conversa** busca no provedor as mensagens mais antigas, e as duas ações contam para os mesmos limites. A atividade nova chega em tempo real por webhooks.
+Sim. Importar o histórico completo de mensagens pode exigir aproximadamente uma solicitação por conversa. Se um limite for atingido no meio da importação, o importador em segundo plano **pausa e retoma automaticamente** quando a janela se libera; uma espera maior que dez minutos adia a importação para uma varredura posterior. Com **Editar** em **Mensagens da caixa de entrada**, rolar até o início de uma conversa ou clicar em **Ressincronizar conversa** busca no provedor as mensagens mais antigas, e as duas ações contam para os mesmos limites. A atividade nova chega em tempo real por webhooks.

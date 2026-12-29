@@ -4,7 +4,7 @@ heading: "Receba eventos do CRM por webhooks"
 description: "Assine eventos do CRM, verifique assinaturas, inspecione entregas com falha e consulte o catálogo completo de eventos do webhook em um só lugar."
 ---
 
-O Customermates envia um POST em JSON ao seu endpoint sempre que os dados assinados mudam. Você escolhe os eventos e a URL. Com um segredo, toda entrega é assinada com HMAC-SHA256 sobre o corpo bruto da requisição. As entregas com falha são repetidas automaticamente e podem ser reenviadas manualmente. O catálogo de eventos está no fim desta página.
+O Customermates envia um POST em JSON ao seu endpoint sempre que os dados assinados mudam. Você escolhe os eventos e a URL. Com um segredo, toda entrega é assinada com HMAC-SHA256 sobre o corpo bruto da solicitação. As entregas com falha são repetidas automaticamente e podem ser reenviadas manualmente. O catálogo de eventos está no fim desta página.
 
 ## Para que servem os webhooks? [#what-are-webhooks-for]
 
@@ -187,7 +187,7 @@ anthropic-version: 2023-06-01
 { "text": "{{event}} for {{data.record.ref.recordId}}" }
 ```
 
-O endpoint lê apenas `text`, então o modelo é obrigatório; sem ele, a rotina começa sem contexto. Cada entrega, e cada nova tentativa, inicia uma execução separada contra a franquia de rotinas, então assine tão poucos eventos quanto o trabalho exigir.
+O endpoint lê apenas `text`, então o modelo é obrigatório; sem ele, a rotina começa sem contexto. Cada entrega, e cada nova tentativa, inicia uma execução separada contra a cota de rotinas, então assine tão poucos eventos quanto o trabalho exigir.
 
 ### Slack [#slack]
 
@@ -221,7 +221,7 @@ Um receptor que não precisa de autenticação própria nem de um corpo fixo nã
 
 ## Como verifico a assinatura? [#how-do-i-verify-the-signature]
 
-Se o webhook tem um **Segredo de assinatura**, toda requisição inclui:
+Se o webhook tem um **Segredo de assinatura**, toda solicitação inclui:
 
 ```
 X-Webhook-Signature: <hex>
@@ -242,11 +242,11 @@ function verify(rawBody: string, received: string, secret: string) {
 
 ## Como funcionam as novas tentativas e as entregas com falha? [#how-do-retries-and-failed-deliveries-work]
 
-Uma entrega falha quando o status HTTP está fora de 2xx, a requisição esgota o tempo (após 5 segundos) ou nenhuma resposta chega. O Customermates repete automaticamente tempos esgotados, erros de rede, respostas 5xx e 408, 425 e 429, até 10 tentativas no total. A primeira nova tentativa vem 10 segundos depois da tentativa que falhou e cada pausa dobra (20 segundos, 40 segundos e assim por diante, limitada a uma hora), então a última tentativa roda cerca de 1,5 hora depois da primeira; depois disso a entrega permanece **Falhou**, e você pode [reenviá-la](#how-do-i-resend-a-delivery) manualmente. Outras respostas 4xx, como 400, 401, 403, 404 e 422, não são repetidas, porque uma repetição falharia do mesmo jeito. Uma entrega também falha antes de qualquer requisição ser enviada, com o código de status 422, quando os cabeçalhos iriam para um endereço que não os permite ou o modelo de corpo não pode ser renderizado. Ela também falha com 422 e `Webhook configuration or current record access is unavailable` quando o webhook foi desativado, quando a URL, os eventos ou as origens de registros dele mudaram antes de uma nova tentativa, ou quando o proprietário dele não pode ler o evento.
+Uma entrega falha quando o status HTTP está fora de 2xx, a solicitação esgota o tempo (após 5 segundos) ou nenhuma resposta chega. O Customermates repete automaticamente tempos esgotados, erros de rede, respostas 5xx e 408, 425 e 429, até 10 tentativas no total. A primeira nova tentativa vem 10 segundos depois da tentativa que falhou e cada pausa dobra (20 segundos, 40 segundos e assim por diante, limitada a uma hora), então a última tentativa é feita cerca de 1,5 hora depois da primeira; depois disso a entrega permanece **Falhou**, e você pode [reenviá-la](#how-do-i-resend-a-delivery) manualmente. Outras respostas 4xx, como 400, 401, 403, 404 e 422, não são repetidas, porque uma repetição falharia do mesmo jeito. Uma entrega também falha antes de qualquer solicitação ser enviada, com o código de status 422, quando os cabeçalhos iriam para um endereço que não os permite ou o modelo de corpo não pode ser renderizado. Ela também falha com 422 e `Webhook configuration or current record access is unavailable` quando o webhook foi desativado, quando a URL, os eventos ou as origens de registros dele mudaram antes de uma nova tentativa, ou quando o proprietário dele não pode ler o evento.
 
 Os redirecionamentos não são seguidos: uma resposta 3xx é registrada como `Redirect not followed` e não é repetida. Use a URL final do endpoint. Os destinos bloqueados também falham antes de conectar, com o status 422.
 
-As novas tentativas rodam dentro da mesma entrega, então não acrescentam registros: cada registro mostra o resultado mais recente e pode mostrar **Falhou** enquanto há novas tentativas pendentes, mudando para **Entregue** quando uma delas dá certo.
+As novas tentativas são feitas dentro da mesma entrega, então não acrescentam registros: cada registro mostra o resultado mais recente e pode mostrar **Falhou** enquanto há novas tentativas pendentes, mudando para **Entregue** quando uma delas dá certo.
 
 ## Onde vejo as entregas passadas? [#where-do-i-see-past-deliveries]
 
