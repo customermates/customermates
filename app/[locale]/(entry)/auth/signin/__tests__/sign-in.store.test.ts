@@ -244,6 +244,18 @@ describe("SignInStore", () => {
     expect(store.isLoading).toBe(false);
   });
 
+  it("asks for no sign-in link when the server turns out to send no mail", async () => {
+    entryActions.resolveSignInEntryAction.mockResolvedValue({ sendsEmail: false });
+    const store = new SignInStore(rootStore);
+    store.methods.setMethod("magicLink");
+    store.resolveEntry("");
+
+    await store.onSubmit();
+
+    expect(authActions.requestMagicLinkAction).not.toHaveBeenCalled();
+    expect(store.isLoading).toBe(false);
+  });
+
   it("keeps the email form open when a sign-in link is refused", async () => {
     const error = { errors: [], properties: { email: { errors: ["Temporary email addresses can't start a trial."] } } };
     authActions.requestMagicLinkAction.mockResolvedValue({ ok: false, error });
