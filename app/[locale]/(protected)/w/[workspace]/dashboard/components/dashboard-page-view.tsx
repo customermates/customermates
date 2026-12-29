@@ -32,12 +32,14 @@ import { resolveResourcePageState } from "@/components/page-state/resource-page-
 import { Button } from "@/components/ui/button";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { Breakpoint } from "@/core/types/breakpoint";
 import { useTouchInput } from "@/hooks/use-touch-input";
 import { useOpenCreateList } from "@/app/components/create-palette/use-open-create-list";
 
 import { DashboardAccentContext, dashboardAccent } from "./dashboard-accent";
 import { DashboardPageSkeleton } from "./dashboard-page-skeleton";
 import { DASHBOARD_GRID_MARGIN, DASHBOARD_ROW_HEIGHT, GRID_BREAKPOINTS, GRID_COLS } from "./grid.constants";
+import { useWidgetSteps } from "./use-widget-steps";
 import { WidgetCard } from "./widget-card";
 import {
   isInteractiveTarget,
@@ -155,6 +157,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({
   useEffect(() => connectDataViewUrlSync(widgetsStore), [widgetsStore]);
 
   const gridHost = useRef<HTMLDivElement>(null);
+  const { announcement, stepWidget } = useWidgetSteps(gridHost);
   const layoutEditStart = useRef<string | null>(null);
   const layoutEdited = useRef(false);
   const handleLayoutStart = useCallback((layout: Layout) => {
@@ -224,6 +227,9 @@ const DashboardPageViewContent = observer(function DashboardPageView({
     };
   }, []);
   const pageState = resolveResourcePageState(widgetsStore.dataRequest, items.length);
+  useEffect(() => {
+    if (pageState === "content") return () => widgetsStore.setBreakpoint(Breakpoint.lg);
+  }, [pageState, widgetsStore]);
   useFocusTarget(
     WIDGET_FOCUS_KINDS,
     (target) => {
@@ -324,6 +330,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({
           margin={[DASHBOARD_GRID_MARGIN, DASHBOARD_GRID_MARGIN]}
           resizeHandles={["n", "s", "e", "w", "ne", "nw", "se", "sw"]}
           rowHeight={DASHBOARD_ROW_HEIGHT}
+          onBreakpointChange={widgetsStore.setBreakpoint}
           onDragStart={handleLayoutStart}
           onDragStop={handleLayoutEdit}
           onLayoutChange={(layout: Layout, nextLayouts: ResponsiveLayouts) => {
@@ -348,6 +355,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({
                   isRecordWidget(widget) ? (group, label) => inspectWidget(widget.id, group, label) : undefined
                 }
                 onInspectDay={(date, label, opener) => inspectCalendarDay(widget.id, date, label, opener)}
+                onStep={(step) => stepWidget(widget, step)}
               />
             </div>
           ))}
@@ -407,6 +415,10 @@ const DashboardPageViewContent = observer(function DashboardPageView({
       <div ref={gridHost} className="relative flex w-full flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
         {body}
       </div>
+
+      <span aria-live="polite" className="sr-only" data-widget-steps-status="" role="status">
+        {announcement}
+      </span>
 
       <WidgetModal store={widgetModalStore} />
     </DashboardAccentContext.Provider>

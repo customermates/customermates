@@ -3177,6 +3177,18 @@
         "title": "Empezar con una plantilla"
       }
     },
+    "widgetGrid": {
+      "column": "columna {column} de {columns}",
+      "moveDown": "Mover hacia abajo",
+      "moveLeft": "Mover hacia la izquierda",
+      "moveRight": "Mover hacia la derecha",
+      "moveUp": "Mover hacia arriba",
+      "narrower": "Estrechar",
+      "shorter": "Reducir la altura",
+      "size": "{name}: {width} de {columns} columnas de ancho, {height, plural, one {# fila} other {# filas}} de alto.",
+      "taller": "Aumentar la altura",
+      "wider": "Ensanchar"
+    },
     "widgetKinds": {
       "activityTimeline": "Cronología de actividad"
     }
