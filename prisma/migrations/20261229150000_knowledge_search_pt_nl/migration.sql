@@ -2,12 +2,14 @@
 -- Polish stemmer; Polish words are found as they are written, through 'simple'.
 --
 -- The lock waits for writes that are already open, so every row is either there when the next migration writes the texts
--- again or was written with the new function. New writes queue behind a waiting lock, so one attempt ends after two
--- seconds and lets them through; once granted, the lock is held only for the replacement of the function.
+-- again or was written with the new function. New writes queue behind a waiting lock, so an attempt gives up after two
+-- seconds per table and lets them through; once granted, the lock is held only for the replacement of the function.
+--
+-- The file runs as one transaction without BEGIN and COMMIT, and so the message below reaches the build log.
 --
 -- Recovery when no attempt gets the lock: end the open transaction that holds it, run
--- prisma migrate resolve --rolled-back 20261229150000_knowledge_search_pt_nl, then prisma migrate deploy.
-BEGIN;
+-- prisma migrate resolve --rolled-back 20261229150000_knowledge_search_pt_nl, then prisma migrate deploy. Never mark it
+-- as applied instead: the old function would stay.
 SET LOCAL lock_timeout = '2s';
 DO $$
 BEGIN
@@ -34,4 +36,3 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = public, pg_catalog AS $$
     setweight(to_tsvector('portuguese'::regconfig, content), weight) ||
     setweight(to_tsvector('dutch'::regconfig, content), weight)
 $$;
-COMMIT;
