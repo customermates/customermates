@@ -32,7 +32,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       offset={{
         bottom: "calc(1.5rem + var(--safe-bottom) + var(--unsaved-changes-bar-clearance, 0px))",
         left: "calc(1.5rem + var(--safe-left))",
-        right: "calc(1.5rem + var(--safe-right))",
+        right: "calc(1.5rem + var(--safe-right) + var(--assistant-clearance))",
         top: "calc(1.5rem + var(--safe-top))",
       }}
       style={

@@ -5,7 +5,7 @@ import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
 import { MenuSurface } from "./menu-surface";
-import { OVERLAY_COLLISION_PADDING } from "./overlay-contract";
+import { useOverlayCollisionPadding } from "./overlay-collision";
 
 function ContextMenu({ ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
@@ -18,9 +18,10 @@ function ContextMenuTrigger({ ...props }: React.ComponentProps<typeof ContextMen
 function ContextMenuContent({
   className,
   children,
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content

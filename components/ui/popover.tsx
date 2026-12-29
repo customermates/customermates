@@ -4,7 +4,8 @@ import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
-import { OVERLAY_COLLISION_PADDING, OVERLAY_HEADER_ALIGNMENT_CLASS } from "./overlay-contract";
+import { useOverlayCollisionPadding } from "./overlay-collision";
+import { OVERLAY_HEADER_ALIGNMENT_CLASS } from "./overlay-contract";
 import { focusOverlayContent } from "./overlay-focus-target";
 
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
@@ -19,11 +20,12 @@ function PopoverContent({
   className,
   align = "center",
   sideOffset = 4,
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   onOpenAutoFocus = focusOverlayContent,
   portalled = true,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & { portalled?: boolean }) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   const content = (
     <PopoverPrimitive.Content
       align={align}
