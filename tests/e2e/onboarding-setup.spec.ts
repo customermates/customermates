@@ -682,6 +682,17 @@ test("the setup after a sign-up goes on in its own workspace, also after another
   await database.query('UPDATE "AuthUser" SET "companyId"=$2 WHERE id=$1', [own.authUserId, own.companyId]);
   await page.goto(publicPath("/onboarding/wizard?step=invite"));
   await expect(page).toHaveURL(appUrlPattern(own.slug, "/onboarding/wizard\\?step=invite$"));
+
+  await otherTab.goto(appPath(second.slug, "/dashboard"));
+  await expect.poll(() => activeWorkspaceOf(database, own)).toEqual({ lastUsed: second.companyId });
+  await page.bringToFront();
+  await clickHydrated(page.locator("#onboarding-next"));
+  await expect(heading(page, steps.channel.title)).toBeVisible();
+  await clickHydrated(page.locator("#onboarding-channel-skip"));
+  await expect(page).toHaveURL(appUrlPattern(own.slug, "/dashboard$"));
+  expect(await onboardingState(database, own.companyId)).toEqual([
+    { wizard: expect.any(Date), setup: expect.any(Date) },
+  ]);
   expect(errors).toEqual([]);
   await login.context.close();
 });

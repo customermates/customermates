@@ -6,7 +6,7 @@ import { getLocale } from "next-intl/server";
 import { resolveRequestAccountState } from "./resolve-account-state";
 
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
-import { isWorkspaceAppPath, withWorkspaceHref } from "@/core/navigation/workspace-paths";
+import { WORKSPACE_LANDING_PATH, isWorkspaceAppPath, withWorkspaceHref } from "@/core/navigation/workspace-paths";
 import { buildLocalePath } from "@/i18n/locale-paths";
 
 export async function requestWorkspaceSlug(): Promise<string | null> {
@@ -23,6 +23,7 @@ export async function workspaceSlugForRedirect(path: string): Promise<string | n
 }
 
 export async function appRedirectHref(path: string, locale?: string): Promise<string> {
-  const slug = await workspaceSlugForRedirect(path);
-  return buildLocalePath(locale ?? (await getLocale()), withWorkspaceHref(path, slug));
+  const target = path === "/" && (await requestWorkspaceSlug()) ? WORKSPACE_LANDING_PATH : path;
+  const slug = await workspaceSlugForRedirect(target);
+  return buildLocalePath(locale ?? (await getLocale()), withWorkspaceHref(target, slug));
 }

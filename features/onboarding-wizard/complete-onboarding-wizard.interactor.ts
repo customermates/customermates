@@ -5,7 +5,7 @@ import type { CompleteOnboardingWizardRepo } from "./complete-onboarding-wizard.
 
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
+import { WORKSPACE_LANDING_PATH, withWorkspaceHref } from "@/core/navigation/workspace-paths";
 import { accountStateRedirect } from "@/features/auth/account-state";
 import { redirectTo } from "@/core/auth/auth-outcome";
 
@@ -28,7 +28,7 @@ export class CompleteOnboardingWizardInteractor {
       await this.repo.markOnboardingWizardCompleted({ userId: user.id });
       return {
         ok: true as const,
-        data: { redirectTo: importPath ? withWorkspaceHref(importPath, user.company?.slug) : "/" },
+        data: { redirectTo: withWorkspaceHref(importPath ?? WORKSPACE_LANDING_PATH, user.company?.slug) },
       };
     });
   }

@@ -34,13 +34,11 @@ vi.mock("next-intl", () => ({
 vi.mock("../../actions", () => ({
   completeOnboardingSetupStepAction: vi.fn(),
   completeOnboardingWizardAction: vi.fn(),
+  recordChannelSkippedAction: vi.fn(),
   saveOnboardingWizardProgressAction: vi.fn(),
   selectOnboardingJobAction: vi.fn(),
 }));
-vi.mock("../../onboarding-channel-actions", () => ({
-  recordChannelSkippedAction: vi.fn(),
-  startOnboardingChannelConnectAction: vi.fn(),
-}));
+vi.mock("../../onboarding-channel-actions", () => ({ startOnboardingChannelConnectAction: vi.fn() }));
 vi.mock("../step-profile", () => ({ StepProfile: () => createElement("div", { "data-step": "profile" }) }));
 vi.mock("../step-invite", () => ({ StepInvite: () => createElement("div", { "data-step": "invite" }) }));
 vi.mock("../step-channel", () => ({

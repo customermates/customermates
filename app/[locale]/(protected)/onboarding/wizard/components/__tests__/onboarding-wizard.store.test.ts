@@ -6,18 +6,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const actions = vi.hoisted(() => ({
   completeOnboardingSetupStepAction: vi.fn(),
   completeOnboardingWizardAction: vi.fn(),
+  recordChannelSkippedAction: vi.fn(),
   saveOnboardingWizardProgressAction: vi.fn(),
   selectOnboardingJobAction: vi.fn(),
 }));
 const assign = vi.hoisted(() => vi.fn());
 
-const channelActions = vi.hoisted(() => ({
-  recordChannelSkippedAction: vi.fn(),
-  startOnboardingChannelConnectAction: vi.fn(),
-}));
-
 vi.mock("../../actions", () => actions);
-vi.mock("../../onboarding-channel-actions", () => channelActions);
+vi.mock("../../onboarding-channel-actions", () => ({ startOnboardingChannelConnectAction: vi.fn() }));
 vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn() }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("@/core/validation/validation.utils", () => ({ serializedFailureErrorTree: vi.fn(() => ({ errors: [] })) }));
@@ -42,7 +38,7 @@ beforeEach(() => {
   actions.completeOnboardingWizardAction.mockResolvedValue({ ok: true, data: { redirectTo: "/dashboard" } });
   actions.completeOnboardingSetupStepAction.mockResolvedValue({ ok: true, data: { completed: true } });
   actions.selectOnboardingJobAction.mockResolvedValue({ ok: true, data: { job: "workspace", next: "setup" } });
-  channelActions.recordChannelSkippedAction.mockResolvedValue({ ok: true, data: {} });
+  actions.recordChannelSkippedAction.mockResolvedValue({ ok: true, data: {} });
   vi.stubGlobal("window", { location: { assign } });
   actions.saveOnboardingWizardProgressAction.mockImplementation(({ progress }) =>
     Promise.resolve({ ok: true, data: progress }),
@@ -218,7 +214,7 @@ describe("after the setup", () => {
     const store = makeStore();
     store.initialize(3, "owner-a", { step: "channel", inviteTab: "link" }, true, WORKSPACE, TEAM);
     await store.leaveChannelStep(true);
-    expect(channelActions.recordChannelSkippedAction).toHaveBeenCalledTimes(1);
+    expect(actions.recordChannelSkippedAction).toHaveBeenCalledTimes(1);
     expect(store.currentStep).toBe("finish");
   });
 
@@ -227,7 +223,7 @@ describe("after the setup", () => {
     store.initialize(3, "owner-a", { step: "channel", inviteTab: "link" }, true, WORKSPACE, TEAM);
     await store.leaveChannelStep(false);
     expect(actions.saveOnboardingWizardProgressAction).not.toHaveBeenCalled();
-    expect(channelActions.recordChannelSkippedAction).not.toHaveBeenCalled();
+    expect(actions.recordChannelSkippedAction).not.toHaveBeenCalled();
   });
 });
 
@@ -247,7 +243,7 @@ describe("finishing", () => {
     const store = makeStore();
     store.initialize(2, "owner-a", { step: "channel", inviteTab: "link" }, true, WORKSPACE, SOLO);
     await store.connectAgent(skipped);
-    expect(channelActions.recordChannelSkippedAction).toHaveBeenCalledTimes(records);
+    expect(actions.recordChannelSkippedAction).toHaveBeenCalledTimes(records);
     expect(actions.completeOnboardingWizardAction).toHaveBeenCalledTimes(1);
     expect(assign).toHaveBeenCalledExactlyOnceWith("/de/connect-agent");
   });

@@ -17,7 +17,7 @@ import {
 } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { test as seededTest } from "./demo-seed";
-import { addRecordFromPalette } from "./add-palette";
+import { addRecordWithShortcut } from "./add-palette";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
 import { addBrowserWorkspace } from "./workspace";
@@ -340,8 +340,8 @@ test("the operator console saves into the workspace it was opened from, also aft
   await expect.poll(() => activeWorkspaceOf(database, workspace)).toEqual({ lastUsed: second.companyId });
 
   const name = `Console organization ${randomUUID().slice(0, 8)}`;
-  await openSidebar(page);
-  await addRecordFromPalette(page, presetId(workspace.companyId, "organization"));
+  await page.bringToFront();
+  await addRecordWithShortcut(page, presetId(workspace.companyId, "organization"));
   const editor = page.getByRole("dialog");
   await editor.getByRole("textbox", { name: "Name", exact: false }).first().fill(name);
   await editor.getByRole("button", { name: "Save", exact: true }).click();

@@ -49,6 +49,8 @@
     "app/[locale]/(protected)/onboarding/wizard/components/setup/__tests__/workspace-setup.store.test.ts": 76,
     "app/[locale]/(protected)/open/[area]/[preset]/[recordId]/__tests__/page.test.ts": 45,
     "app/[locale]/(protected)/open/[area]/[preset]/__tests__/page.test.ts": 34,
+    "app/[locale]/(protected)/w/[workspace]/legal-update/__tests__/legal-update-page.test.ts": 7,
+    "app/[locale]/(protected)/w/[workspace]/legal-update/components/__tests__/legal-update.store.test.ts": 15,
     "app/[locale]/(protected)/w/[workspace]/operator/__tests__/operator-audit-action-labels.test.ts": 14,
     "app/[locale]/(protected)/w/[workspace]/operator/__tests__/operator-layout.test.ts": 15,
     "app/[locale]/(protected)/w/[workspace]/operator/__tests__/operator-user-columns.test.ts": 7,

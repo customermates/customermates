@@ -12,6 +12,7 @@ import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import {
   getCompleteOnboardingSetupStepInteractor,
   getCompleteOnboardingWizardInteractor,
+  getRecordChannelSkippedInteractor,
   getRecordDiscoveryAnswerInteractor,
   getRegisterOnboardingProfileInteractor,
   getSaveOnboardingWizardProgressInteractor,
@@ -79,6 +80,10 @@ export async function saveOnboardingWizardProgressAction(data: SaveOnboardingWiz
 
 export async function completeOnboardingSetupStepAction() {
   return serializeTypedResult(await settleInLocale(getCompleteOnboardingSetupStepInteractor().invoke()));
+}
+
+export async function recordChannelSkippedAction() {
+  return serializeTypedResult(await settleInLocale(getRecordChannelSkippedInteractor().invoke()));
 }
 
 export async function selectOnboardingJobAction(data: SelectOnboardingJobData) {

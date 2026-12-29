@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   clearRegisteredClick: vi.fn(),
   complete: vi.fn(),
+  headers: vi.fn(() => Promise.resolve(new Headers())),
+  recordChannelSkipped: vi.fn(),
   readAttribution: vi.fn(),
   redirect: vi.fn((url: string) => {
     throw new Error(`REDIRECT:${url}`);
@@ -19,7 +21,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/core/observability/server", () => ({ captureException: mocks.captureException }));
 vi.mock("@/features/auth/next/resolve-account-state", () => ({ resolveRequestAccountState: mocks.accountState }));
-vi.mock("next/headers", () => ({ headers: () => Promise.resolve(new Headers()) }));
+vi.mock("next/headers", () => ({ headers: mocks.headers }));
 
 vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
@@ -27,6 +29,7 @@ vi.mock("next-intl/server", () => ({ getLocale: () => Promise.resolve("en") }));
 vi.mock("@/core/di", () => ({
   getCompleteOnboardingWizardInteractor: () => ({ invoke: mocks.complete }),
   getRegisterOnboardingProfileInteractor: () => ({ invoke: mocks.register }),
+  getRecordChannelSkippedInteractor: () => ({ invoke: mocks.recordChannelSkipped }),
   getRecordDiscoveryAnswerInteractor: () => ({ invoke: mocks.recordDiscovery }),
 }));
 vi.mock("@/core/utils/action-result", () => ({
@@ -46,7 +49,9 @@ vi.mock("@/features/acquisition/next/signup-journey-cookie", () => ({
   readRegistrationSignupTemplate: mocks.readSignupTemplate,
 }));
 
-import { completeOnboardingWizardAction, registerProfileAction } from "../actions";
+import { completeOnboardingWizardAction, recordChannelSkippedAction, registerProfileAction } from "../actions";
+
+import { WORKSPACE_HEADER } from "@/core/navigation/workspace-paths";
 
 const registration = {
   agreeToTerms: true,
@@ -186,5 +191,14 @@ describe("onboarding wizard completion action", () => {
 
     await expect(completeOnboardingWizardAction()).rejects.toThrow("REDIRECT:/en/auth/pending");
     expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+
+  it("stays in the workspace of the address when its setup was already finished in another tab", async () => {
+    mocks.headers.mockResolvedValue(new Headers({ [WORKSPACE_HEADER]: "studio" }));
+    mocks.complete.mockResolvedValue({ redirect: "/" });
+    mocks.recordChannelSkipped.mockResolvedValue({ redirect: "/" });
+
+    await expect(completeOnboardingWizardAction()).rejects.toThrow("REDIRECT:/en/w/studio/dashboard");
+    await expect(recordChannelSkippedAction()).rejects.toThrow("REDIRECT:/en/w/studio/dashboard");
   });
 });
