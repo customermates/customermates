@@ -10,11 +10,13 @@ import { expectBlockedEmailScripts } from "./browser-diagnostics";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import {
   changeProviderSubscription,
+  checkoutsFor,
   deliverWebhookBody,
   paymentWebhookBody,
   postSignedWebhook,
   providerSubscription,
   startProviderSubscription,
+  stubCheckoutPage,
   subscriptionWebhookBody,
 } from "./lemonsqueezy";
 import { localLemonSqueezyVariants } from "./local-lemonsqueezy-provider.mjs";
@@ -48,6 +50,7 @@ import { sentEmailsTo, emailText } from "./transactional-mail";
 import { saveRole } from "./view-sharing-helpers";
 import { addBrowserWorkspace } from "./workspace";
 import { loginEmail } from "./workspace-membership";
+import { choosePlan } from "./workspace-setup";
 import { openSidebar } from "./sidebar";
 import { e2eAppMode, setActiveWorkspace } from "./workspace-switching";
 
@@ -756,8 +759,18 @@ test.describe("plans on Customermates Cloud", () => {
       await expect(colleague.page).toHaveURL(/\/auth\/paused$/);
       await expect(colleague.page.getByTestId("plan-paused-card")).toContainText("This workspace is on Free");
 
+      await expectBillingControls(page, slug, { plan: "Free Current plan", manage: 1, refresh: 1, picker: 1 });
+      await stubCheckoutPage(page);
+      await choosePlan(page, "Starter");
+      await expect.poll(() => checkoutsFor(workspace.companyId).length).toBe(1);
+      const [checkout] = checkoutsFor(workspace.companyId);
+      expect(checkout.variantQuantities).toEqual([{ variant_id: Number(STARTER), quantity: 2 }]);
+      await expect(page).toHaveURL(checkout.url);
+      await page.goto(checkout.redirectUrl as string);
+      await expect(page.locator("#settings-billing-payment-pending")).toBeVisible();
+
       const starter = startProviderSubscription(workspace.companyId, "starter", 1);
-      await deliverWebhookBody(request, subscriptionWebhookBody("subscription_created", starter));
+      await deliverWebhookBody(request, subscriptionWebhookBody("subscription_created", starter, checkout.custom));
       expect(await subscriptionRow(database, workspace.companyId)).toMatchObject({
         status: "active",
         plan: "starter",

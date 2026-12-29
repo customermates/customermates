@@ -83,6 +83,10 @@ describe("SubscriptionView refresh action", () => {
     ).toBe(false);
   });
 
+  it("stays for a plan that has ended, which Lemon Squeezy may hold as paid again", () => {
+    expect(refreshShown(subscription({ hasActiveSubscription: false, status: SubscriptionStatus.expired }))).toBe(true);
+  });
+
   it("is hidden for an enterprise plan and during a trial", () => {
     expect(refreshShown(subscription({ plan: SubscriptionPlan.enterprise }))).toBe(false);
     expect(refreshShown(subscription({ status: SubscriptionStatus.trial }))).toBe(false);
