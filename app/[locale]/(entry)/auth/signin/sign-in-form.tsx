@@ -121,6 +121,7 @@ const SignInFormContent = observer((props: Props) => {
               </>
             }
             providerLabel={(provider) => t("SignInForm.buttonLabel", { provider })}
+            sendsEmail={sendsEmail}
             socialProviders={socialProviders}
             state={signInStore.methods}
             onContinueWithProvider={signInStore.continueWithProvider}
@@ -133,6 +134,7 @@ const SignInFormContent = observer((props: Props) => {
               isLoading={isLoading}
               magicLinkCta={t("AuthMethods.magicLink.signInCta")}
               passwordCta={t("SignInForm.signInCta")}
+              sendsEmail={sendsEmail}
               socialProviders={socialProviders}
               state={signInStore.methods}
               onMagicLinkInstead={

@@ -16,12 +16,14 @@ import { Button } from "@/components/ui/button";
 import { lateFocus } from "@/components/ui/late-focus";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 
 type SocialProviders = { google: boolean; microsoft: boolean };
 
 type TabsProps = {
   state: AuthMethodState;
   socialProviders: SocialProviders;
+  sendsEmail?: boolean;
   isLoading: boolean;
   providerLabel: (provider: string) => string;
   password: ReactNode;
@@ -37,16 +39,24 @@ function singleProviderName({ google, microsoft }: SocialProviders): string | nu
   return google ? "Google" : "Microsoft";
 }
 
-function activeAuthMethod(state: AuthMethodState, socialProviders: SocialProviders): AuthMethod {
-  return availableAuthMethods(hasSingleSignOn(socialProviders)).includes(state.method) ? state.method : "password";
+function activeAuthMethod(state: AuthMethodState, methods: AuthMethod[]): AuthMethod {
+  return methods.includes(state.method) ? state.method : "password";
 }
 
 export const AuthMethodTabs = observer(
-  ({ state, socialProviders, isLoading, providerLabel, password, onContinueWithProvider }: TabsProps) => {
+  ({
+    state,
+    socialProviders,
+    sendsEmail = true,
+    isLoading,
+    providerLabel,
+    password,
+    onContinueWithProvider,
+  }: TabsProps) => {
     const t = useTranslations();
     const hasSso = hasSingleSignOn(socialProviders);
-    const methods = availableAuthMethods(hasSso);
-    const active = activeAuthMethod(state, socialProviders);
+    const methods = availableAuthMethods(hasSso, sendsEmail);
+    const active = activeAuthMethod(state, methods);
     const labels: Record<AuthMethod, string> = {
       password: t("AuthMethods.tabs.password"),
       sso: singleProviderName(socialProviders) ?? t("AuthMethods.tabs.sso"),
@@ -54,8 +64,8 @@ export const AuthMethodTabs = observer(
     };
 
     useEffect(() => {
-      state.restoreMethod(availableAuthMethods(hasSso));
-    }, [state, hasSso]);
+      state.restoreMethod(availableAuthMethods(hasSso, sendsEmail));
+    }, [state, hasSso, sendsEmail]);
 
     return (
       <SegmentedControl
@@ -69,7 +79,10 @@ export const AuthMethodTabs = observer(
           ),
         }))}
         label={t("AuthMethods.tabsLabel")}
-        listClassName="auto-cols-auto max-sm:h-auto max-sm:min-h-8 max-sm:[&>*]:min-w-min max-sm:[&>*]:px-1"
+        listClassName={cn(
+          "auto-cols-auto max-sm:h-auto max-sm:min-h-8 max-sm:[&>*]:min-w-min max-sm:[&>*]:px-1",
+          methods.length === 1 && "hidden",
+        )}
         value={active}
         onValueChange={state.setMethod}
       >
@@ -99,20 +112,22 @@ export const AuthMethodTabs = observer(
           </SegmentedControlPanel>
         ) : null}
 
-        <SegmentedControlPanel className="flex flex-col gap-4 pt-1" value="magicLink">
-          {state.magicLinkSentTo ? (
-            <EmailSentNotice
-              body={t("AuthMethods.magicLink.sentBody", { email: state.magicLinkSentTo })}
-              title={t("AuthMethods.magicLink.sentTitle")}
-            />
-          ) : (
-            <>
-              <FormInput required id="email" type="email" />
+        {methods.includes("magicLink") ? (
+          <SegmentedControlPanel className="flex flex-col gap-4 pt-1" value="magicLink">
+            {state.magicLinkSentTo ? (
+              <EmailSentNotice
+                body={t("AuthMethods.magicLink.sentBody", { email: state.magicLinkSentTo })}
+                title={t("AuthMethods.magicLink.sentTitle")}
+              />
+            ) : (
+              <>
+                <FormInput required id="email" type="email" />
 
-              <p className="text-x-xs text-subdued">{t("AuthMethods.magicLink.hint")}</p>
-            </>
-          )}
-        </SegmentedControlPanel>
+                <p className="text-x-xs text-subdued">{t("AuthMethods.magicLink.hint")}</p>
+              </>
+            )}
+          </SegmentedControlPanel>
+        ) : null}
       </SegmentedControl>
     );
   },
@@ -121,6 +136,7 @@ export const AuthMethodTabs = observer(
 type ActionsProps = {
   state: AuthMethodState;
   socialProviders: SocialProviders;
+  sendsEmail?: boolean;
   isLoading: boolean;
   passwordCta: string;
   magicLinkCta: string;
@@ -149,6 +165,7 @@ export const AuthMethodActions = observer(
   ({
     state,
     socialProviders,
+    sendsEmail = true,
     isLoading,
     passwordCta,
     magicLinkCta,
@@ -156,7 +173,7 @@ export const AuthMethodActions = observer(
     onResendMagicLink,
   }: ActionsProps) => {
     const t = useTranslations();
-    const active = activeAuthMethod(state, socialProviders);
+    const active = activeAuthMethod(state, availableAuthMethods(hasSingleSignOn(socialProviders), sendsEmail));
     const secondsLeft = useSecondsUntil(state.resendAvailableAt);
 
     const sendLinkInstead = async (form: HTMLFormElement | null) => {

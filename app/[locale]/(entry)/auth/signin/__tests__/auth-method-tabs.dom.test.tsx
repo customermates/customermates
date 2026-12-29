@@ -22,7 +22,7 @@ const noProviders = { google: false, microsoft: false };
 let container: HTMLDivElement;
 let root: Root;
 
-function render(state: AuthMethodState, socialProviders = bothProviders) {
+function render(state: AuthMethodState, socialProviders = bothProviders, sendsEmail?: boolean) {
   const onContinueWithProvider = vi.fn().mockResolvedValue(undefined);
   const onResendMagicLink = vi.fn().mockResolvedValue(undefined);
   act(() =>
@@ -32,6 +32,7 @@ function render(state: AuthMethodState, socialProviders = bothProviders) {
           isLoading={false}
           password={<p>Password fields</p>}
           providerLabel={(provider) => `Continue with ${provider}`}
+          sendsEmail={sendsEmail}
           socialProviders={socialProviders}
           state={state}
           onContinueWithProvider={onContinueWithProvider}
@@ -41,6 +42,7 @@ function render(state: AuthMethodState, socialProviders = bothProviders) {
           isLoading={false}
           magicLinkCta="Email me a sign-in link"
           passwordCta="Sign In"
+          sendsEmail={sendsEmail}
           socialProviders={socialProviders}
           state={state}
           onResendMagicLink={onResendMagicLink}
@@ -135,6 +137,40 @@ describe("sign-in method tabs", () => {
     expect(tabs().map((tab) => tab.textContent)).toEqual(["AuthMethods.tabs.password", "AuthMethods.tabs.magicLink"]);
     expect(state.method).toBe("password");
     expect(container.textContent).toContain("Password fields");
+  });
+
+  it("offers no link by mail on a server that cannot send one, also when it was the last choice", () => {
+    window.localStorage.setItem(AUTH_METHOD_STORAGE_KEY, "magicLink");
+    render(new AuthMethodState(), bothProviders, false);
+
+    expect(tabs().map((tab) => tab.textContent)).toEqual(["AuthMethods.tabs.password", "AuthMethods.tabs.sso"]);
+    expect(container.textContent).toContain("Password fields");
+    expect(buttons()).toEqual(["Sign In"]);
+  });
+
+  it("signs in with the password once the server says it sends no mail, and keeps the remembered tab", () => {
+    window.localStorage.setItem(AUTH_METHOD_STORAGE_KEY, "magicLink");
+    const state = new AuthMethodState();
+    render(state, noProviders);
+    expect(state.method).toBe("magicLink");
+
+    render(state, noProviders, false);
+
+    expect(state.method).toBe("password");
+    expect(buttons()).toEqual(["Sign In"]);
+    expect(window.localStorage.getItem(AUTH_METHOD_STORAGE_KEY)).toBe("magicLink");
+  });
+
+  it("keeps what is typed and shows no tabs once only the password is left", () => {
+    const state = new AuthMethodState();
+    render(state, noProviders);
+    const form = container.querySelector("p");
+    expect(container.querySelector('[role="tablist"]')?.classList).not.toContain("hidden");
+
+    render(state, noProviders, false);
+
+    expect(container.querySelector('[role="tablist"]')?.classList).toContain("hidden");
+    expect(container.querySelector("p")).toBe(form);
   });
 
   it("opens with the plain form when browser storage is blocked", () => {
