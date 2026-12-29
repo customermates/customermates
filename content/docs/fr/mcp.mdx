@@ -41,7 +41,7 @@ Les annuaires peuvent découvrir le serveur sans connexion au CRM à l’adresse
 Un second point d’accès, `<BASE_URL>/api/v1/mcp/directory`, sert une édition plus restreinte du même serveur pour les annuaires de connecteurs comme celui de Claude. La connexion fonctionne de la même façon (OAuth ou clé d’API, avec les mêmes autorisations), et ses métadonnées OAuth sont servies à `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Elle diffère du point d’accès principal sur quatre points :
 
 - **Aucun outil de messagerie instantanée ni de réseau social.** `send_chat_message`, les outils de publications et de demandes de connexion et ceux de LinkedIn Sales Navigator ne sont pas listés, et `connect_messaging_account` ne connecte que des comptes Gmail (`google`), Outlook et IMAP.
-- **Des e-mails seulement aux personnes que l’espace de travail connaît.** `send_email` n’envoie qu’aux adresses enregistrées comme coordonnées sur un enregistrement du CRM que l’utilisateur peut lire, ou aux participants du fil auquel il répond, avec au plus 10 destinataires entre À, Cc et Cci. Tout autre e-mail est refusé avant l’envoi ; enregistrez-le comme brouillon avec `save_message_draft` et envoyez-le depuis la boîte de réception.
+- **Des e-mails seulement aux personnes que l’espace de travail connaît.** `send_email` n’envoie qu’aux adresses enregistrées comme coordonnées sur un enregistrement du CRM que l’utilisateur peut lire, ou aux participants de la conversation à laquelle il répond, avec au plus 10 destinataires entre À, Cc et Cci. Tout autre e-mail est refusé avant l’envoi ; enregistrez-le comme brouillon avec `save_message_draft` et envoyez-le depuis la boîte de réception.
 - **D’abord un aperçu pour les actions de grande portée.** Ces appels renvoient d’abord un aperçu et un `confirmationToken` et ne changent rien : créer ou modifier un webhook (`manage_webhooks` create et update) ; publier une vue publiquement, et modifier ou réinitialiser une vue qui a un lien public (`manage_data_views` publish avec `public: true`, update et reset) ; activer, modifier ou lancer une automatisation planifiée (`manage_routines` create avec `enabled: true`, update sauf s’il désactive l’automatisation, et run_now) ; créer, modifier ou activer une autre automatisation qui est ensuite active (`manage_rules` create, update et enable) ; inviter un membre (`manage_team` invite) ; une réunion qui envoie une invitation à une personne qui n’est pas un contact de l’espace de travail (`schedule_meeting` create et update) ; et déconnecter un compte (`manage_connected_accounts` disconnect). Le même appel avec ce jeton exécute l’action. Le jeton est lié à l’utilisateur, à l’espace de travail et aux arguments exacts, et expire au bout de 15 minutes. L’action demande donc deux appels d’outil : un client qui demande l’accord avant chaque appel le demande deux fois, avec l’aperçu entre les deux ; le serveur lui-même ne demande rien à personne.
 - **Des formules sans incitation à passer à une formule supérieure.** Les instructions du serveur ne contiennent ni rappel de fin d’essai ni suggestion de mise à niveau, et un appel refusé pour une limite de formule renvoie vers la page publique des tarifs (`pricingUrl`) au lieu des paramètres de facturation de l’espace de travail.
 
@@ -502,7 +502,7 @@ Les outils reposant sur la messagerie exigent une formule avec messagerie : Pro
 {/* mcp-catalog:messaging */}
 #### `get_messaging_threads`
 
-Sans threadId, filtre et pagine les fils de la boîte de réception accessibles ; avec threadId, lit un fil et une page de messages. Les références d’enregistrements des participants portent typeId, recordId, title, avatarUrl et canEdit après les contrôles d’accès actuels aux enregistrements. Les nouvelles valeurs du filtre participantContactId sont typeId:recordId ; les anciens filtres par UUID de contact restent décodables. Les autorisations sur les messages et sur les comptes s’appliquent indépendamment.
+Sans threadId, filtre et pagine les conversations accessibles de la boîte de réception ; avec threadId, lit une conversation et une page de messages. Les références d’enregistrements des participants portent typeId, recordId, title, avatarUrl et canEdit après les contrôles d’accès actuels aux enregistrements. Les nouvelles valeurs du filtre participantContactId sont typeId:recordId ; les anciens filtres par UUID de contact restent décodables. Les autorisations sur les messages et sur les comptes s’appliquent indépendamment.
 
 **Lecture seule.** Facultatif : `threadId`, `page`, `pageSize`, `searchTerm`, `filters`, `sortDescriptor`.
 
@@ -532,7 +532,7 @@ Livre immédiatement. Envoyer ou répondre depuis un compte e-mail connecté ; 
 
 #### `save_message_draft`
 
-Préparer un message pour relecture : le brouillon apparaît dans la boîte de réception et l’utilisateur l’envoie. Avec `threadId`, il rédige une réponse ou met à jour l’unique brouillon de cette conversation ; avec `connectedAccountId` plus `recipients`, chaque appel prépare une nouvelle conversation qui n’existe que sous forme de brouillon. Renvoie l’id du message, le jeton de révision opaque et l’id du fil. La signature est ajoutée à l’envoi du brouillon : n’écrivez donc jamais de formule de politesse dans le corps.
+Préparer un message pour relecture : le brouillon apparaît dans la boîte de réception et l’utilisateur l’envoie. Avec `threadId`, il rédige une réponse ou met à jour l’unique brouillon de cette conversation ; avec `connectedAccountId` plus `recipients`, chaque appel prépare une nouvelle conversation qui n’existe que sous forme de brouillon. Renvoie l’id du message, le jeton de révision opaque et l’id de la conversation. La signature est ajoutée à l’envoi du brouillon : n’écrivez donc jamais de formule de politesse dans le corps.
 
 Obligatoire : `body`. Facultatif : `threadId`, `connectedAccountId`, `recipients`, `subject`, `cc`, `bcc`, `fileIds`.
 
@@ -544,7 +544,7 @@ Supprimer la révision exacte du brouillon enregistré à l’aide de l’ID de 
 
 #### `update_messaging_thread`
 
-Définir l’état du fil : unread, open, closed ou spam.
+Définir l’état de la conversation : unread, open, closed ou spam.
 
 Obligatoire : `threadId`, `state`.
 
@@ -556,7 +556,7 @@ Obligatoire : `threadId`, `folderId`. Facultatif : `messageId`.
 
 #### `manage_conversation_records`
 
-Lire, lier ou dissocier des enregistrements pour une conversation accessible de la boîte de réception. Ces liens n’affectent que ce fil, jamais les autres conversations ni les coordonnées de l’expéditeur sur les enregistrements. Lier et dissocier exigent expectedRevision, idempotencyKey, la gestion de la boîte de réception et l’autorisation de mettre à jour l’enregistrement.
+Lire, lier ou dissocier des enregistrements pour une conversation accessible de la boîte de réception. Ces liens n’affectent que cette conversation, jamais les autres conversations ni les coordonnées de l’expéditeur sur les enregistrements. Lier et dissocier exigent expectedRevision, idempotencyKey, la gestion de la boîte de réception et l’autorisation de mettre à jour l’enregistrement.
 
 Obligatoire : `action`, `threadId`. Facultatif : `ref`, `expectedRevision`, `idempotencyKey`.
 
@@ -592,7 +592,7 @@ Comme la messagerie, ces outils exigent une formule avec messagerie (Pro ou sup�
 {/* mcp-catalog:social */}
 #### `get_social_posts`
 
-Publications sur LinkedIn ou Instagram, lues via un compte connecté. Utiliser `authorIdentifier=me` pour le propriétaire du compte. Pour une autre personne, utiliser `get_social_profile.id`, `get_social_posts.items[].author.id` (mode liste), `get_social_posts.author.id` (mode publication unique), `get_social_post_engagement.items[].author.id` (commentaires), `get_social_post_engagement.items[].sender.id` (réactions) ou `manage_social_relations.items[].user.id`. Résoudre d’abord `get_messaging_threads.items[].participants[].identifier` (mode liste) ou `get_messaging_threads.thread.participants[].identifier` (mode détail) via `get_social_profile` ; ne pas passer directement l’identifiant d’un participant de fil. Passer `get_social_posts.items[].id` comme `postId` pour récupérer une publication. En cas de continuation, répéter le même compte, le même auteur et la même limite avec next_cursor.
+Publications sur LinkedIn ou Instagram, lues via un compte connecté. Utiliser `authorIdentifier=me` pour le propriétaire du compte. Pour une autre personne, utiliser `get_social_profile.id`, `get_social_posts.items[].author.id` (mode liste), `get_social_posts.author.id` (mode publication unique), `get_social_post_engagement.items[].author.id` (commentaires), `get_social_post_engagement.items[].sender.id` (réactions) ou `manage_social_relations.items[].user.id`. Résoudre d’abord `get_messaging_threads.items[].participants[].identifier` (mode liste) ou `get_messaging_threads.thread.participants[].identifier` (mode détail) via `get_social_profile` ; ne pas passer directement l’identifiant d’un participant à une conversation. Passer `get_social_posts.items[].id` comme `postId` pour récupérer une publication. En cas de continuation, répéter le même compte, le même auteur et la même limite avec next_cursor.
 
 **Lecture seule.** Obligatoire : `connectedAccountId`. Facultatif : `postId`, `authorIdentifier`, `cursor`, `offset`, `limit`.
 

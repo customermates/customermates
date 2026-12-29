@@ -315,7 +315,7 @@ Quinze identifiants spécifiques à un type sont retirés. Ils ne subsistent que
 
 ### Évènements de messagerie [#messaging-events]
 
-Les évènements de messagerie se déclenchent sur l’activité entrante du fournisseur sur les comptes connectés. **Évènements** les propose dans tous les espaces de travail, mais ils ne se déclenchent que pour les comptes connectés sous [Connexions](app:settings/channels), ce qui demande Cloud et une formule incluant la messagerie. `actorId` est `null`. `data` référence les enregistrements du fournisseur par identifiant (`entityId` pour le message, le fil, l’agenda, l’évènement d’agenda ou la relation concernés, plus `connectedAccountId`, `provider`, `providerMessageId`, `threadId` et similaires) au lieu d’intégrer des enregistrements du CRM. Un évènement de messagerie n’est conservé que tant qu’un webhook ou une automatisation l’utilise.
+Les évènements de messagerie se déclenchent sur l’activité entrante du fournisseur sur les comptes connectés. **Évènements** les propose dans tous les espaces de travail, mais ils ne se déclenchent que pour les comptes connectés sous [Connexions](app:settings/channels), ce qui demande Cloud et une formule incluant la messagerie. `actorId` est `null`. `data` référence les enregistrements du fournisseur par identifiant (`entityId` pour le message, la conversation, l’agenda, l’évènement d’agenda ou la relation concernés, plus `connectedAccountId`, `provider`, `providerMessageId`, `threadId` et similaires) au lieu d’intégrer des enregistrements du CRM. Un évènement de messagerie n’est conservé que tant qu’un webhook ou une automatisation l’utilise.
 
 | Évènement | Quand il se déclenche |
 | --- | --- |
@@ -325,8 +325,8 @@ Les évènements de messagerie se déclenchent sur l’activité entrante du fou
 | `messaging.message.reaction` | Une réaction est ajoutée à un message |
 | `messaging.email.received` | Un e-mail est ingéré |
 | `messaging.email.deleted` | Un e-mail ingéré est supprimé |
-| `messaging.chat.updated` | Un fil de chat est mis à jour |
-| `messaging.chat.deleted` | Un fil de chat est supprimé |
+| `messaging.chat.updated` | Une conversation de chat est mise à jour |
+| `messaging.chat.deleted` | Une conversation de chat est supprimée |
 | `messaging.calendar.changed` | Un calendrier connecté change |
 | `messaging.calendar_event.changed` | Un évènement de calendrier change |
 | `messaging.relation.created` | Une nouvelle relation du fournisseur est créée |
