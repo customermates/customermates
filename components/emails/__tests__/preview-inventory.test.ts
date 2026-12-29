@@ -196,7 +196,7 @@ const EMAIL_PREVIEW_CASES = [
       createElement(NewUserNotification, {
         ...previewLayoutProps(locale),
         provider: "Google",
-        usersHref: `${PREVIEW_BASE_URL}/operator/users`,
+        usersHref: `${PREVIEW_BASE_URL}/dashboard?open=%2Foperator%2Fusers`,
       }),
   },
   {

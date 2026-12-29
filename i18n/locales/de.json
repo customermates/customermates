@@ -4153,7 +4153,8 @@
     "subprocessors": "Unterauftragsverarbeiter",
     "subtitle": "Ein berechtigter Unternehmensadministrator muss bis zum {date} akzeptieren.",
     "terms": "AGB",
-    "title": "Rechtsdokumente aktualisiert"
+    "title": "Rechtsdokumente aktualisiert",
+    "workspace": "Du akzeptierst für den Workspace „{workspace}“."
   },
   "Loading": {
     "text": "Wird geladen…"

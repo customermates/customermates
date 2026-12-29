@@ -18,11 +18,11 @@ const STORE_REPOSITORY: Record<string, string> = {
     "features/webhook/prisma-webhook.repository.ts",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-deliveries.store.ts":
     "features/webhook/prisma-webhook-delivery.repository.ts",
-  "app/[locale]/(protected)/operator/components/users/operator-users.store.ts":
+  "app/[locale]/(protected)/w/[workspace]/operator/components/users/operator-users.store.ts":
     "ee/operator/prisma-operator-users.repository.ts",
-  "app/[locale]/(protected)/operator/components/workspaces/operator-workspaces.store.ts":
+  "app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/operator-workspaces.store.ts":
     "ee/operator/prisma-operator-workspaces.repository.ts",
-  "app/[locale]/(protected)/operator/components/audit/operator-audit.store.ts":
+  "app/[locale]/(protected)/w/[workspace]/operator/components/audit/operator-audit.store.ts":
     "ee/operator/prisma-operator-audit.repository.ts",
   "components/incoming-webhook/incoming-webhooks.store.ts":
     "features/incoming-webhook/prisma-incoming-webhook.repository.ts",
@@ -41,12 +41,12 @@ const COLUMN_HOOK_STORE: Record<string, string> = {
     "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks.store.ts",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/use-webhook-delivery-columns.tsx":
     "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-deliveries.store.ts",
-  "app/[locale]/(protected)/operator/components/users/use-operator-user-columns.tsx":
-    "app/[locale]/(protected)/operator/components/users/operator-users.store.ts",
-  "app/[locale]/(protected)/operator/components/workspaces/use-operator-workspace-columns.tsx":
-    "app/[locale]/(protected)/operator/components/workspaces/operator-workspaces.store.ts",
-  "app/[locale]/(protected)/operator/components/audit/use-operator-audit-columns.tsx":
-    "app/[locale]/(protected)/operator/components/audit/operator-audit.store.ts",
+  "app/[locale]/(protected)/w/[workspace]/operator/components/users/use-operator-user-columns.tsx":
+    "app/[locale]/(protected)/w/[workspace]/operator/components/users/operator-users.store.ts",
+  "app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/use-operator-workspace-columns.tsx":
+    "app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/operator-workspaces.store.ts",
+  "app/[locale]/(protected)/w/[workspace]/operator/components/audit/use-operator-audit-columns.tsx":
+    "app/[locale]/(protected)/w/[workspace]/operator/components/audit/operator-audit.store.ts",
   "components/incoming-webhook/use-incoming-webhook-columns.tsx": "components/incoming-webhook/incoming-webhooks.store.ts",
 };
 

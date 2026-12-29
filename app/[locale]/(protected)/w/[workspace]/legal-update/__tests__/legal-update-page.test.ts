@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("@/features/auth/next/require", () => ({ requireAccountState: mocks.requireAccountState }));
+vi.mock("@/features/auth/next/app-redirect", () => ({
+  appRedirectHref: (path: string) => Promise.resolve(`/en/w/bergmann${path}`),
+}));
 vi.mock("@/components/shared/centered-card-page", () => ({ CenteredCardPage: () => null }));
 vi.mock("../components/legal-update-view", () => ({ LegalUpdateView: () => null }));
 
@@ -31,5 +34,22 @@ describe("LegalUpdatePage", () => {
 
     expect(mocks.requireAccountState).toHaveBeenCalledWith(["allowed", "legal"]);
     expect(mocks.redirect).not.toHaveBeenCalled();
+  });
+
+  it("closes to the dashboard of the same workspace once the documents are accepted", async () => {
+    mocks.requireAccountState.mockResolvedValue({
+      state: "allowed",
+      legalStatus: {
+        contractAccepted: true,
+        contractNoticeSent: true,
+        effectiveAt: null,
+        isSystemAdministrator: true,
+        mustAccept: false,
+      },
+    });
+
+    await LegalUpdatePage();
+
+    expect(mocks.redirect).toHaveBeenCalledWith("/en/w/bergmann/dashboard");
   });
 });

@@ -4153,7 +4153,8 @@
     "subprocessors": "Subprocessors",
     "subtitle": "An authorised company administrator must accept by {date}.",
     "terms": "Terms",
-    "title": "Legal documents updated"
+    "title": "Legal documents updated",
+    "workspace": "You are accepting for the workspace “{workspace}”."
   },
   "Loading": {
     "text": "Loading…"

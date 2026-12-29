@@ -4153,7 +4153,8 @@
     "subprocessors": "Subverwerkers",
     "subtitle": "Een bevoegde bedrijfsbeheerder moet uiterlijk {date} accepteren.",
     "terms": "Voorwaarden",
-    "title": "Juridische documenten bijgewerkt"
+    "title": "Juridische documenten bijgewerkt",
+    "workspace": "Je accepteert voor de werkruimte “{workspace}”."
   },
   "Loading": {
     "text": "Laden…"

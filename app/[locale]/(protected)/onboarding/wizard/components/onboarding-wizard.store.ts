@@ -9,10 +9,11 @@ import type { WizardFlowContext, WizardJob } from "./onboarding-wizard-flow";
 import {
   completeOnboardingSetupStepAction,
   completeOnboardingWizardAction,
+  recordChannelSkippedAction,
   saveOnboardingWizardProgressAction,
   selectOnboardingJobAction,
 } from "../actions";
-import { recordChannelSkippedAction, startOnboardingChannelConnectAction } from "../onboarding-channel-actions";
+import { startOnboardingChannelConnectAction } from "../onboarding-channel-actions";
 import { CONNECT_AGENT_PATH } from "@/core/agent-start/connect-agent-path";
 import { leavePage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";

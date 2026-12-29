@@ -46,10 +46,15 @@ describe("CompleteOnboardingWizardInteractor", () => {
     expect(repo.markOnboardingWizardCompleted).toHaveBeenCalledOnce();
   });
 
-  it("completes onboarding for the canonical onboarding state", async () => {
+  it("completes onboarding for the canonical onboarding state and opens the dashboard of the workspace", async () => {
+    routeGuardService.resolveAccountState.mockResolvedValue({
+      state: "onboarding",
+      user: { ...mockUser, company: { slug: "studio" } },
+    });
+
     await expect(createInteractor().invoke()).resolves.toEqual({
       ok: true,
-      data: { redirectTo: "/" },
+      data: { redirectTo: "/w/studio/dashboard" },
     });
 
     expect(routeGuardService.resolveAccountState).toHaveBeenCalledOnce();

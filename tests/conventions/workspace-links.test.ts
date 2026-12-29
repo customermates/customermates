@@ -87,6 +87,21 @@ describe("workspace-qualified app links", () => {
     REPO_SCAN_TIMEOUT_MS,
   );
 
+  it(
+    "gives the tools of the app only to pages below a workspace and to the onboarding",
+    () => {
+      const layouts = walkFiles(REPO_ROOT, isScannedSource)
+        .filter((path) => readSourceText(path).includes('/protected-frame"'))
+        .map((path) => relative(REPO_ROOT, path).split(sep).join("/"));
+
+      expect(layouts.sort()).toEqual([
+        "app/[locale]/(protected)/onboarding/layout.tsx",
+        "app/[locale]/(protected)/w/[workspace]/layout.tsx",
+      ]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+
   it("detects each unslugged link shape it guards against", () => {
     const samples = [
       "const url = `${env.BASE_URL}/records/${typeId}/${recordId}`;",

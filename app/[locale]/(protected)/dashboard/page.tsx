@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
 import { demoDefaultWorkspaceSlug } from "@/core/solutions/solution-catalog";
+import { pageSearch, type PageSearchParams } from "@/core/navigation/page-search";
 import {
   WORKSPACE_ENTRY_TARGET_PARAM,
   workspaceEntryTarget,
@@ -12,27 +13,21 @@ import { buildLocalePath } from "@/i18n/locale-paths";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 
+const OPERATOR_PATH = /^\/operator(?:[/?#]|$)/u;
+
 type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: Promise<PageSearchParams>;
 };
 
-function searchOf(params: Record<string, string | string[] | undefined>): string {
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params))
-    for (const entry of Array.isArray(value) ? value : value === undefined ? [] : [value]) search.append(key, entry);
-
-  const serialized = search.toString();
-  return serialized ? `?${serialized}` : "";
-}
-
 export default async function WorkspaceEntryPage({ searchParams }: Props) {
-  await requireAccess();
+  const { [WORKSPACE_ENTRY_TARGET_PARAM]: target, ...rest } = await searchParams;
+  const path = workspaceEntryTarget(target);
+  if (!OPERATOR_PATH.test(path)) await requireAccess();
 
   const { user } = await resolveRequestAccountState();
   const locale = await getLocale();
   const slug = env.APP_MODE === "demo" ? demoDefaultWorkspaceSlug(locale) : user?.company?.slug;
   if (!slug) redirect(buildLocalePath(locale, "/onboarding"));
 
-  const { [WORKSPACE_ENTRY_TARGET_PARAM]: target, ...rest } = await searchParams;
-  redirect(`${workspaceLocalePath(locale, slug, workspaceEntryTarget(target))}${searchOf(rest)}`);
+  redirect(`${workspaceLocalePath(locale, slug, path)}${pageSearch(rest)}`);
 }

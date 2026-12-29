@@ -189,9 +189,9 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C01: third-party brand mark in its own brand colors",
   "design-system.test.ts#NATIVE_TITLE_EXEMPTIONS: components/shared/locale-menu.tsx":
     "unresolved C01: no-JS language menu on public pages, outside the product UI",
-  "design-unification.test.ts#TABLE_ROW_MENU_EXEMPTIONS: app/[locale]/(protected)/operator/components/users/operator-users-page-view.tsx":
+  "design-unification.test.ts#TABLE_ROW_MENU_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/operator/components/users/operator-users-page-view.tsx":
     "unresolved C02: owner decides the operator row menu for guarded deletion",
-  "design-unification.test.ts#TABLE_ROW_MENU_EXEMPTIONS: app/[locale]/(protected)/operator/components/workspaces/operator-workspaces-page-view.tsx":
+  "design-unification.test.ts#TABLE_ROW_MENU_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/operator-workspaces-page-view.tsx":
     "unresolved C02: owner decides the operator row menu for guarded deletion",
   "design-unification.test.ts#NON_STANDARD_CHIP_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/inbox/components/thread-settings.tsx":
     "unresolved C02: owner decides chip or Button; a fix changes the toolbar look",
@@ -271,7 +271,7 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C06: a local benchmark script dynamically imports tenant-context; the dynamic-import check of 2026-12-14 found it",
   "di-boundaries.test.ts#STEP_REPOSITORY_ALLOWLIST: workflows/agent-turn.ts": STEP_REPOSITORY_FOLLOW_UP,
   "di-boundaries.test.ts#STEP_REPOSITORY_ALLOWLIST: workflows/reconcile-routine-runs.ts": STEP_REPOSITORY_FOLLOW_UP,
-  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/operator/components/usage/operator-usage-page-view.tsx":
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/operator/components/usage/operator-usage-page-view.tsx":
     PAGE_VIEW_SWITCH_FOLLOW_UP,
   "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/calendar/components/planner-page-view.tsx":
     PAGE_VIEW_SWITCH_FOLLOW_UP,

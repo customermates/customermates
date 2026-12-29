@@ -17,7 +17,8 @@ import {
 } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { test as seededTest } from "./demo-seed";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { addRecordWithShortcut } from "./add-palette";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
 import { addBrowserWorkspace } from "./workspace";
 import { addOrganization } from "./workspace-membership";
@@ -314,6 +315,48 @@ test("the generic dashboard entry opens the workspace used last", async ({ page,
   await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
+  expect(errors).toEqual([]);
+});
+
+test("the operator console saves into the workspace it was opened from, also after another workspace was opened", async ({
+  context,
+  page,
+  database,
+  workspace,
+}) => {
+  cloudOnly("The operator console is cloud only");
+  const errors = collectPageErrors(page);
+  await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
+  const second = await addBrowserWorkspace(database, workspace, "Opened later");
+
+  await page.goto(appPath(workspace.slug, "/dashboard"));
+  const menu = await openWorkspaceSwitcher(page);
+  await menu.locator("#workspace-menu-operator").click();
+  await expect(page).toHaveURL(/\/operator\/overview$/u);
+
+  const otherTab = await context.newPage();
+  await otherTab.goto(appPath(second.slug, "/dashboard"));
+  await expectCurrentWorkspace(otherTab, "Opened later");
+  await expect.poll(() => activeWorkspaceOf(database, workspace)).toEqual({ lastUsed: second.companyId });
+
+  const name = `Console organization ${randomUUID().slice(0, 8)}`;
+  await page.bringToFront();
+  await addRecordWithShortcut(page, presetId(workspace.companyId, "organization"));
+  const editor = page.getByRole("dialog");
+  await editor.getByRole("textbox", { name: "Name", exact: false }).first().fill(name);
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  await expect
+    .poll(() => organizationsNamed(database, name))
+    .toEqual([expect.objectContaining({ companyId: workspace.companyId })]);
+  await expect(editor).toHaveCount(0);
+
+  await page.goto(appPath(workspace.slug, "/operator/users"));
+  await expectCurrentWorkspace(page, "Browser workspace");
+  await page.goto(appPath(second.slug, "/dashboard"));
+  await expect.poll(() => activeWorkspaceOf(database, workspace)).toEqual({ lastUsed: second.companyId });
+  await page.goto(publicPath("/operator/users"));
+  await expect(page).toHaveURL(appUrlPattern(second.slug, "/operator/users$"));
+  await expectCurrentWorkspace(page, "Opened later");
   expect(errors).toEqual([]);
 });
 

@@ -1185,12 +1185,10 @@ describe("registration legal copy covers the DPA", () => {
     const protectedLayout = readFileSync(join(REPO_ROOT, "app/[locale]/(protected)/layout.tsx"), "utf8");
     const sidebar = readFileSync(join(REPO_ROOT, "app/components/app-sidebar.tsx"), "utf8");
     const alert = readFileSync(join(REPO_ROOT, "app/components/navigation/legal-update-alert.tsx"), "utf8");
-    const view = readFileSync(
-      join(REPO_ROOT, "app/[locale]/(protected)/legal-update/components/legal-update-view.tsx"),
-      "utf8",
-    );
-    const page = readFileSync(join(REPO_ROOT, "app/[locale]/(protected)/legal-update/page.tsx"), "utf8");
-    const action = readFileSync(join(REPO_ROOT, "app/[locale]/(protected)/legal-update/actions.ts"), "utf8");
+    const route = join(REPO_ROOT, "app/[locale]/(protected)/w/[workspace]/legal-update");
+    const view = readFileSync(join(route, "components/legal-update-view.tsx"), "utf8");
+    const page = readFileSync(join(route, "page.tsx"), "utf8");
+    const action = readFileSync(join(route, "actions.ts"), "utf8");
     const routeGuard = readFileSync(join(REPO_ROOT, "features/auth/route-guard.service.ts"), "utf8");
     const accountState = readFileSync(join(REPO_ROOT, "features/auth/account-state.ts"), "utf8");
 
@@ -1224,7 +1222,7 @@ describe("registration legal copy covers the DPA", () => {
     expect(view).toContain('variant="secondary"');
     expect(view).not.toContain('t("LegalUpdateView.signOut")');
     expect(action).toContain("refresh()");
-    expect(action).toContain('redirect("/")');
+    expect(action).toContain("redirect(await appRedirectHref(WORKSPACE_LANDING_PATH))");
     expect(action).not.toContain("revalidatePath");
     expect(action).not.toContain("getLocale");
   });

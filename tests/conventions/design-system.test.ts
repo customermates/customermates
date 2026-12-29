@@ -505,7 +505,7 @@ function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosin
   );
 }
 
-const OPERATOR_AREA = "app/[locale]/(protected)/operator/";
+const OPERATOR_AREA = "app/[locale]/(protected)/w/[workspace]/operator/";
 const PHONE_ROW_PROPS = ["phoneRow", "renderCard"];
 
 function listsWithoutPhoneRows(sources: SourceFile[]) {

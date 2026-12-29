@@ -4153,7 +4153,8 @@
     "subprocessors": "Podmioty podprzetwarzające",
     "subtitle": "Upoważniony administrator firmy musi zaakceptować do {date}.",
     "terms": "Regulamin",
-    "title": "Zaktualizowano dokumenty prawne"
+    "title": "Zaktualizowano dokumenty prawne",
+    "workspace": "Akceptujesz dla przestrzeni roboczej „{workspace}”."
   },
   "Loading": {
     "text": "Wczytywanie…"

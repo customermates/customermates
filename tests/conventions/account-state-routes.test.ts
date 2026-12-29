@@ -18,7 +18,10 @@ describe("guarded account-state route contract", () => {
     ["app/[locale]/(public)/auth/pending/page.tsx", /requireAccountState\(\s*"pending"\s*\)/],
     ["app/[locale]/(protected)/onboarding/page.tsx", /requireAccountState\(\s*"unregistered"(?:\s*,|\s*\))/],
     ["app/[locale]/(protected)/onboarding/join/page.tsx", /requireAccountState\(\s*"unregistered"(?:\s*,|\s*\))/],
-    ["app/[locale]/(protected)/legal-update/page.tsx", /requireAccountState\(\s*\[\s*"allowed",\s*"legal"\s*\]\s*\)/],
+    [
+      "app/[locale]/(protected)/w/[workspace]/legal-update/page.tsx",
+      /requireAccountState\(\s*\[\s*"allowed",\s*"legal"\s*\]\s*\)/,
+    ],
     [
       "app/[locale]/(protected)/w/[workspace]/subscription-expired/page.tsx",
       /requireAccountState\(\s*"subscription",\s*settingsHref\("billing"\),?\s*\)/,
@@ -49,12 +52,12 @@ describe("guarded account-state route contract", () => {
     expect(registrationBoundary).toContain('target = { type: "createCompany" }');
     expect(actions).toContain("getCompleteOnboardingWizardInteractor().invoke()");
     expect(actions.match(/serializeResult\(/g)).toHaveLength(1);
-    expect(actions.match(/serializeTypedResult\(/g)).toHaveLength(4);
+    expect(actions.match(/serializeTypedResult\(await settleInLocale\(/g)).toHaveLength(5);
     expect(actions).toContain("getRecordDiscoveryAnswerInteractor().invoke(discovery)");
     expect(actions).toContain("getCompleteOnboardingSetupStepInteractor().invoke()");
     expect(actions).toContain("getSaveOnboardingWizardProgressInteractor().invoke(data)");
     expect(page).toContain("getGetOnboardingWizardProgressInteractor().invoke()");
-    expect(actions).toContain("redirect(buildLocalePath(chosen ?? (await getLocale()), result.data.redirectTo))");
+    expect(actions).toContain("redirect(await appRedirectHref(result.data.redirectTo, chosen ?? undefined))");
     expect(actions).not.toContain('redirect("/")');
     expect(actions).not.toContain("requireAccountState");
     expect(actions).not.toContain("getUserService");
@@ -62,7 +65,9 @@ describe("guarded account-state route contract", () => {
     expect(registerInteractor).toContain('resolution.state !== "unregistered"');
     expect(registerInteractor).toContain("email: resolution.sessionUser.email");
     expect(completeInteractor).toContain('resolution.state !== "onboarding"');
-    expect(completeInteractor).toContain('redirectTo: importPath ? withWorkspaceHref(importPath, user.company?.slug) : "/"');
+    expect(completeInteractor).toContain(
+      "redirectTo: withWorkspaceHref(importPath ?? WORKSPACE_LANDING_PATH, user.company?.slug)",
+    );
     expect(completeWikiStepInteractor).toContain('resolution.state !== "onboarding"');
     expect(completeWikiStepInteractor).toContain("user.role?.isSystemRole");
   });
@@ -91,7 +96,7 @@ describe("guarded account-state route contract", () => {
       "return next && !onboardingIntent ? leavePage(next) : reloadPage();",
     );
     expect(source("app/[locale]/(protected)/onboarding/wizard/actions.ts")).toContain("refresh()");
-    expect(source("app/[locale]/(protected)/legal-update/actions.ts")).toContain("refresh()");
+    expect(source("app/[locale]/(protected)/w/[workspace]/legal-update/actions.ts")).toContain("refresh()");
   });
 
   it("keeps tenant enhancements and keyboard shortcuts unmounted for restricted shells", () => {
@@ -150,9 +155,9 @@ describe("guarded account-state route contract", () => {
     expect(sidebar).toContain("useAccountActions(restricted)");
     expect(accountActions).toContain("signOutAction()");
     expect(accountActions).toContain("if (!restricted) runUserAction(() => userStore.updateTheme(next))");
-    expect(source("app/[locale]/(protected)/legal-update/components/legal-update-view.tsx")).not.toContain(
-      "signOutAction",
-    );
+    expect(
+      source("app/[locale]/(protected)/w/[workspace]/legal-update/components/legal-update-view.tsx"),
+    ).not.toContain("signOutAction");
     expect(
       source("app/[locale]/(protected)/w/[workspace]/subscription-expired/components/subscription-expired-view.tsx"),
     ).not.toContain("signOutAction");

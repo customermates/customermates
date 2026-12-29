@@ -46,6 +46,7 @@ import {
   mcpResourceWorkspaceOf,
   withMcpResourceWorkspace,
 } from "./mcp-authorization-code";
+import { workspaceEntryHref } from "@/core/navigation/workspace-paths";
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
 import { SESSION_HINT_COOKIE_NAME } from "./session-hint";
 import {
@@ -761,7 +762,9 @@ export class AuthService {
     const company = signup ? isCompanySignup(signup) : false;
     const subject = company ? "New Company Signup" : "New User Registration";
     const whoRegistered =
-      env.APP_MODE === "cloud" ? { usersHref: `${env.BASE_URL}/operator/users` } : { user: { email, name } };
+      env.APP_MODE === "cloud"
+        ? { usersHref: `${env.BASE_URL}${workspaceEntryHref("/operator/users")}` }
+        : { user: { email, name } };
     await this.emailService.send({
       to: env.RESEND_OPERATOR_EMAIL,
       subject: isTestEmail(email) ? `Test: ${subject}` : subject,
