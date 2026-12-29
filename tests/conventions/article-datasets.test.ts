@@ -103,7 +103,7 @@ describe("articles with figures of our own", () => {
         expect(rows.length, `${locale}/${slug}`).toBe(table.length);
         for (const row of rows) {
           const [system] = Object.values(row)[0].split(" (");
-          const cells = table.find(([name]) => name.replace("[", "").startsWith(system)) ?? [];
+          const cells = table.find(([name]) => name.replace(/^\[/u, "").startsWith(system)) ?? [];
 
           for (const [column, index] of Object.entries(FIGURES[slug])) {
             const shown = resolveCommercialTokens(cells[index] ?? "missing", locale).replaceAll("`", "");
