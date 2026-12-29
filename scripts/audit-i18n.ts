@@ -22,18 +22,35 @@ const SHARED_VALUE_PREFIXES = [
 ];
 
 const GLOSSARY: Record<string, Record<string, string>> = {
-  Deal: { fr: "affaire", it: "trattativ", es: "oportunidad" },
-  Deals: { fr: "affaire", it: "trattativ", es: "oportunidad" },
-  Organization: { fr: "organisation", it: "organizzazion", es: "organizaci" },
-  Organizations: { fr: "organisation", it: "organizzazion", es: "organizaci" },
-  Contact: { fr: "contact", it: "contatt", es: "contact" },
-  Contacts: { fr: "contact", it: "contatt", es: "contact" },
-  Task: { fr: "tâche", it: "attività", es: "tarea" },
-  Tasks: { fr: "tâche", it: "attività", es: "tarea" },
+  Deal: { fr: "affaire", it: "trattativ", es: "oportunidad", pt: "negócio", pl: "szans", nl: "deal" },
+  Deals: { fr: "affaire", it: "trattativ", es: "oportunidad", pt: "negócio", pl: "szans", nl: "deal" },
+  Organization: {
+    fr: "organisation",
+    it: "organizzazion",
+    es: "organizaci",
+    pt: "organiza",
+    pl: "organizacj",
+    nl: "organisatie",
+  },
+  Organizations: {
+    fr: "organisation",
+    it: "organizzazion",
+    es: "organizaci",
+    pt: "organiza",
+    pl: "organizacj",
+    nl: "organisatie",
+  },
+  Contact: { fr: "contact", it: "contatt", es: "contact", pt: "contat", pl: "kontakt|skontakt", nl: "contact" },
+  Contacts: { fr: "contact", it: "contatt", es: "contact", pt: "contat", pl: "kontakt|skontakt", nl: "contact" },
+  Task: { fr: "tâche", it: "attività", es: "tarea", pt: "tarefa", pl: "zada", nl: "taak|taken|opvolgtaak" },
+  Tasks: { fr: "tâche", it: "attività", es: "tarea", pt: "tarefa", pl: "zada", nl: "taken" },
   Inbox: {
     fr: "boîte de réception",
     it: "posta in arrivo",
     es: "bandeja de entrada",
+    pt: "caixa de entrada",
+    pl: "skrzyn",
+    nl: "inbox",
   },
 };
 
@@ -64,9 +81,9 @@ function containsWord(haystack: string, needle: string): boolean {
   return new RegExp(`(?<![\\p{L}\\d])${escaped}(?![\\p{L}\\d])`, "iu").test(haystack);
 }
 
-function containsStem(haystack: string, stem: string): boolean {
-  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\d])${escaped}`, "iu").test(haystack);
+function containsStem(haystack: string, stems: string): boolean {
+  const escaped = stems.replace(/[.*+?^${}()[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\p{L}\\d])(?:${escaped})`, "iu").test(haystack);
 }
 
 const cache = new Map<string, Leaves>();
