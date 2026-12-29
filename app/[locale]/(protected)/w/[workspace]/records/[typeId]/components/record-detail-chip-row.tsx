@@ -491,7 +491,7 @@ export const RecordDetailChipRow = observer(function RecordDetailChipRow({
     <div
       className={cn(
         joinsTopBar &&
-          "shrink-0 border-b border-border bg-background px-4 ps-[calc(1rem+var(--safe-left,0px))] pe-[calc(1rem+var(--safe-right,0px))] pb-3",
+          "shrink-0 border-b border-border bg-background px-4 ps-[calc(1rem+var(--safe-left,0px))] pe-[calc(1rem+var(--safe-right,0px))] pb-3 print:border-0",
         className,
       )}
       data-joins-top-bar={joinsTopBar ? "" : undefined}

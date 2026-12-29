@@ -63,7 +63,7 @@ const AddChannelSearchField = observer(
         <div
           ref={fieldRef}
           className={cn(
-            "border-input bg-input-background flex w-full items-center gap-3 rounded-md border px-3 py-2 shadow-xs transition-[color,box-shadow]",
+            "border-input bg-input-background flex w-full items-center gap-3 rounded-md border px-3 py-2 shadow-xs transition-[color,box-shadow] print:hidden",
             FOCUS_FRAME_CLASS,
           )}
         >
