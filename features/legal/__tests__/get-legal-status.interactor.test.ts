@@ -6,7 +6,14 @@ import { createMockUser } from "@/tests/helpers/mock-user";
 const mockEnv = vi.hoisted(() => ({
   APP_MODE: "cloud" as "cloud" | "demo" | "self-hosted",
 }));
+const mockMove = vi.hoisted(() => ({ value: null as { route: "managed" | "plain"; termsVersion: string } | null }));
 vi.mock("@/env", () => ({ env: mockEnv }));
+vi.mock("@/constants/legal-documents", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  get SUBSCRIPTION_MOVE() {
+    return mockMove.value;
+  },
+}));
 
 let mockUser = createMockUser({ id: "user-1", companyId: "company-1" });
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
@@ -57,6 +64,10 @@ describe("GetLegalStatusInteractor", () => {
   let records: LegalAuditRecord[];
   let findLegalEventsUnscoped: ReturnType<typeof vi.fn>;
   let repo: LegalAuditRepo;
+  let moveRepo: {
+    findCompanyOrThrow: ReturnType<typeof vi.fn>;
+    getSubscriptionOrThrowUnscoped: ReturnType<typeof vi.fn>;
+  };
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -66,6 +77,11 @@ describe("GetLegalStatusInteractor", () => {
     records = [];
     findLegalEventsUnscoped = vi.fn(() => Promise.resolve(records));
     repo = { findLegalEventsUnscoped } as unknown as LegalAuditRepo;
+    mockMove.value = null;
+    moveRepo = {
+      findCompanyOrThrow: vi.fn().mockResolvedValue({ name: "Bergmann" }),
+      getSubscriptionOrThrowUnscoped: vi.fn().mockResolvedValue({ lemonSqueezyId: "7001", status: "active" }),
+    };
   });
 
   afterEach(() => {
@@ -73,7 +89,7 @@ describe("GetLegalStatusInteractor", () => {
   });
 
   it("starts the banner and server-side deadline only after a current contract notice exists", async () => {
-    const interactor = new GetLegalStatusInteractor(repo);
+    const interactor = new GetLegalStatusInteractor(repo, moveRepo as never);
 
     expect(await interactor.invoke()).toEqual({
       contractAccepted: false,
@@ -81,6 +97,7 @@ describe("GetLegalStatusInteractor", () => {
       effectiveAt: null,
       isSystemAdministrator: true,
       mustAccept: false,
+      subscriptionMove: null,
     });
     expect(findLegalEventsUnscoped).toHaveBeenLastCalledWith(mockUser.companyId);
 
@@ -131,7 +148,7 @@ describe("GetLegalStatusInteractor", () => {
     );
 
     mockUser = createMockUser({ id: "admin-2", companyId: "company-1" });
-    const status = await new GetLegalStatusInteractor(repo).invoke();
+    const status = await new GetLegalStatusInteractor(repo, moveRepo as never).invoke();
     expect(status.effectiveAt).toBe(DEADLINE);
   });
 
@@ -150,7 +167,7 @@ describe("GetLegalStatusInteractor", () => {
     );
 
     mockUser = createMockUser({ id: "admin-2", companyId: "company-1" });
-    await expect(new GetLegalStatusInteractor(repo).invoke()).resolves.toMatchObject({
+    await expect(new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).resolves.toMatchObject({
       contractNoticeSent: true,
       effectiveAt: DEADLINE,
       mustAccept: false,
@@ -174,12 +191,72 @@ describe("GetLegalStatusInteractor", () => {
       role: { ...role, isSystemRole: false },
     });
 
-    expect(await new GetLegalStatusInteractor(repo).invoke()).toEqual({
+    expect(await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).toEqual({
       contractAccepted: true,
       contractNoticeSent: true,
       effectiveAt: null,
       isSystemAdministrator: false,
       mustAccept: false,
+      subscriptionMove: null,
+    });
+    expect(moveRepo.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
+  });
+
+  describe("while subscriptions move to another processor", () => {
+    beforeEach(() => {
+      mockMove.value = { route: "managed", termsVersion: currentLegalDocumentVersions().terms };
+    });
+
+    it("asks an administrator of a workspace on Lemon Squeezy and never locks anybody", async () => {
+      records.push(record(DomainEvent.LEGAL_NOTICE_SENT, noticePayload()));
+      vi.setSystemTime(new Date("2026-09-30T00:00:00.000Z"));
+
+      expect(await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).toMatchObject({
+        contractAccepted: false,
+        mustAccept: false,
+        subscriptionMove: {
+          company: "Bergmann",
+          route: "managed",
+          termsVersion: currentLegalDocumentVersions().terms,
+        },
+      });
+    });
+
+    it("still asks when the terms were accepted without the transfer, until the transfer is accepted", async () => {
+      records.push(record(DomainEvent.LEGAL_DOCUMENTS_ACCEPTED, acceptancePayload()));
+      expect((await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).subscriptionMove).not.toBeNull();
+
+      records.push(record(DomainEvent.LEGAL_DOCUMENTS_ACCEPTED, acceptancePayload({ movedSubscriptionId: "7001" })));
+      expect((await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).subscriptionMove).toBeNull();
+    });
+
+    it("waits for the notice and leaves members alone", async () => {
+      expect((await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).subscriptionMove).toBeNull();
+
+      records.push(record(DomainEvent.LEGAL_NOTICE_SENT, noticePayload()));
+      const role = createMockUser().role;
+      if (!role) throw new Error("Expected the fixture user to have a role");
+      mockUser = createMockUser({ id: "member-1", companyId: "company-1", role: { ...role, isSystemRole: false } });
+      expect((await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).subscriptionMove).toBeNull();
+    });
+
+    it.each([
+      { lemonSqueezyId: null, status: "active" },
+      { lemonSqueezyId: "sub_moved", status: "active" },
+      { lemonSqueezyId: "7001", status: "cancelled" },
+    ])("asks nothing for the subscription $lemonSqueezyId with status $status", async (subscription) => {
+      records.push(record(DomainEvent.LEGAL_NOTICE_SENT, noticePayload()));
+      moveRepo.getSubscriptionOrThrowUnscoped.mockResolvedValue(subscription);
+
+      expect((await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).subscriptionMove).toBeNull();
+    });
+
+    it("does not lock for a later version either, so nobody must accept the move to get in", async () => {
+      mockMove.value = { route: "managed", termsVersion: "2026-01-01" };
+      records.push(record(DomainEvent.LEGAL_NOTICE_SENT, noticePayload()));
+      vi.setSystemTime(new Date(DEADLINE));
+
+      expect(await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).toMatchObject({ mustAccept: false });
     });
   });
 
@@ -194,7 +271,7 @@ describe("GetLegalStatusInteractor", () => {
       ),
     );
 
-    expect(await new GetLegalStatusInteractor(repo).invoke()).toMatchObject({
+    expect(await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).toMatchObject({
       contractNoticeSent: false,
       effectiveAt: null,
       mustAccept: false,
@@ -206,7 +283,7 @@ describe("GetLegalStatusInteractor", () => {
     async (appMode) => {
       mockEnv.APP_MODE = appMode;
 
-      expect(await new GetLegalStatusInteractor(repo).invoke()).toMatchObject({
+      expect(await new GetLegalStatusInteractor(repo, moveRepo as never).invoke()).toMatchObject({
         contractNoticeSent: false,
         mustAccept: false,
       });

@@ -25,6 +25,7 @@ export const LegalAcceptanceAuditPayloadSchema = z.object({
   versions: LegalDocumentVersionsSchema,
   acceptingEmail: z.string().min(1),
   acceptanceType: z.enum(["initial-onboarding", "later-update"]),
+  movedSubscriptionId: z.string().min(1).optional(),
 });
 
 export type LegalNoticeAuditPayload = z.infer<typeof LegalNoticeAuditPayloadSchema>;

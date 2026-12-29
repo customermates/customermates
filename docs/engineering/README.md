@@ -16,6 +16,7 @@ The code on `main` is the authority. When a page and the code disagree, fix the 
 | [Messaging and Unipile](./messaging.md) | The messaging pipeline, provider support, failure semantics, connected-account lifecycle, development verification against Unipile |
 | [Making a product change](./making-a-product-change.md) | The route from branch to production, protection on `main`, what CI runs, the minimum proof per change, review, the n8n node |
 | [Verifying a product change](./verifying-a-change.md) | `yarn verify:fast` and `yarn verify:full` (the full end-to-end gate before a merge, on GitHub), reading the results, the known-failure baseline, live draft-send checks |
+| [Billing providers](./billing.md) | Plan catalog to provider bindings, the Lemon Squeezy and Stripe paths, the billing switch, webhooks, moving subscribers, billing scripts and tests |
 | [Operator billing usage](./operator-billing-usage.md) | Reading seats, channels and subscriptions per workspace in the operator console and through MCP |
 
 Related material elsewhere in this folder tree: [docs/mcp](../mcp/claude-directory-tool-run-2026-11-11.md) holds the record of an MCP tool run for the Claude connector directory.

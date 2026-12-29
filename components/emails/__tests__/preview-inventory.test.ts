@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 
 import AccountAccessRevoked from "../account-access-revoked";
 import AccountsRemovedNotice from "../accounts-removed-notice";
+import BackupProviderNotice from "../backup-provider-notice";
 import BillingWebhookAlert from "../billing-webhook-alert";
 import BookingEmail from "../booking-email";
 import CompanyInvite from "../company-invite";
@@ -488,6 +489,31 @@ const EMAIL_PREVIEW_CASES = [
       });
     },
   },
+  {
+    key: "backup-provider-notice",
+    sendSite: "legal-document-notice",
+    audience: "recipient-localized",
+    sourcePath: "ee/lifecycle/send-legal-document-notices.interactor.ts",
+    templatePath: "components/emails/backup-provider-notice.tsx",
+    expectedText: (locale) =>
+      catalog(locale).BackupProviderNotice.subject.replace("{date}", localizedDate(locale, "2026-09-06")),
+    render: (locale) => {
+      const copy = catalog(locale).BackupProviderNotice;
+      const date = localizedDate(locale, "2026-09-06");
+      const listUrl = `${PREVIEW_BASE_URL}/subprocessors`;
+      return createElement(BackupProviderNotice, {
+        ...previewLayoutProps(locale),
+        copies: copy.copies.replace("{url}", listUrl),
+        greeting: withFirstName(copy.greeting),
+        listLabel: listUrl,
+        listUrl,
+        objection: copy.objection.replace("{date}", date),
+        signoff: copy.signoff,
+        start: copy.start.replace("{date}", date),
+        subject: copy.subject.replace("{date}", date),
+      });
+    },
+  },
 ] as const satisfies readonly PreviewDefinition[];
 
 function productionEmailSends(): string[] {
@@ -533,11 +559,11 @@ const LOCALIZED_PREVIEW_CASES = EMAIL_PREVIEW_CASES.flatMap((definition) =>
 );
 
 describe("transactional email preview inventory", () => {
-  it("maps all 18 production send sites onto 19 production templates", () => {
-    expect(EMAIL_PREVIEW_CASES).toHaveLength(19);
-    expect(new Set(EMAIL_PREVIEW_CASES.map(({ key }) => key)).size).toBe(19);
+  it("maps all 18 production send sites onto 20 production templates", () => {
+    expect(EMAIL_PREVIEW_CASES).toHaveLength(20);
+    expect(new Set(EMAIL_PREVIEW_CASES.map(({ key }) => key)).size).toBe(20);
     expect(new Set(EMAIL_PREVIEW_CASES.map(({ sendSite }) => sendSite)).size).toBe(18);
-    expect(new Set(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath)).size).toBe(19);
+    expect(new Set(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath)).size).toBe(20);
     expect(EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath).sort()).toEqual(TEMPLATE_FILES);
   });
 
@@ -566,11 +592,11 @@ describe("transactional email preview inventory", () => {
   });
 
   it("keeps recipient localization and internal English explicit", () => {
-    expect(EMAIL_PREVIEW_CASES.filter(({ audience }) => audience === "recipient-localized")).toHaveLength(15);
+    expect(EMAIL_PREVIEW_CASES.filter(({ audience }) => audience === "recipient-localized")).toHaveLength(16);
     expect(EMAIL_PREVIEW_CASES.filter(({ audience }) => audience === "operator-english")).toHaveLength(4);
   });
 
-  it("discovers all 19 top-level production templates", () => {
+  it("discovers all 20 top-level production templates", () => {
     expect(discoveredPreviewEntries()).toEqual(
       EMAIL_PREVIEW_CASES.map(({ templatePath }) => templatePath.replace("components/emails/", "")).sort(),
     );
@@ -592,7 +618,7 @@ describe("transactional email preview inventory", () => {
 
 describe("transactional email preview rendering", () => {
   it("covers every behavior in each of its locales", () => {
-    expect(LOCALIZED_PREVIEW_CASES).toHaveLength(124);
+    expect(LOCALIZED_PREVIEW_CASES).toHaveLength(132);
   });
 
   it.each(LOCALIZED_PREVIEW_CASES)(
@@ -610,7 +636,7 @@ describe("transactional email preview rendering", () => {
       expect(html, "without its style this line runs into its neighbour").not.toMatch(LINE_BY_STYLE_ALONE);
       expect(plainText.toLocaleLowerCase()).toContain(definition.expectedText(locale).toLocaleLowerCase());
 
-      if (definition.sendSite === "legal-document-notice") {
+      if (definition.key.startsWith("legal-document-notice")) {
         const currentVersions = Object.values(LEGAL_DOCUMENT_VERSIONS);
         const localizedVersions = currentVersions.map((version) => localizedDate(locale, version));
 

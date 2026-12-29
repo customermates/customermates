@@ -4,12 +4,15 @@ import type { LegalDocument, LegalDocumentVersions } from "@/constants/legal-doc
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { LegalNoticeRecipient, SendLegalDocumentNoticesRepo } from "./send-legal-document-notices.repo";
 
+import BackupProviderNotice from "@/components/emails/backup-provider-notice";
 import LegalDocumentNoticeContract from "@/components/emails/legal-document-notice-contract";
 import LegalDocumentNoticeInformation from "@/components/emails/legal-document-notice-information";
 import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { DAY_MS } from "@/core/utils/date";
 import {
+  BACKUP_PROVIDER_NOTICE_DAYS,
+  BACKUP_PROVIDER_NOTICE_VERSION,
   CONTRACT_LEGAL_DOCUMENTS,
   INFORMATION_LEGAL_DOCUMENTS,
   LEGAL_DOCUMENT_VERSIONS,
@@ -20,7 +23,9 @@ import {
 import { DomainEvent } from "@/features/event/domain-events";
 import { hasValidLegalNoticeEffectiveAt, type LegalAuditRecord } from "@/features/legal/legal-audit.schema";
 import type { LegalAuditRepo } from "@/features/legal/legal-audit.repo";
+import { missingAcceptanceLocks } from "@/features/legal/subscription-move";
 import { getTranslator } from "@/i18n/get-translator";
+import { buildLocalePath } from "@/i18n/locale-paths";
 import { resolveUserFormattingTag, resolveUserLocale } from "@/i18n/user-locale";
 import { env } from "@/env";
 
@@ -36,6 +41,7 @@ type LegalNoticePlan = {
   effectiveAt: string | null;
   includesContract: boolean;
   subprocessorEffectiveAt: string | null;
+  announcesBackupProvider: boolean;
 };
 
 type LegalNoticeDelivery = {
@@ -86,9 +92,17 @@ export class SendLegalDocumentNoticesInteractor {
     const loginOf = (plan: LegalNoticePlan) => plan.recipient.email.toLowerCase();
     const privacyCarriers = new Map<string, LegalNoticeDelivery>();
     const deliveries = new Map<LegalNoticePlan, LegalNoticeDelivery>();
+    const announcements = new Map<string, LegalNoticeDelivery>();
 
     for (const plan of plans.filter((candidate) => !isPersonalPrivacyNotice(candidate))) {
+      const announcementKey = plan.announcesBackupProvider ? `${loginOf(plan)} ${plan.effectiveAt}` : null;
+      const announcement = announcementKey ? announcements.get(announcementKey) : null;
+      if (announcement) {
+        announcement.riders.push(plan);
+        continue;
+      }
       const delivery: LegalNoticeDelivery = { plan, riders: [] };
+      if (announcementKey) announcements.set(announcementKey, delivery);
       deliveries.set(plan, delivery);
       if (plan.changedDocuments.includes("privacy") && !privacyCarriers.has(loginOf(plan)))
         privacyCarriers.set(loginOf(plan), delivery);
@@ -125,14 +139,30 @@ export class SendLegalDocumentNoticesInteractor {
     let contractEffectiveAt = this.findCurrentNoticeDeadline(records, CONTRACT_LEGAL_DOCUMENTS);
     let subprocessorEffectiveAt =
       configuredSupplierDeadline === null ? this.findCurrentNoticeDeadline(records, ["subprocessors"]) : null;
+    let backupProviderStartsAt = this.findCurrentNoticeDeadline(records, ["subprocessors"]);
+    const announcesBackupProvider =
+      BACKUP_PROVIDER_NOTICE_VERSION === LEGAL_DOCUMENT_VERSIONS.subprocessors &&
+      (backupProviderStartsAt === null || new Date(backupProviderStartsAt) > now);
 
     for (const recipient of recipients) {
-      const { contractDocuments, informationDocuments } = this.getChangedDocuments(
-        records,
-        companyId,
-        recipient,
-        contractAccepted,
-      );
+      const changed = this.getChangedDocuments(records, companyId, recipient, contractAccepted);
+      const { contractDocuments } = changed;
+      let { informationDocuments } = changed;
+
+      if (announcesBackupProvider && informationDocuments.includes("subprocessors")) {
+        backupProviderStartsAt ??= new Date(now.getTime() + BACKUP_PROVIDER_NOTICE_DAYS * DAY_MS).toISOString();
+        informationDocuments = informationDocuments.filter((document) => document !== "subprocessors");
+        plans.push({
+          companyId,
+          recipient,
+          changedDocuments: ["subprocessors"],
+          effectiveAt: backupProviderStartsAt,
+          includesContract: false,
+          subprocessorEffectiveAt: backupProviderStartsAt,
+          announcesBackupProvider: true,
+        });
+      }
+
       const changedDocuments = [...contractDocuments, ...informationDocuments];
       if (changedDocuments.length === 0) continue;
 
@@ -161,6 +191,7 @@ export class SendLegalDocumentNoticesInteractor {
         effectiveAt,
         includesContract,
         subprocessorEffectiveAt: includesSubprocessors ? subprocessorEffectiveAt : null,
+        announcesBackupProvider: false,
       });
     }
 
@@ -170,7 +201,9 @@ export class SendLegalDocumentNoticesInteractor {
   private async deliver({ plan, riders }: LegalNoticeDelivery): Promise<void> {
     const locale = resolveUserLocale(plan.recipient);
     const formattingTag = resolveUserFormattingTag(plan.recipient, locale);
-    const email = await this.buildEmail(plan, locale, formattingTag);
+    const email = plan.announcesBackupProvider
+      ? await this.buildBackupProviderEmail(plan, locale, formattingTag)
+      : await this.buildEmail(plan, locale, formattingTag);
 
     const accepted = await this.emailService.send(email);
     if (!accepted) return;
@@ -329,7 +362,9 @@ export class SendLegalDocumentNoticesInteractor {
     const deadline = plan.effectiveAt ? this.formatDate(plan.effectiveAt, formattingTag) : null;
     const hasSubprocessorObjection = plan.changedDocuments.includes("subprocessors");
     const objections = [
-      ...(plan.includesContract ? [t("contractObjection")] : []),
+      ...(plan.includesContract
+        ? [missingAcceptanceLocks() ? t("contractObjection") : t("contractObjectionWithoutLock")]
+        : []),
       ...(hasSubprocessorObjection
         ? [
             plan.includesContract && plan.subprocessorEffectiveAt && plan.subprocessorEffectiveAt !== plan.effectiveAt
@@ -356,6 +391,33 @@ export class SendLegalDocumentNoticesInteractor {
         signoff: t("signoff"),
         subject,
         title: plan.includesContract ? t("contractTitle") : t("informationTitle"),
+      }),
+    };
+  }
+
+  private async buildBackupProviderEmail(plan: LegalNoticePlan, locale: AppLocale, formattingTag: string) {
+    if (!plan.effectiveAt) throw new Error("The backup provider notice needs its start date");
+
+    const t = await getTranslator(locale, "BackupProviderNotice");
+    const date = this.formatDate(plan.effectiveAt, formattingTag);
+    const listUrl = `${env.BASE_URL}${buildLocalePath(locale, "/subprocessors")}`;
+    const listLabel = listUrl.replace(/^https?:\/\//, "");
+    const subject = t("subject", { date });
+
+    return {
+      to: plan.recipient.email,
+      subject,
+      react: BackupProviderNotice({
+        copies: t("copies", { url: listLabel }),
+        greeting: t("greeting", { firstName: plan.recipient.firstName }),
+        layoutCopy: await getEmailLayoutCopy(locale),
+        listLabel,
+        listUrl,
+        locale,
+        objection: t("objection", { date }),
+        signoff: t("signoff"),
+        start: t("start", { date }),
+        subject,
       }),
     };
   }

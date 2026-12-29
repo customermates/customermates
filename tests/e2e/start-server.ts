@@ -10,6 +10,7 @@ import { localE2eEnvironment } from "./local-environment";
 import { localLemonSqueezyEnvironment } from "./local-lemonsqueezy-provider.mjs";
 import { localOAuthEnvironment } from "./local-oauth-provider.mjs";
 import { localResendEnvironment } from "./local-resend-provider.mjs";
+import { localStripeEnvironment } from "./local-stripe-provider.mjs";
 
 const environment = localE2eEnvironment();
 const mode = process.env.CRM_E2E_SERVER_MODE === "development" ? "dev" : "start";
@@ -63,7 +64,12 @@ const child = spawn(
       CRM_E2E_PROVIDER_DIRECTORY: environment.providerDirectory,
       // The network guard blocks GeoNames, so postal codes stay off unless the run serves its own directory.
       POSTAL_CODE_DATA_URL: process.env.POSTAL_CODE_DATA_URL || "off",
-      ...(process.env.LEMONSQUEEZY_API_KEY && !live ? localLemonSqueezyEnvironment(process.env.BETTER_AUTH_SECRET) : {}),
+      ...(process.env.LEMONSQUEEZY_API_KEY && !live
+        ? localLemonSqueezyEnvironment(process.env.BETTER_AUTH_SECRET)
+        : {}),
+      ...(process.env.CRM_E2E_BILLING_PROVIDER === "stripe" && !live
+        ? localStripeEnvironment(process.env.BETTER_AUTH_SECRET)
+        : {}),
       ...(process.env.GOOGLE_CLIENT_ID && !live ? localOAuthEnvironment("google") : {}),
       ...(process.env.AZURE_AD_CLIENT_ID && !live ? localOAuthEnvironment("microsoft") : {}),
       ...(process.env.RESEND_API_KEY && !live ? localResendEnvironment() : {}),

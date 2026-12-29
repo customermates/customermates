@@ -22,6 +22,11 @@ const mockSupplierDeadline = vi.hoisted(() => ({
   value: null as string | null,
 }));
 
+const mockSwitches = vi.hoisted(() => ({
+  backupProvider: null as string | null,
+  move: null as { route: "managed" | "plain"; termsVersion: string } | null,
+}));
+
 vi.mock("@/env", () => ({ env: mockEnv }));
 vi.mock("@/constants/legal-documents", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
@@ -30,8 +35,17 @@ vi.mock("@/constants/legal-documents", async (importOriginal) => {
     get SUPPLIER_SUBPROCESSOR_OBJECTION_DEADLINE() {
       return mockSupplierDeadline.value;
     },
+    get SUBSCRIPTION_MOVE() {
+      return mockSwitches.move;
+    },
+    get BACKUP_PROVIDER_NOTICE_VERSION() {
+      return mockSwitches.backupProvider;
+    },
   };
 });
+vi.mock("@/components/emails/backup-provider-notice", () => ({
+  default: (props: unknown) => ({ key: null, props, type: "backup-provider-notice" }),
+}));
 vi.mock("@/components/emails/legal-document-notice-contract", () => ({
   default: mockLegalDocumentNotice,
 }));
@@ -174,6 +188,8 @@ describe("SendLegalDocumentNoticesInteractor", () => {
     vi.setSystemTime(NOW);
     mockEnv.APP_MODE = "cloud";
     mockSupplierDeadline.value = null;
+    mockSwitches.backupProvider = null;
+    mockSwitches.move = null;
     records = [];
     recipients = [recipient("admin-1", true), recipient("admin-2", true), recipient("member-1", false)];
     eventCreatedAt = new Date();
@@ -755,6 +771,79 @@ describe("SendLegalDocumentNoticesInteractor", () => {
     await invoke(new Date("2026-08-08T09:00:00.000Z"));
     expect(emailService.send).toHaveBeenCalledOnce();
     expect(eventService.publish.mock.calls.map(([, data]) => data.entityId)).toEqual(["member-a", "member-b"]);
+  });
+
+  it("announces the backup provider to administrators in a mail of its own, with 30 days", async () => {
+    mockSwitches.backupProvider = currentLegalDocumentVersions().subprocessors;
+    recipients = [recipient("admin-1", true, { displayLanguage: "de" }), recipient("member-1", false)];
+
+    await invoke();
+
+    expect(emailService.send.mock.calls.map(([email]) => email.react.type)).toEqual([
+      "backup-provider-notice",
+      "legal-document-notice",
+      "legal-document-notice-information",
+    ]);
+    const [announcement, contract] = emailService.send.mock.calls.map(([email]) => email);
+    expect(announcement.subject).toBe("Neuer Unterauftragsverarbeiter für Sicherungskopien ab 6. September 2026");
+    expect(announcement.react.props.objection).toContain("bis zum 6. September 2026");
+    expect(announcement.react.props.listUrl).toBe("https://customermates.com/de/subprocessors");
+    expect(contract.react.props.documents).toHaveLength(3);
+    expect(eventService.publish.mock.calls[0][1].payload).toMatchObject({
+      changedDocuments: ["subprocessors"],
+      effectiveAt: "2026-09-06T09:00:00.000Z",
+    });
+
+    emailService.send.mockClear();
+    await invoke(new Date("2026-08-08T09:00:00.000Z"));
+    expect(emailService.send).not.toHaveBeenCalled();
+  });
+
+  it("keeps the first date of a workspace and writes once to an administrator of two workspaces", async () => {
+    mockSwitches.backupProvider = currentLegalDocumentVersions().subprocessors;
+    records.push(
+      acceptanceRecord({ userId: "admin-1" }),
+      acceptanceRecord({ userId: "admin-1", companyId: "company-2" }),
+    );
+    const shared = { email: "shared@example.com" };
+    recipients = [
+      recipient("admin-1", true, shared),
+      recipient("admin-2", true, { ...shared, companyId: "company-2" }),
+      recipient("admin-3", true),
+    ];
+    emailService.send
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(false)
+      .mockResolvedValue(true);
+
+    await invoke();
+    const announcements = () =>
+      emailService.send.mock.calls.filter(([email]) => email.react.type === "backup-provider-notice");
+    expect(announcements().map(([email]) => email.to)).toEqual(["shared@example.com", "admin-3@example.com"]);
+
+    emailService.send.mockReset().mockResolvedValue(true);
+    await invoke(new Date("2026-08-10T09:00:00.000Z"));
+    expect(announcements()).toHaveLength(1);
+    expect(announcements()[0][0].subject).toContain("September 6, 2026");
+
+    recipients = [recipient("admin-4", true)];
+    emailService.send.mockClear();
+    await invoke(new Date("2026-09-07T09:00:00.000Z"));
+    expect(announcements()).toHaveLength(0);
+    expect(emailService.send.mock.calls.flatMap(([email]) => documentNames(email))).toContain("Subprocessors");
+  });
+
+  it("announces no lock in the contract mail of the subscription move", async () => {
+    recipients = [recipient("admin-1", true)];
+    await invoke();
+    expect(emailService.send.mock.calls[0][0].react.props.objections[0]).toContain("may be restricted");
+
+    records.length = 0;
+    emailService.send.mockClear();
+    mockSwitches.move = { route: "plain", termsVersion: currentLegalDocumentVersions().terms };
+    await invoke();
+    expect(emailService.send.mock.calls[0][0].react.props.objections[0]).not.toContain("may be restricted");
   });
 
   it("is a no-op outside managed cloud mode", async () => {

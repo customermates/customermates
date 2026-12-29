@@ -54,6 +54,7 @@
       "isNewCompany": "Pierwszy członek przestrzeni roboczej",
       "leftAt": "Opuszczenie przestrzeni roboczej",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Przeniesienie zaakceptowane dla subskrypcji",
       "prompt": "Instrukcje",
       "publishSummary": "Opublikowane podsumowanie",
       "putAccessPreset": "Zestaw dostępu",
@@ -1530,6 +1531,14 @@
       "webhookEvent": "Webhook wybrany tutaj nie ma wybranego zdarzenia automatyzacji, więc ten krok zostałby pominięty. Wybierz to zdarzenie w webhooku albo wybierz inny webhook."
     }
   },
+  "BackupProviderNotice": {
+    "copies": "Kopie są zaszyfrowane, klucz nie jest tam przechowywany, a każda kopia jest usuwana najpóźniej po dwunastu tygodniach. Zaktualizowana lista znajduje się pod adresem {url}.",
+    "greeting": "Cześć {firstName},",
+    "objection": "Jeśli nie zgadzasz się ze względu na ochronę danych, odpowiedz na tę wiadomość do {date}. W przeciwnym razie nie musisz nic robić.",
+    "signoff": "Pozdrawiam,\nBenjamin",
+    "start": "Od {date} będziemy co noc dodatkowo zapisywać kopię danych Customermates w OVHcloud w Niemczech, u innego dostawcy niż hosting naszej bazy danych. Dzięki temu twoje dane będzie można odtworzyć także wtedy, gdy coś tam zawiedzie.",
+    "subject": "Nowy podmiot podprzetwarzający dla kopii zapasowych od {date}"
+  },
   "Booking": {
     "appearance": {
       "accent": "Kolor akcentu",
@@ -1702,6 +1711,7 @@
     "checking": "Sprawdzamy płatność",
     "contactSupport": "Skontaktuj się z pomocą techniczną",
     "description": "Lemon Squeezy potwierdza płatność za tę przestrzeń roboczą. Ta strona przejdzie dalej automatycznie, gdy tylko płatność dotrze.",
+    "descriptionStripe": "Stripe potwierdza płatność za tę przestrzeń roboczą. Ta strona przejdzie dalej automatycznie, gdy tylko płatność dotrze.",
     "overdue": "Płatność jeszcze nie dotarła?",
     "supportEmailSubject": "Brak płatności",
     "title": "Płatność jest przetwarzana"
@@ -4115,6 +4125,7 @@
     "contractBodyNamed": "Zaktualizowaliśmy wymienione poniżej dokumenty prawne dla przestrzeni roboczej „{workspace}”. Zapoznaj się z nimi w imieniu klienta biznesowego i zadbaj o ich elektroniczną akceptację przez upoważnionego administratora systemu.",
     "contractDeadlineLabel": "Termin sprzeciwu i akceptacji",
     "contractObjection": "Ewentualny sprzeciw wyślij przed podanym terminem, odpowiadając na tę wiadomość. Milczenie lub bierność nie stanowią akceptacji. Jeśli zaktualizowane dokumenty umowne nie zostaną zaakceptowane do tego terminu, dostęp do interfejsu użytkownika usługi zarządzanej może zostać ograniczony do czasu ich zaakceptowania przez upoważnionego administratora.",
+    "contractObjectionWithoutLock": "Ewentualny sprzeciw wyślij przed podanym terminem, odpowiadając na tę wiadomość. Milczenie lub bierność nie stanowią akceptacji.",
     "contractSubject": "Wymagane działanie: zaktualizowane dokumenty prawne Customermates",
     "contractSubjectNamed": "Wymagane działanie dla „{workspace}”: zaktualizowane dokumenty prawne Customermates",
     "contractTitle": "Zaktualizowano dokumenty prawne",
@@ -4139,7 +4150,8 @@
     "adminDescription": "Zaakceptuj do {date}.",
     "contractReview": "Sprawdź Regulamin i DPA",
     "contractTitle": "Zaktualizowano dokumenty prawne",
-    "memberDescription": "Administrator firmy musi zaakceptować do {date}."
+    "memberDescription": "Administrator firmy musi zaakceptować do {date}.",
+    "moveDescription": "Prosimy o akceptację do {date}."
   },
   "LegalUpdateView": {
     "accept": "Zaakceptuj i kontynuuj",
@@ -4148,6 +4160,8 @@
     "description": "Zapoznaj się z aktualnymi dokumentami:",
     "dpa": "DPA",
     "memberWaiting": "Administrator firmy musi zaakceptować zaktualizowany Regulamin i DPA. Możesz spróbować ponownie, gdy to zrobi, albo się wylogować.",
+    "moveAcceptance": "Lemon Squeezy kończy obsługę płatności 31 marca 2027 r. W przyszłości płatność będzie realizowana przez {processor}. Twoją stroną umowy pozostaje Benjamin Wagner; plan, cena i dzień rozliczenia pozostają bez zmian. Akceptuję zmieniony Regulamin (wersja z {date}) w imieniu {company} i zgadzam się na przeniesienie subskrypcji wraz z zapisaną metodą płatności.",
+    "moveSubtitle": "Prosimy o sprawdzenie i akceptację do {date}.",
     "privacy": "Polityka prywatności",
     "retry": "Spróbuj ponownie",
     "subprocessors": "Podmioty podprzetwarzające",
@@ -6678,6 +6692,16 @@
       "title": "Zmiana na {plan} w Lemon Squeezy",
       "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
     },
+    "changeStripe": {
+      "billingNote": "Przyciski Ulepsz i Obniż pokazują kroki i otwierają stronę rozliczeń Stripe dla tej subskrypcji, na której zmieniasz plan. Za pomocą {billing} przejdziesz na tę samą stronę, gdzie zarządzasz kartą, fakturami i anulowaniem. Każdy administrator tej przestrzeni roboczej może korzystać z obu, niezależnie od tego, jaki adres e-mail został użyty do płatności.",
+      "charge": "Stripe stosuje zmianę od razu. Przy wyższym planie obciąża zapisaną metodę płatności różnicą za pozostałą część okresu rozliczeniowego, przy niższym planie zalicza różnicę na poczet kolejnych faktur. Rozliczenia pokazują nowy plan po powrocie.",
+      "open": "Otwórz Stripe",
+      "stepConfirm": "Przejdź dalej, sprawdź kwotę i potwierdź zmianę.",
+      "stepPlan": "Obok bieżącego planu wybierz aktualizację subskrypcji.",
+      "stepSelect": "Wybierz {plan}. Liczba stanowisk wynika z liczby aktywnych członków i pozostaje bez zmian.",
+      "title": "Zmiana na {plan} w Stripe",
+      "where": "Plan zmienisz na stronie rozliczeń Stripe. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
+    },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",
     "fieldHelp": {
@@ -6695,6 +6719,7 @@
     },
     "fileStorage": "Miejsce na pliki",
     "fileStorageUsage": "{used} z {limit}",
+    "manageBilling": "Zarządzaj rozliczeniami",
     "managedExternallyNote": "Ta przestrzeń robocza korzysta z planu Enterprise rozliczanego fakturą. Skontaktuj się ze swoim opiekunem konta, aby wprowadzić zmiany.",
     "manageWithLemonSqueezy": "Zarządzaj w Lemon Squeezy",
     "picker": {

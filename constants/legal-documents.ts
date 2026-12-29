@@ -11,6 +11,19 @@ export const SIGNUP_SOURCE_NOTICE_VERSION: string | null = "2026-11-09";
 
 export const SUPPLIER_SUBPROCESSOR_OBJECTION_DEADLINE: string | null = null;
 
+export type SubscriptionMoveRoute = "managed" | "plain";
+export type SubscriptionMove = { route: SubscriptionMoveRoute; termsVersion: string };
+
+export const SUBSCRIPTION_MOVE_PROCESSOR: Record<SubscriptionMoveRoute, string> = {
+  managed: "Sold through Link, LLC",
+  plain: "Stripe",
+};
+
+export const SUBSCRIPTION_MOVE: SubscriptionMove | null = null;
+
+export const BACKUP_PROVIDER_NOTICE_VERSION: string | null = null;
+export const BACKUP_PROVIDER_NOTICE_DAYS = 30;
+
 export type LegalDocument = keyof typeof LEGAL_DOCUMENT_VERSIONS;
 export type LegalDocumentVersions = Record<LegalDocument, string>;
 

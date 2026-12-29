@@ -17,6 +17,7 @@ import type { ProcessLemonSqueezyWebhookRepo } from "@/ee/subscription/process-l
 import type { BillingUsageRepo } from "@/features/billing-usage/billing-usage.repo";
 import type { RouteGuardCompanyRepo } from "@/features/auth/route-guard-company.repo";
 import type { InviteTokenValidationRepo } from "@/features/company/invite-token-validation.repo";
+import type { SubscriptionMoveRepo } from "@/features/legal/subscription-move.repo";
 import type { RecordAgentFirstCallRepo } from "@/features/onboarding-funnel/record-agent-first-call.repo";
 import type { DiscoveryAnswerRepo, DiscoveryAnswerWrite } from "@/features/onboarding-funnel/discovery-answer.repo";
 import type { RegisterUserCompanyRepo } from "@/features/user/register/register-user-company.repo";
@@ -62,6 +63,7 @@ export class PrismaCompanyRepo
     GetBillingPortalUrlRepo,
     AdminUpdateUserSubscriptionRepo,
     RouteGuardCompanyRepo,
+    SubscriptionMoveRepo,
     EntitlementSubscriptionRepo,
     WorkspacePlanRepo,
     CreateAuthLinkSubscriptionRepo,
@@ -230,6 +232,7 @@ export class PrismaCompanyRepo
       status: true,
       plan: true,
       lemonSqueezyId: true,
+      currentPeriodEnd: true,
       company: { select: { name: true, deletingAt: true } },
     } satisfies Prisma.SubscriptionSelect;
   }

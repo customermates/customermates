@@ -54,6 +54,7 @@
       "isNewCompany": "Première personne de l’espace de travail",
       "leftAt": "A quitté l’espace de travail",
       "markdown": "Markdown",
+      "movedSubscriptionId": "Transfert accepté pour l’abonnement",
       "prompt": "Consignes",
       "publishSummary": "Synthèse publiée",
       "putAccessPreset": "Modèle d’accès",
@@ -1530,6 +1531,14 @@
       "webhookEvent": "L’évènement des automatisations n’est pas sélectionné dans le webhook choisi ici, cette étape serait donc ignorée. Sélectionnez l’évènement dans le webhook ou choisissez un autre webhook."
     }
   },
+  "BackupProviderNotice": {
+    "copies": "Les copies sont chiffrées, la clé n’y est pas conservée et chaque copie est supprimée au plus tard après douze semaines. La liste à jour se trouve sur {url}.",
+    "greeting": "Bonjour {firstName},",
+    "objection": "Si vous n’êtes pas d’accord pour des raisons de protection des données, veuillez répondre à cet e-mail jusqu’au {date}. Sinon, vous n’avez rien à faire.",
+    "signoff": "Cordialement,\nBenjamin",
+    "start": "À partir du {date}, nous sauvegarderons en plus chaque nuit les données de Customermates chez OVHcloud en Allemagne, un autre prestataire que l’hébergeur de notre base de données. Vos données pourront ainsi être restaurées même en cas de défaillance chez ce dernier.",
+    "subject": "Nouveau sous-traitant pour les copies de sauvegarde à partir du {date}"
+  },
   "Booking": {
     "appearance": {
       "accent": "Couleur d’accent",
@@ -1702,6 +1711,7 @@
     "checking": "Vérification du paiement",
     "contactSupport": "Contacter l’assistance",
     "description": "Lemon Squeezy confirme le paiement de cet espace de travail. Cette page continue d’elle-même dès qu’il arrive.",
+    "descriptionStripe": "Stripe confirme le paiement de cet espace de travail. Cette page continue d’elle-même dès qu’il arrive.",
     "overdue": "Paiement pas encore reçu ?",
     "supportEmailSubject": "Paiement non reçu",
     "title": "Paiement en cours de traitement"
@@ -4115,6 +4125,7 @@
     "contractBodyNamed": "Nous avons mis à jour les documents juridiques indiqués ci-dessous pour l’espace de travail « {workspace} ». Veuillez les examiner pour le client professionnel et faire procéder à leur acceptation électronique par un administrateur système habilité.",
     "contractDeadlineLabel": "Date limite d’opposition et d’acceptation",
     "contractObjection": "Veuillez envoyer toute opposition avant la date limite indiquée en répondant à cet e-mail. Le silence ou l’inactivité ne vaut pas acceptation. Si les documents contractuels mis à jour ne sont pas acceptés avant la date limite, l’accès à l’interface utilisateur du service géré peut être restreint jusqu’à leur acceptation par un administrateur habilité.",
+    "contractObjectionWithoutLock": "Veuillez envoyer toute opposition avant la date limite indiquée en répondant à cet e-mail. Le silence ou l’inactivité ne vaut pas acceptation.",
     "contractSubject": "Action requise : documents juridiques de Customermates mis à jour",
     "contractSubjectNamed": "Action requise pour « {workspace} » : documents juridiques de Customermates mis à jour",
     "contractTitle": "Documents juridiques mis à jour",
@@ -4139,7 +4150,8 @@
     "adminDescription": "Acceptez au plus tard le {date}.",
     "contractReview": "Examiner les conditions générales et le DPA",
     "contractTitle": "Documents juridiques mis à jour",
-    "memberDescription": "Un administrateur de l’entreprise doit accepter au plus tard le {date}."
+    "memberDescription": "Un administrateur de l’entreprise doit accepter au plus tard le {date}.",
+    "moveDescription": "Merci d’accepter au plus tard le {date}."
   },
   "LegalUpdateView": {
     "accept": "Accepter et continuer",
@@ -4148,6 +4160,8 @@
     "description": "Examinez les documents en vigueur :",
     "dpa": "DPA",
     "memberWaiting": "Un administrateur de l’entreprise doit accepter les conditions générales et le DPA mis à jour. Vous pourrez réessayer après leur acceptation ou vous déconnecter.",
+    "moveAcceptance": "Lemon Squeezy cesse de traiter les paiements le 31 mars 2027. À l’avenir, le paiement passera par {processor}. Votre cocontractant reste Benjamin Wagner\u00a0; l’offre, le prix et le jour de facturation restent inchangés. J’accepte les conditions générales modifiées (version du {date}) pour {company} et je consens au transfert de l’abonnement, y compris du moyen de paiement enregistré.",
+    "moveSubtitle": "Merci d’examiner et d’accepter au plus tard le {date}.",
     "privacy": "Politique de confidentialité",
     "retry": "Réessayer",
     "subprocessors": "Sous-traitants",
@@ -6678,6 +6692,16 @@
       "title": "Passer à {plan} dans Lemon Squeezy",
       "where": "La formule se change sur la page de facturation de Lemon Squeezy. Elle s’ouvre avec la session déjà ouverte, quelle que soit l’adresse e-mail avec laquelle le paiement a été effectué. Cela se fait en trois étapes."
     },
+    "changeStripe": {
+      "billingNote": "Les boutons « Passer à » et « Rétrograder » affichent les étapes et ouvrent la page de facturation de Stripe pour cet abonnement, où vous changez de formule. « {billing} » ouvre la même page pour gérer la carte, les factures et la résiliation. Tout administrateur de cet espace de travail peut utiliser les deux, quelle que soit l’adresse e-mail avec laquelle l’abonnement a été payé.",
+      "charge": "Stripe applique la modification immédiatement. Pour une formule supérieure, la différence pour le reste de la période de facturation est prélevée sur le moyen de paiement enregistré ; pour une formule inférieure, elle est déduite des prochaines factures. Facturation affiche la nouvelle formule à votre retour.",
+      "open": "Ouvrir Stripe",
+      "stepConfirm": "Continuez, vérifiez le montant et confirmez la modification.",
+      "stepPlan": "À côté de la formule actuelle, choisissez de mettre à jour l’abonnement.",
+      "stepSelect": "Sélectionnez {plan}. La quantité suit le nombre de membres actifs et reste inchangée.",
+      "title": "Passer à {plan} dans Stripe",
+      "where": "La formule se change sur la page de facturation de Stripe. Elle s’ouvre avec la session déjà ouverte, quelle que soit l’adresse e-mail avec laquelle le paiement a été effectué. Cela se fait en trois étapes."
+    },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",
     "fieldHelp": {
@@ -6695,6 +6719,7 @@
     },
     "fileStorage": "Stockage de fichiers",
     "fileStorageUsage": "{used} sur {limit}",
+    "manageBilling": "Gérer la facturation",
     "managedExternallyNote": "Cet espace de travail utilise une formule Enterprise réglée sur facture. Contactez votre gestionnaire de compte pour toute modification.",
     "manageWithLemonSqueezy": "Gérer avec Lemon Squeezy",
     "picker": {

@@ -4,6 +4,7 @@ import { localEmailRequest } from "./local-email-provider.mjs";
 import { localLemonSqueezyRequest } from "./local-lemonsqueezy-provider.mjs";
 import { localOAuthRequest } from "./local-oauth-provider.mjs";
 import { localResendRequest } from "./local-resend-provider.mjs";
+import { localStripeRequest } from "./local-stripe-provider.mjs";
 import { installNetworkGuard } from "./network-guard-core.mjs";
 
 installNetworkGuard({
@@ -17,5 +18,6 @@ installNetworkGuard({
     localLemonSqueezyRequest,
     localOAuthRequest,
     localResendRequest,
+    localStripeRequest,
   ],
 });

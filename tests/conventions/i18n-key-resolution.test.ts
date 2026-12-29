@@ -233,6 +233,7 @@ const ACTIVITY_FIELD_KEYS = [
   "ActivityDetail.fields.isNewCompany",
   "ActivityDetail.fields.leftAt",
   "ActivityDetail.fields.markdown",
+  "ActivityDetail.fields.movedSubscriptionId",
   "ActivityDetail.fields.prompt",
   "ActivityDetail.fields.publishSummary",
   "ActivityDetail.fields.putAccessPreset",

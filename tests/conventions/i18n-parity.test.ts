@@ -48,6 +48,8 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["bis zum"],
     "LegalUpdateAlert.adminDescription": ["bis zum"],
     "LegalUpdateAlert.memberDescription": ["bis zum"],
+    "LegalUpdateAlert.moveDescription": ["bis zum"],
+    "LegalUpdateView.moveSubtitle": ["bis zum"],
     "LegalUpdateView.subtitle": ["bis zum"],
   },
   fr: {
@@ -55,6 +57,8 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["au plus tard"],
     "LegalUpdateAlert.adminDescription": ["au plus tard"],
     "LegalUpdateAlert.memberDescription": ["au plus tard"],
+    "LegalUpdateAlert.moveDescription": ["au plus tard"],
+    "LegalUpdateView.moveSubtitle": ["au plus tard"],
     "LegalUpdateView.subtitle": ["au plus tard"],
   },
   it: {
@@ -62,6 +66,8 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["entro il"],
     "LegalUpdateAlert.adminDescription": ["entro il"],
     "LegalUpdateAlert.memberDescription": ["entro il"],
+    "LegalUpdateAlert.moveDescription": ["entro il"],
+    "LegalUpdateView.moveSubtitle": ["entro il"],
     "LegalUpdateView.subtitle": ["entro il"],
   },
   es: {
@@ -69,6 +75,8 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["a más tardar"],
     "LegalUpdateAlert.adminDescription": ["a más tardar"],
     "LegalUpdateAlert.memberDescription": ["a más tardar"],
+    "LegalUpdateAlert.moveDescription": ["a más tardar"],
+    "LegalUpdateView.moveSubtitle": ["a más tardar"],
     "LegalUpdateView.subtitle": ["a más tardar"],
   },
 };

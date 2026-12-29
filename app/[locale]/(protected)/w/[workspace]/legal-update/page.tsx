@@ -14,8 +14,10 @@ export default async function LegalUpdatePage() {
   const resolution = await requireAccountState(["allowed", "legal"]);
   const status = resolution.legalStatus;
 
-  if (!status || !status.contractNoticeSent || status.contractAccepted || !status.effectiveAt)
-    redirect(await appRedirectHref(WORKSPACE_LANDING_PATH));
+  if (!status) redirect(await appRedirectHref(WORKSPACE_LANDING_PATH));
+
+  const contractDue = status.contractNoticeSent && !status.contractAccepted && status.effectiveAt;
+  if (!contractDue && !status.subscriptionMove) redirect(await appRedirectHref(WORKSPACE_LANDING_PATH));
 
   return (
     <CenteredCardPage className="animate-page-result-in motion-reduce:animate-none">

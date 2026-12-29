@@ -1290,7 +1290,8 @@ describeDatabase("registration against a real database", () => {
       }),
     );
 
-    const statusInteractor = new GetLegalStatusInteractor(auditRepo);
+    const companyRepo = new PrismaCompanyRepo(new PrismaBillingUsageRepo());
+    const statusInteractor = new GetLegalStatusInteractor(auditRepo, companyRepo);
     const afterDeadline = new Date("2026-08-07T00:00:00.000Z");
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(afterDeadline);
@@ -1307,7 +1308,7 @@ describeDatabase("registration against a real database", () => {
       });
 
       activeTenantUser.value = admin;
-      await new AcceptLegalDocumentsInteractor(auditRepo, eventService).invoke({
+      await new AcceptLegalDocumentsInteractor(auditRepo, eventService, companyRepo).invoke({
         agreeToLegalDocuments: true,
       });
 

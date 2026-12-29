@@ -89,6 +89,19 @@ describe("GetSubscriptionInteractor", () => {
     expect(subscription.hasBillingPortal).toBe(true);
   });
 
+  it.each([
+    ["expired", false],
+    ["active", true],
+  ])("takes a Stripe subscription that is %s for a running one: %s", async (status, running) => {
+    const subscription = await readSubscription(billingManager(), { lemonSqueezyId: "sub_1Abc", status });
+
+    expect(subscription).toMatchObject({
+      hasActiveSubscription: running,
+      hasBillingPortal: true,
+      billingProvider: "stripe",
+    });
+  });
+
   it("says a billing portal exists without reaching the billing provider", async () => {
     const subscription = await readSubscription(readOnlyMember());
 

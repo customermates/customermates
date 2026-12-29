@@ -37,7 +37,7 @@ describe("LegalUpdateStore", () => {
   it("does not call the acceptance action while unchecked", async () => {
     const { store } = setup();
 
-    await store.accept();
+    await store.accept(false);
 
     expect(legalActions.acceptLegalDocumentsAction).not.toHaveBeenCalled();
   });
@@ -52,7 +52,7 @@ describe("LegalUpdateStore", () => {
     const { loadingOverlayStore, store } = setup();
     store.setChecked(true);
 
-    const pending = store.accept();
+    const pending = store.accept(false);
     expect(loadingOverlayStore.isLoading).toBe(true);
     expect(legalActions.acceptLegalDocumentsAction).toHaveBeenCalledWith({
       agreeToLegalDocuments: true,
@@ -61,6 +61,19 @@ describe("LegalUpdateStore", () => {
     finish({ ok: true, data: { agreeToLegalDocuments: true } });
     await pending;
     expect(loadingOverlayStore.isLoading).toBe(false);
+  });
+
+  it("sends the transfer only when the page showed it", async () => {
+    legalActions.acceptLegalDocumentsAction.mockResolvedValue({ ok: true, data: { agreeToLegalDocuments: true } });
+    const { store } = setup();
+    store.setChecked(true);
+
+    await store.accept(true);
+
+    expect(legalActions.acceptLegalDocumentsAction).toHaveBeenCalledWith({
+      agreeToLegalDocuments: true,
+      agreeToSubscriptionMove: true,
+    });
   });
 
   it("shows the established validation toast when acceptance fails", async () => {
@@ -72,7 +85,7 @@ describe("LegalUpdateStore", () => {
     const { store } = setup();
     store.setChecked(true);
 
-    await store.accept();
+    await store.accept(false);
 
     expect(toasts.toastZodErrorTree).toHaveBeenCalledWith(error);
   });
