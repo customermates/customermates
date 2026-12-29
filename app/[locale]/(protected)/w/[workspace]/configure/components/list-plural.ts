@@ -42,6 +42,7 @@ function italianPlural(word: string) {
 
 function portuguesePlural(word: string) {
   if (/s$/i.test(word)) return word;
+  if (/^(e?mail|deal)$/i.test(word)) return withEnding(word, "s");
   if (/(^m|irm|cidad|órg)ão$/i.test(word)) return withEnding(word, "s");
   if (/ão$/i.test(word)) return withEnding(word.slice(0, -2), "ões");
   if (/m$/i.test(word)) return withEnding(word.slice(0, -1), "ns");
@@ -55,17 +56,19 @@ function portuguesePlural(word: string) {
 }
 
 function polishPlural(word: string) {
-  if (/[iyąęó]$/i.test(word)) return word;
+  if (/[iyąęóń]$/i.test(word)) return word;
   if (/[kg]a$/i.test(word)) return withEnding(word.slice(0, -1), "i");
-  if (/wca$/i.test(word)) return withEnding(word.slice(0, -1), "y");
+  if (/[^aeiouyąęó]ca$/i.test(word)) return withEnding(word.slice(0, -1), "y");
   if (/([jilc]|[csrd]z|ż)a$/i.test(word)) return withEnding(word.slice(0, -1), "e");
   if (/a$/i.test(word)) return withEnding(word.slice(0, -1), "y");
   if (/[eo]$/i.test(word)) return withEnding(word.slice(0, -1), "a");
   if (/ść$/i.test(word)) return withEnding(word.slice(0, -1), "ci");
-  if (/(?<![mu])ent$/i.test(word)) return withEnding(word.slice(0, -1), "ci");
+  if (/(kli|pacj|ag|stud|produc|konkur|kontrah|konsum|prezyd|refer|ofer|abon|rezyd)ent$/i.test(word))
+    return withEnding(word.slice(0, -1), "ci");
   if (/(pracow|użytkow|kierow)nik$/i.test(word)) return withEnding(word.slice(0, -1), "cy");
+  if (/iec$/i.test(word)) return withEnding(word.slice(0, -3), "cy");
   if (/(partner|menedżer|lider|inwestor)$/i.test(word)) return withEnding(word, "zy");
-  if (/[^i]ek$/i.test(word)) return withEnding(word.slice(0, -2), "ki");
+  if (/\p{L}[^i]ek$/iu.test(word)) return withEnding(word.slice(0, -2), "ki");
   if (/ó[łrd]$/i.test(word)) return withEnding(word.slice(0, -2), `o${word.slice(-1)}y`);
   if (/[kg]$/i.test(word)) return withEnding(word, "i");
   if (/([jlcż]|[csr]z)$/i.test(word)) return withEnding(word, "e");
@@ -73,13 +76,17 @@ function polishPlural(word: string) {
 }
 
 function dutchPlural(word: string) {
+  if (/kans$/i.test(word)) return withEnding(word, "en");
+  if (/prijs$/i.test(word)) return withEnding(word.slice(0, -1), "zen");
+  if (/(adres|budget|map|model|pakket|plan|stel|vak)$/i.test(word)) return withEnding(`${word}${word.slice(-1)}`, "en");
   if (/(en|s)$/i.test(word)) return word;
   if (/heid$/i.test(word)) return withEnding(word.slice(0, -3), "eden");
   if (/(ij|ie)f$/i.test(word)) return withEnding(word.slice(0, -1), "ven");
   if (/ee$/i.test(word)) return withEnding(word, "ën");
-  if (/(e|el|er|em|eau|account|asset|deal|event|lead|mail|meeting|shop|team|ticket)$/i.test(word))
+  if (/(e|(?<!e)el|er|(?<!e)em|eau|eur)$/i.test(word)) return withEnding(word, "s");
+  if (/(account|app|asset|bug|call|chat|club|deal|event|job|lead|mail|meeting|post)$/i.test(word))
     return withEnding(word, "s");
-  if (/(budget|pakket|plan|map|vak)$/i.test(word)) return withEnding(`${word}${word.slice(-1)}`, "en");
+  if (/(restaurant|shop|sprint|station|tag|task|team|ticket|tool)$/i.test(word)) return withEnding(word, "s");
   if (/[aiouy]$/i.test(word)) return withEnding(word, "'s");
   if (/(aa|ee|oo|uu)[^aeiou]$/i.test(word)) return withEnding(`${word.slice(0, -2)}${word.slice(-1)}`, "en");
   return withEnding(word, "en");
@@ -100,6 +107,8 @@ export function suggestListPlural(name: string, locale: string) {
   const trimmed = name.trimEnd();
   const match = /^(.*?)(?<![\p{L}\p{N}])(\p{L}+)$/u.exec(trimmed);
   if (!match) return trimmed;
-  const pluralize = pluralizers[locale.slice(0, 2).toLowerCase()] ?? englishPlural;
+  const language = locale.slice(0, 2).toLowerCase();
+  if (/\s/.test(trimmed) && (language === "pl" || language === "pt")) return trimmed;
+  const pluralize = pluralizers[language] ?? englishPlural;
   return `${match[1]}${pluralize(match[2])}`;
 }
