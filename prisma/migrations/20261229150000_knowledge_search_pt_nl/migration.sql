@@ -1,15 +1,27 @@
 -- Knowledge Base pages and the text of files are found by word forms in Portuguese and Dutch too. PostgreSQL ships no
 -- Polish stemmer; Polish words are found as they are written, through 'simple'.
 --
--- The function is committed first. The lock waits for writes that are already open, so every row is either there when
--- the updates below start or was written with the new function.
+-- The lock waits for writes that are already open, so every row is either there when the next migration writes the texts
+-- again or was written with the new function. New writes queue behind a waiting lock, so one attempt ends after two
+-- seconds and lets them through; once granted, the lock is held only for the replacement of the function.
 --
--- Recovery when the lock is not granted in time or an update is aborted: fix the cause, run
--- prisma migrate resolve --rolled-back 20261229150000_knowledge_search_pt_nl, then prisma migrate deploy. Every step can
--- run twice. Never mark the migration as applied instead: the texts that are left would stay without the new word forms.
+-- Recovery when no attempt gets the lock: end the open transaction that holds it, run
+-- prisma migrate resolve --rolled-back 20261229150000_knowledge_search_pt_nl, then prisma migrate deploy.
 BEGIN;
-SET LOCAL lock_timeout = '60s';
-LOCK TABLE "WikiPageSection", "RecordFileChunk" IN SHARE MODE;
+SET LOCAL lock_timeout = '2s';
+DO $$
+BEGIN
+  FOR attempt IN 1..60 LOOP
+    BEGIN
+      LOCK TABLE "WikiPageSection", "RecordFileChunk" IN SHARE MODE;
+      RETURN;
+    EXCEPTION WHEN lock_not_available THEN
+      PERFORM pg_sleep(1);
+    END;
+  END LOOP;
+  RAISE lock_not_available USING MESSAGE = 'A write to "WikiPageSection" or "RecordFileChunk" stayed open for minutes';
+END
+$$;
 CREATE OR REPLACE FUNCTION wiki_search_weighted_vector(content text, weight "char") RETURNS tsvector
 LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = public, pg_catalog AS $$
   SELECT
@@ -22,16 +34,4 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = public, pg_catalog AS $$
     setweight(to_tsvector('portuguese'::regconfig, content), weight) ||
     setweight(to_tsvector('dutch'::regconfig, content), weight)
 $$;
-COMMIT;
-
--- A stored generated column is computed again only when a column it reads is written, so the text is written back
--- unchanged. That takes row locks only, for one table at a time; readers keep the old vectors until the commit. The
--- vectors only gain words, so the previous deployment reads them as before. WikiPage."searchVector" is retired and
--- never read; it stays as it is.
-BEGIN;
-UPDATE "WikiPageSection" SET "text" = "text";
-COMMIT;
-
-BEGIN;
-UPDATE "RecordFileChunk" SET "text" = "text";
 COMMIT;
