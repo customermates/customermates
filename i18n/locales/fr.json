@@ -3177,6 +3177,18 @@
         "title": "Partir d’un modèle"
       }
     },
+    "widgetGrid": {
+      "column": "colonne {column} sur {columns}",
+      "moveDown": "Déplacer vers le bas",
+      "moveLeft": "Déplacer vers la gauche",
+      "moveRight": "Déplacer vers la droite",
+      "moveUp": "Déplacer vers le haut",
+      "narrower": "Rétrécir",
+      "shorter": "Réduire la hauteur",
+      "size": "{name}\u00a0: largeur {width} colonnes sur {columns}, hauteur {height, plural, one {# ligne} other {# lignes}}.",
+      "taller": "Augmenter la hauteur",
+      "wider": "Élargir"
+    },
     "widgetKinds": {
       "activityTimeline": "Chronologie des activités"
     }

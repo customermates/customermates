@@ -3177,6 +3177,18 @@
         "title": "Começar com um modelo"
       }
     },
+    "widgetGrid": {
+      "column": "coluna {column} de {columns}",
+      "moveDown": "Mover para baixo",
+      "moveLeft": "Mover para a esquerda",
+      "moveRight": "Mover para a direita",
+      "moveUp": "Mover para cima",
+      "narrower": "Estreitar",
+      "shorter": "Diminuir a altura",
+      "size": "{name}: {width} de {columns} colunas de largura, {height, plural, one {# linha} other {# linhas}} de altura.",
+      "taller": "Aumentar a altura",
+      "wider": "Alargar"
+    },
     "widgetKinds": {
       "activityTimeline": "Linha do tempo de atividades"
     }

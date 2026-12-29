@@ -1,10 +1,246 @@
+import type { Locator, Page } from "@playwright/test";
+import type { Client } from "pg";
+
+import { randomUUID } from "node:crypto";
+
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { GRID_BREAKPOINTS, GRID_COLS } from "../../app/[locale]/(protected)/w/[workspace]/dashboard/components/grid.constants";
 import { DisplayType } from "../../features/widget/widget-display.schema";
 import { widgetDisplayRequirement } from "../../features/widget/widget-display-rules";
 import { presetId } from "../../features/records/crm-preset";
-import { expect, test, collectPageErrors } from "./fixtures";
-import { pagePath } from "./app-paths";
+import { postOk } from "./api";
+import { desktopOnly, expect, phoneOnly, test, collectPageErrors } from "./fixtures";
+import { itemMenuLabels, openItemContextMenu } from "./item-actions";
+import { companyPath, pagePath } from "./app-paths";
+import { invokesServerAction, serverActionIds } from "./server-actions";
+
+const { Dashboard, RecordWidgets } = englishMessages;
+const STEPS = {
+  left: Dashboard.widgetGrid.moveLeft,
+  right: Dashboard.widgetGrid.moveRight,
+  up: Dashboard.widgetGrid.moveUp,
+  down: Dashboard.widgetGrid.moveDown,
+  wider: Dashboard.widgetGrid.wider,
+  narrower: Dashboard.widgetGrid.narrower,
+  taller: Dashboard.widgetGrid.taller,
+  shorter: Dashboard.widgetGrid.shorter,
+};
+
+/** Number widgets in two rows: three beside each other and one below them. */
+async function createFigures(page: Page, companyId: string) {
+  const { revision } = await postOk(page, "/api/v1/model/read", {});
+  const ids: Record<string, string> = {};
+  for (const [name, layout] of Object.entries({
+    First: { x: 0, y: 0, w: 4, h: 2 },
+    Second: { x: 4, y: 0, w: 4, h: 2 },
+    Third: { x: 8, y: 0, w: 4, h: 2 },
+    Below: { x: 0, y: 2, w: 12, h: 2 },
+  })) {
+    const saved = await postOk(page, "/api/v1/widgets/save", {
+      expectedRevision: revision,
+      idempotencyKey: randomUUID(),
+      name,
+      isTemplate: false,
+      measure: {
+        source: { typeId: presetId(companyId, "deal"), filters: [], relationships: [] },
+        aggregation: "count",
+        valueFieldId: null,
+        groupBy: null,
+        groupLimit: 100,
+      },
+      displayOptions: { displayType: "number" },
+      layout,
+    });
+    ids[name] = saved.id;
+  }
+  return ids;
+}
+
+async function savedPlaces(database: Client, companyId: string, breakpoint: string) {
+  const { rows } = await database.query<{ name: string; layout: Record<string, Record<"x" | "y" | "w" | "h", number>> }>(
+    'SELECT name, layout FROM "Widget" WHERE "companyId"=$1 AND "deletedAt" IS NULL',
+    [companyId],
+  );
+  return Object.fromEntries(
+    rows.map(({ name, layout }) => {
+      const place = layout[breakpoint];
+      return [name, place && [place.x, place.y, place.w, place.h]];
+    }),
+  );
+}
+
+async function chooseWithKeyboard(page: Page, opener: Locator, label: string) {
+  await opener.press("Shift+F10");
+  const menu = page.getByRole("menu");
+  await expect(menu.getByRole("menuitem").first()).toBeFocused();
+  const names = await menu.locator('[role="menuitem"]:not([data-disabled])').allTextContents();
+  for (const name of names.slice(0, names.indexOf(label))) {
+    await expect(menu.getByRole("menuitem", { name, exact: true })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+  }
+  await expect(menu.getByRole("menuitem", { name: label, exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(menu).toHaveCount(0);
+}
+
+test("moves and resizes a dashboard card with the keyboard alone, says where it is now and keeps it", async ({
+  page,
+  database,
+  companyId,
+}) => {
+  desktopOnly("A phone has no keyboard to open the menu with");
+  const errors = collectPageErrors(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await createFigures(page, companyId);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const opener = page.getByRole("button", { name: RecordWidgets.dataTitle.replace("{name}", "First"), exact: true });
+  const status = page.locator("[data-widget-steps-status]");
+  const places = () => savedPlaces(database, companyId, "lg");
+  await expect(opener).toBeAttached();
+  const edit = page.getByRole("button", { name: Dashboard.widgetEditor.editTitle.replace("{name}", "First") });
+  for (const button of [opener, edit]) await expect(button).toHaveAttribute("aria-keyshortcuts", "Shift+F10");
+  await opener.focus();
+
+  await opener.press("Shift+F10");
+  const menu = page.getByRole("menu");
+  for (const [label, possible] of [
+    [STEPS.left, false],
+    [STEPS.right, true],
+    [STEPS.up, false],
+    [STEPS.down, true],
+    [STEPS.wider, true],
+    [STEPS.narrower, true],
+    [STEPS.taller, true],
+    [STEPS.shorter, false],
+  ] as const) {
+    const entry = menu.getByRole("menuitem", { name: label, exact: true });
+    if (possible) await expect(entry).toBeEnabled();
+    else await expect(entry).toBeDisabled();
+  }
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(opener).toBeFocused();
+
+  await chooseWithKeyboard(page, opener, STEPS.right);
+  await expect(opener).toBeFocused();
+  await expect(status).toHaveText("First: column 5 of 12, place 2 of 4.");
+  await expect.poll(places).toMatchObject({ First: [4, 0, 4, 2], Second: [0, 0, 4, 2], Third: [8, 0, 4, 2] });
+
+  await chooseWithKeyboard(page, opener, STEPS.down);
+  await expect(opener).toBeFocused();
+  await expect(status).toHaveText("First: column 5 of 12, place 4 of 4.");
+  await expect.poll(places).toMatchObject({ First: [4, 4, 4, 2], Below: [0, 2, 12, 2] });
+
+  await chooseWithKeyboard(page, opener, STEPS.wider);
+  await expect(status).toHaveText("First: 5 of 12 columns wide, 2 rows high.");
+  await chooseWithKeyboard(page, opener, STEPS.taller);
+  await expect(status).toHaveText("First: 5 of 12 columns wide, 3 rows high.");
+  await expect(opener).toBeFocused();
+  await expect.poll(places).toMatchObject({ First: [4, 4, 5, 3] });
+
+  await page.reload();
+  const card = page.locator(".react-grid-item").filter({ has: opener });
+  const below = page
+    .locator(".react-grid-item")
+    .filter({ has: page.getByRole("heading", { name: "Below", exact: true }) });
+  await expect
+    .poll(async () => {
+      const [moved, above] = [await card.boundingBox(), await below.boundingBox()];
+      return moved && above && moved.y > above.y && moved.height > above.height;
+    })
+    .toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("keeps the card in view that the keyboard moves out of the window", async ({ page, companyId }) => {
+  desktopOnly("A phone has no keyboard to open the menu with");
+  await page.setViewportSize({ width: 1440, height: 420 });
+  await createFigures(page, companyId);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const opener = page.getByRole("button", { name: RecordWidgets.dataTitle.replace("{name}", "First"), exact: true });
+  await expect(opener).toBeAttached();
+  await opener.focus();
+  for (let step = 0; step < 4; step++) await chooseWithKeyboard(page, opener, STEPS.taller);
+  await chooseWithKeyboard(page, opener, STEPS.down);
+  await expect(opener).toBeFocused();
+  await expect(opener).toBeInViewport({ ratio: 0.5 });
+});
+
+test("offers a phone only the steps that make sense in one column, and saves them for that width", async ({
+  page,
+  database,
+  companyId,
+}) => {
+  phoneOnly("The one-column grid belongs to phones");
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const ids = await createFigures(page, companyId);
+  await page.reload();
+  const area = page.locator(`[data-focus-target="widget:${ids.First}"] [data-item-actions]`);
+  await expect(area).toBeVisible();
+  const { width } = (await page.locator(".react-grid-layout").boundingBox()) ?? { width: 0 };
+  expect(width).toBeLessThanOrEqual(GRID_BREAKPOINTS.sm);
+
+  expect(await itemMenuLabels(page, await openItemContextMenu(page, area))).toEqual([
+    RecordWidgets.viewData,
+    Dashboard.widgetEditor.editTitle.replace("{name}", "First"),
+    STEPS.up,
+    STEPS.down,
+    STEPS.narrower,
+    STEPS.taller,
+    STEPS.shorter,
+  ]);
+
+  const shownOrder = async () => {
+    const tops = await Promise.all(
+      Object.entries(ids).map(async ([name, id]) => {
+        const card = await page.locator(`[data-focus-target="widget:${id}"]`).boundingBox();
+        return { name, top: card?.y ?? Number.NaN };
+      }),
+    );
+    return tops.sort((left, right) => left.top - right.top).map(({ name }) => name);
+  };
+  await expect.poll(shownOrder).toEqual(["First", "Second", "Third", "Below"]);
+  const third = page.locator(`[data-focus-target="widget:${ids.Third}"] [data-item-actions]`);
+  const menu = await openItemContextMenu(page, third);
+  await menu.getByRole("menuitem", { name: STEPS.up, exact: true }).click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.locator("[data-widget-steps-status]")).toHaveText("Third is now at place 2 of 4.");
+  await expect
+    .poll(() => savedPlaces(database, companyId, "xs"))
+    .toEqual({ First: [0, 0, 2, 2], Third: [0, 2, 2, 2], Second: [0, 4, 2, 2], Below: [0, 6, 2, 2] });
+  expect(await savedPlaces(database, companyId, "lg")).toEqual({
+    First: [0, 0, 4, 2],
+    Second: [4, 0, 4, 2],
+    Third: [8, 0, 4, 2],
+    Below: [0, 2, 12, 2],
+  });
+  await page.reload();
+  await expect(area).toBeVisible();
+  await expect.poll(shownOrder).toEqual(["First", "Third", "Second", "Below"]);
+  expect(errors).toEqual([]);
+});
+
+test("says the same step again after its save was refused", async ({ page, database, companyId }) => {
+  desktopOnly("A phone has no keyboard to open the menu with");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await createFigures(page, companyId);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const opener = page.getByRole("button", { name: RecordWidgets.dataTitle.replace("{name}", "First"), exact: true });
+  const status = page.locator("[data-widget-steps-status]");
+  const reads = serverActionIds("app/[locale]/(protected)/w/[workspace]/dashboard/actions.ts", "refreshWidgetsAction");
+  await expect(opener).toBeAttached();
+  await page.waitForLoadState("networkidle");
+  await database.query('UPDATE "Widget" SET version=version+1 WHERE "companyId"=$1', [companyId]);
+  const readAgain = page.waitForResponse((response) => invokesServerAction(response.request(), reads));
+  await opener.focus();
+  await chooseWithKeyboard(page, opener, STEPS.right);
+  await readAgain;
+  await expect(status).toHaveText("");
+  await chooseWithKeyboard(page, opener, STEPS.right);
+  await expect(status).toHaveText("First: column 5 of 12, place 2 of 4.");
+  await expect.poll(() => savedPlaces(database, companyId, "lg")).toMatchObject({ First: [4, 0, 4, 2] });
+});
 
 test("persists every chart style, appearance, a copied template, resizing and deletion through the unified builder", async ({
   page,

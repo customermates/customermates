@@ -9,6 +9,7 @@ import { RecordOperationResultSchema } from "../../features/records/record-query
 import { recordInvariant } from "../../features/records/record-invariant";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk } from "./api";
+import { itemMenuLabels, openItemContextMenu } from "./item-actions";
 import { createView, openShareDialog, openViewMenu, rail, readModel, saveRole, teammate } from "./view-sharing-helpers";
 import { companyPath } from "./app-paths";
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
@@ -254,7 +255,10 @@ test("shares a dashboard view with one role, then everyone, read-only for teamma
     await chip.click();
     await expect(chip).toHaveAttribute("aria-current", "page");
     await expect(member.page).toHaveURL(new RegExp(`[?&]view=${viewId}`));
-    await expect(member.page.getByRole("heading", { name: "Shared number", exact: true })).toBeVisible();
+    const memberCard = member.page.getByRole("heading", { name: "Shared number", exact: true });
+    await expect(memberCard).toBeVisible();
+    const memberMenu = await openItemContextMenu(member.page, memberCard);
+    expect(await itemMenuLabels(member.page, memberMenu)).toEqual([englishMessages.RecordWidgets.viewData]);
     await expect(member.page.locator("#dashboard-add-widget")).toHaveCount(0);
     await expect(
       member.page.getByRole("button", {

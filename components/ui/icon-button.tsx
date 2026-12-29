@@ -27,6 +27,7 @@ type Props = BaseProps &
     | {
         onClick: () => void;
         disabled?: boolean;
+        keyShortcuts?: string;
         pressed?: boolean;
         tabIndex?: number;
         type?: "button" | "submit";
@@ -63,6 +64,7 @@ export function IconButton({
       )
     ) : (
       <button
+        aria-keyshortcuts={rest.keyShortcuts}
         aria-label={label}
         aria-pressed={rest.pressed}
         className={controlClassName}

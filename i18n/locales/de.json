@@ -3177,6 +3177,18 @@
         "title": "Mit einer Vorlage starten"
       }
     },
+    "widgetGrid": {
+      "column": "Spalte {column} von {columns}",
+      "moveDown": "Nach unten",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
+      "moveUp": "Nach oben",
+      "narrower": "Schmaler",
+      "shorter": "Niedriger",
+      "size": "{name}: {width} von {columns} Spalten breit, {height, plural, one {# Zeile} other {# Zeilen}} hoch.",
+      "taller": "Höher",
+      "wider": "Breiter"
+    },
     "widgetKinds": {
       "activityTimeline": "Aktivitätsverlauf"
     }
@@ -3455,8 +3467,8 @@
       "linkCopied": "Link kopiert",
       "menu": "Ansichtsaktionen",
       "modified": "Ungespeicherte Änderungen",
-      "moveLeft": "Nach links verschieben",
-      "moveRight": "Nach rechts verschieben",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
       "myFilters": "Meine Filter",
       "name": "Name",
       "namePlaceholder": "Name der Ansicht",

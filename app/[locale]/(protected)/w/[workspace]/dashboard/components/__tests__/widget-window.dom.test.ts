@@ -214,6 +214,7 @@ beforeEach(() => {
       layouts: {},
       onLayoutChange: vi.fn(),
       refreshQuery: vi.fn(),
+      setBreakpoint: vi.fn(),
       setItems: vi.fn(),
     },
   }));
