@@ -8,7 +8,7 @@ import { MINUTE_MS } from "@/core/utils/date";
 import { createSeedContext } from "./seeds/context";
 import { runSyntheticSeed } from "./seeds/run";
 import { acquireSeedLock } from "./seeds/seed-lock";
-import { SOLUTION_SEED_BUDGET_MS } from "./seeds/solutions/seed-solutions";
+import { SOLUTION_SEED_BUDGET_MS, SOLUTION_SEED_CONCURRENCY } from "./seeds/solutions/seed-solutions";
 import { databaseUrlFromEnvironment, shouldIncludeOperatorSeedAccess } from "@/scripts/local-database-safety";
 
 const SEED_HARD_LIMIT_MS = SOLUTION_SEED_BUDGET_MS + 5 * MINUTE_MS;
@@ -39,7 +39,8 @@ async function main(): Promise<void> {
   }, SEED_HARD_LIMIT_MS);
   hardLimit.unref();
 
-  const adapter = new PrismaPg({ connectionString: databaseUrl });
+  // The driver's default of ten is fewer than the workspaces seeded at the same time; twice as many as here saves nothing.
+  const adapter = new PrismaPg({ connectionString: databaseUrl, max: SOLUTION_SEED_CONCURRENCY + 4 });
   const prisma = new PrismaClient({ adapter });
   const context = createSeedContext(prisma, {
     seedUserEmail: SYNTHETIC_SEED_USER.email,
