@@ -50,9 +50,6 @@ features:
       - icon: Inbox
         title: Ein Posteingang, jeder Kanal
         description: E-Mail, LinkedIn, WhatsApp, Instagram und Telegram in einem nativen Posteingang direkt im CRM. Threads verknüpfen sich mit dem Kontakt, der Kontext folgt der Konversation.
-      - icon: Sparkles
-        title: Externe KI-Clients per MCP
-        description: Ein unterstützter externer Client kann erlaubte CRM- und Postfachoperationen über MCP nutzen. Client, Modell, Abonnement und Nutzung sind separat.
       - icon: MessageCircle
         title: WhatsApp, Instagram & Telegram
         description: WhatsApp-, Instagram- und Telegram-Chats beim Kunden, neben E-Mail und LinkedIn.
@@ -93,21 +90,18 @@ features:
         description: Datensätze anlegen, ohne die Seite zu verlassen.
 
   - title: Datenverwaltung
-    subtitle: Offene Datenschnittstellen und Reporting
+    subtitle: Import, Export und Reporting
     gridCols: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
     features:
       - icon: BarChart3
         title: Reports & Dashboards
         description: Machen Sie gespeicherte CRM-Daten nutzbar. Bauen Sie Dashboards für unterstützte Anzahlen, Werte und Gruppierungen. Zykluszeit und Team-Performance benötigen externe Berechnungen.
       - icon: Upload
-        title: XLSX-Import und offene Schnittstellen
-        description: Importieren Sie Datensätze als Excel-Datei (XLSX) oder CSV-Datei, jeweils einen Datensatztyp auf einmal, oder legen Sie sie über REST oder einen externen KI-Client per MCP an.
+        title: XLSX-Import
+        description: Importieren Sie Datensätze als Excel-Datei (XLSX) oder CSV-Datei, jeweils einen Datensatztyp auf einmal.
       - icon: Download
-        title: XLSX-Export & REST-API
-        description: Die aktuelle Ansicht eines Datensatztyps als XLSX exportieren oder CRM-Ressourcen über die REST API für selbst betriebene Integrationen lesen. CSV- und Komplettexporte gibt es nicht.
-      - icon: FileText
-        title: Verknüpfte CRM-Datensätze
-        description: Verknüpfen Sie Kontakte, Organisationen, Deals, Services und Aufgaben über unterstützte Beziehungen.
+        title: XLSX-Export
+        description: Die aktuelle Ansicht eines Datensatztyps als XLSX exportieren. CSV- und Komplettexporte gibt es nicht.
 
   - title: Zusammenarbeit im Team
     subtitle: Mehrbenutzerfähigkeit, Rechte, Einladungen
@@ -131,8 +125,8 @@ features:
     gridCols: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
     features:
       - icon: Sparkles
-        title: Gehostete Mate-Funktion
-        description: Alle bezahlten Cloud-Tarife umfassen eine In-App-Berechtigung für Mate und ein monatliches Kontingent an gehosteten KI-Credits pro aktivem Nutzer. Die Live-Verfügbarkeit hängt von der gehosteten Umgebung ab. Wenn aktiviert, verlangen Löschungen, Importe und Änderungen an Zugriffsrechten zuerst Ihre Freigabe. Self-Hosted enthält weder Mate noch gehostete Credits.
+        title: Mate, der eingebaute Assistent
+        description: "Jeder bezahlte Cloud-Tarif enthält eine Mate-Berechtigung: ein monatliches KI-Kontingent je aktivem Nutzer. Wenn Mate in der gehosteten Umgebung aktiviert ist, fragt er vor Löschungen, Importen und Änderungen an Zugriffsrechten nach Ihrer Freigabe. Self-Hosted enthält weder Mate noch gehostete Credits."
       - icon: Sparkles
         title: Externe KI-Clients per MCP
         description: Verbinden Sie Claude, ChatGPT, Gemini oder einen anderen unterstützten Client per MCP ([[derived.mcp.tools.total]] Tools). Client und Modell sind separate Produkte.

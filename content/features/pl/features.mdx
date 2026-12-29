@@ -50,9 +50,6 @@ features:
       - icon: Inbox
         title: Jedna skrzynka, każdy kanał
         description: E-mail, LinkedIn, WhatsApp, Instagram i Telegram w jednej natywnej skrzynce wewnątrz CRM. Wątki łączą się bezpośrednio z kontaktem, więc kontekst podąża za rozmową.
-      - icon: Sparkles
-        title: Zewnętrzni klienci AI przez MCP
-        description: Obsługiwany klient zewnętrzny może korzystać z dozwolonych operacji CRM i skrzynki odbiorczej przez MCP. Klient, model, subskrypcja i zużycie to osobne sprawy.
       - icon: MessageCircle
         title: WhatsApp, Instagram i Telegram
         description: Czaty z WhatsAppa, Instagrama i Telegrama przy kliencie, obok e-maila i LinkedIna.
@@ -93,21 +90,18 @@ features:
         description: Dodawaj rekordy bez opuszczania strony.
 
   - title: Zarządzanie danymi
-    subtitle: Otwarte interfejsy danych i raportowanie
+    subtitle: Import, eksport i raportowanie
     gridCols: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
     features:
       - icon: BarChart3
         title: Raporty i pulpity
         description: Zamieniaj zapisane dane CRM w decyzje. Buduj pulpity dla obsługiwanych liczników, wartości i grupowań, także dla pól niestandardowych. Pochodne metryki, takie jak czas cyklu czy wyniki zespołu, wymagają zewnętrznego obliczenia.
       - icon: Upload
-        title: Import XLSX i otwarte interfejsy
-        description: Importuj jeden typ rekordów naraz ze skoroszytu Excela (XLSX) lub pliku CSV albo twórz rekordy przez REST lub zewnętrznego klienta AI przez MCP.
+        title: Import XLSX
+        description: Importuj jeden typ rekordów naraz ze skoroszytu Excela (XLSX) lub pliku CSV.
       - icon: Download
-        title: Eksport XLSX i REST API
-        description: Eksportuj bieżący widok jednego typu rekordów jako skoroszyt Excela (XLSX) albo odczytuj zasoby CRM przez REST API. Nie ma eksportu do CSV ani eksportu całego konta.
-      - icon: FileText
-        title: Powiązane rekordy CRM
-        description: Łącz kontakty, organizacje, szanse sprzedaży, usługi i zadania przez obsługiwane relacje.
+        title: Eksport XLSX
+        description: Eksportuj bieżący widok jednego typu rekordów jako skoroszyt Excela (XLSX). Nie ma eksportu do CSV ani eksportu całego konta.
 
   - title: Zespół i współpraca
     subtitle: Funkcje zespołowe, uprawnienia, zaproszenia
@@ -131,8 +125,8 @@ features:
     gridCols: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
     features:
       - icon: Sparkles
-        title: Hostowana funkcja Mate
-        description: Każdy płatny plan chmurowy obejmuje uprawnienie do Mate w aplikacji oraz miesięczny limit hostowanej AI na każdego aktywnego użytkownika. Aktualna dostępność zależy od środowiska hostowanego. Po włączeniu usuwanie, importy i zmiany dostępu najpierw proszą Cię o zgodę. Instalacje self-hosted nie obejmują Mate ani kredytów hostowanych.
+        title: Mate, wbudowany asystent
+        description: "Każdy płatny plan chmurowy obejmuje uprawnienie do Mate: miesięczny limit AI na każdego aktywnego użytkownika. Gdy Mate jest włączony w środowisku hostowanym, prosi Cię o zgodę przed usuwaniem, importem i zmianami dostępu. Instalacje self-hosted nie obejmują Mate ani kredytów hostowanych."
       - icon: Sparkles
         title: Zewnętrzni klienci AI przez MCP
         description: "Podłącz Claude, ChatGPT, Gemini lub innego obsługiwanego klienta przez MCP (liczba narzędzi: [[derived.mcp.tools.total]]). Klient i model są niezależne od Customermates."
