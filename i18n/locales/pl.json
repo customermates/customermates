@@ -3545,6 +3545,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Szybki start",
     "releases": "Wydania",
+    "searchApiLabel": "Szukaj w API",
+    "searchCount": "{count, plural, one {Znaleziono # stronę} few {Znaleziono # strony} many {Znaleziono # stron} other {Znaleziono # strony}}",
+    "searchEmpty": "Żadna strona nie pasuje do wyszukiwania.",
+    "searchFailed": "Nie udało się wczytać wyszukiwarki. Spróbuj ponownie.",
+    "searchLabel": "Szukaj w dokumentacji",
     "selfHosting": "Samodzielny hosting",
     "webhooks": "Webhooki"
   },

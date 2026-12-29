@@ -89,4 +89,33 @@ describe("DocsShell", () => {
     open("n8n", "/docs/n8n");
     expect(position()).toBe(700);
   });
+
+  it("opens the closed group in which the section stands that the address names", () => {
+    const shown: string[] = [];
+    Element.prototype.scrollIntoView = function (this: Element) {
+      shown.push(this.id);
+    };
+    window.history.replaceState(null, "", "/en/docs/openapi#listRoles");
+    state.pathname = "/docs/openapi";
+    act(() =>
+      root.render(
+        <DocsShell appMode="cloud">
+          <PageContainer>
+            <details id="roles">
+              <p id="listRoles" />
+            </details>
+
+            <details id="rules" />
+          </PageContainer>
+        </DocsShell>,
+      ),
+    );
+
+    expect([...container.querySelectorAll("details")].map(({ id, open }) => [id, open])).toEqual([
+      ["roles", true],
+      ["rules", false],
+    ]);
+    expect(shown).toEqual(["listRoles"]);
+    window.history.replaceState(null, "", "/");
+  });
 });

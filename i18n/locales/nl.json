@@ -3545,6 +3545,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "API doorzoeken",
+    "searchCount": "{count, plural, one {# pagina gevonden} other {# pagina's gevonden}}",
+    "searchEmpty": "Geen pagina komt overeen met je zoekopdracht.",
+    "searchFailed": "De zoekfunctie kon niet worden geladen. Probeer het opnieuw.",
+    "searchLabel": "Documentatie doorzoeken",
     "selfHosting": "Zelf hosten",
     "webhooks": "Webhooks"
   },

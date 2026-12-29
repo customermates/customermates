@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { ChevronDown } from "lucide-react";
 
@@ -9,14 +9,18 @@ type Props = {
   children: ReactNode;
   className?: string;
   defaultOpen?: boolean;
+  id?: string;
+  ref?: Ref<HTMLDetailsElement>;
   summary: ReactNode;
   summaryClassName?: string;
 };
 
-export function Disclosure({ children, className, defaultOpen = false, summary, summaryClassName }: Props) {
+export function Disclosure({ children, className, defaultOpen = false, id, ref, summary, summaryClassName }: Props) {
   return (
     <details
+      ref={ref}
       className={cn("group/disclosure print:details-content:[content-visibility:visible]", className)}
+      id={id}
       open={defaultOpen}
     >
       <summary

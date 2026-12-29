@@ -8,3 +8,7 @@ export const RAW_DOCS_MANIFEST_PATH = "generated/raw-docs-manifest.json";
 export function rawDocsManifest<T extends RawDocsManifest = RawDocsManifest>(): T {
   return readRuntimeJsonSync<T>(RAW_DOCS_MANIFEST_PATH);
 }
+
+export function withoutFrontmatter(content: string): string {
+  return content.replace(/^---\n[\s\S]*?\n---\n?/, "");
+}

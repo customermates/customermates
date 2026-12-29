@@ -172,11 +172,13 @@ function Sidebar({
   collapsible = "offcanvas",
   className,
   children,
+  onOpenAutoFocus,
   ...props
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  onOpenAutoFocus?: (event: Event) => void;
 }) {
   const t = useTranslations();
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
@@ -207,6 +209,7 @@ function Sidebar({
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
             } as React.CSSProperties
           }
+          onOpenAutoFocus={onOpenAutoFocus}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{t("Common.sidebar.title")}</SheetTitle>

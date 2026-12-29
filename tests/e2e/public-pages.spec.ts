@@ -1303,10 +1303,13 @@ test.describe("API overview", () => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
-      const names = page.locator('main a[href*="/docs/openapi/"] h2');
+      const groups = page.locator("main details[id]");
+      const names = page.locator('main a[href*="/docs/openapi/"] h3');
       for (const width of [390, 320]) {
         await page.setViewportSize({ width, height: 844 });
         await page.goto(publicPath("/docs/openapi"));
+        await groups.evaluateAll((all) => all.forEach((group) => group.setAttribute("open", "")));
+        await expect(names.last()).toBeVisible();
         expect(await names.count()).toBeGreaterThan(100);
         const cut = await names.evaluateAll((all) =>
           all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
