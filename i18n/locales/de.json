@@ -2099,6 +2099,10 @@
       "operatorCreditPrecision": "Verwende höchstens eine Nachkommastelle für die Credit-Korrektur.",
       "operatorTrialEndRequired": "Ein Testende kann nicht entfernt, sondern nur verschoben werden. Ein Löschen würde den Workspace in einer Testphase belassen, die nie abläuft.",
       "operatorUnavailable": "Die gewünschte Korrektur ist für die aktuelle Kontokonfiguration nicht verfügbar.",
+      "passkeyFreshSignInRequired": "Melde dich zuerst neu an. Passkeys kannst du nur in den ersten 15 Minuten nach der Anmeldung hinzufügen oder entfernen.",
+      "passkeyLimitReached": "Du kannst höchstens {limit} Passkeys haben. Entferne einen, den du nicht mehr nutzt.",
+      "passkeyNotAccepted": "Der Passkey wurde nicht angenommen. Versuche es noch einmal.",
+      "passkeyNotFound": "Diesen Passkey gibt es nicht mehr. Lade die Seite neu.",
       "passwordGuessable": "Dieses Passwort ist leicht zu erraten. Wähle eines, das kein gängiges Passwort ist und deine E-Mail-Adresse nicht enthält.",
       "passwordInvalid": "Das Passwort muss zwischen 8 und 128 Zeichen lang sein und mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.",
       "passwordMismatch": "Passwörter müssen übereinstimmen.",
@@ -2120,6 +2124,11 @@
       "recordAddressRegionInvalid": "In {field} ist {region} keine Region des gewählten Landes.",
       "recordCalculationBudget": "Diese Änderung erfordert eine Neuberechnung im Hintergrund.",
       "recordConfigurationInvalid": "Prüfe die Felder und Beziehungen dieser Konfiguration.",
+      "recordConfirmationChoiceNotFound": "Dieser Wert ist nicht verfügbar. Lade die Seite neu und wähle ihn noch einmal.",
+      "recordConfirmationExists": "Dieser Wert verlangt bereits einen Passkey.",
+      "recordConfirmationLimitReached": "Ein Workspace kann höchstens {limit} Werte mit einem Passkey schützen.",
+      "recordConfirmationRequired": "Nicht gespeichert: Diesen Wert musst du mit einem Passkey bestätigen.",
+      "recordConfirmationTwoPasskeys": "Füge zuerst in deinem Profil zwei Passkeys hinzu, am besten auf zwei Geräten. So kannst du Änderungen auch bestätigen, wenn du eines verlierst.",
       "recordDateInvalid": "Gib ein gültiges Datum ein.",
       "recordDateRangeInvalid": "Gib einen gültigen Zeitraum ein, dessen Ende nicht vor dem Beginn liegt.",
       "recordDependencies": "Aktualisiere zuerst die abhängigen Felder, Ansichten, Widgets oder Zuordnungen.",
@@ -2349,6 +2358,10 @@
           "read": "Workspace eingesehen"
         }
       },
+      "passkey": {
+        "created": "Passkey hinzugefügt",
+        "deleted": "Passkey entfernt"
+      },
       "public_link": {
         "allowed": "Öffentliche Links erlaubt",
         "blocked": "Öffentliche Links ausgeschaltet",
@@ -2361,6 +2374,10 @@
         "deletedPermanently": "Datensatz endgültig gelöscht",
         "restored": "Datensatz wiederhergestellt",
         "updated": "Datensatz aktualisiert"
+      },
+      "record_confirmation": {
+        "created": "Bestätigung mit Passkey eingeschaltet",
+        "deleted": "Bestätigung mit Passkey ausgeschaltet"
       },
       "record_grants": {
         "updated": "Datensatzzugriff geändert"
@@ -3654,6 +3671,9 @@
     "unpinField": "{field} von der Übersicht lösen"
   },
   "EntityTimeline": {
+    "confirmation": "Bestätigung",
+    "confirmationDetail": "Mit einem Passkey bestätigt von {name}, {time}",
+    "confirmedWithPasskey": "mit Passkey bestätigt",
     "detailDescription": "Aktivitätsdetails und zugehöriger Datensatzkontext.",
     "error": "Aktivitäten konnten nicht geladen werden.",
     "loadOlder": "Ältere laden",
@@ -4961,6 +4981,35 @@
   "PageState": {
     "loading": "Seite wird geladen"
   },
+  "Passkeys": {
+    "add": "Passkey hinzufügen",
+    "addConfirm": "Weiter",
+    "addDescription": "Dein Gerät fragt nach deinem Fingerabdruck, deinem Gesicht oder seiner PIN. Nichts davon verlässt das Gerät.",
+    "added": "Passkey hinzugefügt",
+    "addHint": "Auf diesem Gerät, deinem Handy oder einem Sicherheitsschlüssel",
+    "confirmation": {
+      "confirm": "Mit Passkey bestätigen",
+      "description": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",
+      "noPasskey": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt, und du hast noch keinen. Füge einen in deinem Profil hinzu und wähle den Wert dann noch einmal.",
+      "openProfile": "Profil öffnen",
+      "title": "Änderung bestätigen"
+    },
+    "description": "Bestätige wichtige Änderungen mit deinem Fingerabdruck, deinem Gesicht oder der PIN deines Geräts. Du meldest dich an wie bisher.",
+    "detail": "hinzugefügt am {since}",
+    "detailUsed": "hinzugefügt am {since} · zuletzt genutzt {used}",
+    "empty": "Du hast noch keinen Passkey. Füge zwei hinzu, damit du Änderungen auch bestätigen kannst, wenn du ein Gerät verlierst.",
+    "freshSignIn": "Melde dich neu an, um einen Passkey hinzuzufügen oder zu entfernen. Das schützt dein Konto, falls jemand anderes deinen Browser benutzt.",
+    "nameHint": "Zum Beispiel das Gerät, das ihn speichert",
+    "nameLabel": "Name",
+    "notUsed": "Der Passkey wurde nicht benutzt. Versuche es noch einmal.",
+    "removed": "Passkey entfernt",
+    "removeDescription": "Mit {name} kannst du dann keine Änderungen mehr bestätigen.",
+    "removeNamed": "{name} entfernen",
+    "removeTitle": "Diesen Passkey entfernen?",
+    "signInAgain": "Neu anmelden",
+    "title": "Passkeys",
+    "unsupported": "Dieser Browser unterstützt keine Passkeys. Nutze eine aktuelle Version von Chrome, Edge, Firefox oder Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Du bist angemeldet. Das Passwort aus deiner Registrierung gilt nicht mehr, weil die Adresse noch nicht bestätigt war.",
     "setPassword": "Neues Passwort festlegen"
@@ -5363,6 +5412,24 @@
     "sumOf": "Summe von {field}",
     "truncated": "Es werden die ersten {count} Datensätze angezeigt. Grenze die Filter ein, um alle zu sehen.",
     "unavailable": "Dieser Kalender ist nicht verfügbar. Prüfe Konfiguration und Zugriff."
+  },
+  "RecordConfirmation": {
+    "add": "Wert schützen",
+    "addConfirm": "Wert schützen",
+    "added": "Wert geschützt",
+    "addHint": "Dafür brauchst du zwei Passkeys in deinem Profil",
+    "choose": "Auswählen",
+    "description": "In der App nimmt ein Datensatz diese Werte erst an, wenn die Person mit einem Passkey bestätigt hat, höchstens einmal in 15 Minuten. Der Verlauf des Datensatzes zeigt die Bestätigung. Die API, KI-Apps, Importe und Automationen können die Werte weiterhin setzen, aber ohne Bestätigung im Verlauf.",
+    "empty": "Noch kein Wert verlangt eine Bestätigung.",
+    "field": "Feld",
+    "list": "Liste",
+    "removed": "Schutz entfernt",
+    "removeDescription": "Datensätze nehmen diesen Wert dann ohne Passkey an: {name}",
+    "removeNamed": "Schutz entfernen: {name}",
+    "removeTitle": "Diesen Schutz entfernen?",
+    "title": "Mit Passkey bestätigen",
+    "value": "Wert",
+    "valueHint": "Schützen lassen sich Werte von Einzelauswahlfeldern."
   },
   "RecordMapWidgets": {
     "addressField": "Adressfeld",

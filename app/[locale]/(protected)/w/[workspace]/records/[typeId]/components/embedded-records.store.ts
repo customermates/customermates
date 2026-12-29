@@ -25,7 +25,8 @@ import {
   embeddedTotals,
 } from "@/features/records/embedded-sublist";
 import { RecordQuerySchema } from "@/features/records/record-query.schema";
-import { mutateRecordAction, queryRecordsAction } from "../../actions";
+import { mutateRecordConfirmed } from "@/app/components/passkeys/mutate-record-confirmed";
+import { queryRecordsAction } from "../../actions";
 import { RecordsStore } from "./records.store";
 
 export function embeddedPresentation(
@@ -222,7 +223,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
   }
   createChild = async (fieldId: string, name: string) => {
     if (!this.parent) return { created: false };
-    const result = await mutateRecordAction({
+    const result = await mutateRecordConfirmed(this.rootStore, {
       expectedRevision: this.presentation.model.revision,
       idempotencyKey: crypto.randomUUID(),
       mutation: {

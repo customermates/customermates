@@ -2099,6 +2099,10 @@
       "operatorCreditPrecision": "Usa como máximo un decimal para el ajuste de créditos.",
       "operatorTrialEndRequired": "La fecha de fin de la prueba no se puede quitar, solo mover. Borrarla dejaría el espacio de trabajo en una prueba que nunca caduca.",
       "operatorUnavailable": "La corrección solicitada no está disponible para la configuración actual de la cuenta.",
+      "passkeyFreshSignInRequired": "Primero vuelve a iniciar sesión. Solo puedes añadir o quitar llaves de acceso en los 15 minutos posteriores al inicio de sesión.",
+      "passkeyLimitReached": "Puedes tener como máximo {limit} llaves de acceso. Quita una que ya no uses.",
+      "passkeyNotAccepted": "La llave de acceso no se ha aceptado. Inténtalo de nuevo.",
+      "passkeyNotFound": "Esta llave de acceso ya no existe. Recarga la página.",
       "passwordGuessable": "Esta contraseña es fácil de adivinar. Elige una que no sea una contraseña común y que no contenga tu dirección de correo.",
       "passwordInvalid": "La contraseña debe tener entre 8 y 128 caracteres e incluir al menos una mayúscula, una minúscula, un número y un carácter especial.",
       "passwordMismatch": "Las contraseñas deben coincidir.",
@@ -2120,6 +2124,11 @@
       "recordAddressRegionInvalid": "En {field}, {region} no es una región del país elegido.",
       "recordCalculationBudget": "Este cambio requiere un recálculo en segundo plano.",
       "recordConfigurationInvalid": "Revisa los campos y las relaciones de esta configuración.",
+      "recordConfirmationChoiceNotFound": "Este valor no está disponible. Recarga la página y elígelo de nuevo.",
+      "recordConfirmationExists": "Este valor ya requiere una llave de acceso.",
+      "recordConfirmationLimitReached": "Un espacio de trabajo puede proteger como máximo {limit} valores con una llave de acceso.",
+      "recordConfirmationRequired": "No se ha guardado: debes confirmar este valor con una llave de acceso.",
+      "recordConfirmationTwoPasskeys": "Añade primero dos llaves de acceso en tu perfil, a ser posible en dos dispositivos. Así podrás seguir confirmando cambios si pierdes uno.",
       "recordDateInvalid": "Introduce una fecha válida.",
       "recordDateRangeInvalid": "Introduce un intervalo válido cuyo final no sea anterior a su inicio.",
       "recordDependencies": "Actualiza primero los campos, las vistas, los widgets o las asociaciones dependientes.",
@@ -2349,6 +2358,10 @@
           "read": "Espacio de trabajo consultado"
         }
       },
+      "passkey": {
+        "created": "Llave de acceso añadida",
+        "deleted": "Llave de acceso quitada"
+      },
       "public_link": {
         "allowed": "Enlaces públicos permitidos",
         "blocked": "Enlaces públicos desactivados",
@@ -2361,6 +2374,10 @@
         "deletedPermanently": "Registro eliminado definitivamente",
         "restored": "Registro restaurado",
         "updated": "Registro actualizado"
+      },
+      "record_confirmation": {
+        "created": "Confirmación con llave de acceso activada",
+        "deleted": "Confirmación con llave de acceso desactivada"
       },
       "record_grants": {
         "updated": "Acceso a registros cambiado"
@@ -3654,6 +3671,9 @@
     "unpinField": "Desfijar {field} del resumen"
   },
   "EntityTimeline": {
+    "confirmation": "Confirmación",
+    "confirmationDetail": "Confirmado con una llave de acceso por {name}, {time}",
+    "confirmedWithPasskey": "confirmado con llave de acceso",
     "detailDescription": "Detalles de la actividad y contexto del registro relacionado.",
     "error": "No se pudo cargar la actividad.",
     "loadOlder": "Cargar más antiguos",
@@ -4961,6 +4981,35 @@
   "PageState": {
     "loading": "Cargando la página"
   },
+  "Passkeys": {
+    "add": "Añadir una llave de acceso",
+    "addConfirm": "Continuar",
+    "addDescription": "Tu dispositivo te pide la huella, la cara o su PIN. Nada de eso sale del dispositivo.",
+    "added": "Llave de acceso añadida",
+    "addHint": "En este dispositivo, tu teléfono o una llave de seguridad",
+    "confirmation": {
+      "confirm": "Confirmar con llave de acceso",
+      "description": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor. Tu confirmación vale 15 minutos en este navegador.",
+      "noPasskey": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a elegir el valor.",
+      "openProfile": "Abrir el perfil",
+      "title": "Confirma este cambio"
+    },
+    "description": "Confirma los cambios importantes con tu huella, tu cara o el PIN de tu dispositivo. Inicias sesión como siempre.",
+    "detail": "añadida el {since}",
+    "detailUsed": "añadida el {since} · último uso {used}",
+    "empty": "Todavía no tienes ninguna llave de acceso. Añade dos para poder confirmar cambios aunque pierdas un dispositivo.",
+    "freshSignIn": "Vuelve a iniciar sesión para añadir o quitar una llave de acceso. Así tu cuenta está protegida si otra persona usa tu navegador.",
+    "nameHint": "Por ejemplo, el dispositivo que la guarda",
+    "nameLabel": "Nombre",
+    "notUsed": "No se ha usado la llave de acceso. Inténtalo de nuevo.",
+    "removed": "Llave de acceso quitada",
+    "removeDescription": "Ya no podrás confirmar cambios con {name}.",
+    "removeNamed": "Quitar {name}",
+    "removeTitle": "¿Quitar esta llave de acceso?",
+    "signInAgain": "Volver a iniciar sesión",
+    "title": "Llaves de acceso",
+    "unsupported": "Este navegador no admite llaves de acceso. Usa una versión actual de Chrome, Edge, Firefox o Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Has iniciado sesión. La contraseña de tu registro ya no es válida, porque la dirección aún no estaba confirmada.",
     "setPassword": "Elegir una contraseña nueva"
@@ -5363,6 +5412,24 @@
     "sumOf": "Suma de {field}",
     "truncated": "Se muestran los primeros {count} registros. Ajusta los filtros para verlos todos.",
     "unavailable": "Este calendario no está disponible. Revisa su configuración o los permisos."
+  },
+  "RecordConfirmation": {
+    "add": "Proteger un valor",
+    "addConfirm": "Proteger el valor",
+    "added": "Valor protegido",
+    "addHint": "Para ello necesitas dos llaves de acceso en tu perfil",
+    "choose": "Elegir",
+    "description": "En la app, un registro toma estos valores solo después de que la persona lo confirme con una llave de acceso, como máximo una vez cada 15 minutos. El historial del registro muestra la confirmación. La API, las apps de IA, las importaciones y las automatizaciones pueden seguir asignando los valores, pero sin confirmación en el historial.",
+    "empty": "Ningún valor requiere confirmación todavía.",
+    "field": "Campo",
+    "list": "Lista",
+    "removed": "Protección quitada",
+    "removeDescription": "Los registros tomarán este valor sin llave de acceso: {name}",
+    "removeNamed": "Quitar la protección: {name}",
+    "removeTitle": "¿Quitar esta protección?",
+    "title": "Confirmar con una llave de acceso",
+    "value": "Valor",
+    "valueHint": "Se pueden proteger los valores de los campos de selección única."
   },
   "RecordMapWidgets": {
     "addressField": "Campo de dirección",

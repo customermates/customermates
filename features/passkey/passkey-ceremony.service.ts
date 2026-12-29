@@ -1,0 +1,101 @@
+import type { NewPasskey, StoredPasskey } from "./passkey.repo";
+import type {
+  PasskeyConfirmationOptions,
+  PasskeyConfirmationResponse,
+  PasskeyRegistrationOptions,
+  PasskeyRegistrationResponse,
+} from "./passkey.schema";
+
+import {
+  generateAuthenticationOptions,
+  generateRegistrationOptions,
+  verifyAuthenticationResponse,
+  verifyRegistrationResponse,
+} from "@simplewebauthn/server";
+
+import { BRAND_NAME } from "@/core/config/brand";
+
+import { PASSKEY_CHALLENGE_MS } from "./passkey.schema";
+
+type KnownPasskey = Pick<StoredPasskey, "credentialId" | "transports">;
+
+function descriptors(passkeys: KnownPasskey[]) {
+  return passkeys.map(({ credentialId, transports }) => ({ id: credentialId, transports }));
+}
+
+export class PasskeyCeremonyService {
+  private readonly origin: string;
+  private readonly domain: string;
+
+  constructor(baseUrl: string) {
+    const { origin, hostname } = new URL(baseUrl);
+    this.origin = origin;
+    this.domain = hostname;
+  }
+
+  registrationOptions(
+    login: { authUserId: string; email: string },
+    passkeys: KnownPasskey[],
+  ): Promise<PasskeyRegistrationOptions> {
+    return generateRegistrationOptions({
+      rpName: BRAND_NAME,
+      rpID: this.domain,
+      userID: new Uint8Array(new TextEncoder().encode(login.authUserId)),
+      userName: login.email,
+      timeout: PASSKEY_CHALLENGE_MS,
+      excludeCredentials: descriptors(passkeys),
+      authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
+    });
+  }
+
+  confirmationOptions(passkeys: KnownPasskey[]): Promise<PasskeyConfirmationOptions> {
+    return generateAuthenticationOptions({
+      rpID: this.domain,
+      timeout: PASSKEY_CHALLENGE_MS,
+      allowCredentials: descriptors(passkeys),
+      userVerification: "required",
+    });
+  }
+
+  async registered(response: PasskeyRegistrationResponse, challenge: string): Promise<Omit<NewPasskey, "name"> | null> {
+    try {
+      const { registrationInfo } = await verifyRegistrationResponse({
+        response: { ...response, clientExtensionResults: {} },
+        expectedChallenge: challenge,
+        expectedOrigin: this.origin,
+        expectedRPID: this.domain,
+        requireUserVerification: true,
+      });
+      if (!registrationInfo) return null;
+      const { id, publicKey, counter } = registrationInfo.credential;
+      return { credentialId: id, publicKey, counter, transports: response.response.transports ?? [] };
+    } catch {
+      return null;
+    }
+  }
+
+  async confirmedCounter(
+    response: PasskeyConfirmationResponse,
+    challenge: string,
+    passkey: StoredPasskey,
+  ): Promise<number | null> {
+    try {
+      const { verified, authenticationInfo } = await verifyAuthenticationResponse({
+        response: { ...response, clientExtensionResults: {} },
+        expectedChallenge: challenge,
+        expectedOrigin: this.origin,
+        expectedRPID: this.domain,
+        credential: {
+          id: passkey.credentialId,
+          publicKey: passkey.publicKey,
+          counter: passkey.counter,
+          transports: passkey.transports,
+        },
+        requireUserVerification: true,
+      });
+      return verified ? authenticationInfo.newCounter : null;
+    } catch {
+      return null;
+    }
+  }
+}

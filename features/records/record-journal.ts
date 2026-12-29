@@ -4,8 +4,11 @@ import type { RecordEventAppend, RecordRepo } from "./record.repo";
 import { recordChannelsField } from "./record-channels";
 import type { RecordField, RecordModel, RecordRef } from "./record-model.schema";
 import type {
+  RecordConfirmation,
+  RecordConfirmationMark,
   RecordEventPayload,
   RecordHistorySnapshot,
+  RecordHistoryValue,
   RecordJournalEntry,
   RecordOperationCause,
 } from "./record-event.schema";
@@ -186,11 +189,31 @@ async function snapshots(
   return result;
 }
 
+function confirmationMark(
+  confirmation: RecordConfirmation | undefined,
+  fields: RecordEventPayload["fields"],
+): RecordConfirmationMark | undefined {
+  if (!confirmation) return undefined;
+  const { choices, ...by } = confirmation;
+  const chosen = (value: RecordHistoryValue | null, optionId: string) =>
+    value?.value.state === "value" && value.value.value.kind === "select" && value.value.value.value === optionId;
+  const fieldIds = fields
+    .filter((change) =>
+      choices.some(
+        ({ fieldId, optionId }) =>
+          fieldId === change.fieldId && chosen(change.after, optionId) && !chosen(change.before, optionId),
+      ),
+    )
+    .map((change) => change.fieldId);
+  return fieldIds.length ? { ...by, fieldIds } : undefined;
+}
+
 export function recordEventChanges(
   entry: RecordJournalEntry,
   after: RecordHistorySnapshot | null,
   model: RecordModel,
   cause: RecordEventPayload["cause"],
+  confirmation?: RecordConfirmation,
 ): {
   kind: "record.created" | "record.updated" | "record.deleted" | "record.restored";
   payload: RecordEventPayload;
@@ -228,6 +251,7 @@ export function recordEventChanges(
   const identitiesChanged = JSON.stringify(identities.before) !== JSON.stringify(identities.after);
   const channelsFieldId = identitiesChanged ? recordChannelsField(model, entry.ref.typeId)?.id : undefined;
   if (before && after && !fields.length && !links.length && !assignmentsChanged && !identitiesChanged) return null;
+  const mark = confirmationMark(confirmation, fields);
   return {
     kind: !before ? "record.created" : !after ? "record.deleted" : "record.updated",
     payload: {
@@ -241,6 +265,7 @@ export function recordEventChanges(
       assignments: assignmentsChanged ? assignments : null,
       identities: identitiesChanged ? identities : null,
       links,
+      ...(mark ? { confirmation: mark } : {}),
     },
   };
 }
@@ -492,7 +517,7 @@ export class RecordJournal {
     causeId: string,
     operationCause: RecordOperationCause,
   ): Promise<void> {
-    const { cause, via } = splitRecordCause(operationCause);
+    const { cause, via, confirmation } = splitRecordCause(operationCause);
     const pending = entries.filter((entry) => !this.emittedDeletions.has(recordReferenceKey(entry.ref)));
     const after =
       pending.length > 1
@@ -507,7 +532,7 @@ export class RecordJournal {
       const snapshotAfter = after
         ? (after.get(recordReferenceKey(entry.ref)) ?? null)
         : await snapshot(this.records, entry.ref, model);
-      const event = recordEventChanges(entry, snapshotAfter, model, cause);
+      const event = recordEventChanges(entry, snapshotAfter, model, cause, confirmation);
       if (!event) continue;
       if (event.kind === "record.created" && this.restored.has(recordReferenceKey(entry.ref)))
         event.kind = "record.restored";

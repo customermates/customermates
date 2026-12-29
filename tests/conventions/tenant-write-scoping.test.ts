@@ -29,6 +29,8 @@ const GUARD_EXEMPT_MODELS = new Set([
   "apikey",
   "oauthAccessToken",
   "oauthConsent",
+  "passkey",
+  "passkeySession",
   "company",
 ]);
 

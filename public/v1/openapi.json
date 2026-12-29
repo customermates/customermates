@@ -6415,7 +6415,9 @@
                                               "routine",
                                               "connected_account",
                                               "wiki_page",
-                                              "public_link"
+                                              "public_link",
+                                              "passkey",
+                                              "record_confirmation"
                                             ]
                                           },
                                           "id": {
@@ -21950,7 +21952,9 @@
                                                           "routine",
                                                           "connected_account",
                                                           "wiki_page",
-                                                          "public_link"
+                                                          "public_link",
+                                                          "passkey",
+                                                          "record_confirmation"
                                                         ]
                                                       },
                                                       "id": {
@@ -35982,7 +35986,9 @@
                                                           "routine",
                                                           "connected_account",
                                                           "wiki_page",
-                                                          "public_link"
+                                                          "public_link",
+                                                          "passkey",
+                                                          "record_confirmation"
                                                         ]
                                                       },
                                                       "id": {
@@ -91260,7 +91266,9 @@
                                                                 "routine",
                                                                 "connected_account",
                                                                 "wiki_page",
-                                                                "public_link"
+                                                                "public_link",
+                                                                "passkey",
+                                                                "record_confirmation"
                                                               ]
                                                             },
                                                             "id": {
@@ -174155,6 +174163,15 @@
                         "recordSchemaChanged",
                         "recordVersionChanged",
                         "recordWritePaused",
+                        "recordConfirmationRequired",
+                        "recordConfirmationTwoPasskeys",
+                        "recordConfirmationChoiceNotFound",
+                        "recordConfirmationExists",
+                        "recordConfirmationLimitReached",
+                        "passkeyFreshSignInRequired",
+                        "passkeyLimitReached",
+                        "passkeyNotAccepted",
+                        "passkeyNotFound",
                         "recordReadOnlyField",
                         "recordIdempotencyConflict",
                         "recordIdUnavailable",

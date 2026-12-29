@@ -2099,6 +2099,10 @@
       "operatorCreditPrecision": "Use no máximo uma casa decimal no ajuste de créditos.",
       "operatorTrialEndRequired": "A data de fim do teste não pode ser removida, apenas alterada. Apagá-la deixaria o espaço de trabalho em um teste que nunca expira.",
       "operatorUnavailable": "A correção solicitada não está disponível para a configuração atual da conta.",
+      "passkeyFreshSignInRequired": "Entre novamente primeiro. Você só pode adicionar ou remover chaves de acesso até 15 minutos depois de entrar.",
+      "passkeyLimitReached": "Você pode ter no máximo {limit} chaves de acesso. Remova uma que não usa mais.",
+      "passkeyNotAccepted": "A chave de acesso não foi aceita. Tente novamente.",
+      "passkeyNotFound": "Esta chave de acesso não existe mais. Recarregue a página.",
       "passwordGuessable": "Esta senha é fácil de adivinhar. Escolha uma que não seja uma senha comum e que não contenha o seu endereço de e-mail.",
       "passwordInvalid": "A senha deve ter entre 8 e 128 caracteres e conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.",
       "passwordMismatch": "As senhas devem ser iguais.",
@@ -2120,6 +2124,11 @@
       "recordAddressRegionInvalid": "Em {field}, {region} não é uma região do país escolhido.",
       "recordCalculationBudget": "Esta alteração exige um recálculo em segundo plano.",
       "recordConfigurationInvalid": "Revise os campos e relacionamentos desta configuração.",
+      "recordConfirmationChoiceNotFound": "Este valor não está disponível. Recarregue a página e escolha-o novamente.",
+      "recordConfirmationExists": "Este valor já exige uma chave de acesso.",
+      "recordConfirmationLimitReached": "Um espaço de trabalho pode proteger no máximo {limit} valores com uma chave de acesso.",
+      "recordConfirmationRequired": "Não foi salvo: você precisa confirmar este valor com uma chave de acesso.",
+      "recordConfirmationTwoPasskeys": "Primeiro adicione duas chaves de acesso no seu perfil, de preferência em dois dispositivos. Assim você ainda pode confirmar alterações se perder um deles.",
       "recordDateInvalid": "Digite uma data válida.",
       "recordDateRangeInvalid": "Digite um intervalo válido em que o fim não seja anterior ao início.",
       "recordDependencies": "Atualize primeiro os campos, visualizações, widgets ou vínculos dependentes.",
@@ -2349,6 +2358,10 @@
           "read": "Espaço de trabalho consultado"
         }
       },
+      "passkey": {
+        "created": "Chave de acesso adicionada",
+        "deleted": "Chave de acesso removida"
+      },
       "public_link": {
         "allowed": "Links públicos permitidos",
         "blocked": "Links públicos desativados",
@@ -2361,6 +2374,10 @@
         "deletedPermanently": "Registro excluído permanentemente",
         "restored": "Registro restaurado",
         "updated": "Registro atualizado"
+      },
+      "record_confirmation": {
+        "created": "Confirmação com chave de acesso ativada",
+        "deleted": "Confirmação com chave de acesso desativada"
       },
       "record_grants": {
         "updated": "Acesso a registros alterado"
@@ -3654,6 +3671,9 @@
     "unpinField": "Desafixar {field} da visão geral"
   },
   "EntityTimeline": {
+    "confirmation": "Confirmação",
+    "confirmationDetail": "Confirmado com uma chave de acesso por {name}, {time}",
+    "confirmedWithPasskey": "confirmado com chave de acesso",
     "detailDescription": "Detalhes da atividade e contexto do registro relacionado.",
     "error": "Não foi possível carregar a atividade.",
     "loadOlder": "Carregar itens mais antigos",
@@ -4961,6 +4981,35 @@
   "PageState": {
     "loading": "Carregando página"
   },
+  "Passkeys": {
+    "add": "Adicionar uma chave de acesso",
+    "addConfirm": "Continuar",
+    "addDescription": "O seu dispositivo pede a sua impressão digital, o seu rosto ou o PIN dele. Nada disso sai do dispositivo.",
+    "added": "Chave de acesso adicionada",
+    "addHint": "Neste dispositivo, no seu celular ou em uma chave de segurança",
+    "confirmation": {
+      "confirm": "Confirmar com chave de acesso",
+      "description": "Este espaço de trabalho pede uma chave de acesso antes que um registro receba este valor. A sua confirmação vale por 15 minutos neste navegador.",
+      "noPasskey": "Este espaço de trabalho pede uma chave de acesso antes que um registro receba este valor, e você ainda não tem nenhuma. Adicione uma no seu perfil e escolha o valor novamente.",
+      "openProfile": "Abrir perfil",
+      "title": "Confirme esta alteração"
+    },
+    "description": "Confirme alterações importantes com a sua impressão digital, o seu rosto ou o PIN do seu dispositivo. Você entra como antes.",
+    "detail": "adicionada em {since}",
+    "detailUsed": "adicionada em {since} · último uso {used}",
+    "empty": "Você ainda não tem uma chave de acesso. Adicione duas para poder confirmar alterações mesmo se perder um dispositivo.",
+    "freshSignIn": "Entre novamente para adicionar ou remover uma chave de acesso. Isso protege a sua conta se outra pessoa usar o seu navegador.",
+    "nameHint": "Por exemplo, o dispositivo que a guarda",
+    "nameLabel": "Nome",
+    "notUsed": "A chave de acesso não foi usada. Tente novamente.",
+    "removed": "Chave de acesso removida",
+    "removeDescription": "Você não poderá mais confirmar alterações com {name}.",
+    "removeNamed": "Remover {name}",
+    "removeTitle": "Remover esta chave de acesso?",
+    "signInAgain": "Entrar novamente",
+    "title": "Chaves de acesso",
+    "unsupported": "Este navegador não oferece suporte a chaves de acesso. Use uma versão atual do Chrome, Edge, Firefox ou Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Você entrou na sua conta. A senha do seu cadastro não vale mais, porque o endereço ainda não estava confirmado.",
     "setPassword": "Definir uma nova senha"
@@ -5363,6 +5412,24 @@
     "sumOf": "Soma de {field}",
     "truncated": "Mostrando os primeiros {count} registros. Restrinja os filtros para ver todos.",
     "unavailable": "Este calendário não está disponível. Verifique a configuração ou o acesso."
+  },
+  "RecordConfirmation": {
+    "add": "Proteger um valor",
+    "addConfirm": "Proteger valor",
+    "added": "Valor protegido",
+    "addHint": "Para isso, você precisa de duas chaves de acesso no seu perfil",
+    "choose": "Escolher",
+    "description": "No app, um registro só recebe estes valores depois que a pessoa confirma com uma chave de acesso, no máximo uma vez a cada 15 minutos. O histórico do registro mostra a confirmação. A API, os apps de IA, as importações e as automações ainda podem definir os valores, mas sem uma confirmação no histórico.",
+    "empty": "Nenhum valor exige confirmação ainda.",
+    "field": "Campo",
+    "list": "Lista",
+    "removed": "Proteção removida",
+    "removeDescription": "Os registros passarão a receber este valor sem chave de acesso: {name}",
+    "removeNamed": "Remover proteção: {name}",
+    "removeTitle": "Remover esta proteção?",
+    "title": "Confirmar com uma chave de acesso",
+    "value": "Valor",
+    "valueHint": "É possível proteger os valores de campos de escolha única."
   },
   "RecordMapWidgets": {
     "addressField": "Campo de endereço",

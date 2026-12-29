@@ -1,0 +1,486 @@
+import type * as recordActions from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
+import type * as container from "@/core/di";
+import type * as tenantContext from "@/core/decorators/tenant-context";
+import type { SoftwarePasskey } from "@/tests/helpers/software-passkey";
+import type { TenantUser } from "@/features/user/user.schema";
+
+import { randomUUID } from "node:crypto";
+
+import { serializeSignedCookie } from "better-call";
+import { NextRequest } from "next/server";
+import { Client } from "pg";
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
+
+import { MINUTE_MS } from "@/core/utils/date";
+import { createApiKeyTenant } from "@/tests/helpers/api-key-tenant-fixture";
+import { bindFixtureCredentials } from "@/tests/helpers/bind-fixture-credentials";
+import { describeDatabase, getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
+import { createMockUser } from "@/tests/helpers/mock-user";
+import { createSoftwarePasskey } from "@/tests/helpers/software-passkey";
+
+const requestContext = vi.hoisted(() => ({ headers: new Headers() }));
+
+vi.mock("next/headers", () => ({
+  headers: () => Promise.resolve(requestContext.headers),
+  cookies: () =>
+    Promise.resolve({ get: () => undefined, getAll: () => [], set: () => undefined, delete: () => undefined }),
+}));
+vi.mock("next-intl/server", () => ({
+  getLocale: () => Promise.resolve("en"),
+  getTranslations: () => {
+    const translate = (key: string) => key;
+    return Promise.resolve(Object.assign(translate, { raw: translate }));
+  },
+}));
+
+import { POST as readActivities } from "@/app/api/v1/records/activities/route";
+import { POST as mutateOverRest } from "@/app/api/v1/records/mutate/route";
+
+const ORIGIN = "http://localhost:4000";
+const EXPIRED_MS = 16 * MINUTE_MS;
+
+type Person = { user: TenantUser; authUserId: string; apiKey: string };
+type Browser = { person: Person; sessionId: string; cookie: string };
+type HistoryItem = {
+  event: string;
+  actor: { email: string; via?: { kind: string } };
+  changes: { confirmation?: { at: string; userId: string; passkeyId: string; fieldIds: string[] } };
+};
+
+describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { timeout: 240_000 }, () => {
+  const client = new Client({ connectionString: getLocalDatabaseTestUrl() ?? undefined });
+  let tenant: Awaited<ReturnType<typeof createApiKeyTenant>>;
+  let di: typeof container;
+  let runWithTenant: typeof tenantContext.runWithTenant;
+  let mutateRecordAction: typeof recordActions.mutateRecordAction;
+  let id: (key: string) => string;
+  let revision: number;
+  let secret: string;
+  let owner: Person;
+  let colleague: Person;
+
+  beforeAll(async () => {
+    await client.connect();
+    tenant = await createApiKeyTenant(client, [
+      { label: "owner", systemRole: true },
+      { label: "colleague", systemRole: true },
+    ]);
+    await bindFixtureCredentials(client, [tenant.companyId]);
+
+    di = await import("@/core/di");
+    ({ mutateRecordAction } = await import("@/app/[locale]/(protected)/w/[workspace]/records/actions"));
+    const { auth } = await import("@/features/auth/better-auth");
+    secret = (await auth.$context).secret;
+    const { runWithoutTenant, ...context } = await import("@/core/decorators/tenant-context");
+    ({ runWithTenant } = context);
+    const { prisma } = await import("@/prisma/db");
+    const { runInTransaction } = await import("@/core/decorators/transaction-runner");
+    const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
+    const { createTestRecordRepo, preloadTestRecordRepo } = await import("@/tests/helpers/record-repository");
+    await preloadTestRecordRepo();
+    id = (key) => presetId(tenant.companyId, key);
+
+    [owner, colleague] = await Promise.all(
+      tenant.members.map(async ({ userId, apiKey }) => {
+        const { role, ...user } = await runWithoutTenant(() =>
+          prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { role: true } }),
+        );
+        const login = await client.query<{ id: string }>('SELECT "id" FROM "AuthUser" WHERE "email" = $1', [
+          user.email,
+        ]);
+        return {
+          user: createMockUser({ ...user, role: { ...role, permissions: [] } } as Partial<TenantUser>),
+          authUserId: login.rows[0].id,
+          apiKey,
+        };
+      }),
+    );
+
+    const repo = createTestRecordRepo();
+    await runWithTenant(owner.user, () =>
+      runInTransaction(() => repo.saveModel(createCrmPreset(tenant.companyId), owner.user.id), { timeout: 30_000 }),
+    );
+    revision = (
+      await runWithoutTenant(() =>
+        prisma.recordSchemaState.findUniqueOrThrow({ where: { companyId: tenant.companyId } }),
+      )
+    ).revision;
+  }, 180_000);
+
+  beforeEach(async () => {
+    await client.query('DELETE FROM "RecordConfirmationRule" WHERE "companyId" = $1', [tenant.companyId]);
+    await client.query('DELETE FROM "AuthSession" WHERE "userId" = ANY($1)', [
+      [owner.authUserId, colleague.authUserId],
+    ]);
+    await client.query('DELETE FROM "Passkey" WHERE "authUserId" = ANY($1)', [
+      [owner.authUserId, colleague.authUserId],
+    ]);
+  });
+
+  afterAll(async () => {
+    await tenant?.remove();
+    await client.end();
+  });
+
+  async function signIn(person: Person, signedInAt = new Date()): Promise<Browser> {
+    const sessionId = randomUUID();
+    const token = randomUUID().replaceAll("-", "");
+    await client.query(
+      'INSERT INTO "AuthSession" ("id", "token", "userId", "expiresAt", "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP)',
+      [sessionId, token, person.authUserId, new Date(Date.now() + 60 * MINUTE_MS), signedInAt],
+    );
+    const cookie = (await serializeSignedCookie("app.session_token", token, secret)).split(";")[0];
+    return { person, sessionId, cookie };
+  }
+
+  function inBrowser<T>(browser: Browser, run: () => Promise<T>): Promise<T> {
+    requestContext.headers = new Headers({ cookie: browser.cookie });
+    return runWithTenant(browser.person.user, run);
+  }
+
+  async function addPasskey(browser: Browser, passkey: SoftwarePasskey, name = "Phone") {
+    const options = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
+    if (!options.ok) return options;
+    return inBrowser(browser, () =>
+      di.getFinishPasskeyRegistrationInteractor().invoke({ name, response: passkey.register(options.data) }),
+    );
+  }
+
+  async function confirmationOptions(browser: Browser) {
+    const options = await inBrowser(browser, () => di.getStartPasskeyConfirmationInteractor().invoke());
+    if (!options.ok || !options.data) throw new Error("The login has no passkey to confirm with");
+    return options.data;
+  }
+
+  async function confirm(browser: Browser, passkey: SoftwarePasskey) {
+    const response = passkey.confirm(await confirmationOptions(browser));
+    return inBrowser(browser, () => di.getFinishPasskeyConfirmationInteractor().invoke({ response }));
+  }
+
+  const wonDeals = () => ({
+    typeId: id("deal"),
+    fieldId: id("deal.stage"),
+    optionId: id("deal.stage.won"),
+  });
+
+  async function protectedBrowser() {
+    const browser = await signIn(owner);
+    const passkey = createSoftwarePasskey({ origin: ORIGIN });
+    const added = await addPasskey(browser, passkey);
+    if (!added.ok) throw new Error(JSON.stringify(added));
+    await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }), "Laptop");
+    const rule = await inBrowser(browser, () => di.getAddRecordConfirmationRuleInteractor().invoke(wonDeals()));
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    return { browser, passkey, passkeyId: added.data.id, ruleId: rule.data.id };
+  }
+
+  const createDeal = (stage?: string) => ({
+    mutation: {
+      action: "create" as const,
+      typeId: id("deal"),
+      fields: [
+        { fieldId: id("deal.name"), value: { kind: "text" as const, value: "Renewal" } },
+        ...(stage
+          ? [{ fieldId: id("deal.stage"), value: { kind: "select" as const, value: id(`deal.stage.${stage}`) } }]
+          : []),
+      ],
+    },
+    expectedRevision: revision,
+    idempotencyKey: randomUUID(),
+  });
+
+  const moveDeal = (recordId: string, expectedVersion: number, stage: string) => ({
+    mutation: {
+      action: "update" as const,
+      ref: { typeId: id("deal"), recordId },
+      expectedVersion,
+      fields: [{ fieldId: id("deal.stage"), value: { kind: "select" as const, value: id(`deal.stage.${stage}`) } }],
+    },
+    expectedRevision: revision,
+    idempotencyKey: randomUUID(),
+  });
+
+  async function newDeal(browser: Browser, stage?: string): Promise<string> {
+    const result = await inBrowser(browser, () => mutateRecordAction(createDeal(stage)));
+    if (!result.ok || result.data.status !== "completed") throw new Error(JSON.stringify(result));
+    return result.data.refs.find((ref) => ref.typeId === id("deal"))?.recordId as string;
+  }
+
+  const asksForPasskey = {
+    ok: false,
+    failure: { kind: "conflict", issues: [{ customCode: "recordConfirmationRequired" }] },
+  };
+
+  const refusedWith = (code: string) => ({ ok: false, error: { issues: [{ params: { error: code } }] } });
+
+  function rest(path: string, headers: Record<string, string>, body: unknown) {
+    requestContext.headers = new Headers({ "content-type": "application/json", ...headers });
+    return new NextRequest(`${ORIGIN}/api/v1/${path}`, {
+      method: "POST",
+      headers: requestContext.headers,
+      body: JSON.stringify(body),
+    });
+  }
+
+  async function history(recordId: string): Promise<HistoryItem[]> {
+    const response = await readActivities(
+      rest(
+        "records/activities",
+        { "x-api-key": owner.apiKey },
+        { scope: { records: [{ typeId: id("deal"), recordId }], typeIds: [] }, kinds: ["record"] },
+      ),
+    );
+    expect(response.status).toBe(200);
+    return ((await response.json()) as { items: HistoryItem[] }).items;
+  }
+
+  it("asks for nothing and marks nothing while a workspace protects no value", async () => {
+    const browser = await signIn(owner);
+
+    const recordId = await newDeal(browser, "won");
+
+    const [created] = await history(recordId);
+    expect(created.event).toBe("record.created");
+    expect(created.changes.confirmation).toBeUndefined();
+  });
+
+  it("refuses the protected value until the person confirms, then says in the history who confirmed and when", async () => {
+    const { browser, passkey, passkeyId } = await protectedBrowser();
+    const recordId = await newDeal(browser);
+    const move = moveDeal(recordId, 1, "won");
+
+    expect(await inBrowser(browser, () => mutateRecordAction(move))).toMatchObject(asksForPasskey);
+    expect(await history(recordId)).toHaveLength(1);
+
+    const before = Date.now();
+    expect(await confirm(browser, passkey)).toEqual({ ok: true, data: true });
+    expect(await inBrowser(browser, () => mutateRecordAction(move))).toMatchObject({ ok: true });
+
+    const [updated, created] = await history(recordId);
+    expect(created.changes.confirmation).toBeUndefined();
+    expect(updated.actor.email).toBe(owner.user.email);
+    expect(updated.changes.confirmation).toEqual({
+      at: expect.any(String),
+      userId: owner.user.id,
+      passkeyId,
+      fieldIds: [id("deal.stage")],
+    });
+    const at = new Date(updated.changes.confirmation?.at ?? 0).getTime();
+    expect(at).toBeGreaterThanOrEqual(before);
+    expect(at).toBeLessThanOrEqual(Date.now());
+  });
+
+  it("guards a new record and a change of several records the same way, and leaves other values alone", async () => {
+    const { browser, passkey } = await protectedBrowser();
+
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal("won")))).toMatchObject(asksForPasskey);
+    const recordIds = [await newDeal(browser, "new"), await newDeal(browser, "qualified")];
+    const moveAll = {
+      mutation: {
+        action: "updateMany" as const,
+        targets: recordIds.map((recordId) => ({ ref: { typeId: id("deal"), recordId }, expectedVersion: 1 })),
+        fields: moveDeal(recordIds[0], 1, "won").mutation.fields,
+      },
+      expectedRevision: revision,
+      idempotencyKey: randomUUID(),
+    };
+    expect(await inBrowser(browser, () => mutateRecordAction(moveAll))).toMatchObject(asksForPasskey);
+
+    await confirm(browser, passkey);
+    expect(await inBrowser(browser, () => mutateRecordAction(moveAll))).toMatchObject({ ok: true });
+    for (const recordId of recordIds) {
+      const [updated] = await history(recordId);
+      expect(updated.changes.confirmation?.fieldIds).toEqual([id("deal.stage")]);
+    }
+  });
+
+  it("does not ask again when the record already has the value", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    await confirm(browser, passkey);
+    const recordId = await newDeal(browser, "won");
+    await client.query('UPDATE "PasskeySession" SET "confirmedAt" = NULL, "passkeyId" = NULL WHERE "sessionId" = $1', [
+      browser.sessionId,
+    ]);
+
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject({
+      ok: true,
+    });
+  });
+
+  it("counts a confirmation for 15 minutes and only in the browser that made it", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const secondBrowser = await signIn(owner);
+    const recordId = await newDeal(browser);
+    await confirm(browser, passkey);
+
+    expect(await inBrowser(secondBrowser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
+      asksForPasskey,
+    );
+
+    await client.query('UPDATE "PasskeySession" SET "confirmedAt" = $1 WHERE "sessionId" = $2', [
+      new Date(Date.now() - EXPIRED_MS),
+      browser.sessionId,
+    ]);
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
+      asksForPasskey,
+    );
+  });
+
+  it("never marks a change over the API, even next to a confirmed browser session", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const recordId = await newDeal(browser);
+    await confirm(browser, passkey);
+
+    const forged = await mutateOverRest(
+      rest(
+        "records/mutate",
+        { "x-api-key": owner.apiKey },
+        {
+          ...moveDeal(recordId, 1, "won"),
+          confirmation: { at: new Date().toISOString(), userId: owner.user.id, passkeyId: randomUUID() },
+        },
+      ),
+    );
+    expect(forged.status).toBe(400);
+
+    const response = await mutateOverRest(
+      rest("records/mutate", { "x-api-key": owner.apiKey, cookie: browser.cookie }, moveDeal(recordId, 1, "won")),
+    );
+    expect(response.status).toBe(200);
+    const [updated] = await history(recordId);
+    expect(updated).toMatchObject({ event: "record.updated", actor: { via: { kind: "apiKey" } } });
+    expect(updated.changes.confirmation).toBeUndefined();
+  });
+
+  it("accepts each answer once, only for its own challenge, and only from a passkey of the person", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const finish = (target: Browser, response: ReturnType<SoftwarePasskey["confirm"]>) =>
+      inBrowser(target, () => di.getFinishPasskeyConfirmationInteractor().invoke({ response }));
+    const refused = refusedWith("passkeyNotAccepted");
+
+    const accepted = passkey.confirm(await confirmationOptions(browser));
+    expect(await finish(browser, accepted)).toEqual({ ok: true, data: true });
+    expect(await finish(browser, accepted)).toMatchObject(refused);
+
+    await confirmationOptions(browser);
+    expect(await finish(browser, accepted)).toMatchObject(refused);
+
+    const otherBrowser = await signIn(owner);
+    const forOtherBrowser = passkey.confirm(await confirmationOptions(otherBrowser));
+    expect(await finish(browser, forOtherBrowser)).toMatchObject(refused);
+
+    const colleagueBrowser = await signIn(colleague);
+    const foreign = createSoftwarePasskey({ origin: ORIGIN });
+    await addPasskey(colleagueBrowser, foreign);
+    expect(await finish(browser, foreign.confirm(await confirmationOptions(browser)))).toMatchObject(refused);
+
+    const late = passkey.confirm(await confirmationOptions(browser));
+    await client.query('UPDATE "PasskeySession" SET "challengeExpiresAt" = $1 WHERE "sessionId" = $2', [
+      new Date(Date.now() - 1),
+      browser.sessionId,
+    ]);
+    expect(await finish(browser, late)).toMatchObject(refused);
+  });
+
+  it("uses up the question with a wrong answer too", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const earlier = passkey.confirm(await confirmationOptions(browser));
+    const right = passkey.confirm(await confirmationOptions(browser));
+    const finish = (response: ReturnType<SoftwarePasskey["confirm"]>) =>
+      inBrowser(browser, () => di.getFinishPasskeyConfirmationInteractor().invoke({ response }));
+
+    expect(await finish(earlier)).toMatchObject(refusedWith("passkeyNotAccepted"));
+    expect(await finish(right)).toMatchObject(refusedWith("passkeyNotAccepted"));
+  });
+
+  it("asks only for a change the person may make", async () => {
+    const { browser } = await protectedBrowser();
+    const recordId = await newDeal(browser);
+    const refusal = async (change: ReturnType<typeof moveDeal>) => {
+      const result = await inBrowser(browser, () => mutateRecordAction(change));
+      return result.ok ? null : result.failure?.issues[0].customCode;
+    };
+
+    expect(await refusal(moveDeal(randomUUID(), 1, "won"))).toBe("recordNotFound");
+    expect(await refusal(moveDeal(recordId, 7, "won"))).toBe("recordVersionChanged");
+    expect(await refusal(moveDeal(recordId, 1, "won"))).toBe("recordConfirmationRequired");
+  });
+
+  it("does not accept a registration as a confirmation, nor a device that did not check the person", async () => {
+    const browser = await signIn(owner);
+    const unchecked = createSoftwarePasskey({ origin: ORIGIN, userVerified: false });
+    expect(await addPasskey(browser, unchecked)).toMatchObject(refusedWith("passkeyNotAccepted"));
+    const elsewhere = createSoftwarePasskey({ origin: "http://localhost:4999" });
+    expect(await addPasskey(browser, elsewhere)).toMatchObject(refusedWith("passkeyNotAccepted"));
+
+    const passkey = createSoftwarePasskey({ origin: ORIGIN });
+    await addPasskey(browser, passkey);
+    const options = await confirmationOptions(browser);
+    const restarted = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
+    expect(restarted.ok).toBe(true);
+    expect(
+      await inBrowser(browser, () =>
+        di.getFinishPasskeyConfirmationInteractor().invoke({ response: passkey.confirm(options) }),
+      ),
+    ).toMatchObject(refusedWith("passkeyNotAccepted"));
+  });
+
+  it("adds and removes a passkey only shortly after a sign-in", async () => {
+    const { passkeyId } = await protectedBrowser();
+    const oldBrowser = await signIn(owner, new Date(Date.now() - EXPIRED_MS));
+    const refused = refusedWith("passkeyFreshSignInRequired");
+
+    expect(await addPasskey(oldBrowser, createSoftwarePasskey({ origin: ORIGIN }))).toMatchObject(refused);
+    expect(await inBrowser(oldBrowser, () => di.getRemovePasskeyInteractor().invoke({ id: passkeyId }))).toMatchObject(
+      refused,
+    );
+    expect(await inBrowser(oldBrowser, () => di.getGetPasskeysInteractor().invoke())).toMatchObject({
+      ok: true,
+      data: { freshSignIn: false, passkeys: [{ name: "Phone" }, { name: "Laptop" }] },
+    });
+
+    const colleagueBrowser = await signIn(colleague);
+    expect(
+      await inBrowser(colleagueBrowser, () => di.getRemovePasskeyInteractor().invoke({ id: passkeyId })),
+    ).toMatchObject(refusedWith("passkeyNotFound"));
+  });
+
+  it("forgets a confirmation when its passkey is removed", async () => {
+    const { browser, passkey, passkeyId } = await protectedBrowser();
+    const recordId = await newDeal(browser);
+    await confirm(browser, passkey);
+
+    expect(await inBrowser(browser, () => di.getRemovePasskeyInteractor().invoke({ id: passkeyId }))).toEqual({
+      ok: true,
+      data: passkeyId,
+    });
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
+      asksForPasskey,
+    );
+  });
+
+  it("protects a value only for a person with two passkeys, once per value, and stops when the rule is removed", async () => {
+    const browser = await signIn(owner);
+    const addRule = () => inBrowser(browser, () => di.getAddRecordConfirmationRuleInteractor().invoke(wonDeals()));
+    const twoPasskeys = refusedWith("recordConfirmationTwoPasskeys");
+
+    expect(await addRule()).toMatchObject(twoPasskeys);
+    await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }));
+    expect(await addRule()).toMatchObject(twoPasskeys);
+    await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }), "Laptop");
+    const rule = await addRule();
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    expect(await addRule()).toMatchObject(refusedWith("recordConfirmationExists"));
+
+    const recordId = await newDeal(browser);
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
+      asksForPasskey,
+    );
+    expect(
+      await inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: rule.data.id })),
+    ).toMatchObject({ ok: true });
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject({
+      ok: true,
+    });
+  });
+});

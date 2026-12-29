@@ -12,8 +12,10 @@ const sent = vi.hoisted(() => ({ links: [] as { to: string; url: string }[] }));
 
 vi.mock("@/core/di", async () => {
   const { AuthService } = await import("../auth.service");
+  const { PrismaPasskeyRepo } = await import("@/features/passkey/prisma-passkey.repository");
   const service = new AuthService({} as never);
   return {
+    getPasskeyRepo: () => new PrismaPasskeyRepo(),
     getAuthService: () => ({
       signInAttemptsExhausted: (email: string) => service.signInAttemptsExhausted(email),
       recordSignInFailure: (email: string) => service.recordSignInFailure(email),
@@ -278,6 +280,9 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
     await prisma.apikey.create({
       data: { id: randomUUID(), key: `key-${userId}`, referenceId: userId, createdAt, updatedAt: createdAt },
     });
+    await prisma.passkey.create({
+      data: { authUserId: userId, credentialId: `passkey-${userId}`, publicKey: new Uint8Array([1]), name: "Laptop" },
+    });
 
     await requestLink(email);
     const opened = await openLink(latestLinkFor(email));
@@ -289,6 +294,7 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
     expect(await prisma.authUser.findUnique({ where: { id: userId } })).toMatchObject({ emailVerified: true });
     expect(await prisma.authAccount.count({ where: { userId, providerId: "credential" } })).toBe(0);
     expect(await prisma.apikey.count({ where: { referenceId: userId } })).toBe(0);
+    expect(await prisma.passkey.count({ where: { authUserId: userId } })).toBe(0);
     expect(await prisma.authSession.count({ where: { userId } })).toBe(1);
 
     const attackerSignIn = await http("/api/auth/sign-in/email", {

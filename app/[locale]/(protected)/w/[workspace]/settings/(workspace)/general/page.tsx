@@ -4,6 +4,7 @@ import { WorkspaceGeneralView } from "../components/general/workspace-general-vi
 
 import {
   getGetPublicLinkSettingsInteractor,
+  getGetRecordConfirmationSettingsInteractor,
   getGetWorkspaceBrandInteractor,
   getGetWorkspaceDeletionInteractor,
   getGetWorkspaceLeaveInteractor,
@@ -20,12 +21,13 @@ export const generateMetadata = pageTitle("SettingsNav.general");
 export default async function WorkspaceGeneralPage() {
   await requireAccess();
 
-  const [workspaces, leave, deletion, publicLinks, brand] = await Promise.all([
+  const [workspaces, leave, deletion, publicLinks, brand, confirmation] = await Promise.all([
     unwrapPage(getListMyWorkspacesInteractor().invoke()),
     unwrapPage(getGetWorkspaceLeaveInteractor().invoke()),
     unwrapPage(getGetWorkspaceDeletionInteractor().invoke()),
     unwrapPage(getGetPublicLinkSettingsInteractor().invoke()),
     unwrapPage(getGetWorkspaceBrandInteractor().invoke()),
+    unwrapPage(getGetRecordConfirmationSettingsInteractor().invoke()),
   ]);
   const workspace = workspaces.find((candidate) => candidate.isCurrent);
   if (!workspace) notFound();
@@ -35,6 +37,7 @@ export default async function WorkspaceGeneralPage() {
       <SettingsPage>
         <WorkspaceGeneralView
           brand={brand}
+          confirmation={confirmation}
           deleteRefusal={deletion.refusal}
           leaveRefusal={leave.refusal}
           publicLinks={publicLinks}
