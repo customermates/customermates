@@ -1864,6 +1864,7 @@
       "breadcrumb": "Trilha de navegação",
       "explainField": "Sobre {field}",
       "hidePassword": "Ocultar senha",
+      "no": "Não",
       "notifications": "Notificações",
       "selectOption": "Selecione uma opção",
       "showPassword": "Mostrar senha",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Esta lista não tem campo de data para um calendário",
       "themeSwitcher": "Seletor de tema",
       "tooltipFields": "Aparência",
-      "tooltipFilters": "Filtros"
+      "tooltipFilters": "Filtros",
+      "yes": "Sim"
     },
     "avatarUrlDescription": "Se quiser, informe o link de uma imagem para usar como seu avatar. A imagem precisa estar acessível publicamente.",
     "colors": {

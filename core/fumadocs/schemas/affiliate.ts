@@ -16,7 +16,6 @@ const heroSchema = z.object({
 const comparisonRowSchema = z.object({
   name: z.string(),
   source: z.union([z.boolean(), z.string()]),
-  competitor: z.union([z.boolean(), z.string()]),
 });
 
 const comparisonSectionSchema = z.object({
@@ -25,7 +24,6 @@ const comparisonSectionSchema = z.object({
 });
 
 export const comparisonTableSchema = z.object({
-  competitorName: z.string(),
   title: z.string(),
   sections: z.array(comparisonSectionSchema),
 });

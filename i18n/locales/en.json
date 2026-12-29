@@ -1864,6 +1864,7 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
+      "no": "No",
       "notifications": "Notifications",
       "selectOption": "Choose an option",
       "showPassword": "Show password",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
       "themeSwitcher": "Theme switcher",
       "tooltipFields": "Appearance",
-      "tooltipFilters": "Filters"
+      "tooltipFilters": "Filters",
+      "yes": "Yes"
     },
     "avatarUrlDescription": "Optionally provide a link to an image that will be used as your avatar. The image should be publicly accessible.",
     "colors": {

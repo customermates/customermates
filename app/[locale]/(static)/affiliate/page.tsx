@@ -26,18 +26,7 @@ export default async function AffiliatePage({ params }: StaticLocaleProps) {
     <div className="flex flex-col items-center justify-center">
       <LandingHero hero={{ ...page.data.hero, showOpenSourceBadge: false }} />
 
-      <ComparisonTable
-        competitorName={page.data.comparison.competitorName}
-        sections={page.data.comparison.sections.map((section) => ({
-          title: section.title,
-          features: section.features.map((feature) => ({
-            name: feature.name,
-            source: feature.source,
-            competitor: feature.competitor,
-          })),
-        }))}
-        title={page.data.comparison.title}
-      />
+      <ComparisonTable sections={page.data.comparison.sections} title={page.data.comparison.title} />
 
       <FAQSection {...page.data.faq} />
 
