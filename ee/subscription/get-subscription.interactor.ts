@@ -78,7 +78,8 @@ export class GetSubscriptionInteractor extends AuthenticatedInteractor<void, Sub
         trialEndDate: subscription.trialEndDate,
         currentPeriodEnd: subscription.currentPeriodEnd,
         hasBillingPortal: subscription.plan !== SubscriptionPlanEnum.enterprise && Boolean(subscription.lemonSqueezyId),
-        hasActiveSubscription: Boolean(subscription.lemonSqueezyId),
+        hasActiveSubscription:
+          Boolean(subscription.lemonSqueezyId) && subscription.status !== SubscriptionStatusEnum.expired,
         checkout: checkoutStateOf(subscription.checkoutStartedAt),
         onFreePlan,
         pausedMembers,

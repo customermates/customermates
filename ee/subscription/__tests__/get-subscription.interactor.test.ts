@@ -75,6 +75,20 @@ describe("GetSubscriptionInteractor", () => {
     expect(subscription).toMatchObject({ plan: "pro", status: "active", activeUsers: 3, hasActiveSubscription: true });
   });
 
+  it.each([
+    ["expired", false],
+    ["pastDue", true],
+    ["unPaid", true],
+    ["cancelled", true],
+    ["active", true],
+    ["trial", true],
+  ])("takes a stored subscription that is %s for a running one: %s", async (status, running) => {
+    const subscription = await readSubscription(billingManager(), { status });
+
+    expect(subscription.hasActiveSubscription).toBe(running);
+    expect(subscription.hasBillingPortal).toBe(true);
+  });
+
   it("says a billing portal exists without reaching the billing provider", async () => {
     const subscription = await readSubscription(readOnlyMember());
 
@@ -88,10 +102,11 @@ describe("GetSubscriptionInteractor", () => {
     expect(subscription.hasBillingPortal).toBe(false);
   });
 
-  it("reports no billing portal when the workspace has no billing subscription", async () => {
+  it("reports no billing portal and no running plan when the workspace has no billing subscription", async () => {
     const subscription = await readSubscription(billingManager(), { lemonSqueezyId: null });
 
     expect(subscription.hasBillingPortal).toBe(false);
+    expect(subscription.hasActiveSubscription).toBe(false);
   });
 
   it("reports no checkout when the workspace has not started one", async () => {

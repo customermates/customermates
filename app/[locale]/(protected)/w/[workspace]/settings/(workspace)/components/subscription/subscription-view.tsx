@@ -35,7 +35,7 @@ const SubscriptionViewContent = observer((props: Props) => {
   const subscription = subscriptionStore.subscription ?? initialSubscription;
   const showRefresh =
     userStore.can(Resource.company, Action.update) &&
-    subscription?.hasActiveSubscription === true &&
+    subscription?.hasBillingPortal === true &&
     subscription.plan !== SubscriptionPlan.enterprise &&
     subscription.status !== SubscriptionStatus.trial;
 
