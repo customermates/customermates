@@ -10,6 +10,13 @@ vi.mock("@/env", () => ({
   },
 }));
 vi.mock("@/core/observability/server", () => ({ captureMessage: vi.fn(), captureException: vi.fn() }));
+const mockMove = vi.hoisted(() => ({ value: null as { route: "managed" | "plain"; termsVersion: string } | null }));
+vi.mock("@/constants/legal-documents", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  get SUBSCRIPTION_MOVE() {
+    return mockMove.value;
+  },
+}));
 
 const { ProcessLemonSqueezyWebhookInteractor } = await import("../process-lemon-squeezy-webhook.interactor");
 const { movedStripeSubscriptionId } = await import("../lemon-squeezy-migration");
@@ -23,6 +30,7 @@ type Workspace = {
   status: string;
   plan: string;
   lemonSqueezyId: string | null;
+  currentPeriodEnd?: Date | null;
   deletingAt?: Date | null;
 };
 
@@ -70,7 +78,12 @@ const onLemonSqueezy: Workspace = {
   lemonSqueezyId: "7001",
 };
 
-beforeEach(() => vi.clearAllMocks());
+const MANAGED_MOVE = { route: "managed" as const, termsVersion: "2027-01-20" };
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mockMove.value = null;
+});
 
 describe("reading the Stripe subscription from a subscription_migrated event", () => {
   it.each([
@@ -137,5 +150,83 @@ describe("binding a workspace to its moved subscription", () => {
     expect(result).toBe("ignored");
     expect(lemonSqueezy.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
     expect(lemonSqueezy.syncSubscription).not.toHaveBeenCalled();
+  });
+});
+
+describe("the end of the old subscription arriving before its move", () => {
+  const nextMonth = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  const lastMonth = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const ended = {
+    kind: "subscription" as const,
+    eventName: "subscription_expired",
+    subscriptionId: "7001",
+    subscriptionCreatedAt: null,
+    claim: null,
+  };
+
+  function setupWith(workspace: Workspace, providerStatus = "expired") {
+    const context = setup([workspace]);
+    context.lemonSqueezy.getSubscriptionOrThrowUnscoped.mockResolvedValue({
+      data: { id: "7001", attributes: { status: providerStatus } },
+    });
+    context.lemonSqueezy.syncSubscription.mockResolvedValue({
+      companyId: workspace.companyId,
+      changedPlan: null,
+      active: false,
+      becameActive: false,
+      plan: "business",
+    });
+    return context;
+  }
+
+  it("keeps the plan until the move binds the workspace, then ignores the repeated event", async () => {
+    mockMove.value = MANAGED_MOVE;
+    const workspace = { ...onLemonSqueezy };
+    const { interactor, lemonSqueezy } = setupWith(workspace);
+
+    await expect(interactor.invoke(ended)).resolves.toBe("deferred");
+    expect(lemonSqueezy.syncSubscription).not.toHaveBeenCalled();
+
+    await expect(interactor.migrate({ subscriptionId: "7001", stripeSubscriptionId: "sub_moved" })).resolves.toBe(
+      "applied",
+    );
+    workspace.lemonSqueezyId = "sub_moved";
+    const claim = { companyId: "company-1", signature: signCheckoutWorkspace("company-1", "migration-test-secret") };
+
+    await expect(interactor.invoke({ ...ended, claim })).resolves.toBe("ignored");
+    expect(lemonSqueezy.syncSubscription).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["trial", null],
+    ["pastDue", null],
+    ["cancelled", nextMonth],
+  ])("also waits for a workspace that is %s with access left", async (status, currentPeriodEnd) => {
+    mockMove.value = MANAGED_MOVE;
+    const { interactor, lemonSqueezy } = setupWith({ ...onLemonSqueezy, status, currentPeriodEnd });
+
+    await expect(interactor.invoke(ended)).resolves.toBe("deferred");
+    expect(lemonSqueezy.syncSubscription).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["a cancelled plan whose period is over", MANAGED_MOVE, { status: "cancelled", currentPeriodEnd: lastMonth }],
+    ["an unpaid plan", MANAGED_MOVE, { status: "unPaid" }],
+    ["an active plan while nothing is being moved", null, {}],
+    ["an active plan on the route without the toolkit", { ...MANAGED_MOVE, route: "plain" as const }, {}],
+  ])("applies the end of %s", async (_, move, overrides) => {
+    mockMove.value = move;
+    const { interactor, lemonSqueezy } = setupWith({ ...onLemonSqueezy, ...overrides });
+
+    await expect(interactor.invoke(ended)).resolves.toBe("applied");
+    expect(lemonSqueezy.syncSubscription).toHaveBeenCalledOnce();
+  });
+
+  it("applies every other status during the move", async () => {
+    mockMove.value = MANAGED_MOVE;
+    const { interactor, lemonSqueezy } = setupWith(onLemonSqueezy, "past_due");
+
+    await expect(interactor.invoke({ ...ended, eventName: "subscription_updated" })).resolves.toBe("applied");
+    expect(lemonSqueezy.syncSubscription).toHaveBeenCalledOnce();
   });
 });

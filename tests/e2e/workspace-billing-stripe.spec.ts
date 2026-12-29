@@ -280,6 +280,64 @@ test("with Stripe on, a cancelled subscription runs to its period end and a fail
   expect(errors).toEqual([]);
 });
 
+test("with Stripe on, Refresh finds an ended subscription and the plan cards start a new one", async ({
+  page,
+  request,
+  database,
+  workspace,
+}, testInfo) => {
+  test.setTimeout(240_000);
+  const errors = collectPageErrors(page);
+  const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const first = startStripeSubscription(workspace.companyId, "business", 1, { createdAt: yesterday });
+  await deliverStripeEvent(request, "customer.subscription.created", first);
+  await expectBilling(page, workspace.slug, "Business", "Active", 1);
+  await expect(page.locator("#settings-billing-plan-picker")).toHaveCount(0);
+
+  const ended = changeStripeSubscription(first.id, { status: "canceled", endedAt: new Date() });
+  await clickHydrated(page.locator("#settings-billing-refresh"));
+  await expect.poll(async () => (await subscriptionOf(database, workspace.companyId)).status).toBe("expired");
+  await expect(page.locator("#settings-billing-plan-picker")).toBeVisible();
+  const afterRefresh = await subscriptionOf(database, workspace.companyId);
+  expect(afterRefresh.lemonSqueezyId).toBe(first.id);
+  await deliverStripeEvent(request, "customer.subscription.deleted", ended);
+  expect(await subscriptionOf(database, workspace.companyId)).toEqual(afterRefresh);
+
+  await page.goto(appPath(workspace.slug, "/settings/billing"));
+  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/subscription-expired$"));
+  await expect(page.locator("#settings-billing-plan-picker")).toBeVisible();
+
+  await database.query('UPDATE "Subscription" SET "trialEndDate"=$2 WHERE "companyId"=$1', [
+    workspace.companyId,
+    yesterday,
+  ]);
+  await page.goto(appPath(workspace.slug, "/settings/billing"));
+  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/settings/billing$"));
+  await expect(page.locator("#settings-billing-plan-picker")).toBeVisible();
+  await expect(page.locator("#settings-billing-refresh")).toBeVisible();
+  await expect(page.locator("#settings-billing-manage")).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("stripe-billing-ended.png"), fullPage: true });
+
+  await stubStripePages(page);
+  await choosePlan(page, "Pro");
+  await expect.poll(() => stripeCheckoutsFor(workspace.companyId).length).toBe(1);
+  const [checkout] = stripeCheckoutsFor(workspace.companyId);
+  expect(checkout).toMatchObject({ price: localStripePrices.pro, quantity: 1 });
+  await expect(page).toHaveURL(checkout.url);
+
+  const second = startStripeSubscription(workspace.companyId, "pro", 1);
+  await deliverStripeEvent(request, "checkout.session.completed", completedCheckout(checkout, second.id));
+  expect(await subscriptionOf(database, workspace.companyId)).toMatchObject({
+    status: "active",
+    plan: "pro",
+    lemonSqueezyId: second.id,
+  });
+  await deliverStripeEvent(request, "customer.subscription.deleted", ended, { ignored: true });
+  await expectBilling(page, workspace.slug, "Pro", "Active", 1);
+  await expect(page.locator("#settings-billing-plan-picker")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("with Stripe on, events of the shared account's other products and of test mode change nothing", async ({
   request,
   database,

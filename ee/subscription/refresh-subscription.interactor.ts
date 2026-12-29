@@ -11,6 +11,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { RefreshSubscriptionRepo } from "./refresh-subscription.repo";
+import { awaitsStripeBinding } from "./lemon-squeezy-migration";
 import { isStripeSubscriptionId } from "./stripe-subscription";
 
 @TenantInteractor({ resource: Resource.company, manage: "update" })
@@ -35,12 +36,15 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
       plan: subscription.plan,
       lemonSqueezyId: subscription.lemonSqueezyId,
     };
-    const synced = isStripeSubscriptionId(subscription.lemonSqueezyId)
-      ? await this.subscriptionService.syncStripeSubscriptionUnscoped(workspace)
-      : await this.subscriptionService.syncSubscription(
-          workspace,
-          await this.subscriptionService.getSubscriptionOrThrowUnscoped(subscription.lemonSqueezyId),
-        );
+    const provider = isStripeSubscriptionId(subscription.lemonSqueezyId)
+      ? null
+      : await this.subscriptionService.getSubscriptionOrThrowUnscoped(subscription.lemonSqueezyId);
+    if (provider && awaitsStripeBinding(subscription, provider.data.attributes.status))
+      return { ok: true as const, data: null };
+
+    const synced = provider
+      ? await this.subscriptionService.syncSubscription(workspace, provider)
+      : await this.subscriptionService.syncStripeSubscriptionUnscoped(workspace);
     if (!synced) return { ok: true as const, data: null };
 
     if (synced.changedPlan)

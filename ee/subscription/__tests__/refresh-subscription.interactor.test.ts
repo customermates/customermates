@@ -19,6 +19,13 @@ vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
 vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve({ raw: (key: string) => key }),
 }));
+const mockMove = vi.hoisted(() => ({ value: null as { route: "managed" | "plain"; termsVersion: string } | null }));
+vi.mock("@/constants/legal-documents", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  get SUBSCRIPTION_MOVE() {
+    return mockMove.value;
+  },
+}));
 
 const { RefreshSubscriptionInteractor } = await import("../refresh-subscription.interactor");
 const { runWithTenant } = await import("@/core/decorators/tenant-context");
@@ -27,19 +34,27 @@ const { ForbiddenError } = await import("@/core/errors/app-errors");
 function make(overrides: {
   lemonSqueezyId?: string | null;
   plan?: string;
+  status?: string;
+  providerAttributes?: Record<string, unknown>;
   updateResult?: { companyId: string; changedPlan: string | null } | null;
 }) {
   const lemonSqueezyId = "lemonSqueezyId" in overrides ? overrides.lemonSqueezyId : "ls-1";
+  const updateResult =
+    "updateResult" in overrides ? overrides.updateResult : { companyId: "company-1", changedPlan: null };
   const repo = {
-    getSubscriptionOrThrow: vi.fn().mockResolvedValue({ lemonSqueezyId, plan: overrides.plan ?? "pro" }),
+    getSubscriptionOrThrow: vi.fn().mockResolvedValue({
+      lemonSqueezyId,
+      plan: overrides.plan ?? "pro",
+      status: overrides.status ?? "active",
+      currentPeriodEnd: null,
+    }),
   };
   const subscriptionService = {
-    getSubscriptionOrThrowUnscoped: vi.fn().mockResolvedValue({ data: { id: lemonSqueezyId, attributes: {} } }),
-    syncSubscription: vi
+    getSubscriptionOrThrowUnscoped: vi
       .fn()
-      .mockResolvedValue(
-        "updateResult" in overrides ? overrides.updateResult : { companyId: "company-1", changedPlan: null },
-      ),
+      .mockResolvedValue({ data: { id: lemonSqueezyId, attributes: overrides.providerAttributes ?? {} } }),
+    syncSubscription: vi.fn().mockResolvedValue(updateResult),
+    syncStripeSubscriptionUnscoped: vi.fn().mockResolvedValue(updateResult),
   };
   const deleteAccountsForPlan = { invoke: vi.fn().mockResolvedValue(undefined) };
 
@@ -53,7 +68,10 @@ function make(overrides: {
   return { interactor, repo, subscriptionService, deleteAccountsForPlan };
 }
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  mockMove.value = null;
+});
 
 describe("RefreshSubscriptionInteractor authorization", () => {
   const readOnlyMember = () => ({
@@ -108,6 +126,34 @@ describe("RefreshSubscriptionInteractor", () => {
       { companyId: mockUser.companyId, plan: "pro", lemonSqueezyId: "ls-1" },
       { data: { id: "ls-1", attributes: {} } },
     );
+  });
+
+  it("reads an ended subscription from Stripe when the stored id is a Stripe id", async () => {
+    const { interactor, subscriptionService } = make({ lemonSqueezyId: "sub_ended", status: "expired" });
+
+    await expect(interactor.invoke()).resolves.toEqual({ ok: true, data: null });
+
+    expect(subscriptionService.syncStripeSubscriptionUnscoped).toHaveBeenCalledExactlyOnceWith({
+      companyId: mockUser.companyId,
+      plan: "pro",
+      lemonSqueezyId: "sub_ended",
+    });
+    expect(subscriptionService.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
+    expect(subscriptionService.syncSubscription).not.toHaveBeenCalled();
+  });
+
+  it("does not end the plan while the ended Lemon Squeezy subscription waits for its move to Stripe", async () => {
+    mockMove.value = { route: "managed", termsVersion: "2027-01-20" };
+    const waiting = make({ providerAttributes: { status: "expired" } });
+
+    await expect(waiting.interactor.invoke()).resolves.toEqual({ ok: true, data: null });
+    expect(waiting.subscriptionService.syncSubscription).not.toHaveBeenCalled();
+
+    mockMove.value = null;
+    const ended = make({ providerAttributes: { status: "expired" } });
+
+    await ended.interactor.invoke();
+    expect(ended.subscriptionService.syncSubscription).toHaveBeenCalledOnce();
   });
 
   it("enforces plan caps when the sync reports a changed plan", async () => {

@@ -48,7 +48,7 @@ export type MigrationStep = {
 
 const MOVE_NOT_ACCEPTED = "no administrator has accepted the move in the app; do not start the toolkit";
 
-const MOVABLE_STATUSES = new Set(["active", "on_trial", "past_due"]);
+const MOVABLE_STATUSES = new Set(["active", "on_trial"]);
 
 function isoDay(date: Date | null): string | null {
   return date ? date.toISOString().slice(0, 10) : null;
@@ -80,6 +80,12 @@ export function migrationStep(input: {
   if (!workspace.subscriptionId)
     return step("nothing-to-move", [`no provider subscription (status ${workspace.status}, plan ${workspace.plan})`]);
   if (isStripeSubscriptionId(workspace.subscriptionId)) return step("already-on-stripe", []);
+  if (movedTo) {
+    return step("rebind-ready", [
+      `moved to ${movedTo}`,
+      ...(workspace.moveAccepted ? [] : ["moved without the acceptance of an administrator"]),
+    ]);
+  }
   if (provider === "unreadable")
     return step("check-by-hand", ["Lemon Squeezy did not return this subscription; read it in the dashboard"]);
   if (provider === null) return step("check-by-hand", ["Lemon Squeezy has no subscription with this ID"]);
@@ -105,15 +111,19 @@ export function migrationStep(input: {
         ...notes,
       ]);
     }
+    if (provider.status === "past_due") {
+      return step("check-by-hand", [
+        "payment overdue; the Lemon Squeezy toolkit moves it only after the payment has succeeded",
+        ...notes,
+      ]);
+    }
+    if (provider.status === "expired" && workspace.status !== "expired") {
+      return step("check-by-hand", [
+        `ended at Lemon Squeezy while the workspace is ${workspace.status}; if the toolkit moved it, bind it with the mapping report`,
+        ...notes,
+      ]);
+    }
     return step("nothing-to-move", [`Lemon Squeezy status ${provider.status}`, ...notes]);
-  }
-
-  if (movedTo) {
-    return step("rebind-ready", [
-      `moved to ${movedTo}`,
-      ...(workspace.moveAccepted ? [] : ["moved without the acceptance of an administrator"]),
-      ...notes,
-    ]);
   }
 
   if (provider.paymentProcessor === "paypal") {

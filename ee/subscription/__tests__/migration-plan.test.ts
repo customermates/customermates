@@ -85,6 +85,30 @@ describe("migration dry run", () => {
     expect(step({ movedTo: "sub_moved" })).toMatchObject({ action: "rebind-ready", notes: ["moved to sub_moved"] });
   });
 
+  it.each([{ status: "expired" }, null, "unreadable" as const])(
+    "still binds a moved subscription when Lemon Squeezy answers %j for the old one",
+    (provider) => {
+      expect(step({ movedTo: "sub_moved", provider })).toMatchObject({
+        action: "rebind-ready",
+        notes: ["moved to sub_moved"],
+      });
+    },
+  );
+
+  it("asks for a look when a subscription ended while its workspace still runs on it", () => {
+    const ended = step({ provider: { status: "expired" } });
+
+    expect(ended.action).toBe("check-by-hand");
+    expect(ended.notes[0]).toContain("ended at Lemon Squeezy while the workspace is active");
+  });
+
+  it("holds an overdue subscription back until its payment has succeeded", () => {
+    const overdue = step({ provider: { status: "past_due" } });
+
+    expect(overdue.action).toBe("check-by-hand");
+    expect(overdue.notes[0]).toContain("payment overdue");
+  });
+
   it("lets a cancelled subscription lapse when it ends before Lemon Squeezy stops", () => {
     expect(step({ provider: { status: "cancelled", endsAt: new Date("2027-02-01T00:00:00Z") } }).action).toBe(
       "ends-before-shutdown",
@@ -106,7 +130,7 @@ describe("migration dry run", () => {
     [{ workspace: { subscriptionId: "sub_done" } }, "already-on-stripe"],
     [{ provider: null }, "check-by-hand"],
     [{ provider: "unreadable" as const }, "check-by-hand"],
-    [{ provider: { status: "expired" } }, "nothing-to-move"],
+    [{ workspace: { status: "expired" }, provider: { status: "expired" } }, "nothing-to-move"],
   ])("classifies %j as %s", (overrides, action) => {
     expect(step(overrides).action).toBe(action);
   });

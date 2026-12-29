@@ -232,6 +232,7 @@ export class PrismaCompanyRepo
       status: true,
       plan: true,
       lemonSqueezyId: true,
+      currentPeriodEnd: true,
       company: { select: { name: true, deletingAt: true } },
     } satisfies Prisma.SubscriptionSelect;
   }

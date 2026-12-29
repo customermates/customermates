@@ -27,7 +27,7 @@ import { hasLiveSubscription } from "./entitlements";
 import { acceptsUnsignedCheckoutClaim } from "./unsigned-checkout-claims";
 import { subscriptionCreatedAt } from "./unrecorded-subscription-check";
 import { isStripeSubscriptionId } from "./stripe-subscription";
-import { MIGRATED_EVENT, type LemonSqueezyMigrationEvent } from "./lemon-squeezy-migration";
+import { awaitsStripeBinding, MIGRATED_EVENT, type LemonSqueezyMigrationEvent } from "./lemon-squeezy-migration";
 import { isWorkspaceDeleting } from "@/features/workspace/workspace-deletion-marker";
 
 type WorkspaceClaim = { companyId: string; signature: string | null };
@@ -189,7 +189,16 @@ export class ProcessLemonSqueezyWebhookInteractor {
   ): Promise<LemonSqueezyWebhookOutcome> {
     if (isWorkspaceDeleting(workspace.deletingAt)) return "deferred";
 
-    const synced = await this.subscriptionService.syncSubscription(workspace, await subscription());
+    const incoming = await subscription();
+    if (awaitsStripeBinding(workspace, incoming.data.attributes.status)) {
+      ErrorReporter.captureMessage("Lemon Squeezy ended a subscription that waits for its move to Stripe", {
+        level: "warning",
+        tags: { eventName: event.eventName, subscriptionId: event.subscriptionId, companyId: workspace.companyId },
+      });
+      return "deferred";
+    }
+
+    const synced = await this.subscriptionService.syncSubscription(workspace, incoming);
     if (!synced) {
       const current = await this.repo.findWorkspaceBillingUnscoped(workspace.companyId);
       if (!current) {

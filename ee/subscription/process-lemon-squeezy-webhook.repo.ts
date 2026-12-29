@@ -6,6 +6,7 @@ export type WorkspaceBilling = {
   status: SubscriptionStatus;
   plan: SubscriptionPlan;
   lemonSqueezyId: string | null;
+  currentPeriodEnd: Date | null;
   deletingAt: Date | null;
 };
 

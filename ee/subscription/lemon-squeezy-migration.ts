@@ -1,3 +1,7 @@
+import { SUBSCRIPTION_MOVE } from "@/constants/legal-documents";
+import { SubscriptionStatus } from "@/generated/prisma";
+
+import { hasLiveSubscription } from "./entitlements";
 import { isStripeSubscriptionId } from "./stripe-subscription";
 
 export const MIGRATED_EVENT = "subscription_migrated";
@@ -20,4 +24,19 @@ export function movedStripeSubscriptionId(migration: unknown, depth = 0): string
     if (nested) return nested;
   }
   return null;
+}
+
+export function awaitsStripeBinding(
+  workspace: { lemonSqueezyId: string | null; status: SubscriptionStatus; currentPeriodEnd: Date | null },
+  lemonSqueezyStatus: string,
+  now: Date = new Date(),
+): boolean {
+  if (SUBSCRIPTION_MOVE?.route !== "managed" || lemonSqueezyStatus !== "expired") return false;
+  if (hasLiveSubscription(workspace)) return true;
+
+  return (
+    workspace.status === SubscriptionStatus.cancelled &&
+    workspace.currentPeriodEnd !== null &&
+    workspace.currentPeriodEnd > now
+  );
 }
