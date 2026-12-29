@@ -176,6 +176,8 @@ describe("prepared texts of the move to Stripe", () => {
       expect(lemonSqueezy).toHaveLength(3);
       expect(lemonSqueezy[1].startsWith(`${text.lemonSqueezyRole} `)).toBe(true);
       expect(lemonSqueezy[1]).toContain("`ls_aff_ref`");
+      expect(lemonSqueezy[2]).toContain(text.lemonSqueezyPolicy[1]);
+      expect(before).toContain(lemonSqueezy[2].replace(text.lemonSqueezyPolicy[1], text.lemonSqueezyPolicy[0]));
       expect(stripe).toEqual([
         managed ? "**Stripe / Sold through Link, LLC**" : text.stripeNamePlain,
         text.stripeRole,
@@ -184,7 +186,10 @@ describe("prepared texts of the move to Stripe", () => {
 
       const [first, last] = linesOnlyIn(after, before).filter((line) => /^_.*OVHcloud/.test(line));
       expect(first.endsWith(`${text.changeNote.replace("{date}", "2027-02-01")}_`)).toBe(true);
-      expect(last.endsWith(`${text.changeNote.replace("{date}", LAST_CHANGE_DATE[locale])}_`)).toBe(true);
+      const previous = before.trimEnd().split("\n").at(-1) ?? "";
+      const previousDate = /:\s([^;]*?)\s?;/.exec(previous)?.[1] ?? "";
+      const note = text.changeNote.replace("{date}", LAST_CHANGE_DATE[locale]);
+      expect(last).toBe(`${previous.replace(previousDate, LAST_CHANGE_DATE[locale]).slice(0, -1)}${note}_`);
 
       expect(linesOnlyIn(after, before)).toHaveLength(locale === "nl" ? 7 : 6);
       expect(linesOnlyIn(before, after)).toHaveLength(locale === "nl" ? 5 : 4);
@@ -198,7 +203,11 @@ describe("prepared texts of the move to Stripe", () => {
         expect(document).not.toContain("{date}");
       }
       const { subprocessors } = preparedDocuments(locale, route, current(locale));
-      expect(subprocessors.match(/YYYY/g)).toHaveLength(locale === "nl" ? 5 : 4);
+      expect(subprocessors.match(/YYYY/g)).toHaveLength(locale === "nl" ? 6 : 5);
+      const last = subprocessors.trimEnd().split("\n").at(-1) ?? "";
+      const [updated, added] = last.match(/[YMD]+(?:[./-][YMD]+){2}/g) ?? [];
+      expect(updated).toContain("YYYY");
+      expect(updated).toBe(added);
     });
 
     it("writes the first of a month the French way", () => {

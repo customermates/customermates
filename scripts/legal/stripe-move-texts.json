@@ -46,6 +46,10 @@
     "stripeLocationManaged": "USA. Es gilt die Datenschutzerklärung von Sold through Link, LLC.",
     "stripeLocationPlain": "Irland; Übermittlung an Stripe, LLC in den USA möglich (EU-US Data Privacy Framework, ergänzend Standardvertragsklauseln).",
     "lemonSqueezyRole": "Kein Unterauftragsverarbeiter. Für Abonnements, die noch nicht übertragen sind, handelt Lemon Squeezy nach eigenen Bedingungen als Merchant of Record und eigenständiger Verantwortlicher.",
+    "lemonSqueezyPolicy": [
+      "Für Selbstbedienungskäufe, Affiliate-Tracking und Besuche der gehosteten Website gilt die Datenschutzerklärung von Lemon Squeezy.",
+      "Für noch nicht übertragene Abonnements, Affiliate-Tracking und Besuche der gehosteten Website gilt die Datenschutzerklärung von Lemon Squeezy."
+    ],
     "changeNote": "; Stripe und OVHcloud ergänzt: {date}",
     "backupLocation": "Rechenzentrum in Deutschland",
     "backupTransfer": "Der Auftragsverarbeitungsvertrag von OVHcloud (Fassung vom 17. Oktober 2025) ist Teil des Vertrags mit OVHcloud. Für Sicherheit und Wartung können Unternehmen der OVH-Gruppe in der EU, im Vereinigten Königreich und in Kanada zugreifen; für das Vereinigte Königreich und für Unternehmen in Kanada gibt es Angemessenheitsbeschlüsse der Europäischen Kommission."
@@ -94,6 +98,10 @@
     "stripeLocationManaged": "USA. The privacy policy of Sold through Link, LLC applies.",
     "stripeLocationPlain": "Ireland; transfer to Stripe, LLC in the USA possible (EU-US Data Privacy Framework, supplemented by standard contractual clauses).",
     "lemonSqueezyRole": "Not a subprocessor. For subscriptions that have not been transferred yet, Lemon Squeezy acts as Merchant of Record and independent controller under its own terms.",
+    "lemonSqueezyPolicy": [
+      "Lemon Squeezy's own privacy policy governs self-service purchases, affiliate tracking, and visits to its hosted website.",
+      "Lemon Squeezy's own privacy policy governs subscriptions that have not been transferred yet, affiliate tracking, and visits to its hosted website."
+    ],
     "changeNote": "; Stripe and OVHcloud added: {date}",
     "backupLocation": "Data centre in Germany",
     "backupTransfer": "The data processing agreement of OVHcloud (version of 17 October 2025) is part of the contract with OVHcloud. For security and maintenance, companies of the OVH group in the EU, the United Kingdom, and Canada may have access; adequacy decisions of the European Commission exist for the United Kingdom and for companies in Canada."
@@ -145,6 +153,10 @@
     "stripeLocationManaged": "EE. UU. Se aplica la política de privacidad de Sold through Link, LLC.",
     "stripeLocationPlain": "Irlanda; posible transferencia a Stripe, LLC en los EE. UU. (EU-US Data Privacy Framework y, de forma complementaria, cláusulas contractuales tipo).",
     "lemonSqueezyRole": "No es subencargado del tratamiento. Para las suscripciones que aún no se han traspasado, Lemon Squeezy actúa, conforme a sus propias condiciones, como Merchant of Record y responsable independiente.",
+    "lemonSqueezyPolicy": [
+      "Para las compras de autoservicio, el seguimiento de afiliados y las visitas al sitio web alojado se aplica la política de privacidad de Lemon Squeezy.",
+      "Para las suscripciones que aún no se han traspasado, el seguimiento de afiliados y las visitas al sitio web alojado se aplica la política de privacidad de Lemon Squeezy."
+    ],
     "changeNote": "; Stripe y OVHcloud añadidos: {date}",
     "backupLocation": "Centro de datos en Alemania",
     "backupTransfer": "El contrato de encargado del tratamiento de OVHcloud (versión del 17 de octubre de 2025) forma parte del contrato con OVHcloud. Para la seguridad y el mantenimiento pueden acceder empresas del grupo OVH en la UE, el Reino Unido y Canadá; para el Reino Unido y para las empresas en Canadá existen decisiones de adecuación de la Comisión Europea."
@@ -199,6 +211,10 @@
     "stripeLocationManaged": "États-Unis. La politique de confidentialité de Sold through Link, LLC s’applique.",
     "stripeLocationPlain": "Irlande\u00a0; transfert possible à Stripe, LLC aux États-Unis (EU-US Data Privacy Framework, complété par des clauses contractuelles types).",
     "lemonSqueezyRole": "Pas un sous-traitant ultérieur. Pour les abonnements qui n’ont pas encore été transférés, Lemon Squeezy agit, selon ses propres conditions, en qualité de Merchant of Record et de responsable du traitement à part entière.",
+    "lemonSqueezyPolicy": [
+      "Pour les achats en libre-service, le suivi d’affiliation et les visites du site web hébergé, la politique de confidentialité de Lemon Squeezy s’applique.",
+      "Pour les abonnements qui n’ont pas encore été transférés, le suivi d’affiliation et les visites du site web hébergé, la politique de confidentialité de Lemon Squeezy s’applique."
+    ],
     "changeNote": "\u00a0; Stripe et OVHcloud ajoutés\u00a0: {date}",
     "backupLocation": "Centre de données en Allemagne",
     "backupTransfer": "L’accord de traitement des données d’OVHcloud (version du 17 octobre 2025) fait partie du contrat avec OVHcloud. Pour la sécurité et la maintenance, des sociétés du groupe OVH dans l’UE, au Royaume-Uni et au Canada peuvent avoir accès aux données\u00a0; il existe des décisions d’adéquation de la Commission européenne pour le Royaume-Uni et pour les entreprises au Canada."
@@ -259,6 +275,10 @@
     "stripeLocationManaged": "USA. Si applica l’informativa sulla privacy di Sold through Link, LLC.",
     "stripeLocationPlain": "Irlanda; possibile trasferimento a Stripe, LLC negli USA (EU-US Data Privacy Framework, integrato da clausole contrattuali tipo).",
     "lemonSqueezyRole": "Non è un sub-responsabile del trattamento. Per gli abbonamenti non ancora trasferiti, Lemon Squeezy agisce secondo le proprie condizioni come Merchant of Record e titolare autonomo del trattamento.",
+    "lemonSqueezyPolicy": [
+      "Per gli acquisti self-service, il tracciamento degli affiliati e le visite al sito web ospitato si applica l’informativa sulla privacy di Lemon Squeezy.",
+      "Per gli abbonamenti non ancora trasferiti, il tracciamento degli affiliati e le visite al sito web ospitato si applica l’informativa sulla privacy di Lemon Squeezy."
+    ],
     "changeNote": "; Stripe e OVHcloud aggiunti: {date}",
     "backupLocation": "Centro dati in Germania",
     "backupTransfer": "L’accordo sul trattamento dei dati di OVHcloud (versione del 17 ottobre 2025) è parte del contratto con OVHcloud. Per la sicurezza e la manutenzione possono accedere società del gruppo OVH nell’UE, nel Regno Unito e in Canada; per il Regno Unito e per le imprese in Canada esistono decisioni di adeguatezza della Commissione europea."
@@ -310,6 +330,10 @@
     "stripeLocationManaged": "VS. Het privacybeleid van Sold through Link, LLC is van toepassing.",
     "stripeLocationPlain": "Ierland; doorgifte aan Stripe, LLC in de VS mogelijk (EU-US Data Privacy Framework, aangevuld met standaardcontractbepalingen).",
     "lemonSqueezyRole": "Geen subverwerker. Voor abonnementen die nog niet zijn overgedragen, treedt Lemon Squeezy volgens de eigen voorwaarden op als Merchant of Record en zelfstandige verwerkingsverantwoordelijke.",
+    "lemonSqueezyPolicy": [
+      "Voor zelfbedieningsaankopen, affiliatetracking en bezoeken aan de gehoste website geldt het privacybeleid van Lemon Squeezy.",
+      "Voor abonnementen die nog niet zijn overgedragen, affiliatetracking en bezoeken aan de gehoste website geldt het privacybeleid van Lemon Squeezy."
+    ],
     "changeNote": "; Stripe en OVHcloud toegevoegd: {date}",
     "backupLocation": "Datacenter in Duitsland",
     "backupTransfer": "De verwerkersovereenkomst van OVHcloud (versie van 17 oktober 2025) maakt deel uit van de overeenkomst met OVHcloud. Voor beveiliging en onderhoud kunnen ondernemingen van de OVH-groep in de EU, het Verenigd Koninkrijk en Canada toegang hebben; voor het Verenigd Koninkrijk en voor ondernemingen in Canada bestaan adequaatheidsbesluiten van de Europese Commissie."
@@ -361,6 +385,10 @@
     "stripeLocationManaged": "USA. Obowiązuje polityka prywatności Sold through Link, LLC.",
     "stripeLocationPlain": "Irlandia; możliwe przekazanie do Stripe, LLC w USA (EU-US Data Privacy Framework, uzupełniająco standardowe klauzule umowne).",
     "lemonSqueezyRole": "Nie jest podmiotem podprzetwarzającym. W przypadku subskrypcji, które nie zostały jeszcze przeniesione, Lemon Squeezy działa na podstawie własnych warunków jako Merchant of Record i odrębny administrator.",
+    "lemonSqueezyPolicy": [
+      "Dla zakupów samoobsługowych, śledzenia afiliacyjnego i wizyt na stronie hostowanej obowiązuje polityka prywatności Lemon Squeezy.",
+      "Dla subskrypcji, które nie zostały jeszcze przeniesione, śledzenia afiliacyjnego i wizyt na stronie hostowanej obowiązuje polityka prywatności Lemon Squeezy."
+    ],
     "changeNote": "; dodano Stripe i OVHcloud: {date}",
     "backupLocation": "Centrum danych w Niemczech",
     "backupTransfer": "Umowa powierzenia przetwarzania danych OVHcloud (wersja z 17 października 2025 r.) jest częścią umowy z OVHcloud. W celu zapewnienia bezpieczeństwa i konserwacji dostęp mogą mieć spółki z grupy OVH w UE, Zjednoczonym Królestwie i Kanadzie; dla Zjednoczonego Królestwa i dla przedsiębiorstw w Kanadzie istnieją decyzje Komisji Europejskiej stwierdzające odpowiedni stopień ochrony."
@@ -412,6 +440,10 @@
     "stripeLocationManaged": "EUA. Aplica-se a política de privacidade da Sold through Link, LLC.",
     "stripeLocationPlain": "Irlanda; possível transferência para a Stripe, LLC nos EUA (EU-US Data Privacy Framework e, de forma complementar, cláusulas contratuais-padrão).",
     "lemonSqueezyRole": "Não é suboperador. Para assinaturas ainda não transferidas, a Lemon Squeezy atua, segundo os próprios termos, como Merchant of Record e controladora independente.",
+    "lemonSqueezyPolicy": [
+      "Para compras de autoatendimento, rastreamento de afiliados e visitas ao site hospedado, vale a política de privacidade da Lemon Squeezy.",
+      "Para assinaturas ainda não transferidas, rastreamento de afiliados e visitas ao site hospedado, vale a política de privacidade da Lemon Squeezy."
+    ],
     "changeNote": "; Stripe e OVHcloud incluídas: {date}",
     "backupLocation": "Data center na Alemanha",
     "backupTransfer": "O acordo de tratamento de dados da OVHcloud (versão de 17 de outubro de 2025) faz parte do contrato com a OVHcloud. Para segurança e manutenção, empresas do grupo OVH na UE, no Reino Unido e no Canadá podem ter acesso; para o Reino Unido e para empresas no Canadá existem decisões de adequação da Comissão Europeia."

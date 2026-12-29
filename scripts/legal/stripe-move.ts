@@ -94,11 +94,15 @@ function withChangeNotes(document: string, locale: ContentLocale, date: string):
   const notes = lines.flatMap((line, index) => (/^_.*;.*\d_$/.test(line) ? [index] : []));
   if (notes.length !== 2) throw new Error(`Expected two lines with change notes, found ${notes.length}`);
 
-  for (const index of notes) {
-    const line = lines[index];
-    const note = texts[locale].changeNote.replace("{date}", likeLastDate(line, locale, date));
-    lines[index] = `${line.slice(0, -1)}${note}_`;
-  }
+  const [first, last] = notes.map((index) => {
+    const day = likeLastDate(lines[index], locale, date);
+    return { index, day, line: `${lines[index].slice(0, -1)}${texts[locale].changeNote.replace("{date}", day)}_` };
+  });
+  const updated = /^(_[^:;]*:\s)[^;]*?(?=\s?;)/;
+  if (!updated.test(last.line)) throw new Error("The last line does not begin with the date of the document");
+
+  lines[first.index] = first.line;
+  lines[last.index] = last.line.replace(updated, (_match, before: string) => `${before}${last.day}`);
   return lines.join("\n");
 }
 
@@ -169,7 +173,11 @@ function preparedSubprocessors(
   const managed = route === "managed";
 
   const withStripe = editRow(current, "**Lemon Squeezy**", ([name, role, location]) => [
-    [name, `${text.lemonSqueezyRole}${role.slice(firstSentence(role).length)}`, location],
+    [
+      name,
+      `${text.lemonSqueezyRole}${role.slice(firstSentence(role).length)}`,
+      replaceEach(location, [text.lemonSqueezyPolicy]),
+    ],
     [
       managed ? STRIPE_NAME_MANAGED : text.stripeNamePlain,
       text.stripeRole,
