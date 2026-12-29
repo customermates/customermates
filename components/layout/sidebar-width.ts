@@ -30,12 +30,6 @@ export function keyboardSidebarWidth(key: string, shiftKey: boolean, width: numb
   return undefined;
 }
 
-export function parseSidebarOpen(value: string | undefined): boolean | undefined {
-  if (value === "true") return true;
-  if (value === "false") return false;
-  return undefined;
-}
-
 export function sidebarOpenCookie(open: boolean): string {
   return `${SIDEBAR_OPEN_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 }

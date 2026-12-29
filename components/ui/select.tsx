@@ -6,7 +6,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
 import { FOCUS_EDGE_CLASS, FOCUS_ENTRY_CLASS } from "./focus-line";
-import { OVERLAY_COLLISION_PADDING } from "./overlay-contract";
+import { useOverlayCollisionPadding } from "./overlay-collision";
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
@@ -53,10 +53,11 @@ function SelectContent({
   children,
   position = "popper",
   align = "center",
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content

@@ -7,7 +7,7 @@ import { ContextMenu as ContextMenuPrimitive, DropdownMenu as DropdownMenuPrimit
 import { cn } from "@/core/utils/cn";
 import { FOCUS_ENTRY_CLASS } from "./focus-line";
 import { useMenuSurface } from "./menu-surface";
-import { OVERLAY_COLLISION_PADDING } from "./overlay-contract";
+import { useOverlayCollisionPadding } from "./overlay-collision";
 
 function useMenuParts() {
   return useMenuSurface() === "context"
@@ -65,9 +65,10 @@ function DropdownMenuTrigger({
 function DropdownMenuContent({
   className,
   sideOffset = 4,
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
@@ -238,9 +239,10 @@ function DropdownMenuSubTrigger({
 
 function DropdownMenuSubContent({
   className,
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   const Parts = useMenuParts();
   const surface = useMenuSurface();
   return (

@@ -38,6 +38,18 @@ describe("the notifications", () => {
     expect(document.querySelector("[data-close-button]")?.getAttribute("aria-label")).toBe("Common.actions.close");
   });
 
+  it("keep out of the strip the assistant takes beside the page", async () => {
+    act(() => root.render(<Toaster />));
+    await act(async () => {
+      toast("Saved");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const style = document.querySelector<HTMLElement>("[data-sonner-toaster]")?.style;
+    expect(style?.getPropertyValue("--offset-right")).toContain("var(--assistant-clearance)");
+    expect(style?.getPropertyValue("--mobile-offset-right")).toBe("calc(var(--viewport-gutter) + var(--safe-right))");
+  });
+
   it("write a warning in the ordinary text colour and leave the colour of the sign alone", async () => {
     act(() => root.render(<Toaster />));
     await act(async () => {

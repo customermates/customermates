@@ -15,6 +15,8 @@ import { UpsellCta } from "@/app/components/upsell/upsell-cta";
 import { UpsellMatePreview } from "@/app/components/upsell/upsell-mate-preview";
 import { UpsellPlanPrice } from "@/app/components/upsell/upsell-plan-price";
 
+import { AGENT_PANEL_BESIDE_CLASS } from "./agent-panel-place";
+
 type Props = {
   plan: PurchasablePlanId;
   onClose: () => void;
@@ -37,6 +39,7 @@ export function AgentUpgradePanel({ plan, onClose }: Props) {
         "fixed flex w-100 max-w-[calc(100dvw-2rem)] flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5",
         OVERLAY_RAISED_PANEL_LAYER_CLASS,
         "shadow-2xl shadow-scrim/25 dark:shadow-scrim/80 dark:ring-1 dark:ring-border",
+        AGENT_PANEL_BESIDE_CLASS,
       )}
       data-locked-feature=""
       data-testid="agent-upgrade-panel"

@@ -107,6 +107,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --breakpoint-nav: 56rem;
+  --breakpoint-beside: 90rem;
+  --breakpoint-beside-expanded: 110rem;
   --container-marketing: 80rem;
   --container-live-preview: 84rem;
   --aspect-hero: 16 / 9;
@@ -435,6 +437,25 @@
 @media (width >= 48rem) {
   :root {
     --app-body-block: calc(100svh - 5rem);
+  }
+}
+
+/* The strip at the right that the page, its sheets and its dialogs leave to Mate: the panel and the gap of 0.5rem
+   beside it. From 90rem on the page then has at least the room of a window of 64rem, where the wide layouts begin.
+   The expanded panel needs 110rem for that; in a smaller window it lies over the page, which keeps its width. */
+:root {
+  --assistant-clearance: 0rem;
+}
+
+:root:has([data-agent-panel-room]) {
+  @variant beside {
+    --assistant-clearance: 25.5rem;
+  }
+}
+
+:root:has([data-agent-panel-room="expanded"]) {
+  @variant beside-expanded {
+    --assistant-clearance: 45.5rem;
   }
 }
 
