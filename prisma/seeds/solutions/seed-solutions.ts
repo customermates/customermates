@@ -12,8 +12,12 @@ import { seedSolutionWorkspace, type SolutionSeedCounts } from "./seed-solution"
 import { buildSolutionModel } from "./solution-model";
 import { SOLUTION_WORKSPACES, type SolutionWorkspace } from "./solution-workspaces";
 
-/** Workspaces seeded at the same time; each holds a few short transactions. */
-export const SOLUTION_SEED_CONCURRENCY = 5;
+/**
+ * Workspaces seeded at the same time; each holds a few short transactions. The demo is seeded inside its Vercel build in
+ * Washington against a database in Frankfurt, so nearly all of the time is waiting for round trips while every minute of
+ * the build machine is paid: 5 at a time took 15 minutes there (2026-12-29) against 41 seconds on a local database.
+ */
+export const SOLUTION_SEED_CONCURRENCY = 16;
 
 /** Upper bound for seeding every demo workspace; a slower run means the seed grew past what a deploy should wait for. */
 export const SOLUTION_SEED_BUDGET_MS = 20 * MINUTE_MS;

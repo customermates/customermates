@@ -117,7 +117,9 @@ const nextConfig: NextConfig = {
 
   experimental: {
     ...(process.env.CRM_LOCAL_TEST_TRANSPORT === "true" ? { turbopackFileSystemCacheForDev: false } : {}),
-    cpus: Number(process.env.NEXT_STATIC_WORKERS) || (process.env.VERCEL === "1" ? 1 : 2),
+    // Workers that build the static pages; measured for Vercel's build machine in
+    // docs/engineering/hosting-and-deployment.md ("Build machines").
+    cpus: Number(process.env.NEXT_STATIC_WORKERS) || (process.env.VERCEL === "1" ? 4 : 2),
     webpackBuildWorker: true,
     webpackMemoryOptimizations: true,
     globalNotFound: true,
@@ -153,6 +155,7 @@ const nextConfig: NextConfig = {
   // 2026-11-11, eight content locales: on Vercel's 8 GB machine even the memory cache is too much (the build was killed
   // in the compile step). Measured with process-group RSS: no cache, one static worker and a 4.5 GiB heap peak at
   // 6.5 GB (compile 5.9, static pages 6.0) instead of 9.1 GB, for about two minutes more build time.
+  // 2026-12-29, Enhanced machine (16 GB): the memory cache makes the compile no faster there, so it stays off.
   webpack(config, { dev }) {
     if (!dev) config.cache = process.env.VERCEL === "1" ? false : { type: "memory" };
     return config;
