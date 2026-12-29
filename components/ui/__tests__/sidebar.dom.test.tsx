@@ -1,13 +1,21 @@
 import type { Root } from "react-dom/client";
 
-import { act } from "react";
-import { createRoot } from "react-dom/client";
+import { Suspense, act, useSyncExternalStore } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ mobile: false }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@/hooks/use-is-mobile", () => ({ useIsMobile: () => state.mobile }));
+vi.mock("@/hooks/use-is-mobile", () => ({
+  useIsMobile: () =>
+    useSyncExternalStore(
+      () => () => undefined,
+      () => state.mobile,
+      () => false,
+    ),
+}));
 
 import { SidebarMenuButton, SidebarProvider, SidebarTrigger } from "../sidebar";
 
@@ -73,5 +81,32 @@ describe("Sidebar", () => {
 
     act(() => trigger()?.click());
     expect(trigger()?.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("does not build a page again that has arrived but is not shown yet when the window is narrower than assumed", () => {
+    const shell = (
+      <SidebarProvider>
+        <SidebarTrigger />
+
+        <main>
+          <Suspense fallback={<p>Loading</p>}>
+            <p>Page</p>
+          </Suspense>
+        </main>
+      </SidebarProvider>
+    );
+    const host = document.createElement("div");
+    const arrived = '<!--$~--><template id="B:0"></template><p>Loading</p><!--/$-->';
+    host.innerHTML = renderToString(shell).replace("<!--$--><p>Page</p><!--/$-->", arrived);
+    document.body.append(host);
+    expect(host.innerHTML).toContain(arrived);
+
+    state.mobile = true;
+    act(() => {
+      root = hydrateRoot(host, shell);
+    });
+
+    expect(trigger()?.getAttribute("aria-expanded")).toBe("false");
+    expect(host.innerHTML).toContain(arrived);
   });
 });
