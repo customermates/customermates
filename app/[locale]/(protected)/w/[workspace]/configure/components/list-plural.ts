@@ -103,12 +103,13 @@ const pluralizers: Record<string, (word: string) => string> = {
   nl: dutchPlural,
 };
 
+const singleWordPluralizers = new Set([portuguesePlural, polishPlural]);
+
 export function suggestListPlural(name: string, locale: string) {
   const trimmed = name.trimEnd();
   const match = /^(.*?)(?<![\p{L}\p{N}])(\p{L}+)$/u.exec(trimmed);
   if (!match) return trimmed;
-  const language = locale.slice(0, 2).toLowerCase();
-  if (/\s/.test(trimmed) && (language === "pl" || language === "pt")) return trimmed;
-  const pluralize = pluralizers[language] ?? englishPlural;
+  const pluralize = pluralizers[locale.slice(0, 2).toLowerCase()] ?? englishPlural;
+  if (/\s/.test(trimmed) && singleWordPluralizers.has(pluralize)) return trimmed;
   return `${match[1]}${pluralize(match[2])}`;
 }
