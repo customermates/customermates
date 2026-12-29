@@ -3545,6 +3545,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "Search the API",
+    "searchCount": "{count, plural, one {# page found} other {# pages found}}",
+    "searchEmpty": "No page matches your search.",
+    "searchFailed": "The search could not be loaded. Please try again.",
+    "searchLabel": "Search the docs",
     "selfHosting": "Self-hosting",
     "webhooks": "Webhooks"
   },

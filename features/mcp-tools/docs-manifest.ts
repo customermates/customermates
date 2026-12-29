@@ -8,7 +8,7 @@ import { resolvePublicAppLinks } from "@/features/docs/app-links";
 import { DOCS_API_KEY_PLACEHOLDER, getMcpInstallSnippet, type McpTool } from "@/features/docs/mcp-install-snippet";
 
 import { splitSections, unwrapDocsComponents, type DocsSection } from "./docs-sections";
-import { rawDocsManifest, type RawDocsPage } from "./raw-docs-manifest";
+import { rawDocsManifest, withoutFrontmatter, type RawDocsPage } from "./raw-docs-manifest";
 
 type ManifestPage = RawDocsPage;
 export type DocsSource = "docs" | "api";
@@ -21,10 +21,6 @@ function manifest(): Manifest {
 
 const pageCache = new Map<string, string>();
 const sectionCache = new Map<string, DocsSection[]>();
-
-function stripFrontmatter(content: string): string {
-  return content.replace(/^---\n[\s\S]*?\n---\n?/, "");
-}
 
 function expandSnippet(tool: string): string {
   return getMcpInstallSnippet(tool as McpTool, DOCS_API_KEY_PLACEHOLDER, env.BASE_URL);
@@ -65,7 +61,7 @@ export function pageMarkdown(source: DocsSource, locale: DocsLocale, slug: strin
   const cacheKey = `${source}:${locale}:${slug}`;
   const cached = pageCache.get(cacheKey);
   if (cached !== undefined) return cached;
-  const content = resolvePublicAppLinks(stripFrontmatter(page.content), env.BASE_URL);
+  const content = resolvePublicAppLinks(withoutFrontmatter(page.content), env.BASE_URL);
   const markdown = unwrapDocsComponents(source === "api" ? expandApiPage(slug, content) : content, expandSnippet);
   pageCache.set(cacheKey, markdown);
   return markdown;

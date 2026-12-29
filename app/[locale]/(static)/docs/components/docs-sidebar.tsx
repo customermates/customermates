@@ -2,10 +2,12 @@
 
 import type { ReactNode, SVGProps } from "react";
 
+import { useRef } from "react";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 
 import { DOC_NAV_GROUPS } from "@/features/docs/docs-nav";
 import { ThemedImage } from "@/components/shared/themed-image";
@@ -23,8 +25,12 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { focusOverlayContent } from "@/components/ui/overlay-focus-target";
 import { IntlLink } from "@/i18n/navigation";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
+
+import { DocsSearchField, DocsSearchHits } from "./docs-search";
+import { useDocsSearch } from "./use-docs-search";
 
 export type DocSidebarItem = {
   key: string;
@@ -69,6 +75,11 @@ export function useDocGroups(): DocSidebarGroup[] {
   }));
 }
 
+function focusDrawer(event: Event) {
+  event.preventDefault();
+  focusOverlayContent(event);
+}
+
 function DocItemRow({
   item,
   isActive,
@@ -95,14 +106,25 @@ export const DocsSidebar = observer(() => {
   const t = useTranslations();
   const pathname = usePathname();
   const groups = useDocGroups();
-  const { setOpenMobile } = useSidebar();
+  const { isMobile, setOpen, setOpenMobile, state } = useSidebar();
+  const docs = useDocsSearch("guide");
+  const fieldRef = useRef<HTMLInputElement>(null);
   const normalizedPathname = normalizeDocsPath(pathname);
 
   const logoAlt = t("Common.imageAlt.logo");
+  const isFolded = state === "collapsed" && !isMobile;
   const closeMobileSidebar = () => setOpenMobile(false);
+  const closeSearch = () => {
+    closeMobileSidebar();
+    if (isMobile) docs.search("");
+  };
+  const unfoldAndSearch = () => {
+    flushSync(() => setOpen(true));
+    fieldRef.current?.focus();
+  };
 
   return (
-    <Sidebar className="print:hidden" collapsible="icon" variant="inset">
+    <Sidebar className="print:hidden" collapsible="icon" variant="inset" onOpenAutoFocus={focusDrawer}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -125,11 +147,35 @@ export const DocsSidebar = observer(() => {
               </IntlLink>
             </SidebarMenuButton>
           </SidebarMenuItem>
+
+          {isFolded && (
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip={t("DocsSidebar.searchLabel")} type="button" onClick={unfoldAndSearch}>
+                <Icon icon={Search} />
+
+                <span>{t("DocsSidebar.searchLabel")}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
         </SidebarMenu>
+
+        {!isFolded && (
+          <DocsSearchField
+            ref={fieldRef}
+            className="h-9"
+            docs={docs}
+            label={t("DocsSidebar.searchLabel")}
+            onNavigate={closeSearch}
+          />
+        )}
       </SidebarHeader>
 
       <SidebarContent>
+        {!isFolded && <DocsSearchHits className="mx-2" docs={docs} onNavigate={closeSearch} />}
+
         {(() => {
+          if (docs.hits && !isFolded) return null;
+
           const leafGroups = groups.filter((g) => g.items.length === 1 && g.items[0].title === g.label);
           const labeledGroups = groups.filter((g) => !(g.items.length === 1 && g.items[0].title === g.label));
 
