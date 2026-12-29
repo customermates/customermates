@@ -3,7 +3,7 @@ title: "n8n CRM Integration: REST, Webhooks and MCP"
 description: "Connect n8n to Customermates through REST, [[derived.webhooks.events.total]] webhooks, MCP, or the community node. Product and workflow boundaries stay explicit."
 
 architecture:
-  title: A bounded CRM automation path
+  title: What n8n does and what Customermates does
   description: Customermates validates CRM access and emits supported events. Your separate n8n instance owns workflow execution, credentials, schedules, retries and every external provider it calls.
   crmTitle: Customermates CRM
   crmDescription: Structured records, workspace permissions and validated writes remain inside the CRM boundary.
@@ -13,7 +13,7 @@ architecture:
 
 hero:
   title: Connect n8n to your CRM.
-  titleAccent: Keep the operating boundary clear.
+  titleAccent: n8n runs the workflow, Customermates keeps the records.
   subtitle: "Use REST, [[derived.webhooks.events.total]] webhook event types, MCP or the published community node from your own n8n instance, for example to act when a client message arrives or a deal changes. Customermates supplies the CRM interfaces; n8n and providers stay separate."
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup
@@ -80,7 +80,7 @@ faq:
     content: Workflows run where you deploy or subscribe to n8n, and connected tools receive whatever data your workflow sends. The managed CRM database runs in the AWS Frankfurt region; review each provider separately.
 
 cta:
-  action: Test one bounded n8n workflow
+  action: Start with one n8n workflow
   description: Start with one reversible CRM event, such as a deal moving to a new stage, and one validated write through REST, webhooks, MCP, or the published community node. Keep credentials and execution ownership in your n8n environment.
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup
