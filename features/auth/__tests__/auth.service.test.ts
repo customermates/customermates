@@ -376,7 +376,7 @@ describe("AuthService", () => {
 
       expect(text).toContain("google");
       expect(text).toContain("/de/features/simple-crm");
-      expect(html).toContain(`href="${env.BASE_URL}/operator/users"`);
+      expect(html).toContain(`href="${env.BASE_URL}/dashboard?open=%2Foperator%2Fusers"`);
       for (const part of [notice.subject, html, text, JSON.stringify(notice.react.props)])
         expect(part).not.toMatch(/jane|doe|acme/iu);
       expect(notice).not.toHaveProperty("replyTo");
@@ -389,7 +389,7 @@ describe("AuthService", () => {
       const text = await render(mocks.send.mock.calls[0][0].react, { plainText: true });
 
       expect(text).toContain("Jane Doe (jane.doe@acme.de)");
-      expect(text).not.toContain("/operator/users");
+      expect(text).not.toContain("operator");
     });
 
     it.each([

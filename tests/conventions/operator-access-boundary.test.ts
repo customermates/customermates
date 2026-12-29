@@ -61,7 +61,7 @@ describe("operator access boundary", () => {
 
   it("gates the console on cloud deployments inside authorizeFresh, not only in the route layout", () => {
     const service = read("ee/operator/operator-access.service.ts");
-    const layout = read("app/[locale]/(protected)/operator/layout.tsx");
+    const layout = read("app/[locale]/(protected)/w/[workspace]/operator/layout.tsx");
 
     expect(service).toContain('if (env.APP_MODE !== "cloud") throw new ForbiddenError');
     expect(service).toContain("await this.authService.getInteractiveSession()");
@@ -85,7 +85,7 @@ describe("operator access boundary", () => {
   });
 
   it("routes every operator server action through an interactor rather than prisma", () => {
-    const actions = walkFiles(join(REPO_ROOT, "app", "[locale]", "(protected)", "operator"), (path) =>
+    const actions = walkFiles(join(REPO_ROOT, "app/[locale]/(protected)/w/[workspace]/operator"), (path) =>
       path.endsWith("actions.ts"),
     ).map((path) => relative(REPO_ROOT, path));
 

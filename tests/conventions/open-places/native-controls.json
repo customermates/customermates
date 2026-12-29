@@ -1,5 +1,5 @@
 {
-  "app/[locale]/(protected)/operator/components/operator-chip-select.tsx": 1,
+  "app/[locale]/(protected)/w/[workspace]/operator/components/operator-chip-select.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-agent-fields.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/automations/components/automation-run-agent-step.tsx": 1,
   "app/[locale]/(protected)/w/[workspace]/configure/components/configure-list-pane.tsx": 1,

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { WORKSPACE_HEADER } from "@/core/navigation/workspace-paths";
+
 const mocks = vi.hoisted(() => ({
   getSetupStatus: vi.fn(),
   requireAccountState: vi.fn(),
@@ -7,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   getProgress: vi.fn(),
   listWorkspaces: vi.fn(),
   getJobChoice: vi.fn(),
+  requestHeaders: vi.fn(),
   env: {
     APP_MODE: "cloud" as "cloud" | "self-hosted" | "demo",
     RESEND_API_KEY: undefined as string | undefined,
@@ -16,6 +19,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/env", () => ({ env: mocks.env }));
 vi.mock("../components/confirm-email-card", () => ({ ConfirmEmailCard: "confirm-email-card" }));
 
+vi.mock("next/headers", () => ({ headers: mocks.requestHeaders }));
 vi.mock("next/navigation", () => ({
   redirect: (path: string) => {
     throw new Error(`REDIRECT:${path}`);
@@ -48,6 +52,7 @@ import OnboardingWizardPage from "../page";
 describe("OnboardingWizardPage authentication detours", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.requestHeaders.mockResolvedValue(new Headers());
     mocks.getSetupStatus.mockResolvedValue({ ok: true, data: { available: true, setup: null } });
     mocks.getProgress.mockResolvedValue({ ok: true, data: { step: "invite", inviteTab: "link" } });
     mocks.getJobChoice.mockResolvedValue({
@@ -401,6 +406,20 @@ describe("OnboardingWizardPage authentication detours", () => {
         unauthenticated: "/auth/signin?intent=signed.intent",
       }),
     );
+  });
+
+  it("leads a registered owner to the address of their workspace and stays there", async () => {
+    mocks.resolveOnboardingIntent.mockResolvedValue({ status: "absent" });
+    mocks.requireAccountState.mockResolvedValue({
+      sessionUser: { id: "user-a", email: "owner@example.com", companyId: "company-a" },
+      user: { company: { slug: "acme" }, companyId: "company-a", role: { isSystemRole: true } },
+    });
+    const open = () => OnboardingWizardPage({ searchParams: Promise.resolve({ channelConnected: "imap" }) });
+
+    await expect(open()).rejects.toThrow("REDIRECT:/en/w/acme/onboarding/wizard?channelConnected=imap");
+
+    mocks.requestHeaders.mockResolvedValue(new Headers({ [WORKSPACE_HEADER]: "acme" }));
+    expect((await open()).props.children.type).toBe("onboarding-wizard");
   });
 
   function memberOf(...workspaces: Array<{ companyId: string; isCurrent: boolean; status?: string }>) {

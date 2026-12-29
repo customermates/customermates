@@ -30,9 +30,9 @@ import { LegalUpdateStore } from "@/app/[locale]/(protected)/w/[workspace]/legal
 import { OnboardingWizardStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/onboarding-wizard.store";
 import { StepProfileStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/step-profile.store";
 import { WorkspaceSetupStore } from "@/app/[locale]/(protected)/onboarding/wizard/components/setup/workspace-setup.store";
-import { OperatorAuditStore } from "@/app/[locale]/(protected)/operator/components/audit/operator-audit.store";
-import { OperatorUsersStore } from "@/app/[locale]/(protected)/operator/components/users/operator-users.store";
-import { OperatorWorkspacesStore } from "@/app/[locale]/(protected)/operator/components/workspaces/operator-workspaces.store";
+import { OperatorAuditStore } from "@/app/[locale]/(protected)/w/[workspace]/operator/components/audit/operator-audit.store";
+import { OperatorUsersStore } from "@/app/[locale]/(protected)/w/[workspace]/operator/components/users/operator-users.store";
+import { OperatorWorkspacesStore } from "@/app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/operator-workspaces.store";
 import { ApiKeyModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/api-key-modal.store";
 import { ApiKeysStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/api-keys.store";
 import { ConnectedAppsStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-apps.store";
@@ -111,7 +111,7 @@ import {
 import {
   getOperatorWorkspacesAction,
   getOperatorWorkspaceTagsAction,
-} from "@/app/[locale]/(protected)/operator/actions";
+} from "@/app/[locale]/(protected)/w/[workspace]/operator/actions";
 import {
   getIdentityRecordChoicesAction,
   getMessagingThreadAction,

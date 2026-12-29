@@ -7,9 +7,7 @@ import { buildAppTopbarCrumbs } from "@/app/components/app-topbar-crumbs";
 
 import { REPO_ROOT, readSourceText, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const PROTECTED = "app/[locale]/(protected)";
-const WORKSPACE = `${PROTECTED}/w/[workspace]`;
-const SHELL_AREAS = [WORKSPACE, `${PROTECTED}/operator`];
+const WORKSPACE = "app/[locale]/(protected)/w/[workspace]";
 
 const PAGES_WITH_THEIR_OWN_HEADING = [
   "/[[...missing]]",
@@ -25,13 +23,11 @@ function source(path: string): string {
 }
 
 function shellFiles(matches: (path: string) => boolean): string[] {
-  return SHELL_AREAS.flatMap((area) => walkFiles(join(REPO_ROOT, area), matches)).map((path) =>
-    relative(REPO_ROOT, path).split(sep).join("/"),
-  );
+  return walkFiles(join(REPO_ROOT, WORKSPACE), matches).map((path) => relative(REPO_ROOT, path).split(sep).join("/"));
 }
 
 function routeOf(pagePath: string): string {
-  const segments = relative(pagePath.startsWith(WORKSPACE) ? WORKSPACE : PROTECTED, dirname(pagePath)).split(sep);
+  const segments = relative(WORKSPACE, dirname(pagePath)).split(sep);
   return `/${segments.filter((segment) => !segment.startsWith("(")).join("/")}`;
 }
 

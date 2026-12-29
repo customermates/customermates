@@ -49,7 +49,7 @@ const protectedLoaders = protectedPages
   .filter((page) => !inPageLoadingPages.some((entry) => entry.page === page))
   .map((page) => join(protectedRoot, dirname(page), "loading.tsx"));
 
-const operatorListPage = "app/[locale]/(protected)/operator/components/operator-list-page.tsx";
+const operatorListPage = "app/[locale]/(protected)/w/[workspace]/operator/components/operator-list-page.tsx";
 
 const pageStateOwner = (pageView: string) =>
   read(pageView).includes("<OperatorListPage") ? operatorListPage : pageView;
@@ -95,7 +95,7 @@ const exhaustiveResourceOwners = [
 const UNREVIEWED_DELEGATION = "owns no page-state switch; whether a child renders it for every state is not reviewed";
 
 const PAGE_VIEW_SWITCH_EXCEPTIONS = new Map([
-  ["app/[locale]/(protected)/operator/components/usage/operator-usage-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/operator/components/usage/operator-usage-page-view.tsx", UNREVIEWED_DELEGATION],
   ["app/[locale]/(protected)/w/[workspace]/calendar/components/planner-page-view.tsx", UNREVIEWED_DELEGATION],
   ["app/[locale]/(protected)/w/[workspace]/configure/components/configure-page-view.tsx", UNREVIEWED_DELEGATION],
   ["app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx", UNREVIEWED_DELEGATION],

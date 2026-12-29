@@ -57,7 +57,7 @@ describe("guarded account-state route contract", () => {
     expect(actions).toContain("getCompleteOnboardingSetupStepInteractor().invoke()");
     expect(actions).toContain("getSaveOnboardingWizardProgressInteractor().invoke(data)");
     expect(page).toContain("getGetOnboardingWizardProgressInteractor().invoke()");
-    expect(actions).toContain("redirect(buildLocalePath(chosen ?? (await getLocale()), result.data.redirectTo))");
+    expect(actions).toContain("redirect(await appRedirectHref(result.data.redirectTo, chosen ?? undefined))");
     expect(actions).not.toContain('redirect("/")');
     expect(actions).not.toContain("requireAccountState");
     expect(actions).not.toContain("getUserService");

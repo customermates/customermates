@@ -1,21 +1,21 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, randomUUID, type UUID } from "node:crypto";
 
 import type { Page } from "@playwright/test";
 import type { Client } from "pg";
-import type { BrowserWorkspace } from "./workspace";
+import { addBrowserWorkspace, type BrowserWorkspace } from "./workspace";
 
 import { presetId } from "../../features/records/crm-preset";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { moveWithKeyboard } from "./keyboard-drag";
 import { uniqueWorkspaceName } from "./workspace-names";
-import { clickHydrated, expectHydrated } from "./workspace-switching";
+import { activeWorkspaceOf, clickHydrated, expectCurrentWorkspace, expectHydrated } from "./workspace-switching";
 import { completeSetupStepInDatabase, openQuestionsOfNewWorkspace } from "./workspace-setup";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { secondUser } from "./second-user";
 import { leaveOnASlowLine } from "./slow-line";
 import { switchTabAndReturn } from "./tabs";
-import { appPath, appUrlPattern, workspaceSlugOf } from "./app-paths";
+import { appPath, appUrlPattern, publicPath, workspaceSlugOf } from "./app-paths";
 
 cloudOnly("The guided workspace setup runs in the cloud only");
 
@@ -631,6 +631,58 @@ test("a password sign-up confirms the e-mail first with the 6-digit code, and th
     [login.authUserId],
   );
   expect(rows).toEqual([{ emailVerified: true }]);
+  await login.context.close();
+});
+
+test("the setup after a sign-up goes on in its own workspace, also after another workspace was opened", async ({
+  browser,
+  database,
+}) => {
+  const login = await openOnboardingAsNewLogin(browser, database, { emailVerified: true, name: "Second Tab" });
+  const { page } = login;
+  const errors = collectPageErrors(page);
+  await expectHydrated(page.locator("#firstName"));
+  await page.locator("#firstName").fill("Ada");
+  await page.locator("#lastName").fill("Owner");
+  await page.locator("#onboarding-team-size-small").click();
+  await page.locator("#agreeToTerms").click();
+  await clickHydrated(page.locator("#onboarding-profile-continue"));
+  await expect(heading(page, setup.questions.workWith.label)).toBeVisible({ timeout: 30_000 });
+  const { rows } = await database.query<{ companyId: UUID; userId: UUID; slug: string }>(
+    'SELECT c.id AS "companyId",u.id AS "userId",c.slug FROM "Company" c JOIN "User" u ON u."companyId"=c.id WHERE c."createdByAuthUserId"=$1',
+    [login.authUserId],
+  );
+  const own = { ...rows[0], authUserId: login.authUserId };
+  await expect
+    .poll(
+      async () =>
+        (await database.query('SELECT 1 FROM "WorkspaceSetup" WHERE "companyId"=$1', [own.companyId])).rowCount,
+    )
+    .toBe(1);
+
+  const second = await addBrowserWorkspace(database, own, "Opened later");
+  const otherTab = await login.context.newPage();
+  await otherTab.goto(appPath(second.slug, "/dashboard"));
+  await expectCurrentWorkspace(otherTab, "Opened later");
+  await expect.poll(() => activeWorkspaceOf(database, own)).toEqual({ lastUsed: second.companyId });
+
+  await startEmpty(page);
+  await expect
+    .poll(async () => ({
+      own: await onboardingState(database, own.companyId),
+      openedLast: await onboardingState(database, second.companyId),
+    }))
+    .toEqual({
+      own: [{ wizard: null, setup: expect.any(Date) }],
+      openedLast: [{ wizard: expect.any(Date), setup: null }],
+    });
+  await expect(heading(page, steps.invite.title)).toBeVisible();
+  await expect(page).toHaveURL(appUrlPattern(own.slug, "/onboarding/wizard$"));
+
+  await database.query('UPDATE "AuthUser" SET "companyId"=$2 WHERE id=$1', [own.authUserId, own.companyId]);
+  await page.goto(publicPath("/onboarding/wizard?step=invite"));
+  await expect(page).toHaveURL(appUrlPattern(own.slug, "/onboarding/wizard\\?step=invite$"));
+  expect(errors).toEqual([]);
   await login.context.close();
 });
 

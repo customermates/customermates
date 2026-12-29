@@ -72,7 +72,7 @@ function show(
   path: string,
   { identity, page, search = "" }: { identity?: RuntimeIdentity; page?: ReactNode; search?: string } = {},
 ) {
-  route.pathname = path.startsWith("/operator") ? `/en${path}` : `/en/w/acme${path}`;
+  route.pathname = `/en/w/acme${path}`;
   route.search = search;
   route.layoutStore = new LayoutStore();
   if (identity) route.layoutStore.setRuntimeIdentity(identity);

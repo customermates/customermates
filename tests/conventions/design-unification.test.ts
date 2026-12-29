@@ -222,9 +222,9 @@ function tablesWithoutRowMenuFindings(sources: SourceFile[], surfaces: SourceFil
 }
 
 const TABLE_ROW_MENU_EXEMPTIONS: Allowlist = {
-  "app/[locale]/(protected)/operator/components/users/operator-users-page-view.tsx":
+  "app/[locale]/(protected)/w/[workspace]/operator/components/users/operator-users-page-view.tsx":
     "internal back-office surface with its own guarded flows, not customer UI",
-  "app/[locale]/(protected)/operator/components/workspaces/operator-workspaces-page-view.tsx":
+  "app/[locale]/(protected)/w/[workspace]/operator/components/workspaces/operator-workspaces-page-view.tsx":
     "internal back-office surface with its own guarded flows, not customer UI",
 };
 

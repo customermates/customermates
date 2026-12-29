@@ -14,9 +14,12 @@ const mocks = vi.hoisted(() => ({
   forgetSignupJourney: vi.fn(),
   recordDiscovery: vi.fn(),
   captureException: vi.fn(),
+  accountState: vi.fn(),
 }));
 
 vi.mock("@/core/observability/server", () => ({ captureException: mocks.captureException }));
+vi.mock("@/features/auth/next/resolve-account-state", () => ({ resolveRequestAccountState: mocks.accountState }));
+vi.mock("next/headers", () => ({ headers: () => Promise.resolve(new Headers()) }));
 
 vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
@@ -87,6 +90,7 @@ describe("onboarding registration action", () => {
     mocks.readSignupSource.mockResolvedValue(signupSource);
     mocks.readSignupTemplate.mockResolvedValue("client-tracker");
     mocks.forgetSignupJourney.mockResolvedValue(undefined);
+    mocks.accountState.mockResolvedValue({ user: { company: { slug: "acme" } } });
   });
 
   it("passes form and request attribution to the onboarding interactor", async () => {
@@ -125,14 +129,14 @@ describe("onboarding registration action", () => {
     expect(mocks.refresh).toHaveBeenCalledOnce();
   });
 
-  it("continues in the display language chosen on the profile step", async () => {
+  it("continues in the new workspace and in the display language chosen on the profile step", async () => {
     mocks.register.mockResolvedValue({ data: { redirectTo: "/onboarding/wizard" }, ok: true });
 
     await expect(registerProfileAction({ ...registration, displayLanguage: "de" })).rejects.toThrow(
-      "REDIRECT:/de/onboarding/wizard",
+      "REDIRECT:/de/w/acme/onboarding/wizard",
     );
     await expect(registerProfileAction({ ...registration, displayLanguage: "en" })).rejects.toThrow(
-      "REDIRECT:/en/onboarding/wizard",
+      "REDIRECT:/en/w/acme/onboarding/wizard",
     );
   });
 
@@ -141,7 +145,7 @@ describe("onboarding registration action", () => {
     mocks.recordDiscovery.mockResolvedValue({ ok: true, data: { recorded: true } });
 
     await expect(registerProfileAction(registration, { choice: "aiAssistant" })).rejects.toThrow(
-      "REDIRECT:/en/onboarding/wizard",
+      "REDIRECT:/en/w/acme/onboarding/wizard",
     );
 
     expect(mocks.recordDiscovery).toHaveBeenCalledExactlyOnceWith({ choice: "aiAssistant" });
@@ -154,7 +158,7 @@ describe("onboarding registration action", () => {
     mocks.recordDiscovery.mockRejectedValue(failure);
 
     await expect(registerProfileAction(registration, { choice: null })).rejects.toThrow(
-      "REDIRECT:/en/onboarding/wizard",
+      "REDIRECT:/en/w/acme/onboarding/wizard",
     );
 
     expect(mocks.captureException).toHaveBeenCalledWith(failure);
@@ -163,7 +167,7 @@ describe("onboarding registration action", () => {
 
   it("records no discovery answer without one or when the registration failed", async () => {
     mocks.register.mockResolvedValue({ data: { redirectTo: "/onboarding/wizard" }, ok: true });
-    await expect(registerProfileAction(registration)).rejects.toThrow("REDIRECT:/en/onboarding/wizard");
+    await expect(registerProfileAction(registration)).rejects.toThrow("REDIRECT:/en/w/acme/onboarding/wizard");
 
     mocks.register.mockResolvedValue({ ok: false, error: { fieldErrors: {}, formErrors: [] } });
     await registerProfileAction(registration, { choice: "searchEngine" });

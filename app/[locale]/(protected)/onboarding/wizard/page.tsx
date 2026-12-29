@@ -1,6 +1,7 @@
 import { Status } from "@/generated/prisma";
 import { redirect } from "next/navigation";
-import { appRedirectHref } from "@/features/auth/next/app-redirect";
+import { appRedirectHref, requestWorkspaceSlug } from "@/features/auth/next/app-redirect";
+import { pageSearch, type PageSearchParams } from "@/core/navigation/page-search";
 import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
 import { buildLocalePath } from "@/i18n/locale-paths";
 import { getLocale } from "next-intl/server";
@@ -37,7 +38,7 @@ function emailConfirmationRequired(emailVerified: boolean | null): boolean {
 }
 
 type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: Promise<PageSearchParams>;
 };
 
 export default async function OnboardingWizardPage({ searchParams }: Props) {
@@ -64,6 +65,10 @@ export default async function OnboardingWizardPage({ searchParams }: Props) {
   );
   const { sessionUser, user } = resolution;
   if (!sessionUser) redirect("/auth/signin");
+
+  const workspaceSlug = user?.company?.slug;
+  if (workspaceSlug && !(await requestWorkspaceSlug()))
+    redirect(`${workspaceLocalePath(await getLocale(), workspaceSlug, "/onboarding/wizard")}${pageSearch(params)}`);
 
   const effectiveIntent = user ? null : activeIntent;
   if (effectiveIntent?.type === "createCompany" && effectiveIntent.authUserId !== sessionUser.id)

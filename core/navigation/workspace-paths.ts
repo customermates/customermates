@@ -17,6 +17,7 @@ export const WORKSPACE_APP_ROOTS = [
   "/legal-update",
   "/notifications",
   "/onboarding/wizard",
+  "/operator",
   "/records",
   "/routines",
   "/search",

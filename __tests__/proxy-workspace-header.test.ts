@@ -55,7 +55,7 @@ describe("proxy workspace header", () => {
   });
 
   it("removes a forged header from a page request without a workspace in its URL", async () => {
-    await proxy(request("/en/operator/overview", { [WORKSPACE_HEADER]: "beta" }));
+    await proxy(request("/en/onboarding/wizard", { [WORKSPACE_HEADER]: "beta" }));
 
     const forwarded = mocks.intlMiddleware.mock.calls[0]?.[0];
     expect(forwarded?.headers.has(WORKSPACE_HEADER)).toBe(false);

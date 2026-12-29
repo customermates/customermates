@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
 import { demoDefaultWorkspaceSlug } from "@/core/solutions/solution-catalog";
+import { pageSearch, type PageSearchParams } from "@/core/navigation/page-search";
 import {
   WORKSPACE_ENTRY_TARGET_PARAM,
   workspaceEntryTarget,
@@ -13,17 +14,8 @@ import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 
 type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: Promise<PageSearchParams>;
 };
-
-function searchOf(params: Record<string, string | string[] | undefined>): string {
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params))
-    for (const entry of Array.isArray(value) ? value : value === undefined ? [] : [value]) search.append(key, entry);
-
-  const serialized = search.toString();
-  return serialized ? `?${serialized}` : "";
-}
 
 export default async function WorkspaceEntryPage({ searchParams }: Props) {
   await requireAccess();
@@ -34,5 +26,5 @@ export default async function WorkspaceEntryPage({ searchParams }: Props) {
   if (!slug) redirect(buildLocalePath(locale, "/onboarding"));
 
   const { [WORKSPACE_ENTRY_TARGET_PARAM]: target, ...rest } = await searchParams;
-  redirect(`${workspaceLocalePath(locale, slug, workspaceEntryTarget(target))}${searchOf(rest)}`);
+  redirect(`${workspaceLocalePath(locale, slug, workspaceEntryTarget(target))}${pageSearch(rest)}`);
 }

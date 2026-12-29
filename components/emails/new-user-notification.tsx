@@ -5,6 +5,7 @@ import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/ba
 import { EmailLink } from "@/components/emails/base/email-link";
 import { EmailText } from "@/components/emails/base/email-text";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
+import { workspaceEntryHref } from "@/core/navigation/workspace-paths";
 import { env } from "@/env";
 import { operatorSignupFields } from "@/features/acquisition/new-workspace-signup";
 
@@ -45,7 +46,7 @@ NewUserNotification.PreviewProps = {
   ...PREVIEW_EMAIL_LAYOUT_PROPS,
   provider: "Google",
   company: true,
-  usersHref: `${env.BASE_URL}/operator/users`,
+  usersHref: `${env.BASE_URL}${workspaceEntryHref("/operator/users")}`,
   signup: {
     businessEmail: true,
     teamSize: "small",

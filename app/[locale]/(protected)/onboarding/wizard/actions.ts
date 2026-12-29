@@ -8,7 +8,6 @@ import type { RecordDiscoveryAnswerData } from "@/features/onboarding-funnel/rec
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
-import { getLocale } from "next-intl/server";
 
 import {
   getCompleteOnboardingSetupStepInteractor,
@@ -31,7 +30,6 @@ import {
   readRegistrationSignupTemplate,
 } from "@/features/acquisition/next/signup-journey-cookie";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
-import { buildLocalePath } from "@/i18n/locale-paths";
 import * as ErrorReporter from "@/core/observability/server";
 
 async function settleInLocale<T>(outcome: Parameters<typeof settleActionResult<T>>[0]) {
@@ -64,7 +62,7 @@ export async function registerProfileAction(
     refresh();
     const chosen =
       data.displayLanguage && data.displayLanguage !== "system" ? appLocaleOrDefault(data.displayLanguage) : null;
-    redirect(buildLocalePath(chosen ?? (await getLocale()), result.data.redirectTo));
+    redirect(await appRedirectHref(result.data.redirectTo, chosen ?? undefined));
   }
   return result;
 }
