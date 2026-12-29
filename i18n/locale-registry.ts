@@ -303,6 +303,10 @@ export function textSearchConfigFor(locale: unknown): TextSearchConfig {
     : LOCALE_REGISTRY[DEFAULT_LOCALE].textSearchConfig;
 }
 
+export const TEXT_SEARCH_CONFIGS: readonly TextSearchConfig[] = [
+  ...new Set(REGISTERED_LOCALES.map(textSearchConfigFor)),
+];
+
 export function ownLanguageNameFor(language: string): string {
   const name = new Intl.DisplayNames([language], { type: "language" }).of(language) ?? language;
   return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);

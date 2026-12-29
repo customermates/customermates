@@ -16,7 +16,7 @@ import { stopwords as spanishStopwords } from "@orama/stopwords/spanish";
 import { stopwords as portugueseStopwords } from "@orama/stopwords/portuguese";
 import { stopwords as dutchStopwords } from "@orama/stopwords/dutch";
 
-import { DEFAULT_LOCALE, LOCALE_REGISTRY, REGISTERED_LOCALES } from "@/i18n/locale-registry";
+import { DEFAULT_LOCALE, LOCALE_REGISTRY, TEXT_SEARCH_CONFIGS } from "@/i18n/locale-registry";
 import { escapeRegExp } from "@/core/utils/escape-reg-exp";
 import { fold } from "@/core/utils/search-text";
 import { fullTextUnits, fullTextUnitTerms } from "./full-text-query";
@@ -68,9 +68,6 @@ export type RetrievalEvidenceMatcher = {
 };
 
 export function createRetrievalEvidenceMatcher(query: string, locale?: LocaleCode): RetrievalEvidenceMatcher {
-  const configs: readonly TextSearchConfig[] = [
-    ...new Set(REGISTERED_LOCALES.map((code) => LOCALE_REGISTRY[code].textSearchConfig)),
-  ];
   const stemCache = new Map<string, string>();
   const textCache = new Map<string, EvidenceText>();
   const stem = (word: string, config: TextSearchConfig): string => {
@@ -120,7 +117,7 @@ export function createRetrievalEvidenceMatcher(query: string, locale?: LocaleCod
           ),
           stems: new Map(
             !unit.phrase && !unit.substring && LETTERS.test(part)
-              ? configs.map((config) => [config, stem(part, config)])
+              ? TEXT_SEARCH_CONFIGS.map((config) => [config, stem(part, config)])
               : [],
           ),
         }),

@@ -11,6 +11,7 @@ import { INTERACTIVE_COMPANY_LOCK_WAIT_MS } from "@/core/decorators/transaction-
 import { ForbiddenError } from "@/core/errors/app-errors";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser, createMockUserWithPermissions } from "@/tests/helpers/mock-user";
+import { TEXT_SEARCH_CONFIGS } from "@/i18n/locale-registry";
 import messages from "@/i18n/locales/en.json";
 
 vi.mock("next-intl/server", () => ({
@@ -198,6 +199,27 @@ describeDatabase("Workspace Wiki search on PostgreSQL", () => {
     expect(JSON.stringify(await search("refund policy"))).not.toContain("Foreign");
   });
 
+  it.each([
+    ["Portuguese", "Assinaturas", "Os cancelamentos são confirmados por e-mail.", "cancelar"],
+    ["Dutch", "Boekhouding", "Alle betalingen staan in de gedeelde map.", "betalen"],
+  ])("finds another form of a word in %s", async (_language, title, markdown, query) => {
+    const [id] = await insert(user, [{ title, markdown }]);
+
+    const result = await search(query);
+
+    if (!result.ok) throw new Error("Wiki search failed.");
+    expect(result.data.items.map((item) => item.id)).toEqual([id]);
+    expect(result.data.didYouMean).toBeUndefined();
+  });
+
+  it("indexes the word forms of every language a query is read in", async () => {
+    const { rows } = await client.query<{ source: string }>(
+      `SELECT prosrc AS "source" FROM pg_proc WHERE oid = 'wiki_search_weighted_vector'::regproc`,
+    );
+
+    expect(TEXT_SEARCH_CONFIGS.filter((config) => !rows[0]?.source.includes(`'${config}'`))).toEqual([]);
+  });
+
   it("reports how much of the query's weight the best full-text match covers", async () => {
     await insert(user, [
       {
@@ -316,6 +338,10 @@ describeDatabase("Workspace Wiki search on PostgreSQL", () => {
         didYouMean: ["mileage reimbursements"],
         items: [{ id: travel, section: "Mileage" }],
       },
+    });
+    expect(await search("milage")).toMatchObject({
+      ok: true,
+      data: { didYouMean: ["mileage"], items: [{ id: travel, section: "Mileage" }] },
     });
     expect(await search("refnud policy")).toMatchObject({
       ok: true,
