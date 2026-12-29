@@ -42,8 +42,6 @@ type SidebarContextProps = {
 
 const sidebarWidthValue = (width: number | null) => (width === null ? SIDEBAR_WIDTH : `${width}px`);
 
-// The page stands below this context. The window width is not part of it: it can differ from what the server assumed, and
-// a context that changes before the browser has shown the streamed page makes React build that page a second time.
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
 function useSidebarToggle({ setOpen, setOpenMobile }: Pick<SidebarContextProps, "setOpen" | "setOpenMobile">) {
