@@ -4154,7 +4154,7 @@
     "subtitle": "An authorised company administrator must accept by {date}.",
     "terms": "Terms",
     "title": "Legal documents updated",
-    "workspace": "You are accepting for the workspace {workspace}."
+    "workspace": "You are accepting for the workspace “{workspace}”."
   },
   "Loading": {
     "text": "Loading…"

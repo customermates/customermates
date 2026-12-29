@@ -4154,7 +4154,7 @@
     "subtitle": "Un administrateur habilité de l’entreprise doit accepter au plus tard le {date}.",
     "terms": "Conditions générales",
     "title": "Documents juridiques mis à jour",
-    "workspace": "Vous acceptez pour l’espace de travail {workspace}."
+    "workspace": "Vous acceptez pour l’espace de travail «\u00a0{workspace}\u00a0»."
   },
   "Loading": {
     "text": "Chargement…"

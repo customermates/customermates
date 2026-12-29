@@ -4154,7 +4154,7 @@
     "subtitle": "Un administrador autorizado de la empresa debe aceptar a más tardar el {date}.",
     "terms": "Términos",
     "title": "Documentos legales actualizados",
-    "workspace": "Aceptas para el espacio de trabajo {workspace}."
+    "workspace": "Aceptas para el espacio de trabajo «{workspace}»."
   },
   "Loading": {
     "text": "Cargando…"
