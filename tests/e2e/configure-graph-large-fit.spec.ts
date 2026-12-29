@@ -5,7 +5,7 @@ import { companyPath } from "./app-paths";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { readModel } from "./api";
 
-test("Fit view includes all 128 lists on desktop and phone", async ({
+test("Fit view includes all 128 lists on desktop and tablet, and a phone shows them one below the other", async ({
   page,
   database,
   companyId,
@@ -58,7 +58,7 @@ test("Fit view includes all 128 lists on desktop and phone", async ({
   ]);
 
   await page.goto(companyPath(companyId, "/configure"));
-  for (const width of [1440, 390])
+  for (const width of [1440, 768])
     for (const theme of ["light", "dark"] as const) {
       await database.query('UPDATE "User" SET theme=$1 WHERE id=$2', [theme, workspace.userId]);
       await page.evaluate((value) => localStorage.setItem("theme", value), theme);
@@ -89,5 +89,12 @@ test("Fit view includes all 128 lists on desktop and phone", async ({
         animations: "disabled",
       });
     }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const rows = page.locator("[data-configure-list]");
+  await expect(rows).toHaveCount(128);
+  await expect(page.locator("[data-configure-graph]")).toHaveCount(0);
+  await rows.last().scrollIntoViewIfNeeded();
+  await expect(rows.last()).toBeInViewport({ ratio: 1 });
   expect(errors).toEqual([]);
 });

@@ -2,7 +2,7 @@ import type { Client } from "pg";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { companyUrlPattern, pagePath, publicPath } from "./app-paths";
-import { openConfigure, openConfigureRow, saveDrawer } from "./configure";
+import { expectConfigureOverview, openConfigure, openConfigureRow, saveDrawer } from "./configure";
 import { expect, test, collectPageErrors } from "./fixtures";
 
 async function fieldCurrency(database: Client, companyId: string, fieldId: string) {
@@ -35,7 +35,7 @@ test("gives each money field its own currency, with no company settings page", a
     const response = await page.goto(publicPath("/company/settings"));
     expect(response?.status()).toBe(200);
     await expect(page).toHaveURL(companyUrlPattern(companyId, "/configure$"));
-    await expect(page.locator("[data-configure-graph] [data-configure-node]").first()).toBeAttached();
+    await expectConfigureOverview(page);
   });
 
   await page.goto(pagePath(page, `/records/${id("deal")}`));

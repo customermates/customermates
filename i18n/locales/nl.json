@@ -5743,6 +5743,7 @@
     "empty": "Nog geen records",
     "emptyDescription": "Maak je eerste record aan om aan de slag te gaan.",
     "enabled": "Aan",
+    "fieldCount": "{count, plural, one {# veld} other {# velden}}",
     "fields": "Velden",
     "fieldSource": {
       "formula": "Formule",

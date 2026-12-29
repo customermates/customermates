@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 import { presetId } from "../../features/records/crm-preset";
-import { configureDrawer, openConfigure, openConfigureTab } from "./configure";
+import { configureDrawer, openConfigure, openConfigureTab, widenForConfigureMap } from "./configure";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { readModel } from "./api";
 import { companyPath, companyUrlPattern } from "./app-paths";
@@ -21,6 +21,7 @@ test("graph nodes share one structure with an Add menu and in-place expansion", 
 }) => {
   const errors = collectPageErrors(page);
   const dealId = presetId(companyId, "deal");
+  await widenForConfigureMap(page);
   await openConfigure(page);
   const deal = page.locator(`[data-configure-node="${dealId}"]`);
   await expect(deal).toBeVisible();
@@ -79,6 +80,7 @@ test("creates a sub-list from the parent's Add menu and groups it with the paren
 }) => {
   const errors = collectPageErrors(page);
   const dealId = presetId(companyId, "deal");
+  await widenForConfigureMap(page);
   await openConfigure(page);
   const deal = page.locator(`[data-configure-node="${dealId}"]`);
   await deal.getByRole("button", { name: "Add to Deals", exact: true }).click();

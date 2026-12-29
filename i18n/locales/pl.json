@@ -5743,6 +5743,7 @@
     "empty": "Brak rekordów",
     "emptyDescription": "Utwórz pierwszy rekord, aby zacząć.",
     "enabled": "Włączone",
+    "fieldCount": "{count, plural, one {# pole} few {# pola} many {# pól} other {# pola}}",
     "fields": "Pola",
     "fieldSource": {
       "formula": "Formuła",

@@ -5743,6 +5743,7 @@
     "empty": "Nessun record presente",
     "emptyDescription": "Crea il tuo primo record per iniziare.",
     "enabled": "Attivo",
+    "fieldCount": "{count, plural, one {# campo} other {# campi}}",
     "fields": "Campi",
     "fieldSource": {
       "formula": "Formula",

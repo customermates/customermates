@@ -5743,6 +5743,7 @@
     "empty": "Noch keine Datensätze",
     "emptyDescription": "Lege deinen ersten Datensatz an.",
     "enabled": "An",
+    "fieldCount": "{count, plural, one {# Feld} other {# Felder}}",
     "fields": "Felder",
     "fieldSource": {
       "formula": "Formel",

@@ -28,6 +28,7 @@ import { discoverRecordTypesAction } from "../../records/actions";
 import { ConfigureTopBarActions } from "./configure-top-bar-actions";
 import { ConfigureGraphSkeleton } from "./configure-graph-skeleton";
 import { ConfigureListPane } from "./configure-list-pane";
+import { ConfigureLists } from "./configure-lists";
 import { canTrashConfigureList, isResolvedField } from "./configure-model";
 import { DataModelStore } from "./data-model.store";
 import type { FocusKind } from "@/components/focus/focus-href";
@@ -40,6 +41,7 @@ import { TypeModal } from "./type-modal";
 import { TypeModalStore } from "./type-modal.store";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
+import { useIsWiderThan } from "@/hooks/use-media-query";
 import { actionData } from "@/core/utils/action-data";
 import { isReadableRecordType } from "@/features/records/readable-record-type";
 
@@ -82,6 +84,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
 }) {
   useRecordRouteReady();
   const interactive = useClientReady();
+  const wide = useIsWiderThan("sm");
   const root = useRootStore();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -332,6 +335,8 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
 
           <p className="text-sm text-muted-foreground">{t("RecordModel.listUnavailable")}</p>
         </div>
+      ) : !wide ? (
+        <ConfigureLists accounts={accounts} model={model} onSelectList={selectList} />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col">
           <ConfigureGraph

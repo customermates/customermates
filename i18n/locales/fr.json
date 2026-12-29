@@ -5743,6 +5743,7 @@
     "empty": "Aucun enregistrement pour le moment",
     "emptyDescription": "Créez votre premier enregistrement pour commencer.",
     "enabled": "Activé",
+    "fieldCount": "{count, plural, one {# champ} other {# champs}}",
     "fields": "Champs",
     "fieldSource": {
       "formula": "Formule",

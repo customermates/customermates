@@ -190,7 +190,7 @@ export const HOMEPAGE_CAPTURE_EVIDENCE: Record<HomepageCaptureName, CaptureEvide
   "homepage-configure-mobile": {
     clipped: false,
     route: "/[locale]/w/[workspace]/configure",
-    scenario: "Data model graph zoomed to the Deals list on a phone-width viewport",
+    scenario: "Data model as a list of its lists on a phone-width viewport",
     viewport: { height: 844, width: 390 },
   },
 };

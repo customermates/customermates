@@ -3,7 +3,7 @@ import type { Client } from "pg";
 import { companyPath } from "./app-paths";
 import { restoreFromTrash } from "./trash";
 import { presetId } from "../../features/records/crm-preset";
-import { addFromConfigure, backToConfigureGraph, openConfigureTab, configureDrawer, configureSaveBar, configureListCard, configureRow, configureTopBar, createConfiguredList, deleteSelectedList, openConfigure, openConfigureRow, saveDrawer, saveGeneral } from "./configure";
+import { addFromConfigure, backToConfigureGraph, openConfigureTab, configureDrawer, configureSaveBar, configureListCard, configureRow, configureTopBar, createConfiguredList, deleteSelectedList, expectConfigureOverview, openConfigure, openConfigureRow, saveDrawer, saveGeneral, widenForConfigureMap } from "./configure";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { readModel } from "./api";
 import { e2eAppMode } from "./workspace-switching";
@@ -85,7 +85,7 @@ test("edits General in place, guards unsaved edits and saves from the shared bot
   await general.getByRole("textbox", { name: "Description", exact: true }).fill("Discarded draft");
   await leaveDeals();
   await guard.getByRole("button", { name: "Discard", exact: true }).click();
-  await expect(page.locator("[data-configure-graph]")).toBeVisible();
+  await expectConfigureOverview(page);
   await expect.poll(() => typeIdInUrl(page)).toBeNull();
   expect((await readModel(database, companyId)).types.find((type) => type.id === id("deal"))?.description).toBe(
     "Open opportunities",
@@ -288,6 +288,7 @@ test("shows the data model graph and edits lists, fields and relationships from 
     await expect(graph.locator("[data-configure-node]")).toHaveCount(6);
     await fitView();
   };
+  await widenForConfigureMap(page);
 
   await test.step("the graph is the default view with list cards, counts, fields and relationships", async () => {
     await page.goto(companyPath(companyId, "/configure"));

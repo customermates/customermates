@@ -5743,6 +5743,7 @@
     "empty": "No records yet",
     "emptyDescription": "Create your first record to get started.",
     "enabled": "On",
+    "fieldCount": "{count, plural, one {# field} other {# fields}}",
     "fields": "Fields",
     "fieldSource": {
       "formula": "Formula",
