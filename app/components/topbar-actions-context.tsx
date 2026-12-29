@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 type TopBarActionsContextValue = {
   actions: ReactNode;
@@ -14,12 +14,9 @@ const TopBarActionsContext = createContext<TopBarActionsContextValue | null>(nul
 export function TopBarActionsProvider({ children }: { children: ReactNode }) {
   const [actions, setActions] = useState<ReactNode>(null);
   const [override, setOverride] = useState<ReactNode>(null);
+  const value = useMemo(() => ({ actions, override, setActions, setOverride }), [actions, override]);
 
-  return (
-    <TopBarActionsContext.Provider value={{ actions, override, setActions, setOverride }}>
-      {children}
-    </TopBarActionsContext.Provider>
-  );
+  return <TopBarActionsContext.Provider value={value}>{children}</TopBarActionsContext.Provider>;
 }
 
 export function useTopBarActions() {

@@ -32,11 +32,9 @@ const SIDEBAR_WIDTH_ICON = "3rem";
 type SidebarContextProps = {
   state: "expanded" | "collapsed";
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   openMobile: boolean;
-  setOpenMobile: (open: boolean) => void;
-  isMobile: boolean;
-  toggleSidebar: () => void;
+  setOpenMobile: React.Dispatch<React.SetStateAction<boolean>>;
   width: number | null;
   setWidth: (width: number | null) => void;
   previewWidth: (width: number | undefined) => void;
@@ -46,11 +44,21 @@ const sidebarWidthValue = (width: number | null) => (width === null ? SIDEBAR_WI
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
+function useSidebarToggle({ setOpen, setOpenMobile }: Pick<SidebarContextProps, "setOpen" | "setOpenMobile">) {
+  const isMobile = useIsMobile();
+  const toggleSidebar = React.useCallback(
+    () => (isMobile ? setOpenMobile : setOpen)((open) => !open),
+    [isMobile, setOpen, setOpenMobile],
+  );
+
+  return { isMobile, toggleSidebar };
+}
+
 function useSidebar() {
   const context = React.useContext(SidebarContext);
   if (!context) throw new Error("useSidebar must be used within a SidebarProvider.");
 
-  return context;
+  return { ...context, ...useSidebarToggle(context) };
 }
 
 function SidebarProvider({
@@ -68,7 +76,6 @@ function SidebarProvider({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) {
-  const isMobile = useIsMobile();
   const [openMobile, setOpenMobile] = React.useState(false);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   const [width, setWidthState] = React.useState<number | null>(
@@ -94,7 +101,7 @@ function SidebarProvider({
   const [_open, _setOpen] = React.useState(defaultOpen);
   const open = openProp ?? _open;
   const setOpen = React.useCallback(
-    (value: boolean | ((value: boolean) => boolean)) => {
+    (value: React.SetStateAction<boolean>) => {
       const openState = typeof value === "function" ? value(open) : value;
       if (setOpenProp) setOpenProp(openState);
       else _setOpen(openState);
@@ -104,9 +111,7 @@ function SidebarProvider({
     [setOpenProp, open],
   );
 
-  const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
-  }, [isMobile, setOpen, setOpenMobile]);
+  const { toggleSidebar } = useSidebarToggle({ setOpen, setOpenMobile });
 
   React.useEffect(() => {
     const platform = detectKeyboardPlatform(navigator);
@@ -128,15 +133,13 @@ function SidebarProvider({
       state,
       open,
       setOpen,
-      isMobile,
       openMobile,
       setOpenMobile,
-      toggleSidebar,
       width,
       setWidth,
       previewWidth,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar, width, setWidth, previewWidth],
+    [state, open, setOpen, openMobile, setOpenMobile, width, setWidth, previewWidth],
   );
 
   return (
