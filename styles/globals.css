@@ -912,6 +912,142 @@
   ::before,
   ::after {
     animation: none !important;
+    transition: none !important;
+  }
+
+  /* A record prints whole, from its own page and from the drawer above a list. Only what lies on top stands on the
+     sheet, a record or a window opened above one, and the boxes around it let go of their height. */
+  html body:has([data-record-paper]),
+  body :has([data-record-paper]),
+  body:has([data-record-paper]) > [data-overlay-surface] {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* On its own: in one rule with "transform: none" the minifier folds the two into one and the shift stays */
+  body:has([data-record-paper]) > [data-overlay-surface] {
+    translate: none !important;
+  }
+
+  body:has([data-record-paper])
+    :not(
+      :has([data-record-paper]),
+      [data-record-paper],
+      [data-record-paper] *,
+      [data-overlay-surface][data-state="open"]:not([data-slot="sidebar"], :has([data-record-paper])),
+      [data-overlay-surface][data-state="open"]:not([data-slot="sidebar"], :has([data-record-paper])) *
+    ),
+  body:has([data-record-paper]) > :has(~ [data-overlay-surface][data-state="open"]:not([data-slot="sidebar"])),
+  body:has([data-record-paper])
+    [data-overlay-surface]
+    :is([data-slot$="-close"], [data-slot="app-modal-actions"]) {
+    display: none !important;
+  }
+
+  /* What only a hand can use stays off the sheet: a button that is nothing but its icon, and the arrow at a button's end */
+  [data-record-paper] :is(button, a, [role="button"], [data-remove-selection]):has(> svg:only-child),
+  [data-record-paper] :is(button > svg:last-child, [data-inline-edit-space] > svg),
+  [data-record-paper]
+    :is(
+      [data-formatting-toolbar],
+      [data-pin-chip],
+      [data-add-property],
+      [data-empty-target],
+      [data-embedded-add],
+      [data-record-file-add],
+      [data-record-row-actions],
+      [data-row-actions-space]
+    ) {
+    display: none !important;
+  }
+
+  [data-record-paper] button[data-frame-field] {
+    visibility: hidden !important;
+  }
+
+  [data-record-paper] ::placeholder {
+    color: transparent !important;
+  }
+
+  /* A label stays with its value, a heading with its text, a row and a short field in one piece */
+  [data-record-paper] :is(h1, h2, h3, h4, :has(> [data-slot="label"])) {
+    break-after: avoid;
+  }
+
+  [data-record-paper]
+    :is(
+      tr,
+      li,
+      [data-entity-field]
+        > :not(:has([data-formatted-text-field], [data-collapsible-text-field] button, [data-embedded-frame], ul))
+    ) {
+    break-inside: avoid;
+  }
+
+  /* A list in the record stands on the sheet with every column: its text wraps, and the browser makes the sheet smaller
+     for what is still wider. The headings come again on the next sheet, the totals stand once at the end. */
+  [data-record-paper] :is([data-embedded-frame], [data-slot="table-container"]) {
+    width: min-content !important;
+    min-width: 100% !important;
+  }
+
+  [data-record-paper] :is([data-embedded-frame], [data-slot="table-container"], [data-slot="card-content"]) {
+    overflow: visible !important;
+  }
+
+  [data-record-paper] table {
+    width: auto !important;
+  }
+
+  [data-record-paper] thead {
+    position: static !important;
+  }
+
+  [data-record-paper] th button {
+    display: contents !important;
+    text-align: inherit;
+  }
+
+  [data-record-paper] tfoot {
+    display: table-row-group !important;
+  }
+
+  [data-record-paper] :is(th, td) {
+    min-width: 0 !important;
+  }
+
+  [data-record-paper] :is(th, td):not(:last-child) {
+    padding-inline: 0.5rem !important;
+  }
+
+  [data-record-paper] td:has([data-slot="data-row-open"]) {
+    min-width: 9rem !important;
+  }
+
+  [data-record-paper] :is(td, th *, td *) {
+    white-space: normal !important;
+  }
+
+  [data-record-paper] th {
+    padding-block: 0.25rem !important;
+  }
+
+  [data-record-paper] td [data-slot="chip-stack"] {
+    flex-wrap: wrap;
+  }
+
+  [data-record-paper] td [data-slot="badge"] {
+    height: auto !important;
+    text-align: start;
   }
 }
 

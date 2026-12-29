@@ -91,7 +91,12 @@ export const RecordAddressField = observer(function RecordAddressField({ field, 
           >
             <MapPin aria-hidden className="text-muted-foreground" />
 
-            <span className={cn("line-clamp-2 min-w-0 flex-1 wrap-anywhere", !summary && "text-muted-foreground")}>
+            <span
+              className={cn(
+                "line-clamp-2 min-w-0 flex-1 wrap-anywhere print:line-clamp-none",
+                !summary && "text-muted-foreground print:invisible",
+              )}
+            >
               {summary || t("RecordModel.addValue", { field: field.label })}
             </span>
 

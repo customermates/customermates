@@ -97,7 +97,7 @@ export const UnsavedChangesBar = observer(function UnsavedChangesBar({
           ref={containerRef}
           className={cn(
             "z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-popover p-2 ps-3 text-popover-foreground shadow-lg",
-            "animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none",
+            "animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none print:hidden",
             compact && "w-full",
             placement === "overlay"
               ? "absolute inset-x-2.5 bottom-[calc(0.625rem+var(--safe-bottom))]"
