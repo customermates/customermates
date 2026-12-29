@@ -6,6 +6,7 @@ import {
   openConfigure,
   openConfigureRow,
   openDrawerTab,
+  widenForConfigureMap,
 } from "./configure";
 import {
   calculationChip,
@@ -53,6 +54,7 @@ async function nodesOutsideCanvas(page: Page) {
 
 test("opens the graph with every list inside the canvas", async ({ page }) => {
   const errors = collectPageErrors(page);
+  await widenForConfigureMap(page);
   await openConfigure(page);
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await expect
@@ -69,6 +71,7 @@ test("moves graph lists, keeps the layout per person and resets it", async ({
 }, testInfo) => {
   const errors = collectPageErrors(page);
   const dealId = presetId(companyId, "deal");
+  await widenForConfigureMap(page);
   await openConfigure(page);
   const graph = page.locator("[data-configure-graph]");
   const deal = flowNode(page, dealId);

@@ -5755,6 +5755,7 @@
     "empty": "Ainda não há registros",
     "emptyDescription": "Crie seu primeiro registro para começar.",
     "enabled": "Ativado",
+    "fieldCount": "{count, plural, one {# campo} other {# campos}}",
     "fields": "Campos",
     "fieldSource": {
       "formula": "Fórmula",
