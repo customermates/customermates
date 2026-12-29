@@ -1864,6 +1864,7 @@
       "breadcrumb": "Ścieżka nawigacji",
       "explainField": "Informacje o: {field}",
       "hidePassword": "Ukryj hasło",
+      "no": "Nie",
       "notifications": "Powiadomienia",
       "selectOption": "Wybierz opcję",
       "showPassword": "Pokaż hasło",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Ta lista nie ma pola daty potrzebnego do kalendarza",
       "themeSwitcher": "Przełącznik motywu",
       "tooltipFields": "Wygląd",
-      "tooltipFilters": "Filtry"
+      "tooltipFilters": "Filtry",
+      "yes": "Tak"
     },
     "avatarUrlDescription": "Opcjonalnie podaj link do obrazu, który będzie używany jako Twój awatar. Obraz musi być publicznie dostępny.",
     "colors": {
