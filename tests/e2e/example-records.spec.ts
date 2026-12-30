@@ -13,6 +13,12 @@ import { collectPageErrors, expect, test as base } from "./fixtures";
 import { recordItem } from "./record-rows";
 import { createBrowserWorkspace, insertStarterModel, removeBrowserWorkspace } from "./workspace";
 
+declare global {
+  interface Window {
+    noticePositions: number[];
+  }
+}
+
 const messages = englishMessages.ExampleRecords;
 const UNCHANGED = ["Example audit", "Example workshop"];
 const CHANGED = "Example retainer";
@@ -67,6 +73,20 @@ async function addExamples(page: Page, database: Client, { companyId, userId }: 
     [setupId, companyId, userId, JSON.stringify({ sampleRecords: examples })],
   );
   return typeId;
+}
+
+/** Notes every place the notice has while a page loads: a button that moves is missed by the click. */
+async function recordNoticePositions(page: Page) {
+  await page.addInitScript(() => {
+    const positions: number[] = [];
+    window.noticePositions = positions;
+    const look = () => {
+      const notice = document.querySelector<HTMLElement>("[data-example-records]");
+      if (notice?.offsetParent && positions.at(-1) !== notice.offsetTop) positions.push(notice.offsetTop);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
 }
 
 async function addOwnService(page: Page, name: string) {
@@ -138,9 +158,12 @@ test("removes the unchanged examples of the setup once an own record exists", as
   for (const name of UNCHANGED) await expect(recordItem(page, name)).toBeVisible();
   await expect(notice).toContainText("2 example records");
 
+  await recordNoticePositions(page);
   await page.goto(companyPath(companyId, "/dashboard"));
   await expect(notice).toContainText("2 example records from the setup are still here.");
+  await expect(page.locator("#global-data-views-all")).toBeVisible();
   await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => window.noticePositions), "the notice stays where it first stood").toHaveLength(1);
   await page.screenshot({ path: testInfo.outputPath("examples-dashboard.png"), animations: "disabled" });
   await remove.click();
   await confirmation.getByRole("button", { name: messages.remove, exact: true }).click();

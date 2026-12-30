@@ -30,6 +30,7 @@ vi.mock("@/app/actions", () => ({
   upsertP13nAction: vi.fn(),
 }));
 
+import { SURFACE } from "@/core/data-view/data-view-keys";
 import { registerApplicationErrorHandler } from "@/core/errors/report-application-error";
 import { WidgetsStore } from "../widgets.store";
 
@@ -91,6 +92,13 @@ describe("WidgetsStore refresh compatibility", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+  });
+
+  it("offers its saved views before the first result, so their bar has its room in the server HTML", () => {
+    const store = new WidgetsStore({} as RootStore);
+
+    expect(store.isReady).toBe(false);
+    expect(store.p13nId).toBe(SURFACE.dashboard);
   });
 
   it("rebuilds layouts through the setItems override and preserves custom columns", async () => {
