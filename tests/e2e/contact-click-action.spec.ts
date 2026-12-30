@@ -5,6 +5,7 @@ import { test, expect, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { companyPath, pagePath } from "./app-paths";
 import { recordWindow } from "./record-rows";
+import { clickHydrated } from "./workspace-switching";
 
 test("copies contact details, opens links and edits them from empty cell space", async ({
   page,
@@ -157,7 +158,7 @@ test("contact chips reuse inline copy actions without reserved space across deta
   const recordId = created.refs[0].recordId as string;
   await page.goto(pagePath(page, `/records/${typeId}/${recordId}`));
   for (const field of fields) {
-    await page.getByRole("button", { name: "Pin or unpin fields", exact: true }).click();
+    await clickHydrated(page.getByRole("button", { name: "Pin or unpin fields", exact: true }));
     await page.getByRole("menuitemcheckbox", { name: field.label, exact: true }).click();
     await page.keyboard.press("Escape");
   }
