@@ -28,9 +28,9 @@ import { removeRecordConfirmationRuleAction } from "../../actions";
 import { RecordConfirmationModal } from "./record-confirmation-modal";
 import { RecordConfirmationModalStore } from "./record-confirmation-modal.store";
 
-type Props = { editable: boolean; initial: RecordConfirmationSettings };
+type Props = { editable: boolean; initial: RecordConfirmationSettings; needsPasskeys?: boolean };
 
-export function RecordConfirmationSetting({ editable, initial }: Props) {
+export function RecordConfirmationSetting({ editable, initial, needsPasskeys = false }: Props) {
   const t = useTranslations();
   const rootStore = useRootStore();
   const { showConfirmation } = useDeleteConfirmation();
@@ -108,7 +108,7 @@ export function RecordConfirmationSetting({ editable, initial }: Props) {
         </SettingsPanelAddRow>
       ) : null}
 
-      <RecordConfirmationModal lists={lists} store={modalStore} />
+      <RecordConfirmationModal lists={lists} needsPasskeys={needsPasskeys} store={modalStore} />
     </SettingsPanel>
   );
 }

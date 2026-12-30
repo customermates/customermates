@@ -49,7 +49,14 @@ for (const viewport of VIEWPORTS) {
           animations: "disabled",
         });
 
-      await page.goto(companyPath(companyId, "/settings/profile"));
+      await page.goto(companyPath(companyId, "/settings/general"));
+      await clickHydrated(page.locator("#settings-general-confirmation-add"));
+      const early = page.getByRole("dialog", { name: "Protect a value", exact: true });
+      await expect(early).toContainText("Add two passkeys to your profile first");
+      await expect(early.locator("#record-confirmation-list")).toHaveCount(0);
+      await picture("0-passkeys-first");
+      await early.getByRole("button", { name: "Open profile", exact: true }).click();
+      await expect(page).toHaveURL(/\/settings\/profile$/);
       const section = page.locator("#settings-passkeys");
       await expect(section).toContainText("You have no passkey yet.");
       await section.scrollIntoViewIfNeeded();

@@ -13,13 +13,51 @@ import { FormSelect } from "@/components/forms/form-select";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal } from "@/components/modal/app-modal";
 import { AppModalHeading } from "@/components/modal/app-modal-heading";
+import { Alert } from "@/components/shared/alert";
+import { Button } from "@/components/ui/button";
 import { toChipColor } from "@/constants/chip-colors";
+import { useRootStore } from "@/core/stores/root-store.provider";
+import { useRouter } from "@/i18n/navigation";
 
-type Props = { lists: ConfirmableList[]; store: RecordConfirmationModalStore };
+type Props = { lists: ConfirmableList[]; needsPasskeys: boolean; store: RecordConfirmationModalStore };
 
-export const RecordConfirmationModal = observer(function RecordConfirmationModal({ lists, store }: Props) {
+export const RecordConfirmationModal = observer(function RecordConfirmationModal({
+  lists,
+  needsPasskeys,
+  store,
+}: Props) {
   const t = useTranslations();
+  const router = useRouter();
+  const { navigationGuard } = useRootStore();
   const title = t("RecordConfirmation.add");
+
+  function openProfile() {
+    store.close();
+    navigationGuard.tryNavigate(() => router.push("/settings/profile"));
+  }
+
+  if (needsPasskeys) {
+    return (
+      <AppModal titleInContent size="sm" store={store} title={title}>
+        <AppCard>
+          <AppModalHeading title={title} />
+
+          <AppCardBody>
+            <Alert
+              stacked
+              action={
+                <Button id="record-confirmation-profile" size="sm" variant="secondary" onClick={openProfile}>
+                  {t("Passkeys.confirmation.openProfile")}
+                </Button>
+              }
+              description={t("Common.errors.recordConfirmationTwoPasskeys")}
+              variant="warning"
+            />
+          </AppCardBody>
+        </AppCard>
+      </AppModal>
+    );
+  }
 
   return (
     <AppModal titleInContent size="sm" store={store} title={title}>

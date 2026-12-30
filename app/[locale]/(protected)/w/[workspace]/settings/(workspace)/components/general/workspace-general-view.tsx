@@ -34,12 +34,13 @@ type Props = {
   confirmation?: RecordConfirmationSettings | null;
   deleteRefusal: WorkspaceDeleteRefusal | null;
   leaveRefusal: WorkspaceLeaveRefusal | null;
+  needsPasskeys?: boolean;
   publicLinks?: PublicLinkSettings | null;
   workspace: WorkspaceSummary;
 };
 
 const WorkspaceGeneralViewContent = observer((props: Props) => {
-  const { brand, confirmation, deleteRefusal, leaveRefusal, publicLinks, workspace } = props;
+  const { brand, confirmation, deleteRefusal, leaveRefusal, needsPasskeys, publicLinks, workspace } = props;
   const t = useTranslations();
   const { appMode, workspaceGeneralStore: store, workspacesStore } = useRootStore();
 
@@ -135,7 +136,9 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
         <UnsavedChangesBar anchorScope="settings-general" editable={editable} placement="sticky" store={store} />
       </AppForm>
 
-      {confirmation && !demo ? <RecordConfirmationSetting editable={editable} initial={confirmation} /> : null}
+      {confirmation && !demo ? (
+        <RecordConfirmationSetting editable={editable} initial={confirmation} needsPasskeys={needsPasskeys} />
+      ) : null}
 
       {demo ? null : (
         <LeaveOrDeleteSetting

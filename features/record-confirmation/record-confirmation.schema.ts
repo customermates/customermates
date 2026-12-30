@@ -5,6 +5,7 @@ import { z } from "zod";
 import { RecordFieldSchema } from "@/features/records/record-model.schema";
 
 export const RECORD_CONFIRMATION_RULE_LIMIT = 50;
+export const PASSKEYS_BEFORE_A_RULE = 2;
 
 export const RecordConfirmationRuleSchema = z
   .object({

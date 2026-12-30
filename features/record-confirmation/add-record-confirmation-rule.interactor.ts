@@ -20,11 +20,10 @@ import { passkeyLogin } from "@/features/passkey/passkey-login";
 import { confirmableChoice, confirmableChoiceName, confirmableLists } from "./confirmable-lists";
 import {
   AddRecordConfirmationRuleSchema,
+  PASSKEYS_BEFORE_A_RULE,
   RECORD_CONFIRMATION_RULE_LIMIT,
   RecordConfirmationRuleSchema,
 } from "./record-confirmation.schema";
-
-const PASSKEYS_BEFORE_A_RULE = 2;
 
 @TenantInteractor({ resource: Resource.company, manage: "update" })
 export class AddRecordConfirmationRuleInteractor extends AuthenticatedInteractor<
