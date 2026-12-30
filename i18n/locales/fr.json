@@ -3358,7 +3358,7 @@
       "truncated": "{shown} enregistrements sur {total} affichés pour cette période. Affinez les filtres pour voir le reste."
     },
     "changeWidth": "Modifier la largeur",
-    "changeWidthHint": "← → modifient la largeur, Entrée la conserve, Échap l’annule",
+    "changeWidthHint": "← → modifient la largeur, Entrée la conserve, Échap annule la modification",
     "collapseColumn": "Réduire la colonne",
     "collapseGroup": "Réduire le groupe {group}",
     "columnWidth": "{width} px",

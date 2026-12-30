@@ -17,7 +17,8 @@ export function useColumnArrangement<E extends HasId>(
 ) {
   const t = useTranslations();
   const focusAfterRemoval = useFocusAfterRemoval();
-  const [moved, setMoved] = useState<{ columnId: string; message: string }>();
+  const [moved, setMoved] = useState<{ columnId: string; name: string; place: number; total: number }>();
+  const isStillThere = moved && shown.length === moved.total && shown[moved.place - 1] === moved.columnId;
 
   useEffect(() => {
     if (!moved) return;
@@ -37,7 +38,7 @@ export function useColumnArrangement<E extends HasId>(
     if (!columnOrder) return;
     store.arrangeColumns({ columnOrder });
     const place = shown.indexOf(columnId) + (step === "left" ? 0 : 2);
-    setMoved({ columnId, message: t("DataView.sortMoved", { name, place, total: shown.length }) });
+    setMoved({ columnId, name, place, total: shown.length });
   }
 
   function hideColumn(columnId: string) {
@@ -50,5 +51,8 @@ export function useColumnArrangement<E extends HasId>(
     });
   }
 
-  return { announcement: moved?.message ?? "", hideColumn, moveColumn };
+  const announcement = isStillThere
+    ? t("DataView.sortMoved", { name: moved.name, place: moved.place, total: moved.total })
+    : "";
+  return { announcement, hideColumn, moveColumn };
 }

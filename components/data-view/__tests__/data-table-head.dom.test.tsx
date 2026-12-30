@@ -76,7 +76,21 @@ const labels = () => items().map((item) => item.textContent);
 const status = () => document.querySelector("[data-column-status]")?.textContent;
 
 const item = (label: string) => items().find((each) => each.textContent === label);
-const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 100)));
+
+const until = (check: () => void) =>
+  vi.waitFor(async () => {
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+    check();
+  });
+
+const menuHasFocus = () =>
+  until(() => expect(document.querySelector('[role="menu"]')?.contains(document.activeElement)).toBe(true));
+
+const menuIsClosed = () =>
+  until(() => {
+    expect(items()).toEqual([]);
+    expect(document.activeElement?.closest("thead")).not.toBeNull();
+  });
 
 function press(target: Element | null, key: string, init: KeyboardEventInit = {}) {
   const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
@@ -87,18 +101,23 @@ function press(target: Element | null, key: string, init: KeyboardEventInit = {}
 async function openMenu(column: string) {
   act(() => nameOf(column).focus());
   press(nameOf(column), "F10", { shiftKey: true });
-  await settle();
+  await menuHasFocus();
+}
+
+async function closeMenu() {
+  press(document.activeElement, "Escape");
+  await menuIsClosed();
 }
 
 async function choose(label: string) {
   act(() => item(label)?.click());
-  await settle();
+  await menuIsClosed();
 }
 
 async function changeWidth(column: string) {
   await openMenu(column);
   await choose("DataView.changeWidth");
-  await settle();
+  await until(() => expect(document.activeElement).toBe(edgeOf(column)));
 }
 
 beforeEach(() => {
@@ -148,13 +167,11 @@ describe("the head of a column", () => {
     expect(deals.getAttribute("aria-haspopup")).toBe("menu");
     act(() => deals.focus());
     press(deals, "Enter");
-    await settle();
+    await menuHasFocus();
     expect(labels()).toEqual([...MOVE, ...WIDTH, ...HIDE]);
     expect(deals.getAttribute("aria-expanded")).toBe("true");
 
-    press(document.activeElement, "Escape");
-    await settle();
-    expect(items()).toEqual([]);
+    await closeMenu();
     expect(document.activeElement).toBe(deals);
   });
 
@@ -169,8 +186,7 @@ describe("the head of a column", () => {
   it("leaves out moving and hiding for the column that always comes first, and where nothing brings a column back", async () => {
     await openMenu("Name");
     expect(labels()).toEqual([...SORT, ...WIDTH]);
-    press(document.activeElement, "Escape");
-    await settle();
+    await closeMenu();
 
     store.arrangeable = false;
     act(() => root.render(<List key="again" store={store} />));
@@ -194,18 +210,22 @@ describe("moving and hiding a column with the keyboard", () => {
     await choose(MOVE[0]);
     expect(order()).toEqual(["Name", "City", "Deals", "Stage"]);
     expect(status()).toBe("DataView.sortMoved:City,2,4");
+
+    act(() => store.arrangeColumns({ columnOrder: ["deals", "stage", "city"] }));
+    expect(status()).toBe("");
   });
 
   it("gives the focus to the column that takes the place of a hidden one, at the end to the one before", async () => {
     await openMenu("City");
     await choose(HIDE[0]);
-    expect(order()).toEqual(["Name", "Deals", "Stage"]);
+    await until(() => expect(order()).toEqual(["Name", "Deals", "Stage"]));
     expect(store.hiddenColumns).toEqual(["city"]);
-    expect(document.activeElement).toBe(nameOf("Deals"));
+    await until(() => expect(document.activeElement).toBe(nameOf("Deals")));
 
     await openMenu("Stage");
     await choose(HIDE[0]);
-    expect(document.activeElement).toBe(nameOf("Deals"));
+    await until(() => expect(order()).toEqual(["Name", "Deals"]));
+    await until(() => expect(document.activeElement).toBe(nameOf("Deals")));
   });
 });
 
@@ -225,7 +245,11 @@ describe("changing the width with the keyboard", () => {
     expect(edge.getAttribute("aria-valuenow")).toBe("230");
     expect(edge.getAttribute("aria-valuetext")).toBe("DataView.columnWidth:230");
     expect(head("City").style.width).toBe("230px");
-    expect(document.querySelector('[data-slot="tooltip-content"]')?.textContent).toContain("DataView.changeWidthHint");
+    await until(() =>
+      expect(document.querySelector('[data-slot="tooltip-content"]')?.textContent ?? "").toContain(
+        "DataView.changeWidthHint",
+      ),
+    );
     expect(store.columnWidths).toEqual({});
 
     press(edge, "Enter");
@@ -247,6 +271,31 @@ describe("changing the width with the keyboard", () => {
     expect(document.activeElement).toBe(nameOf("City"));
   });
 
+  it("opens no menu from the edge while its width changes, by key or by a finger that rests on it", async () => {
+    const askForMenu = (target: Element) => {
+      const event = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+      act(() => void target.dispatchEvent(event));
+      return event;
+    };
+    await changeWidth("City");
+    const edge = edgeOf("City");
+    press(edge, "F10", { shiftKey: true });
+    expect(askForMenu(edge).defaultPrevented).toBe(true);
+    expect(items()).toEqual([]);
+    expect(document.activeElement).toBe(edge);
+    press(edge, "Escape");
+
+    Element.prototype.setPointerCapture = vi.fn();
+    const touch = Object.assign(new MouseEvent("pointerdown", { bubbles: true, cancelable: true }), {
+      isPrimary: true,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    act(() => void edge.dispatchEvent(touch));
+    expect(askForMenu(edge).defaultPrevented).toBe(true);
+    expect(items()).toEqual([]);
+  });
+
   it("takes the width back when somebody goes on elsewhere, and leaves the focus there", async () => {
     await changeWidth("City");
     press(edgeOf("City"), "ArrowRight");
@@ -261,8 +310,7 @@ describe("changing the width with the keyboard", () => {
     act(() => store.setViewOptions({ columnWidth: { uid: "city", width: 320 } }));
     await openMenu("Stage");
     expect(item(WIDTH[1])?.hasAttribute("data-disabled")).toBe(true);
-    press(document.activeElement, "Escape");
-    await settle();
+    await closeMenu();
 
     await openMenu("City");
     await choose(WIDTH[1]);

@@ -3358,7 +3358,7 @@
       "truncated": "Vengono mostrati {shown} di {total} record di questo periodo. Restringi i filtri per vedere il resto."
     },
     "changeWidth": "Cambia larghezza",
-    "changeWidthHint": "← → cambiano la larghezza, Invio la mantiene, Esc la annulla",
+    "changeWidthHint": "← → cambiano la larghezza, Invio la mantiene, Esc annulla la modifica",
     "collapseColumn": "Comprimi colonna",
     "collapseGroup": "Comprimi il gruppo {group}",
     "columnWidth": "{width} px",

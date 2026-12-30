@@ -209,6 +209,11 @@ export function ColumnResizeHandle({
           role="separator"
           tabIndex={changing ? -1 : undefined}
           onBlur={onBlur}
+          onContextMenu={(event) => {
+            if (!changing && !activeRef.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+          }}
           onDoubleClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
