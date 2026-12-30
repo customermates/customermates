@@ -3180,8 +3180,6 @@
     "widgetGrid": {
       "column": "kolumna {column} z {columns}",
       "moveDown": "Przesuń w dół",
-      "moveLeft": "Przesuń w lewo",
-      "moveRight": "Przesuń w prawo",
       "moveUp": "Przesuń w górę",
       "narrower": "Zwęź",
       "shorter": "Zmniejsz wysokość",

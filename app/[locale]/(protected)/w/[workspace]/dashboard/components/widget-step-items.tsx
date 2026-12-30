@@ -44,9 +44,9 @@ export const WidgetStepItems = observer(function WidgetStepItems({ widgetId, onS
   function label(step: WidgetGridStep): string {
     switch (step) {
       case "moveLeft":
-        return t("Dashboard.widgetGrid.moveLeft");
+        return t("DataView.views.moveLeft");
       case "moveRight":
-        return t("Dashboard.widgetGrid.moveRight");
+        return t("DataView.views.moveRight");
       case "moveUp":
         return t("Dashboard.widgetGrid.moveUp");
       case "moveDown":

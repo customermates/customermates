@@ -3180,8 +3180,6 @@
     "widgetGrid": {
       "column": "kolom {column} van {columns}",
       "moveDown": "Omlaag verplaatsen",
-      "moveLeft": "Naar links verplaatsen",
-      "moveRight": "Naar rechts verplaatsen",
       "moveUp": "Omhoog verplaatsen",
       "narrower": "Smaller maken",
       "shorter": "Lager maken",

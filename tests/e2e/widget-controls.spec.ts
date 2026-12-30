@@ -14,10 +14,10 @@ import { itemMenuLabels, openItemContextMenu } from "./item-actions";
 import { companyPath, pagePath } from "./app-paths";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 
-const { Dashboard, RecordWidgets } = englishMessages;
+const { Dashboard, DataView, RecordWidgets } = englishMessages;
 const STEPS = {
-  left: Dashboard.widgetGrid.moveLeft,
-  right: Dashboard.widgetGrid.moveRight,
+  left: DataView.views.moveLeft,
+  right: DataView.views.moveRight,
   up: Dashboard.widgetGrid.moveUp,
   down: Dashboard.widgetGrid.moveDown,
   wider: Dashboard.widgetGrid.wider,

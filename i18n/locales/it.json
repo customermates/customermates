@@ -3180,8 +3180,6 @@
     "widgetGrid": {
       "column": "colonna {column} di {columns}",
       "moveDown": "Sposta giù",
-      "moveLeft": "Sposta a sinistra",
-      "moveRight": "Sposta a destra",
       "moveUp": "Sposta su",
       "narrower": "Restringi",
       "shorter": "Riduci l’altezza",

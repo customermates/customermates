@@ -986,6 +986,7 @@
     :is(
       [data-formatting-toolbar],
       [data-pin-chip],
+      [data-slot="column-resize-handle"],
       [data-add-property],
       [data-empty-target],
       [data-embedded-add],
