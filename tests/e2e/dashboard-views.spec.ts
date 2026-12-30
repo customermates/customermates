@@ -410,6 +410,9 @@ test("keeps the widgets where the loading view showed them once the dashboard is
       await page.locator("#nav-dashboard").click();
       await expect(page.locator("[data-dashboard-page-skeleton]")).toBeVisible();
       await expect(page.locator("#global-data-views")).toHaveCount(0);
+      await page.waitForFunction(
+        () => (window as unknown as { cardTops: { loading: number[] } }).cardTops.loading.length > 0,
+      );
     } finally {
       await database.query("COMMIT");
     }
