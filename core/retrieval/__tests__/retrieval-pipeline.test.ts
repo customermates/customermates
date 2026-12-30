@@ -11,6 +11,7 @@ import {
   relevanceVerdict,
   rerankSections,
   RETRIEVAL_EMBEDDING_WAIT_MS,
+  RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS,
   RETRIEVAL_RELEVANCE_FLOOR,
   RETRIEVAL_RERANK_EXCERPT_CHARS,
   RETRIEVAL_RERANK_TAIL_CHARS,
@@ -21,6 +22,7 @@ import { RetrievalStopwatch } from "@/core/retrieval/retrieval-stopwatch";
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 const candidate = (id: number): RankableSection => ({
@@ -243,6 +245,119 @@ describe("query embedding wait", () => {
       vector: null,
     });
     expect(late.embedding).toBe("timeout");
+  });
+
+  describe("when no word matches", () => {
+    const TOTAL_WAIT_MS = RETRIEVAL_EMBEDDING_WAIT_MS + RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS;
+    const NOTHING = { keys: [] as string[], coverage: 0 };
+    const after = <T>(ms: number, value: () => T) =>
+      new Promise<void>((resolve) => {
+        setTimeout(resolve, ms);
+      }).then(value);
+
+    function search(
+      fullText: () => Promise<{ keys: string[]; pinned?: string[]; coverage: number }>,
+      arrivesAt: number,
+      extraEmbeddingWaitMs?: number,
+    ) {
+      vi.useFakeTimers();
+      const log = vi.spyOn(console, "info").mockImplementation(() => undefined);
+      const stopwatch = new RetrievalStopwatch("wiki");
+      const claims: boolean[] = [];
+      const embed = vi.fn((_query: string, wait?: QueryEmbeddingWait) =>
+        after(arrivesAt, () => {
+          claims.push(wait?.claim() ?? true);
+          return { vector: [1], version: "m" };
+        }),
+      );
+      const ended = { at: null as number | null };
+      const started = Date.now();
+      const run = fuseFullTextAndSemantic({
+        query: "q",
+        stopwatch,
+        fullText,
+        embed,
+        semantic: () => Promise.resolve({ keys: ["z"], similarity: 0.8 }),
+        extraEmbeddingWaitMs,
+      })
+        .then(({ ranked }) => ranked)
+        .catch((error: Error) => error.message)
+        .finally(() => {
+          ended.at = Date.now() - started;
+          stopwatch.finish();
+        });
+      return { claims, embed, ended, log, run, stopwatch };
+    }
+
+    it("waits longer for the embedding that is already running", async () => {
+      const { claims, embed, log, run } = search(() => Promise.resolve(NOTHING), TOTAL_WAIT_MS - 100);
+      await vi.advanceTimersByTimeAsync(TOTAL_WAIT_MS);
+      expect(await run).toEqual(["z"]);
+      expect(embed).toHaveBeenCalledOnce();
+      expect(claims).toEqual([true]);
+      expect(log).not.toHaveBeenCalled();
+    });
+
+    it("gives up after the longer wait, logs it once and leaves the late embedding unclaimed", async () => {
+      const { claims, ended, log, run, stopwatch } = search(() => Promise.resolve(NOTHING), TOTAL_WAIT_MS + 100);
+      await vi.advanceTimersByTimeAsync(TOTAL_WAIT_MS + 200);
+      expect(await run).toEqual([]);
+      expect(ended.at).toBeLessThanOrEqual(TOTAL_WAIT_MS + 5);
+      expect(stopwatch.embedding).toBe("timeout");
+      expect(claims).toEqual([false]);
+      expect(log).toHaveBeenCalledOnce();
+      expect(JSON.parse(String(log.mock.lastCall?.[0]))).toMatchObject({
+        kind: "retrieval-timeout",
+        corpus: "wiki",
+        embedding: "timeout",
+      });
+    });
+
+    it("counts the longer wait from the start of the search, also when the full text is slow", async () => {
+      const { ended, run } = search(() => after(2_000, () => NOTHING), 10_000);
+      await vi.advanceTimersByTimeAsync(TOTAL_WAIT_MS + 10);
+      expect(await run).toEqual([]);
+      expect(ended.at).toBeLessThanOrEqual(TOTAL_WAIT_MS + 5);
+    });
+
+    it("does not wait longer for a pinned page, nor when the caller rules it out", async () => {
+      const pinned = search(() => Promise.resolve({ ...NOTHING, pinned: ["p"] }), 2_000);
+      await vi.advanceTimersByTimeAsync(RETRIEVAL_EMBEDDING_WAIT_MS + 10);
+      expect(await pinned.run).toEqual(["p"]);
+
+      const ruledOut = search(() => Promise.resolve(NOTHING), 2_000, 0);
+      await vi.advanceTimersByTimeAsync(RETRIEVAL_EMBEDDING_WAIT_MS + 10);
+      expect(await ruledOut.run).toEqual([]);
+    });
+
+    it("uses an embedding that arrives while a slow full text still runs, without taking longer for it", async () => {
+      const slowMs = RETRIEVAL_EMBEDDING_WAIT_MS + 200;
+      const { claims, ended, run } = search(() => after(slowMs, () => ({ keys: ["a"], coverage: 1 })), slowMs - 100);
+      await vi.advanceTimersByTimeAsync(slowMs + 10);
+      expect(await run).toEqual(["a", "z"]);
+      expect(ended.at).toBeLessThanOrEqual(slowMs + 5);
+      expect(claims).toEqual([true]);
+    });
+
+    it.each([
+      [50, 500],
+      [50, 2_000],
+      [1_300, 2_000],
+    ])(
+      "leaves the embedding unclaimed when the full text fails after %i ms and it arrives after %i ms",
+      async (failsAt, arrivesAt) => {
+        const { claims, run } = search(
+          () =>
+            after(failsAt, () => {
+              throw new Error("database");
+            }),
+          arrivesAt,
+        );
+        await vi.advanceTimersByTimeAsync(2_500);
+        expect(await run).toBe("database");
+        expect(claims).toEqual([false]);
+      },
+    );
   });
 
   it("lets exactly one of claim and abandon win", () => {

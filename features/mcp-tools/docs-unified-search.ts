@@ -231,6 +231,7 @@ async function fusedSections(
       const similarity = complete ? Math.max(0, ...found.map((row) => row.similarity)) : null;
       return { keys: remember(found, true), similarity };
     },
+    extraEmbeddingWaitMs: scope.slug === undefined ? undefined : 0,
     relevanceFloor: deps.relevanceFloor,
   });
   const listRank = (key: string) =>

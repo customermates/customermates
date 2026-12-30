@@ -4,6 +4,7 @@ import type { RankableSection, SectionRanker, SectionRanking } from "./retrieval
 
 const RETRIEVAL_RRF_K = 60;
 export const RETRIEVAL_EMBEDDING_WAIT_MS = 1_100;
+export const RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS = 2_000;
 export const RETRIEVAL_SEMANTIC_MIN_SIMILARITY = 0.5;
 export const RETRIEVAL_RERANK_BUDGET_CHARS = 24_000;
 export const RETRIEVAL_RERANK_EXCERPT_CHARS = 800;
@@ -107,6 +108,20 @@ export async function withinDeadline<T>(
   }
 }
 
+async function embeddedInTime(
+  embedding: Promise<QueryVector | null>,
+  wait: QueryEmbeddingWait,
+  waitMs: number,
+  extraWaitMs: number,
+  settledByWords: Promise<boolean>,
+): Promise<{ value: QueryVector | null } | null> {
+  const started = performance.now();
+  const inTime = await withinDeadline(embedding, waitMs, () => true);
+  if (inTime) return inTime;
+  const limitMs = (await settledByWords) ? waitMs : waitMs + extraWaitMs;
+  return withinDeadline(embedding, Math.max(0, limitMs - elapsed(started)), () => wait.abandon());
+}
+
 export async function fuseFullTextAndSemantic<Key extends string>(args: {
   query: string;
   stopwatch: RetrievalStopwatch;
@@ -114,6 +129,7 @@ export async function fuseFullTextAndSemantic<Key extends string>(args: {
   embed: QueryEmbedding | null;
   semantic: (vector: QueryVector) => Promise<{ keys: Key[]; similarity: number | null } | null>;
   embeddingWaitMs?: number;
+  extraEmbeddingWaitMs?: number;
   relevanceFloor?: RelevanceFloor | null;
 }): Promise<FusedRetrieval<Key>> {
   const { stopwatch, embed: vectorFor } = args;
@@ -121,10 +137,23 @@ export async function fuseFullTextAndSemantic<Key extends string>(args: {
   const embedding = vectorFor
     ? stopwatch.time("embeddingMs", () => vectorFor(args.query, wait).catch(() => null))
     : Promise.resolve(null);
+  const fullTextSearch = stopwatch.time("fullTextMs", args.fullText);
   const [fullText, embedded] = await Promise.all([
-    stopwatch.time("fullTextMs", args.fullText),
+    fullTextSearch,
     vectorFor
-      ? withinDeadline(embedding, args.embeddingWaitMs ?? RETRIEVAL_EMBEDDING_WAIT_MS, () => wait.abandon())
+      ? embeddedInTime(
+          embedding,
+          wait,
+          args.embeddingWaitMs ?? RETRIEVAL_EMBEDDING_WAIT_MS,
+          args.extraEmbeddingWaitMs ?? RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS,
+          fullTextSearch.then(
+            ({ keys, pinned = [] }) => keys.length + pinned.length > 0,
+            () => {
+              wait.abandon();
+              return true;
+            },
+          ),
+        )
       : null,
   ]);
   const vector = embedded?.value ?? null;
