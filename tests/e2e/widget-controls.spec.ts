@@ -9,7 +9,7 @@ import { DisplayType } from "../../features/widget/widget-display.schema";
 import { widgetDisplayRequirement } from "../../features/widget/widget-display-rules";
 import { presetId } from "../../features/records/crm-preset";
 import { postOk } from "./api";
-import { desktopOnly, expect, phoneOnly, test, collectPageErrors } from "./fixtures";
+import { cloudOnly, desktopOnly, expect, phoneOnly, test, collectPageErrors } from "./fixtures";
 import { itemMenuLabels, openItemContextMenu } from "./item-actions";
 import { companyPath, pagePath } from "./app-paths";
 import { invokesServerAction, serverActionIds } from "./server-actions";
@@ -149,6 +149,52 @@ test("moves and resizes a dashboard card with the keyboard alone, says where it 
       return moved && above && moved.y > above.y && moved.height > above.height;
     })
     .toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("shows a card moved in a wide window at its new place beside Mate too, before and after a reload", async ({
+  page,
+  database,
+  companyId,
+}) => {
+  cloudOnly("Mate is part of the cloud service only");
+  desktopOnly("Mate stands beside the page only in a wide window");
+  const errors = collectPageErrors(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const ids = await createFigures(page, companyId);
+  await page.goto(companyPath(companyId, "/dashboard"));
+  const opener = (name: string) =>
+    page.getByRole("button", { name: RecordWidgets.dataTitle.replace("{name}", name), exact: true });
+  const shownOrder = async () => {
+    const cards = await Promise.all(
+      Object.entries(ids).map(async ([name, id]) => {
+        const card = await page.locator(`[data-focus-target="widget:${id}"]`).boundingBox();
+        return { name, left: Math.round(card?.x ?? Number.NaN), top: Math.round(card?.y ?? Number.NaN) };
+      }),
+    );
+    return cards.sort((one, other) => one.top - other.top || one.left - other.left).map(({ name }) => name);
+  };
+  await expect(opener("First")).toBeAttached();
+  await opener("First").focus();
+  await chooseWithKeyboard(page, opener("First"), STEPS.right);
+  await expect.poll(() => savedPlaces(database, companyId, "lg")).toMatchObject({ First: [4, 0, 4, 2] });
+
+  await page.locator("#nav-assistant").click();
+  await expect(page.getByTestId("agent-panel")).toBeVisible();
+  await expect
+    .poll(async () => (await page.locator(".react-grid-layout").boundingBox())?.width)
+    .toBeLessThan(GRID_BREAKPOINTS.lg);
+  await expect.poll(shownOrder).toEqual(["Second", "First", "Third", "Below"]);
+  expect(await savedPlaces(database, companyId, "md")).toEqual({});
+
+  await opener("Below").focus();
+  await chooseWithKeyboard(page, opener("Below"), STEPS.left);
+  const arranged = { Second: [0, 0, 4, 2], First: [4, 0, 4, 2], Below: [0, 2, 4, 2], Third: [4, 2, 4, 2] };
+  await expect.poll(() => savedPlaces(database, companyId, "md")).toEqual(arranged);
+  await expect.poll(shownOrder).toEqual(["Second", "First", "Below", "Third"]);
+  await page.reload();
+  await expect(opener("First")).toBeAttached();
+  await expect.poll(shownOrder).toEqual(["Second", "First", "Below", "Third"]);
   expect(errors).toEqual([]);
 });
 

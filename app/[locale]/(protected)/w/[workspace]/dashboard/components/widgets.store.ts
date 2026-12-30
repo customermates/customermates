@@ -35,27 +35,43 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { actionData } from "@/core/utils/action-data";
 
-type MutableLayouts = Record<string, LayoutItem[]>;
-
 function geometryOf(widget: WidgetDto, cols: number, persisted?: { w: number; h: number }) {
   const displayType = isRecordWidget(widget) ? widget.displayOptions.displayType : undefined;
   return widgetLayoutGeometry(widget.kind, cols, persisted, displayType);
 }
 
-function hasSavedPlace(widget: WidgetDto, breakpoint: Breakpoint) {
-  const place = widget.layout?.[breakpoint];
-  return place?.x != null && place.y != null;
+function savedPlaces(widgets: WidgetDto[], breakpoint: Breakpoint): LayoutItem[] {
+  const cols = GRID_COLS[breakpoint];
+  return widgets.flatMap((widget) => {
+    const place = widget.layout?.[breakpoint];
+    if (place?.x == null || place.y == null) return [];
+    const geometry = geometryOf(widget, cols, place);
+    return [{ x: Math.min(place.x, Math.max(0, cols - geometry.w)), y: place.y, i: widget.id, ...geometry }];
+  });
+}
+
+function placeOnly({ i, x, y, w, h }: LayoutItem) {
+  return { i, x, y, w, h };
 }
 
 function changedPlaces(
   widgets: WidgetDto[],
   confirmed: UpdateWidgetLayoutsData["layouts"],
-  desired: UpdateWidgetLayoutsData["layouts"],
+  shown: UpdateWidgetLayoutsData["layouts"],
+  arranged: ReadonlySet<Breakpoint>,
 ) {
-  const isSaved = (id: string, breakpoint: Breakpoint) =>
-    widgets.some((widget) => widget.id === id && hasSavedPlace(widget, breakpoint));
+  const isArranged = (breakpoint: Breakpoint) => breakpoint === Breakpoint.lg || arranged.has(breakpoint);
+  const saved = new Map(BREAKPOINTS.map((breakpoint) => [breakpoint, savedPlaces(widgets, breakpoint)]));
+  const isSaved = (id: string, breakpoint: Breakpoint) => saved.get(breakpoint)?.some((item) => item.i === id);
+  const desired = Object.fromEntries(
+    BREAKPOINTS.map((breakpoint) => [
+      breakpoint,
+      isArranged(breakpoint) ? shown[breakpoint] : (saved.get(breakpoint) ?? []).map(placeOnly),
+    ]),
+  ) as UpdateWidgetLayoutsData["layouts"];
   const written = new Map(
     BREAKPOINTS.map((breakpoint) => {
+      if (!isArranged(breakpoint)) return [breakpoint, []];
       const before = new Map(confirmed[breakpoint].map((item) => [item.i, JSON.stringify(item)]));
       const moved = desired[breakpoint].filter((item) => before.get(item.i) !== JSON.stringify(item));
       if (breakpoint === Breakpoint.lg || moved.length === 0) return [breakpoint, moved];
@@ -93,7 +109,9 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
     layouts: ResponsiveLayouts;
     payload: UpdateWidgetLayoutsData["layouts"];
     actor: string | null;
+    arranged: ReadonlySet<Breakpoint>;
   } | null = null;
+  private arranged = new Set<Breakpoint>();
   private layoutWrite: Promise<void> | null = null;
   private layoutViewKey: string | null = null;
   private layoutConflict = false;
@@ -146,57 +164,29 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
   private rebuildLayouts() {
     const ids = new Set(this.items.map((widget) => widget.id));
     for (const id of this.layoutReceipts.keys()) if (!ids.has(id)) this.layoutReceipts.delete(id);
-    const layouts: MutableLayouts = { xs: [], sm: [], md: [], lg: [] };
-
-    for (const breakpoint of [Breakpoint.lg, ...BREAKPOINTS.filter((entry) => entry !== Breakpoint.lg)]) {
-      const cols = GRID_COLS[breakpoint];
-      const derived: WidgetDto[] = [];
-      this.items.forEach((widget) => {
-        const layoutItem = widget.layout?.[breakpoint];
-        const geometry = geometryOf(widget, cols, layoutItem);
-        if (breakpoint !== Breakpoint.lg && !hasSavedPlace(widget, breakpoint)) {
-          derived.push(widget);
-          return;
-        }
-        let x = layoutItem?.x;
-        let y = layoutItem?.y;
-        if (x == null || y == null) {
-          const spot = firstFreeSpot(layouts[breakpoint], cols, geometry.w, geometry.h);
-          x ??= spot.x;
-          y ??= spot.y;
-        }
-        layouts[breakpoint].push({ x: Math.min(x, Math.max(0, cols - geometry.w)), y, i: widget.id, ...geometry });
-      });
-      if (derived.length === 0) continue;
-      const desktop = new Map(layouts.lg.map((item) => [item.i, item]));
-      const packed = packBreakpointLayout(
-        this.items.map((widget) => {
-          const lg = desktop.get(widget.id);
-          return {
-            id: widget.id,
-            lg: lg ? { x: lg.x, y: lg.y, w: lg.w, h: lg.h } : { x: 0, y: WIDGET_GRID_MAX_ROW, w: cols, h: 6 },
-            compact: isRecordWidget(widget) && widget.displayOptions.displayType === DisplayType.number,
-          };
-        }),
-        cols,
-        layouts[breakpoint],
-      );
-      const byId = new Map(derived.map((widget) => [widget.id, widget]));
-      for (const rect of packed) {
-        const widget = byId.get(rect.id);
-        if (!widget) continue;
-        const geometry = geometryOf(widget, cols, { w: rect.w, h: rect.h });
-        layouts[breakpoint].push({ x: rect.x, y: rect.y, i: rect.id, ...geometry });
+    const large: LayoutItem[] = [];
+    for (const widget of this.items) {
+      const cols = GRID_COLS[Breakpoint.lg];
+      const place = widget.layout?.lg;
+      const geometry = geometryOf(widget, cols, place);
+      let x = place?.x;
+      let y = place?.y;
+      if (x == null || y == null) {
+        const spot = firstFreeSpot(large, cols, geometry.w, geometry.h);
+        x ??= spot.x;
+        y ??= spot.y;
       }
+      large.push({ x: Math.min(x, Math.max(0, cols - geometry.w)), y, i: widget.id, ...geometry });
     }
-    for (const breakpoint of BREAKPOINTS) layouts[breakpoint] = settled(layouts[breakpoint]);
+    const layouts = this.withNarrowPlaces({ lg: settled(large) });
 
     const sameView = this.layoutViewKey === this.activeViewKey;
     const ownsPending = this.layoutWrite !== null && this.collectionActor === this.layoutActor && sameView;
-    this.layouts = ownsPending ? this.rebaseLayouts(layouts, this.layouts) : layouts;
+    if (!ownsPending) this.arranged = new Set();
+    this.layouts = ownsPending ? this.rebaseLayouts(layouts, this.layouts, this.arranged) : layouts;
     this.confirmedLayouts = ownsPending ? this.rebaseLayouts(layouts, this.confirmedLayouts) : layouts;
     if (ownsPending && this.pendingLayout) {
-      const pendingLayouts = this.rebaseLayouts(layouts, this.pendingLayout.layouts);
+      const pendingLayouts = this.rebaseLayouts(layouts, this.pendingLayout.layouts, this.pendingLayout.arranged);
       this.pendingLayout = {
         ...this.pendingLayout,
         layouts: pendingLayouts,
@@ -206,6 +196,42 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
     this.collectionActor = this.layoutActor;
     this.layoutViewKey = this.activeViewKey;
     this.layoutItems = this.items;
+  }
+
+  private withNarrowPlaces(layouts: ResponsiveLayouts, arranged?: ReadonlySet<Breakpoint>): ResponsiveLayouts {
+    const large = layouts.lg ?? [];
+    return Object.fromEntries(
+      BREAKPOINTS.map((breakpoint) => {
+        const isKept = breakpoint === Breakpoint.lg || arranged?.has(breakpoint);
+        return [breakpoint, isKept ? (layouts[breakpoint] ?? []) : this.narrowPlaces(breakpoint, large)];
+      }),
+    );
+  }
+
+  private narrowPlaces(breakpoint: Breakpoint, large: Layout): LayoutItem[] {
+    const cols = GRID_COLS[breakpoint];
+    const places = savedPlaces(this.items, breakpoint);
+    const kept = new Set(places.map((item) => item.i));
+    const open = new Map(this.items.filter((widget) => !kept.has(widget.id)).map((widget) => [widget.id, widget]));
+    if (open.size === 0) return settled(places);
+    const desktop = new Map(large.map((item) => [item.i, item]));
+    const packed = packBreakpointLayout(
+      this.items.map((widget) => {
+        const lg = desktop.get(widget.id);
+        return {
+          id: widget.id,
+          lg: lg ? { x: lg.x, y: lg.y, w: lg.w, h: lg.h } : { x: 0, y: WIDGET_GRID_MAX_ROW, w: cols, h: 6 },
+          compact: isRecordWidget(widget) && widget.displayOptions.displayType === DisplayType.number,
+        };
+      }),
+      cols,
+      places,
+    );
+    for (const rect of packed) {
+      const widget = open.get(rect.id);
+      if (widget) places.push({ x: rect.x, y: rect.y, i: rect.id, ...geometryOf(widget, cols, rect) });
+    }
+    return settled(places);
   }
 
   onLayoutChange(_: Layout, layouts: ResponsiveLayouts) {
@@ -219,11 +245,18 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
     const snapshot: ResponsiveLayouts = Object.fromEntries(
       BREAKPOINTS.map((breakpoint) => [breakpoint, toJS(layouts[breakpoint] ?? []).map((item) => ({ ...item }))]),
     );
-    this.layouts = snapshot;
+    for (const breakpoint of BREAKPOINTS) {
+      if (breakpoint === Breakpoint.lg) continue;
+      if (JSON.stringify(payloadNew[breakpoint]) !== JSON.stringify(payloadCurrent[breakpoint]))
+        this.arranged.add(breakpoint);
+    }
+    const shown = this.withNarrowPlaces(snapshot, this.arranged);
+    this.layouts = shown;
     this.pendingLayout = {
-      layouts: snapshot,
-      payload: payloadNew,
+      layouts: shown,
+      payload: this.normalizeLayouts(shown),
       actor: this.layoutActor,
+      arranged: new Set(this.arranged),
     };
     this.startLayoutWrite();
   }
@@ -251,6 +284,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
       .withLoading(() => this.saveLayouts())
       .finally(() => {
         this.layoutWrite = null;
+        if (!this.pendingLayout) this.arranged = new Set();
         if (this.layoutConflict) {
           this.layoutConflict = false;
           void this.refreshQuery().catch(reportApplicationError);
@@ -274,7 +308,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
       if (!ownsActor()) continue;
       try {
         const confirmed = this.normalizeLayouts(this.confirmedLayouts);
-        const { changed, layouts } = changedPlaces(this.items, confirmed, pending.payload);
+        const { changed, layouts } = changedPlaces(this.items, confirmed, pending.payload, pending.arranged);
         if (changed.size === 0) continue;
         const expectedVersions = Object.fromEntries(
           this.items.filter((widget) => changed.has(widget.id)).map((widget) => [widget.id, widget.version]),
@@ -283,20 +317,6 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
         if (!ownsActor()) continue;
         if (result.ok) {
           const saved = new Map(result.data.map((widget) => [widget.id, widget]));
-          const savedLayouts: ResponsiveLayouts = Object.fromEntries(
-            BREAKPOINTS.map((breakpoint) => [
-              breakpoint,
-              this.items.flatMap((widget) => {
-                const committed = saved.get(widget.id);
-                const item =
-                  committed && committed.version >= widget.version
-                    ? committed.layout[breakpoint]
-                    : widget.layout?.[breakpoint];
-                return item ? [{ ...item, y: item.y ?? 0 }] : [];
-              }),
-            ]),
-          );
-          this.confirmedLayouts = this.rebaseLayouts(this.confirmedLayouts, savedLayouts);
           runInAction(() => {
             for (const widget of this.items) {
               const committed = saved.get(widget.id);
@@ -307,6 +327,8 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
               }
             }
           });
+          const large = this.items.flatMap(({ layout }) => (layout?.lg ? [{ ...layout.lg, y: layout.lg.y ?? 0 }] : []));
+          this.confirmedLayouts = this.rebaseLayouts(this.confirmedLayouts, { lg: large });
         } else if (result.code === CustomErrorCode.widgetLayoutChanged) {
           this.pendingLayout = null;
           this.layoutConflict = true;
@@ -329,9 +351,13 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
     return BREAKPOINTS.some((breakpoint) => (layouts[breakpoint] ?? []).some((item) => ids.has(item.i)));
   }
 
-  private rebaseLayouts(base: ResponsiveLayouts, desired: ResponsiveLayouts): ResponsiveLayouts {
+  private rebaseLayouts(
+    base: ResponsiveLayouts,
+    desired: ResponsiveLayouts,
+    arranged?: ReadonlySet<Breakpoint>,
+  ): ResponsiveLayouts {
     const widgets = new Map(this.items.map((widget) => [widget.id, widget]));
-    return Object.fromEntries(
+    const rebased = Object.fromEntries(
       BREAKPOINTS.map((breakpoint) => {
         const overrides = new Map((desired[breakpoint] ?? []).map((item) => [item.i, item]));
         const cols = GRID_COLS[breakpoint];
@@ -351,6 +377,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
         ];
       }),
     );
+    return this.withNarrowPlaces(rebased, arranged);
   }
 
   private restoreLayouts(layouts: ResponsiveLayouts) {
@@ -374,7 +401,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
     const payload: UpdateWidgetLayoutsData["layouts"] = { xs: [], sm: [], md: [], lg: [] };
 
     BREAKPOINTS.forEach((breakpoint) => {
-      payload[breakpoint] = (layouts[breakpoint] ?? []).map(({ i, x, y, w, h }) => ({ i, x, y, w, h }));
+      payload[breakpoint] = (layouts[breakpoint] ?? []).map(placeOnly);
     });
 
     return payload;
