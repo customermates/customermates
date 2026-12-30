@@ -8,6 +8,7 @@ import { createRecord, postOk } from "./api";
 import { companyPath } from "./app-paths";
 import { configureSaveBar, openConfigure } from "./configure";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
+import { pickUpWithKeyboard } from "./keyboard-drag";
 import { openCustomize } from "./sidebar";
 import { expectHydrated } from "./workspace-switching";
 
@@ -70,9 +71,7 @@ test("Escape ends the moving of an entry and leaves the window open", async ({ p
   await expectHydrated(page.locator("#nav-workspace-menu"));
   const dialog = await openCustomize(page);
   const handle = dialog.getByRole("button", { name: "Move Tasks", exact: true });
-  await handle.focus();
-  await page.keyboard.press("Space");
-  await expect(handle).toHaveAttribute("aria-pressed", "true");
+  await pickUpWithKeyboard(page, handle);
 
   await page.keyboard.press("Escape");
   await expect(handle).not.toHaveAttribute("aria-pressed", "true");
