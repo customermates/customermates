@@ -210,11 +210,11 @@ Mate hébergé possède sa propre politique d’approbation, appliquée côté s
 
 ## Quand garder REST, choisir MCP ou combiner les deux ?
 
-Gardez REST lorsqu’un événement connu doit toujours déclencher les mêmes étapes. Pour une synchronisation fixe, votre code peut définir les correspondances de champs, les nouvelles tentatives et les erreurs. OpenAPI fournit également des schémas lisibles par machine : la découverte n’est pas exclusive à MCP.
+Gardez REST lorsqu’un évènement connu doit toujours déclencher les mêmes étapes. Pour une synchronisation fixe, votre code peut définir les correspondances de champs, les nouvelles tentatives et les erreurs. OpenAPI fournit également des schémas lisibles par machine : la découverte n’est pas exclusive à MCP.
 
 MCP convient lorsque l’action pertinente dépend de votre question et que l’hôte prend en charge les outils nécessaires. Vous devez toujours vérifier la confiance accordée au serveur, les accès, les résultats et les règles de validation. MCP ne se résume pas à du JSON, mais ce n’est pas non plus une passerelle API fournissant automatiquement tous ces contrôles. L’[architecture officielle MCP](https://modelcontextprotocol.io/docs/learn/architecture) décrit les rôles de l’hôte, du client et du serveur.
 
-Les deux peuvent se compléter : un webhook signale un événement, un processus déterministe lit les données par REST et un assistant examine une exception par MCP. Un webhook est une notification d’événement, pas un appel d’outil. n8n peut orchestrer les intégrations ; le test ci-dessus utilisait toutefois un script, pas n8n. L’[introduction aux workflows n8n](/blog/n8n-for-beginners-build-your-first-workflow) constitue un point de départ distinct.
+Les deux peuvent se compléter : un webhook signale un évènement, un processus déterministe lit les données par REST et un assistant examine une exception par MCP. Un webhook est une notification d’évènement, pas un appel d’outil. n8n peut orchestrer les intégrations ; le test ci-dessus utilisait toutefois un script, pas n8n. L’[introduction aux workflows n8n](/blog/n8n-for-beginners-build-your-first-workflow) constitue un point de départ distinct.
 
 Customermates auto-hébergé fournit le cœur CRM Starter avec REST et MCP pour vos clients externes. Il n’inclut ni Mate hébergé ni la boîte de réception cloud. Si vous cherchez seulement un adaptateur pour votre CRM actuel, commencez par les interfaces de ce CRM. Les prix cloud et les conditions d’essai sont distincts du choix du protocole ; consultez les [offres actuelles](/pricing).
 
