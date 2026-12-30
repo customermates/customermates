@@ -19,6 +19,7 @@ import {
 import { DisplayType } from "@/features/widget/widget-display.schema";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
+import { SURFACE } from "@/core/data-view/data-view-keys";
 import { BREAKPOINTS } from "@/constants/breakpoints";
 import { Breakpoint } from "@/core/types/breakpoint";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -50,6 +51,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
 
   constructor(rootStore: RootStore) {
     super(rootStore);
+    this.p13nId = SURFACE.dashboard;
 
     makeObservable(this, {
       layouts: observable,
