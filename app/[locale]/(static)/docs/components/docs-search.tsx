@@ -109,7 +109,15 @@ export function DocsSearchHits({ className, docs, onNavigate }: HitsProps) {
                 </span>
 
                 <span className="block text-xs text-muted-foreground">
-                  {kind === "endpoint" ? [t("DocsSidebar.openapi"), group].filter(Boolean).join(" · ") : title}
+                  {kind === "endpoint" ? t("DocsSidebar.openapi") : title}
+
+                  {kind === "endpoint" && group && (
+                    <>
+                      {" · "}
+
+                      <span lang={DEFAULT_LOCALE}>{group}</span>
+                    </>
+                  )}
                 </span>
               </IntlLink>
 
