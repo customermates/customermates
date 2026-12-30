@@ -21,7 +21,8 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { formFieldOptions } from "@/features/public-form/public-form-config-validation";
 import { Action, Resource } from "@/generated/prisma";
 
-import { parseIncomingMapping, toIncomingDeliveryDto, toIncomingWebhookDto } from "./incoming-webhook-dto";
+import { readIncomingWebhookDeliveries } from "./incoming-webhook-deliveries";
+import { parseIncomingMapping, toIncomingWebhookDto } from "./incoming-webhook-dto";
 import { readIncomingWebhookFields } from "./incoming-webhook-fields";
 import { isMatchableField } from "./incoming-webhook-mapping";
 import { IncomingWebhookResultSchema, ManageIncomingWebhookSchema } from "./incoming-webhook.schema";
@@ -80,7 +81,7 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
       case "test":
         return this.test(data.id, data.payload);
       case "deliveries":
-        return this.deliveries(data.id, data.limit);
+        return readIncomingWebhookDeliveries(this.repo, this.policy, data.id, data.limit ?? 25);
     }
   }
 
@@ -184,11 +185,5 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
     if (!stored || !mapping) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     const plan = await this.engine.plan({ typeId: stored.typeId, mapping }, payload ?? stored.samplePayload ?? {});
     return { ok: true as const, data: { preview: previewOf(plan) } };
-  }
-
-  private async deliveries(id: string, limit: number | undefined): Outcome {
-    if (!(await this.managed(id, true))) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
-    const rows = await this.repo.listDeliveries(id, limit ?? 25);
-    return { ok: true as const, data: { deliveries: rows.map(toIncomingDeliveryDto) } };
   }
 }

@@ -8,8 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   root: {
-    incomingWebhookActions: { manageIncomingWebhookAction: vi.fn() },
-    incomingWebhookDeliveryActions: { getIncomingWebhookDeliveriesAction: vi.fn() },
+    incomingWebhookActions: { getIncomingWebhookDeliveriesAction: vi.fn(), manageIncomingWebhookAction: vi.fn() },
   },
 }));
 
@@ -25,7 +24,7 @@ vi.mock("@/components/modal/app-modal", () => ({
 import { IncomingWebhookDeliveries } from "../incoming-webhook-deliveries";
 
 const WEBHOOK = { id: "30000000-0000-4000-8000-000000000001", name: "Typeform" } as IncomingWebhookDto;
-const { getIncomingWebhookDeliveriesAction } = harness.root.incomingWebhookDeliveryActions;
+const { getIncomingWebhookDeliveriesAction } = harness.root.incomingWebhookActions;
 
 let container: HTMLDivElement;
 let root: Root;

@@ -41,7 +41,7 @@ function outcomeText(t: ReturnType<typeof useTranslations>, outcome: IncomingWeb
 export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
   const t = useTranslations();
   const intl = useHydratedIntlStore();
-  const { incomingWebhookDeliveryActions } = useRootStore();
+  const { incomingWebhookActions } = useRootStore();
   const [deliveries, setDeliveries] = useState<IncomingWebhookDeliveryDto[] | null>(null);
   const id = webhook?.id ?? null;
 
@@ -49,7 +49,7 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     if (!id) return;
     let active = true;
     setDeliveries(null);
-    incomingWebhookDeliveryActions
+    incomingWebhookActions
       .getIncomingWebhookDeliveriesAction({ id, limit: 50 })
       .then((result) => {
         if (!active) return;
@@ -60,7 +60,7 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     return () => {
       active = false;
     };
-  }, [id, incomingWebhookDeliveryActions]);
+  }, [id, incomingWebhookActions]);
 
   if (!webhook) return null;
 

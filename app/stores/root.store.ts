@@ -85,11 +85,11 @@ import {
   updateAgentRunnerAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-runner-actions";
 import {
+  getIncomingWebhookDeliveriesAction,
   getIncomingWebhookFieldsAction,
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-actions";
-import { getIncomingWebhookDeliveriesAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-delivery-actions";
 import {
   deleteDataViewAction,
   getDataViewShareOptionsAction,
@@ -210,12 +210,12 @@ export class RootStore {
     updateAgentRunnerAction,
   };
   public readonly incomingWebhookActions = {
+    getIncomingWebhookDeliveriesAction,
     getIncomingWebhookFieldsAction,
     getIncomingWebhooksAction,
     manageIncomingWebhookAction,
   };
   public readonly wikiActions = { getWikiHomepageSetupStateAction };
-  public readonly incomingWebhookDeliveryActions = { getIncomingWebhookDeliveriesAction };
 
   private _apiKeysStore?: ApiKeysStore;
   private _connectedAppsStore?: ConnectedAppsStore;
