@@ -3185,7 +3185,7 @@
       "moveUp": "Déplacer vers le haut",
       "narrower": "Rétrécir",
       "shorter": "Réduire la hauteur",
-      "size": "{name}\u00a0: largeur {width} colonnes sur {columns}, hauteur {height, plural, one {# ligne} other {# lignes}}.",
+      "size": "{name}\u00a0: largeur {width} sur {columns} colonnes, hauteur {height, plural, one {# ligne} other {# lignes}}.",
       "taller": "Augmenter la hauteur",
       "wider": "Élargir"
     },
