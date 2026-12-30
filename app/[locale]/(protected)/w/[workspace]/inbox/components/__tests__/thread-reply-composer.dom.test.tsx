@@ -568,16 +568,17 @@ describe("the button that edits a saved draft", () => {
   beforeEach(() => {
     guard = new NavigationGuardController();
     Object.assign(harness.rootStore, { navigationGuard: guard, threadParticipantsStore: { setOpen: vi.fn() } });
-    Object.assign(harness.rootStore.messagingThreadDetailStore as object, {
-      thread: { id: THREAD_ID, connectedAccountId: ACCOUNT_ID, isOwner: true, accountShared: false },
-      messageStatus: {},
-    });
     const message = {
       ...savedDraft(MessagingProvider.linkedin),
       direction: "outbound",
       sender: { identifier: RECIPIENT, displayName: "Sender" },
       reactions: [],
     } as unknown as MessagingMessageDto;
+    Object.assign(harness.rootStore.messagingThreadDetailStore as object, {
+      thread: { id: THREAD_ID, connectedAccountId: ACCOUNT_ID, isOwner: true, accountShared: false },
+      messages: [message],
+      messageStatus: {},
+    });
     act(() =>
       root.render(
         <>

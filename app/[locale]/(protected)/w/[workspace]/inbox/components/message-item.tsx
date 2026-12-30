@@ -65,7 +65,10 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
     if (compose.hasUnsavedChanges) navigationGuard.tryNavigate(edit);
     else edit();
   };
-  const editDraft = () => compose.loadDraft(detail.messages.find(({ id }) => id === message.id) ?? message);
+  const editDraft = () => {
+    const draft = detail.messages.find((item) => item.id === message.id && item.isDraft);
+    if (draft) compose.loadDraft(draft);
+  };
   const askToDiscard = (button: HTMLElement) => {
     const { draftRevision } = message;
     if (!draftRevision || !detail.thread) return;

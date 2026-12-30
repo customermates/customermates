@@ -534,6 +534,10 @@ describe("Inbox and activity consumers", () => {
     act(() => button("Inbox.compose.draftEdit").click());
     expect(harness.loadDraft).not.toHaveBeenCalled();
 
+    harness.messages = [];
+    act(() => harness.tryNavigate.mock.lastCall?.[0]());
+    expect(harness.loadDraft).not.toHaveBeenCalled();
+
     harness.messages = [saved];
     act(() => harness.tryNavigate.mock.lastCall?.[0]());
     expect(harness.loadDraft).toHaveBeenCalledExactlyOnceWith(saved);
@@ -546,6 +550,7 @@ describe("Inbox and activity consumers", () => {
       draftRevision: "2026-09-05T12:00:00.000Z",
       attachmentsMeta: [{ id: "attachment", name: "Document", mime: "text/plain" }],
     };
+    harness.messages = [message];
     render(createElement(MessageItem, { message, isMine: true, accountOwner: null }));
     expect(container.textContent).toContain("Inbox.compose.toLabel:");
     expect(container.textContent).toContain("recipient@example.com");
