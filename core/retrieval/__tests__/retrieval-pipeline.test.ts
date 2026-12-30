@@ -330,18 +330,34 @@ describe("query embedding wait", () => {
       expect(await ruledOut.run).toEqual([]);
     });
 
-    it.each([50, 1_300])("leaves the embedding unclaimed when the full text fails after %i ms", async (failsAt) => {
-      const { claims, run } = search(
-        () =>
-          after(failsAt, () => {
-            throw new Error("database");
-          }),
-        2_000,
-      );
-      await vi.advanceTimersByTimeAsync(2_500);
-      expect(await run).toBe("database");
-      expect(claims).toEqual([false]);
+    it("uses an embedding that arrives while a slow full text still runs, without taking longer for it", async () => {
+      const slowMs = RETRIEVAL_EMBEDDING_WAIT_MS + 200;
+      const { claims, ended, run } = search(() => after(slowMs, () => ({ keys: ["a"], coverage: 1 })), slowMs - 100);
+      await vi.advanceTimersByTimeAsync(slowMs + 10);
+      expect(await run).toEqual(["a", "z"]);
+      expect(ended.at).toBeLessThanOrEqual(slowMs + 5);
+      expect(claims).toEqual([true]);
     });
+
+    it.each([
+      [50, 500],
+      [50, 2_000],
+      [1_300, 2_000],
+    ])(
+      "leaves the embedding unclaimed when the full text fails after %i ms and it arrives after %i ms",
+      async (failsAt, arrivesAt) => {
+        const { claims, run } = search(
+          () =>
+            after(failsAt, () => {
+              throw new Error("database");
+            }),
+          arrivesAt,
+        );
+        await vi.advanceTimersByTimeAsync(2_500);
+        expect(await run).toBe("database");
+        expect(claims).toEqual([false]);
+      },
+    );
   });
 
   it("lets exactly one of claim and abandon win", () => {

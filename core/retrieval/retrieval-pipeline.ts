@@ -148,7 +148,10 @@ export async function fuseFullTextAndSemantic<Key extends string>(args: {
           args.extraEmbeddingWaitMs ?? RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS,
           fullTextSearch.then(
             ({ keys, pinned = [] }) => keys.length + pinned.length > 0,
-            () => true,
+            () => {
+              wait.abandon();
+              return true;
+            },
           ),
         )
       : null,

@@ -6,6 +6,7 @@ import type { DocsFullTextRow, DocsSectionRepo, DocsSemanticRow } from "@/featur
 import { describe, expect, it, vi } from "vitest";
 
 import { collectRetrievalTimings } from "@/core/retrieval/retrieval-context";
+import { RETRIEVAL_EMBEDDING_WAIT_MS, RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS } from "@/core/retrieval/retrieval-pipeline";
 import { slugifyHeading } from "@/core/utils/search-text";
 
 import { docsCorpus } from "../docs-corpus";
@@ -510,6 +511,29 @@ describe("unified documentation search", () => {
       { repo: repo([]), embed: null, ranker: undefined },
     );
     expect((empty as { text: string }).text.startsWith(webhooks[0].text.slice(0, 40))).toBe(true);
+  });
+
+  it("waits longer for a late embedding only in the first of get_docs_page's two searches", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+    try {
+      const embed = vi.fn(() => new Promise<null>(() => undefined));
+      const settled = vi.fn();
+      const run = unifiedDocsPageResult(
+        { ...INPUT, slug: "webhooks", query: "zzqxv" },
+        { repo: repo([]), embed, ranker: undefined },
+      ).then(settled);
+      const bothWaits = 2 * RETRIEVAL_EMBEDDING_WAIT_MS + RETRIEVAL_EXTRA_EMBEDDING_WAIT_MS;
+      await vi.advanceTimersByTimeAsync(bothWaits - 50);
+      expect(settled).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(100);
+      expect(settled).toHaveBeenCalledOnce();
+      expect(embed).toHaveBeenCalledTimes(2);
+      await run;
+    } finally {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    }
   });
 
   it("searches in memory without seeding, and asks for the build to be indexed, while no documentation build is stored", async () => {
