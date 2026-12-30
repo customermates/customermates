@@ -64,8 +64,10 @@ async function pickValue(page: Page, option: string) {
 
 async function pickFixedValue(page: Page, type: string, value: string) {
   await pickValue(page, "Fixed value");
-  await page.locator('[id="calculation-fixed-value.literalKind"]').click();
+  const kind = page.locator('[id="calculation-fixed-value.literalKind"]');
+  await kind.click();
   await page.getByRole("option", { name: type, exact: true }).click();
+  await expect(kind).toBeFocused();
   const input = page.locator('[id="calculation-fixed-value.value.value"]');
   if (type === "Yes or no") {
     await input.click();
@@ -77,7 +79,7 @@ async function pickFixedValue(page: Page, type: string, value: string) {
     await expect(page.locator('[data-slot="calendar"]')).toHaveCount(0);
   } else await input.fill(value);
   await page.getByRole("button", { name: "Use this value", exact: true }).click();
-  await expect(page.locator('[id="calculation-fixed-value.literalKind"]')).toHaveCount(0);
+  await expect(kind).toHaveCount(0);
 }
 
 async function chooseUpdates(page: Page, mode: string) {

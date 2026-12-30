@@ -2,6 +2,7 @@ import type { Locator } from "@playwright/test";
 import { companyUrlPattern, pagePath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { openRecordDetails, editFormattedText } from "./record-rows";
+import { focusedSearchInput } from "./search-palette";
 import { chooseTopBarAction } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
 import { e2eAppMode } from "./workspace-switching";
@@ -87,7 +88,8 @@ test("opens a stable record page, preserves its draft alongside the assistant, a
   const searchButton = page.locator("#nav-search");
   if (!(await searchButton.isVisible())) await page.locator("#sidebar-trigger").click();
   await searchButton.click();
-  await page.locator("#global-search-input input").fill("Opportunity with notes");
+  const search = await focusedSearchInput(page);
+  await search.fill("Opportunity with notes");
   await page.locator(`[data-value="${typeId("deal")}:${recordId}"]`).click();
   await waitForDealReads(dialogs);
   await dialogs.getByRole("textbox", { name: "Name", exact: false }).fill("Same page drawer draft");

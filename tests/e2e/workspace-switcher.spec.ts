@@ -9,6 +9,7 @@ import { postOk } from "./api";
 import { appPath, appUrlPattern } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
+import { focusedSearchInput } from "./search-palette";
 import { openSidebar } from "./sidebar";
 import { holdLateScripts, leaveOnASlowLine } from "./slow-line";
 import { addBrowserWorkspace } from "./workspace";
@@ -110,7 +111,8 @@ test("the command palette switches to another workspace", async ({ page, databas
   await openSidebar(page);
   await page.locator("#nav-search").click();
   const dialog = page.getByRole("dialog");
-  await page.locator("#global-search-input input").fill("Switch workspace");
+  const search = await focusedSearchInput(page);
+  await search.fill("Switch workspace");
   await expect(dialog.locator("[cmdk-group-heading]").first()).toHaveText("Best match");
   const switchAction = dialog.getByRole("option").filter({ hasText: "Switch workspace…" });
   await expect(switchAction).toHaveAttribute("aria-selected", "true");
@@ -176,7 +178,8 @@ test("typing a workspace name in global search offers a switch to each other mat
   await openSidebar(page);
   await page.locator("#nav-search").click();
   const dialog = page.getByRole("dialog");
-  await page.locator("#global-search-input input").fill("workspace");
+  const search = await focusedSearchInput(page);
+  await search.fill("workspace");
   const switchOption = dialog.getByRole("option", { name: "Switch to Bergmann Workspace", exact: true });
   await expect(switchOption).toBeVisible();
   await expect(dialog.getByRole("option", { name: "Switch to Browser workspace", exact: true })).toHaveCount(0);

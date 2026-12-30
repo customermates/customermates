@@ -65,6 +65,10 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
     if (compose.hasUnsavedChanges) navigationGuard.tryNavigate(edit);
     else edit();
   };
+  const editDraft = () => {
+    const draft = detail.messages.find((item) => item.id === message.id && item.isDraft);
+    if (draft) compose.loadDraft(draft);
+  };
   const askToDiscard = (button: HTMLElement) => {
     const { draftRevision } = message;
     if (!draftRevision || !detail.thread) return;
@@ -240,7 +244,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
                           size={isEmail ? "xs" : "icon-xs"}
                           type="button"
                           variant={isEmail ? "ghost" : "secondary"}
-                          onClick={() => editInReply(() => compose.loadDraft(message))}
+                          onClick={() => editInReply(editDraft)}
                         >
                           <Pencil />
 

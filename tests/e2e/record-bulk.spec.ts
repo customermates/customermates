@@ -7,6 +7,7 @@ import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
 import { presetId } from "../../features/records/crm-preset";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 test("selects records, bulk-edits exact decimals, previews cascades, and deletes only the selected records", async ({
   page,
@@ -24,7 +25,7 @@ test("selects records, bulk-edits exact decimals, previews cascades, and deletes
     ["Selected B", "20"],
     ["Unselected C", "30"],
   ]) {
-    await page.locator("#records-add").click();
+    await clickHydrated(page.locator("#records-add"));
     await dialog.getByRole("textbox", { name: "Name", exact: false }).fill(name);
     await dialog.getByRole("textbox", { name: "Price", exact: false }).fill(price);
     await dialog.getByRole("button", { name: "Save", exact: true }).click();
@@ -87,7 +88,7 @@ test("shows a conflict and leaves every selected record unchanged when another t
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   const dialog = page.getByRole("dialog");
   for (const name of ["Concurrent A", "Concurrent B"]) {
-    await page.locator("#records-add").click();
+    await clickHydrated(page.locator("#records-add"));
     await dialog.getByRole("textbox", { name: "Name", exact: false }).fill(name);
     await dialog.getByRole("textbox", { name: "Price", exact: false }).fill("10");
     await dialog.getByRole("button", { name: "Save", exact: true }).click();
@@ -215,7 +216,11 @@ test("retains off-view selections, keeps visible rows, clears selection and clea
   const selection = page.locator("[data-record-mass-actions]");
   const row = (name: string) => recordItem(page, name);
   const selectPair = async () => {
-    for (const name of ["Selected A", "Selected B"]) await row(name).getByRole("checkbox").check();
+    for (const name of ["Selected A", "Selected B"]) {
+      const checkbox = row(name).getByRole("checkbox");
+      await expectHydrated(checkbox);
+      await checkbox.check();
+    }
     await expect(selection).toContainText("2 items selected");
   };
   await selectPair();

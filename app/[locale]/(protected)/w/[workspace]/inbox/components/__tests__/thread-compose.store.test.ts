@@ -382,6 +382,73 @@ describe("ThreadComposeStore draft lifecycle", () => {
     expect(store.hasUnsavedChanges).toBe(true);
   });
 
+  describe("when somebody leaves while the draft is being saved", () => {
+    function leaveDuringSave() {
+      const saving = deferred<typeof failure | { ok: true; data: MessagingMessageDto }>();
+      const draft = message({ provider: MessagingProvider.google });
+      const { guard, store } = makeHarness([draft]);
+      guard.register(store);
+      store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+      store.loadDraft(draft);
+      store.onChange("body", "Reworded reply");
+      actions.saveDraftAction.mockReturnValue(saving.promise);
+      const saved = store.saveDraft();
+      const loadingOnLeaving: boolean[] = [];
+      const navigate = vi.fn(() => void loadingOnLeaving.push(store.isLoading));
+      expect(guard.tryNavigate(navigate)).toBe(false);
+      return { draft, guard, loadingOnLeaving, navigate, saved, saving, store };
+    }
+
+    it("closes the question and leaves once the draft is saved", async () => {
+      const { draft, guard, loadingOnLeaving, navigate, saved, saving } = leaveDuringSave();
+
+      saving.resolve({ ok: true, data: draft });
+      await saved;
+
+      expect(guard.isPending).toBe(false);
+      expect(navigate).toHaveBeenCalledOnce();
+      expect(loadingOnLeaving).toEqual([false]);
+    });
+
+    it("keeps asking when the save fails", async () => {
+      const { guard, navigate, saved, saving, store } = leaveDuringSave();
+
+      saving.resolve(failure);
+      await saved;
+
+      expect(guard.isPending).toBe(true);
+      expect(navigate).not.toHaveBeenCalled();
+      expect(store.form.body).toBe("Reworded reply");
+    });
+
+    it("keeps asking when typing continued during the save", async () => {
+      const { draft, guard, navigate, saved, saving, store } = leaveDuringSave();
+
+      store.onChange("body", "Reworded reply and more");
+      saving.resolve({ ok: true, data: draft });
+      await saved;
+
+      expect(guard.isPending).toBe(true);
+      expect(navigate).not.toHaveBeenCalled();
+      expect(store.form.body).toBe("Reworded reply and more");
+    });
+
+    it("stays on the page when the composer turns to another conversation before the answer", async () => {
+      const { draft, guard, navigate, saved, saving, store } = leaveDuringSave();
+
+      store.initialize({
+        provider: MessagingProvider.google,
+        threadId: OTHER_THREAD_ID,
+        defaultRecipients: [RECIPIENT],
+      });
+      saving.resolve({ ok: true, data: draft });
+      await saved;
+
+      expect(guard.isPending).toBe(false);
+      expect(navigate).not.toHaveBeenCalled();
+    });
+  });
+
   it("binds the composer to the revision it just saved when typing continued during the save", async () => {
     const saving = deferred<{ ok: true; data: MessagingMessageDto }>();
     const draft = message({ provider: MessagingProvider.google });

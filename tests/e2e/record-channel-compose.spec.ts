@@ -588,6 +588,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await expect(body).toHaveText("Keep separate from the existing inbox reply");
   await popover.getByRole("button", { name: "More send options", exact: true }).click();
   await page.getByRole("menuitem", { name: "Save as draft", exact: true }).click();
+  await expect(popover).not.toBeVisible();
   await expect.poll(async () => (await readDrafts()).length).toBe(1);
   await page.goBack();
   await expect(guard).not.toBeVisible();

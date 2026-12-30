@@ -37,6 +37,7 @@ import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk, readModel as readStoredModel } from "./api";
 import { saveViewChanges } from "./view-changes";
 import { openRecordDetails, recordItem, recordWindow, rowOpener, runRowAction } from "./record-rows";
+import { focusedSearchInput } from "./search-palette";
 import { chooseTopBarAction } from "./top-bar";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
@@ -3003,7 +3004,8 @@ test("keeps retained values restricted after a delegated manager converts fields
       if (!(await reader.page.locator("#nav-search").isVisible()))
         await reader.page.locator("#sidebar-trigger").click();
       await reader.page.locator("#nav-search").click();
-      await reader.page.locator("#global-search-input input").fill(canary);
+      const search = await focusedSearchInput(reader.page);
+      await search.fill(canary);
       await expect(
         reader.page.getByText(englishMessages.GlobalSearch.noResults, {
           exact: true,
@@ -3018,9 +3020,7 @@ test("keeps retained values restricted after a delegated manager converts fields
             }),
           ).results,
       ).toEqual([]);
-      await reader.page
-        .locator("#global-search-input input")
-        .fill("Readable archive summary");
+      await search.fill("Readable archive summary");
       await reader.page
         .getByRole("option")
         .filter({ hasText: "Readable archive summary" })

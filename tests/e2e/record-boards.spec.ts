@@ -1,6 +1,7 @@
 import { test, expect, collectPageErrors } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openItemMenu } from "./item-actions";
+import { pickUpWithKeyboard } from "./keyboard-drag";
 import { chooseTopBarAction } from "./top-bar";
 import type { Request } from "@playwright/test";
 import { presetId } from "../../features/records/crm-preset";
@@ -59,11 +60,8 @@ test("moves a board card with the keyboard and restores relationship and date gr
   await openItemMenu(page, lost.getByRole("button", { name: "More actions for Lost", exact: true }));
   await page.getByRole("menuitem", { name: "Collapse column", exact: true }).click();
   await expect(lost).toHaveAttribute("data-kanban-strip", "");
-  await card.focus();
-  await page.keyboard.press("Space");
-  await expect(card).toHaveAttribute("aria-pressed", "true");
+  await pickUpWithKeyboard(page, card);
   await expect(page.getByText("Move record to New.", { exact: true })).toBeAttached();
-  await card.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   await page.keyboard.press("ArrowRight");
   await expect(page.getByText("Move record to Qualified.", { exact: true })).toBeAttached();
   await page.keyboard.press("Space");

@@ -24,7 +24,10 @@ Specs are the `*.spec.ts` files. The other files are shared helpers:
 | [booking-pages.ts](booking-pages.ts) | Connected calendars, booking pages and bookings seeded straight into the database |
 | [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the checks that nothing pokes out sideways, that no frame cuts a control, that the text of a phone row stays in its row, that a finger can scroll to an element, that small controls take a click in an area of 24 px and that every control shows one whole mark when the keyboard reaches it |
 | [popover-keyboard.ts](popover-keyboard.ts) | Opens a popover with the keyboard, walks through it and leaves it with Escape |
-| [sidebar.ts](sidebar.ts), [trash.ts](trash.ts), [agents-page.ts](agents-page.ts) | Sidebar, Trash and the agents page |
+| [sidebar.ts](sidebar.ts), [top-bar.ts](top-bar.ts), [trash.ts](trash.ts), [agents-page.ts](agents-page.ts) | Sidebar, the actions of the top bar, Trash and the agents page |
+| [search-palette.ts](search-palette.ts) | Opens the search and waits until its field has the focus |
+| [consent-bar.ts](consent-bar.ts) | Scrolls a public page until the ad consent bar shows |
+| [page-refreshes.ts](page-refreshes.ts) | Follows the refreshes of a page's server data, so a test leaves the page only once they have ended |
 | [browser-diagnostics.ts](browser-diagnostics.ts), [browser-noise.ts](browser-noise.ts) | The diagnostics every test fails on, and the browser noise they ignore |
 | [transactional-mail.ts](transactional-mail.ts), [social-sign-in.ts](social-sign-in.ts), [lemonsqueezy.ts](lemonsqueezy.ts), [provider-accounts.ts](provider-accounts.ts) | Sent email, social sign-in, Lemon Squeezy and provider accounts |
 | `local-*-provider.mjs`, [local-environment.ts](local-environment.ts) | Local stand-ins for the external providers and the environment that points the server at them |

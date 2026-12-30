@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { companyPath, pagePath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
+import { pickUpWithKeyboard } from "./keyboard-drag";
 import { openRecordDetails, editFormattedText, recordWindow } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { BrowserDiagnostics } from "./browser-diagnostics";
+import { focusedSearchInput } from "./search-palette";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { chooseTopBarAction } from "./top-bar";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
@@ -36,7 +38,8 @@ for (const theme of ["light", "dark"] as const) {
     await expectHydrated(page.locator("#sidebar-trigger"));
     await expect(page.locator("#sidebar-trigger")).toHaveAttribute("aria-disabled", "false");
     await page.keyboard.press("Control+k");
-    await page.locator("#global-search-input input").fill("Example organization");
+    const search = await focusedSearchInput(page);
+    await search.fill("Example organization");
     await page.locator(`[role="option"][data-value="${typeId}:${recordId}"]`).click();
     const drawer = page.getByRole("dialog");
     await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Example organization");
@@ -113,11 +116,8 @@ test("persists personal detail pins, visibility and keyboard order without losin
     name: "Drag to reorder: Created at",
     exact: true,
   });
-  await drag.focus();
-  await page.keyboard.press("Space");
-  await expect(drag).toHaveAttribute("aria-pressed", "true");
+  await pickUpWithKeyboard(page, drag);
   await expect(drawer.locator('[role="status"][aria-live="assertive"]')).toContainText("Created at");
-  await drag.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   await page.keyboard.press("ArrowUp");
   await expect(drawer.locator('[role="status"][aria-live="assertive"]')).toContainText(
     /Created at is now at place \d+ of \d+\./,

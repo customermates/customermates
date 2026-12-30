@@ -1,4 +1,4 @@
-import { makeObservable, observable, computed, action, when, type IReactionDisposer } from "mobx";
+import { makeObservable, observable, computed, action, reaction, when, type IReactionDisposer } from "mobx";
 
 import type { BaseFormStore } from "../base/base-form.store";
 
@@ -30,9 +30,16 @@ export class NavigationGuardController {
       tryNavigate: action,
       confirm: action,
       cancel: action,
+      continueAfterSave: action,
       requestRouteRefreshWhenSafe: action,
       navigateDocument: action,
     });
+    reaction(
+      () => this.isPending && !this.isGuarding,
+      (hasNothingToAsk) => {
+        if (hasNothingToAsk) this.cancel();
+      },
+    );
   }
 
   register = (store: NavigationGuardState): void => {
@@ -95,6 +102,13 @@ export class NavigationGuardController {
 
   cancel = (): void => {
     this.pendingNavigation = null;
+  };
+
+  continueAfterSave = (): void => {
+    const navigate = this.pendingNavigation;
+    if (!navigate || this.isGuarding) return;
+    this.pendingNavigation = null;
+    queueMicrotask(navigate);
   };
 
   navigateDocument = (href: string): void => {
