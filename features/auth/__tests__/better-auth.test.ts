@@ -35,6 +35,11 @@ describe("Better Auth limits", () => {
     expect(CreateApiKeySchema.safeParse({ name: "n".repeat(API_KEY_NAME_MAX_LENGTH + 1) }).success).toBe(false);
   });
 
+  it("leaves the registration of MCP clients to its own limit", () => {
+    const [options] = mocks.betterAuth.mock.calls[0] as [{ rateLimit: { customRules: object } }];
+    expect(options.rateLimit.customRules).not.toHaveProperty("/mcp/register");
+  });
+
   it("gives email and password sign-up the same password length bounds as the password rule", () => {
     expect(mocks.betterAuth).toHaveBeenCalledWith(
       expect.objectContaining({

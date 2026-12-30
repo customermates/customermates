@@ -37,6 +37,7 @@ import {
   tokenGrantFromRequest,
 } from "@/features/auth/mcp-authorization-code";
 import { MCP_ENDPOINT_PATH, mcpWorkspaceIdFromResource } from "@/features/auth/mcp-resource";
+import { admitMcpClientRegistration } from "@/features/auth/mcp-client-registration-limit";
 import {
   MCP_CLIENT_REGISTRATION_PATH,
   isUsableMcpRedirectUri,
@@ -288,13 +289,17 @@ export const auth = betterAuth({
       }
 
       if (ctx.path === MCP_CLIENT_REGISTRATION_PATH) {
-        const refusal = mcpClientRegistrationRefusal(ctx.body);
-        if (refusal) {
-          throw new APIError("BAD_REQUEST", refusal, {
-            "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "no-store",
-          });
+        const headers = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
+        const admission = admitMcpClientRegistration(ctx.headers);
+        if (!admission.allowed) {
+          throw new APIError(
+            "TOO_MANY_REQUESTS",
+            { message: "Too many requests. Please try again later." },
+            { ...headers, "Retry-After": String(admission.retryAfterSeconds) },
+          );
         }
+        const refusal = mcpClientRegistrationRefusal(ctx.body);
+        if (refusal) throw new APIError("BAD_REQUEST", refusal, headers);
         return;
       }
 
@@ -432,7 +437,6 @@ export const auth = betterAuth({
 
   rateLimit: {
     customRules: {
-      "/mcp/register": { window: 3600, max: 10 },
       "/magic-link/verify": { window: 60, max: 10 },
       "/sign-up/email": { window: 3600, max: 10 },
       "/sign-in/email": { window: 300, max: 10 },
