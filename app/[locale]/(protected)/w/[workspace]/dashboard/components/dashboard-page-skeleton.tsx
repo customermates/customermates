@@ -10,8 +10,8 @@ const NUMBER_ROWS = 2;
 const CHART_ROWS = 7;
 const NUMBER_CARDS = [0, 1, 2, 3];
 const CHART_CARDS = [
-  { id: 4, span: "lg:col-span-5", bars: [45, 72, 58, 88, 64] },
-  { id: 5, span: "lg:col-span-7", bars: [38, 52, 66, 48, 80, 72, 90] },
+  { id: 4, span: "@min-[60rem]:col-span-5", bars: [45, 72, 58, 88, 64] },
+  { id: 5, span: "@min-[60rem]:col-span-7", bars: [38, 52, 66, 48, 80, 72, 90] },
 ];
 
 function cardHeight(rows: number) {
@@ -45,58 +45,59 @@ export function DashboardPageSkeleton({ animated = true, entrance = true }: Prop
     <div
       data-dashboard-page-skeleton
       aria-hidden="true"
-      className="grid grid-cols-2 content-start lg:grid-cols-12"
+      className="@container"
       data-page-skeleton-empty={!animated || undefined}
       data-page-skeleton-loading={(animated && entrance) || undefined}
       data-skeleton-kind="dashboard"
-      style={{ gap: DASHBOARD_GRID_MARGIN }}
     >
-      {NUMBER_CARDS.map((card) => (
-        <div
-          key={card}
-          className={cn(CARD_CLASS, "lg:col-span-3")}
-          data-dashboard-card={card}
-          data-skeleton-group={card}
-          style={{ height: cardHeight(NUMBER_ROWS) }}
-        >
-          <div className={cn("flex", WIDGET_CARD_HEADER_CLASS)}>
-            <Shape breathe animated={animated} className="h-3.5 w-28" />
-          </div>
+      <div className="grid grid-cols-2 content-start @min-[60rem]:grid-cols-12" style={{ gap: DASHBOARD_GRID_MARGIN }}>
+        {NUMBER_CARDS.map((card) => (
+          <div
+            key={card}
+            className={cn(CARD_CLASS, "@min-[60rem]:col-span-3")}
+            data-dashboard-card={card}
+            data-skeleton-group={card}
+            style={{ height: cardHeight(NUMBER_ROWS) }}
+          >
+            <div className={cn("flex", WIDGET_CARD_HEADER_CLASS)}>
+              <Shape breathe animated={animated} className="h-3.5 w-28" />
+            </div>
 
-          <div className={cn("flex flex-1 items-end", WIDGET_CARD_BODY_CLASS)}>
-            <Shape animated={animated} className="h-7 w-24" motionPhase={1} />
+            <div className={cn("flex flex-1 items-end", WIDGET_CARD_BODY_CLASS)}>
+              <Shape animated={animated} className="h-7 w-24" motionPhase={1} />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
 
-      {CHART_CARDS.map((card) => (
-        <div
-          key={card.id}
-          className={cn(CARD_CLASS, "col-span-2", card.span)}
-          data-dashboard-card={card.id}
-          data-skeleton-group={card.id}
-          style={{ height: cardHeight(CHART_ROWS) }}
-        >
-          <div className={cn("flex", WIDGET_CARD_HEADER_CLASS)}>
-            <Shape breathe animated={animated} className="h-3.5 w-36" />
+        {CHART_CARDS.map((card) => (
+          <div
+            key={card.id}
+            className={cn(CARD_CLASS, "col-span-2", card.span)}
+            data-dashboard-card={card.id}
+            data-skeleton-group={card.id}
+            style={{ height: cardHeight(CHART_ROWS) }}
+          >
+            <div className={cn("flex", WIDGET_CARD_HEADER_CLASS)}>
+              <Shape breathe animated={animated} className="h-3.5 w-36" />
 
-            <Shape animated={animated} className="h-2.5 w-20" motionPhase={1} />
+              <Shape animated={animated} className="h-2.5 w-20" motionPhase={1} />
+            </div>
+
+            <div className={cn("flex min-h-0 flex-1 items-end gap-3", WIDGET_CARD_BODY_CLASS)}>
+              {card.bars.map((height, index) => (
+                <Shape
+                  key={index}
+                  animated={animated}
+                  breathe={index === 0}
+                  className="flex-1"
+                  motionPhase={index < 3 ? 2 : 3}
+                  style={{ height: `${height}%` }}
+                />
+              ))}
+            </div>
           </div>
-
-          <div className={cn("flex min-h-0 flex-1 items-end gap-3", WIDGET_CARD_BODY_CLASS)}>
-            {card.bars.map((height, index) => (
-              <Shape
-                key={index}
-                animated={animated}
-                breathe={index === 0}
-                className="flex-1"
-                motionPhase={index < 3 ? 2 : 3}
-                style={{ height: `${height}%` }}
-              />
-            ))}
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
