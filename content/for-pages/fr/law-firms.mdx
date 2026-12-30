@@ -97,7 +97,7 @@ Une répartition réaliste utilise deux systèmes : le logiciel de gestion de c
 - **Une recherche de conflits avant la mission.** Les anciens clients, les parties adverses et leurs sociétés doivent pouvoir être retrouvés par leur nom, dans un seul système plutôt que dans les carnets d’adresses des associés.
 - **Des sources de recommandation que l’on peut compter.** Si d’autres avocats, des comptables et d’anciens clients vous envoient du travail, vous devez savoir qui a envoyé quoi, et qui vous n’avez pas remercié.
 - **Un client, plusieurs dossiers.** Une société que vous avez conseillée sur un bail revient pour un litige en droit du travail trois ans plus tard. L’historique doit se trouver sur une seule fiche.
-- **Une correspondance confidentielle.** Tous les collègues ne doivent pas lire tous les fils des clients, et le CRM doit le respecter.
+- **Une correspondance confidentielle.** Tous les collègues ne doivent pas lire toutes les conversations des clients, et le CRM doit le respecter.
 
 ## Une configuration pour cabinet d’avocats dans Customermates
 
@@ -146,7 +146,7 @@ Partagez **Anciens clients discrets** avec tout le cabinet ou avec des rôles ch
 
 Dans Customermates Cloud, avec Pro et au-dessus, la [boîte de réception unifiée](/features/unified-inbox) réunit les e-mails Gmail, Outlook ou IMAP avec LinkedIn, WhatsApp, Instagram et Telegram, et vous répondez sur le canal d’origine. Liez une fois un participant à un contact, et ses conversations apparaissent dans la chronologie de ce contact ; lier une conversation à une affaire est une étape à part, que vous ou Mate effectuez. Les SMS et les appels téléphoniques ne sont pas des canaux.
 
-Deux détails comptent pour un cabinet. Les conversations des comptes personnels d’un avocat sont privées : les collègues, administrateurs compris, ne voient un fil qu’après que son propriétaire l’a partagé. Et Pro inclut [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté par utilisateur : une messagerie d’accueil partagée sur laquelle travaille toute l’équipe demande donc Business, qui inclut [[commercial.entitlement.business.includedAccountsPerUser]] comptes par utilisateur et peut partager un compte entier.
+Deux détails comptent pour un cabinet. Les conversations des comptes personnels d’un avocat sont privées : les collègues, administrateurs compris, n’en voient une qu’après que son propriétaire l’a partagée. Et Pro inclut [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté par utilisateur : une messagerie d’accueil partagée sur laquelle travaille toute l’équipe demande donc Business, qui inclut [[commercial.entitlement.business.includedAccountsPerUser]] comptes par utilisateur et peut partager un compte entier.
 
 ### Le suivi des demandes avec Mate (Customermates Cloud)
 
@@ -173,12 +173,12 @@ jour, brouillon enregistré oui ou non.
   votre cabinet a approuvé ce fournisseur.
 </AcquisitionCallout>
 
-Vous préférez votre propre client IA ? Claude, ChatGPT et d’autres se connectent via [MCP](/docs/mcp) avec jusqu’à [[derived.mcp.tools.total]] outils, sur toutes les formules et sur les installations auto-hébergées, l’usage du modèle étant facturé par votre fournisseur d’IA. Avec la boîte de réception de Customermates Cloud à partir de Pro, il peut lire les mêmes fils et enregistrer lui aussi des brouillons. Un client MCP décide lui-même s’il demande avant d’écrire.
+Vous préférez votre propre client IA ? Claude, ChatGPT et d’autres se connectent via [MCP](/docs/mcp) avec jusqu’à [[derived.mcp.tools.total]] outils, sur toutes les formules et sur les installations auto-hébergées, l’usage du modèle étant facturé par votre fournisseur d’IA. Avec la boîte de réception de Customermates Cloud à partir de Pro, il peut lire les mêmes conversations et enregistrer lui aussi des brouillons. Un client MCP décide lui-même s’il demande avant d’écrire.
 
 ## Ce que Customermates ne fait pas pour les cabinets d’avocats
 
 - Pas d’agenda des échéances, de gestion des échéances de procédure ni de suivi des délais de prescription. Une date sur une affaire est une information, pas un contrôle d’échéance, et les tâches n’ont pas d’échéance intégrée. Une automatisation sur une date peut vous la rappeler, mais ce n’est pas un outil de gestion des délais.
-- Pas de gestion documentaire. Gardez le dossier dans votre système documentaire et son lien sur l’affaire ; des documents isolés peuvent aller dans un champ Fichier, et les fichiers des messages restent dans le fil de la boîte de réception.
+- Pas de gestion documentaire. Gardez le dossier dans votre système documentaire et son lien sur l’affaire ; des documents isolés peuvent aller dans un champ Fichier, et les fichiers des messages restent dans la conversation de la boîte de réception.
 - Pas de suivi du temps, de facturation, de factures ni de comptabilité des fonds de clients. Un webhook se déclenche quand une affaire change : un workflow n8n que vous exploitez séparément peut donc transmettre un client dont la mission est confiée à votre outil de facturation si celui-ci a une API.
 - Pas de signature électronique ni de portail client. Les formulaires publics, dans toutes les formules, peuvent créer directement des fiches d’accueil.
 - Pas de connexion beA, pas d’intégration SMS ou téléphone et pas d’application mobile. La planification de réunions et les pages de réservation demandent Customermates Cloud dès Pro.
