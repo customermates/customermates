@@ -380,7 +380,8 @@ async function openDashboardSlowly(page: Page, database: Client, whileLoading?: 
   await page.locator("#nav-dashboard").hover();
   await loadingViewFetched;
   await page.evaluate(() => {
-    const tops = { loading: [] as number[], page: [] as number[], pageWidths: [] as number[] };
+    const tops = { loading: [] as number[], page: [] as number[], pageWidths: [] as number[], watched: 0 };
+    let shownAt: number | undefined;
     Object.assign(window, { cardTops: tops });
     const look = () => {
       const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
@@ -388,7 +389,11 @@ async function openDashboardSlowly(page: Page, database: Client, whileLoading?: 
       const top = card?.getBoundingClientRect().top;
       if (top !== undefined && seen.at(-1) !== top) seen.push(top);
       const width = card?.matches("[data-focus-target]") ? card.getBoundingClientRect().width : undefined;
-      if (width !== undefined && tops.pageWidths.at(-1) !== width) tops.pageWidths.push(width);
+      if (width !== undefined) {
+        shownAt ??= performance.now();
+        tops.watched = performance.now() - shownAt;
+        if (tops.pageWidths.at(-1) !== width) tops.pageWidths.push(width);
+      }
       requestAnimationFrame(look);
     };
     look();
@@ -410,6 +415,8 @@ async function openDashboardSlowly(page: Page, database: Client, whileLoading?: 
 
 async function expectOnePlaceOfTheFirstCard(page: Page, when: string) {
   await page.waitForLoadState("networkidle");
+  // A card that moves to its place takes 200 ms.
+  await page.waitForFunction(() => (window as unknown as { cardTops: { watched: number } }).cardTops.watched > 500);
   const tops = await page.evaluate(
     () =>
       (window as unknown as { cardTops: { loading: number[]; page: number[]; pageWidths: number[] } }).cardTops,
