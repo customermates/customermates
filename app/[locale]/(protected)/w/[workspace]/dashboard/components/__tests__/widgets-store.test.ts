@@ -34,7 +34,7 @@ vi.mock("@/app/actions", () => ({
 import { SURFACE } from "@/core/data-view/data-view-keys";
 import { registerApplicationErrorHandler } from "@/core/errors/report-application-error";
 import { BREAKPOINTS } from "@/constants/breakpoints";
-import { placeWidgets } from "@/features/widget/widget-grid";
+import { placeWidget, placeWidgets } from "@/features/widget/widget-grid";
 import { GRID_COLS } from "../grid.constants";
 import { WidgetsStore } from "../widgets.store";
 
@@ -724,36 +724,86 @@ describe("WidgetsStore refresh compatibility", () => {
       expect(narrow.map((breakpoint) => places(store, breakpoint))).toEqual(before);
     });
 
-    it("shows what a reload shows, after any moves in any width", async () => {
+    function savingServer(widgets: WidgetDto[]) {
+      const stored = new Map(widgets.map((item) => [item.id, item]));
+      updateWidgetLayoutsAction.mockReset();
+      updateWidgetLayoutsAction.mockImplementation(({ layouts, expectedVersions }: UpdateWidgetLayoutsData) => {
+        const placed = placeWidgets({
+          widgets: [...stored.values()],
+          requested: layouts.lg.map(({ i, ...placement }) => ({ id: i, kind: WidgetKind.chart, placement })),
+        });
+        if (!placed.ok) return Promise.resolve({ ok: false, error: { errors: [placed.reason] } });
+        const { data } = layoutResult(layouts);
+        const saved = data.map((entry) => ({ ...entry, version: expectedVersions[entry.id] + 1 }));
+        for (const { id, version, layout } of saved)
+          stored.set(id, { ...stored.get(id), version, layout } as unknown as WidgetDto);
+        return Promise.resolve({ ok: true, data: saved });
+      });
+      return stored;
+    }
+
+    function expectReloadShowsTheSame(store: WidgetsStore, stored: Map<string, WidgetDto>, message?: string) {
+      const reloaded = new WidgetsStore(root);
+      reloaded.setItems({ items: [...stored.values()] });
+      for (const breakpoint of BREAKPOINTS) {
+        expect(places(reloaded, breakpoint), `${message ?? "reload"}, ${breakpoint}`).toEqual(
+          places(store, breakpoint),
+        );
+      }
+    }
+
+    it("keeps the order on the screen after a reload when a widget is resized after another was deleted", async () => {
+      const halves = ids.map((id, index) => ({
+        ...widget(id, 0, 0),
+        layout: { lg: { i: id, x: (index % 2) * 6, y: Math.floor(index / 2) * 2, w: 6, h: 2 } },
+      }));
+      const store = await shownDashboard(halves.map((item) => ({ ...item })));
+      const stored = savingServer(halves);
+      stored.delete(SECOND_ID);
+      await store.removeItem(SECOND_ID);
+
+      store.stepWidget(thirdId, "wider");
+      await vi.waitFor(() => expect(store.items.find(({ id }) => id === thirdId)?.version).toBe(2));
+      expect(store.layoutsRestored).toBe(0);
+      expectReloadShowsTheSame(store, stored);
+    });
+
+    it("shows what a reload shows, after any moves, deletions and new widgets in any width", async () => {
       let seed = 11;
       const pick = (count: number) => {
         seed = (seed * 48271) % 2147483647;
         return seed % count;
       };
-      const steps = ["moveLeft", "moveRight", "moveUp", "moveDown", "wider", "narrower", "taller"] as const;
+      const steps = ["moveLeft", "moveRight", "moveUp", "moveDown", "wider", "narrower", "taller", "shorter"] as const;
       for (let run = 0; run < 60; run++) {
-        const stored = new Map(items().map((item) => [item.id, item]));
-        const store = await shownDashboard([...stored.values()].map((item) => ({ ...item })));
-        updateWidgetLayoutsAction.mockReset();
-        updateWidgetLayoutsAction.mockImplementation(({ layouts, expectedVersions }: UpdateWidgetLayoutsData) => {
-          const { data } = layoutResult(layouts);
-          const saved = data.map((entry) => ({ ...entry, version: expectedVersions[entry.id] + 1 }));
-          for (const { id, version, layout } of saved)
-            stored.set(id, { ...stored.get(id), version, layout } as unknown as WidgetDto);
-          return Promise.resolve({ ok: true, data: saved });
-        });
+        const store = await shownDashboard(items());
+        const stored = savingServer(items());
         const arrangedLater = pick(6);
-        for (let move = 0; move < 6; move++) {
-          store.setBreakpoint(move < arrangedLater ? Breakpoint.lg : BREAKPOINTS[pick(4)]);
-          store.stepWidget(ids[pick(4)], steps[pick(steps.length)]);
-          await new Promise((resolve) => setTimeout(resolve, 0));
-          const reloaded = new WidgetsStore(root);
-          reloaded.setItems({ items: [...stored.values()] });
-          for (const breakpoint of BREAKPOINTS) {
-            expect(places(reloaded, breakpoint), `run ${run}, move ${move}, ${breakpoint}`).toEqual(
-              places(store, breakpoint),
-            );
+        let added = ids.length;
+        for (let move = 0; move < 8; move++) {
+          const shown = store.items.map(({ id }) => id);
+          const target = shown[pick(shown.length)];
+          const kind = pick(6);
+          if (kind === 0 && shown.length > 2) {
+            stored.delete(target);
+            await store.removeItem(target);
+          } else if (kind === 1) {
+            added += 1;
+            const id = `00000000-0000-4000-8000-${String(added).padStart(12, "0")}`;
+            const placed = placeWidget({ id, kind: WidgetKind.chart, widgets: [...stored.values()] });
+            if (!placed.ok) throw new Error(placed.reason);
+            const created = { ...widget(id, 0, 0), layout: { lg: { i: id, ...placed.placement } } };
+            stored.set(id, created);
+            await store.upsertItem({ ...created });
           }
+          store.setBreakpoint(move < arrangedLater ? Breakpoint.lg : BREAKPOINTS[pick(4)]);
+          const left = store.items.map(({ id }) => id);
+          const versions = JSON.stringify([...stored.values()].map(({ version }) => version));
+          store.stepWidget(left[pick(left.length)], steps[pick(steps.length)]);
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          expect(store.layoutsRestored, `run ${run}, move ${move}`).toBe(0);
+          if (JSON.stringify([...stored.values()].map(({ version }) => version)) !== versions)
+            expectReloadShowsTheSame(store, stored, `run ${run}, move ${move}`);
         }
       }
     });
@@ -778,7 +828,7 @@ describe("WidgetsStore refresh compatibility", () => {
 
     expect(store.stepWidget(FIRST_ID, "moveDown")).toMatchObject({ place: 2, total: 3 });
     const [{ layouts }] = updateWidgetLayoutsAction.mock.calls[0] as [UpdateWidgetLayoutsData];
-    expect(layouts.xs.map(({ i }) => i)).toEqual([FIRST_ID, SECOND_ID]);
+    expect(layouts.xs.map(({ i }) => i)).toEqual([FIRST_ID, SECOND_ID, thirdId]);
     expect(
       placeWidgets({
         widgets: items.filter(({ id }) => id !== deleted),
@@ -839,7 +889,7 @@ describe("WidgetsStore refresh compatibility", () => {
     refreshWidgetsAction.mockResolvedValueOnce({
       ok: true,
       data: {
-        items: [widget(FIRST_ID, 0, 0), widget(SECOND_ID, 6, 4)],
+        items: [widget(FIRST_ID, 0, 0), widget(SECOND_ID, 6, 0)],
       },
     });
     await store.refresh();

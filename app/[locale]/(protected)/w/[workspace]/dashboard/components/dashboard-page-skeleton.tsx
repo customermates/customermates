@@ -10,8 +10,8 @@ const NUMBER_ROWS = 2;
 const CHART_ROWS = 7;
 const NUMBER_CARDS = [0, 1, 2, 3];
 const CHART_CARDS = [
-  { id: 4, span: "@min-[60rem]:col-span-5", bars: [45, 72, 58, 88, 64] },
-  { id: 5, span: "@min-[60rem]:col-span-7", bars: [38, 52, 66, 48, 80, 72, 90] },
+  { id: 4, span: "@min-[961px]:col-span-5", bars: [45, 72, 58, 88, 64] },
+  { id: 5, span: "@min-[961px]:col-span-7", bars: [38, 52, 66, 48, 80, 72, 90] },
 ];
 
 function cardHeight(rows: number) {
@@ -50,11 +50,14 @@ export function DashboardPageSkeleton({ animated = true, entrance = true }: Prop
       data-page-skeleton-loading={(animated && entrance) || undefined}
       data-skeleton-kind="dashboard"
     >
-      <div className="grid grid-cols-2 content-start @min-[60rem]:grid-cols-12" style={{ gap: DASHBOARD_GRID_MARGIN }}>
+      <div
+        className="grid grid-cols-1 content-start @min-[421px]:grid-cols-2 @min-[961px]:grid-cols-12"
+        style={{ gap: DASHBOARD_GRID_MARGIN }}
+      >
         {NUMBER_CARDS.map((card) => (
           <div
             key={card}
-            className={cn(CARD_CLASS, "@min-[60rem]:col-span-3")}
+            className={cn(CARD_CLASS, "@min-[961px]:col-span-3")}
             data-dashboard-card={card}
             data-skeleton-group={card}
             style={{ height: cardHeight(NUMBER_ROWS) }}
@@ -72,7 +75,7 @@ export function DashboardPageSkeleton({ animated = true, entrance = true }: Prop
         {CHART_CARDS.map((card) => (
           <div
             key={card.id}
-            className={cn(CARD_CLASS, "col-span-2", card.span)}
+            className={cn(CARD_CLASS, "@min-[421px]:col-span-2", card.span)}
             data-dashboard-card={card.id}
             data-skeleton-group={card.id}
             style={{ height: cardHeight(CHART_ROWS) }}

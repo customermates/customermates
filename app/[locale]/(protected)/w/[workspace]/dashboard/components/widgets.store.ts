@@ -61,31 +61,36 @@ function changedPlaces(
   arranged: ReadonlySet<Breakpoint>,
 ) {
   const isArranged = (breakpoint: Breakpoint) => breakpoint === Breakpoint.lg || arranged.has(breakpoint);
-  const saved = new Map(BREAKPOINTS.map((breakpoint) => [breakpoint, savedPlaces(widgets, breakpoint)]));
+  const saved = new Map(BREAKPOINTS.map((breakpoint) => [breakpoint, savedPlaces(widgets, breakpoint).map(placeOnly)]));
   const isSaved = (id: string, breakpoint: Breakpoint) => saved.get(breakpoint)?.some((item) => item.i === id);
   const desired = Object.fromEntries(
     BREAKPOINTS.map((breakpoint) => [
       breakpoint,
-      isArranged(breakpoint) ? shown[breakpoint] : (saved.get(breakpoint) ?? []).map(placeOnly),
+      isArranged(breakpoint) ? shown[breakpoint] : (saved.get(breakpoint) ?? []),
     ]),
   ) as UpdateWidgetLayoutsData["layouts"];
+  const differing = (breakpoint: Breakpoint, places: UpdateWidgetLayoutsData["layouts"][Breakpoint]) => {
+    const known = new Map(places.map((item) => [item.i, JSON.stringify(item)]));
+    return isArranged(breakpoint)
+      ? desired[breakpoint].filter((item) => known.get(item.i) !== JSON.stringify(item))
+      : [];
+  };
+  const moved = new Map(BREAKPOINTS.map((breakpoint) => [breakpoint, differing(breakpoint, confirmed[breakpoint])]));
+  const hasMoved = [...moved.values()].some((items) => items.length > 0);
   const written = new Map(
     BREAKPOINTS.map((breakpoint) => {
-      if (!isArranged(breakpoint)) return [breakpoint, []];
-      const before = new Map(confirmed[breakpoint].map((item) => [item.i, JSON.stringify(item)]));
-      const moved = desired[breakpoint].filter((item) => before.get(item.i) !== JSON.stringify(item));
-      if (breakpoint === Breakpoint.lg || moved.length === 0) return [breakpoint, moved];
-      return [breakpoint, desired[breakpoint].filter((item) => moved.includes(item) || !isSaved(item.i, breakpoint))];
+      const displaced = hasMoved ? differing(breakpoint, saved.get(breakpoint) ?? []) : [];
+      return [breakpoint, new Set([...(moved.get(breakpoint) ?? []), ...displaced])];
     }),
   );
-  const changed = new Set([...written.values()].flatMap((items) => items.map((item) => item.i)));
+  const changed = new Set([...written.values()].flatMap((items) => [...items].map((item) => item.i)));
   const layouts = Object.fromEntries(
     BREAKPOINTS.map((breakpoint) => [
       breakpoint,
       desired[breakpoint].filter(
         (item) =>
           changed.has(item.i) &&
-          (breakpoint === Breakpoint.lg || isSaved(item.i, breakpoint) || written.get(breakpoint)?.includes(item)),
+          (breakpoint === Breakpoint.lg || isSaved(item.i, breakpoint) || written.get(breakpoint)?.has(item)),
       ),
     ]),
   ) as UpdateWidgetLayoutsData["layouts"];
