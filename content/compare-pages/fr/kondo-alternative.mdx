@@ -63,7 +63,7 @@ comparison:
         source: "Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]] ; pas de boîte de réception dans Starter"
         competitor: Un compte LinkedIn par compte Kondo ; pour d’autres, des profils Chrome distincts
       - name: Où sont conservés les messages
-        source: Les fils synchronisés sont stockés dans la base de données de Customermates
+        source: Les conversations synchronisées sont stockées dans la base de données de Customermates
         competitor: Sur votre propre appareil ; ses serveurs gardent étiquettes, rappels et snippets
   - title: Traitement de la boîte de réception
     features:
@@ -91,7 +91,7 @@ comparison:
         source: Customermates est lui-même le CRM ; REST, MCP et webhooks dans les formules payantes
         competitor: "HubSpot, Salesforce, Attio, Clarify, Notion, Google Sheets, webhooks, Zapier, Make et Clay (Business)"
       - name: Travail en équipe
-        source: Rôles ; fils individuels partageables dès Pro, comptes entiers dès Business
+        source: Rôles ; conversations partageables une par une dès Pro, comptes entiers dès Business
         competitor: Postes d’équipe avec snippets partagés ; analyses dans Business
   - title: IA et automatisation
     features:
@@ -196,7 +196,7 @@ Customermates est notre produit ; pesez donc cette section face à celle sur Ko
 
 **Des brouillons que vous relisez et envoyez.** Dans Customermates Cloud, Mate enregistre un brouillon de réponse dans la conversation, que vous modifiez et envoyez. Votre propre Claude ou ChatGPT peut le faire via le [serveur MCP](/docs/mcp), qui propose jusqu’à [[derived.mcp.tools.total]] outils dans toutes les formules et en auto-hébergement, avec votre propre fournisseur d’IA. Mate envoie un message dès que vous lui demandez d’envoyer ; demandez donc un brouillon quand vous voulez relire d’abord. Mate utilise des crédits d’IA hébergés, avec une allocation mensuelle par utilisateur actif indiquée sur la [page tarifs](/pricing).
 
-**Comment LinkedIn est connecté.** Vous vous connectez via un parcours hébergé du prestataire de transport Unipile, et Customermates ne reçoit ni votre mot de passe LinkedIn ni de jetons OAuth. Les fils et messages synchronisés sont stockés dans la base de données de Customermates, configurée dans la région AWS de Francfort pour Customermates Cloud. Un [contrat de sous-traitance (DPA)](/dpa) est disponible, et les sous-traitants, dont des fournisseurs américains, sont listés sur les pages juridiques. Customermates applique un budget de requêtes prudent par canal et s’interrompt avant que LinkedIn ne freine. Kondo fonctionne à l’inverse, dans votre propre session ; choisissez le modèle que vous préférez.
+**Comment LinkedIn est connecté.** Vous vous connectez via un parcours hébergé du prestataire de transport Unipile, et Customermates ne reçoit ni votre mot de passe LinkedIn ni de jetons OAuth. Les conversations et messages synchronisés sont stockés dans la base de données de Customermates, configurée dans la région AWS de Francfort pour Customermates Cloud. Un [contrat de sous-traitance (DPA)](/dpa) est disponible, et les sous-traitants, dont des fournisseurs américains, sont listés sur les pages juridiques. Customermates applique un budget de requêtes prudent par canal et s’interrompt avant que LinkedIn ne freine. Kondo fonctionne à l’inverse, dans votre propre session ; choisissez le modèle que vous préférez.
 
 ## Quand Customermates n’est-il pas le bon choix ?
 
@@ -219,7 +219,7 @@ Prenons une consultante indépendante qui mène ses conversations avec clients e
 | Un rappel « dans quatre jours » | Un champ date « Prochaine étape » sur l’affaire, une automatisation qui vous le rappelle ce jour-là et une vue enregistrée triée dessus |
 | Un snippet pour la première réponse | Un brouillon de Mate ou de votre propre client IA |
 | Des notes sur une personne | Le champ de notes du contact |
-| Les conversations LinkedIn dans la boîte Kondo | LinkedIn connecté sous Connexions, chaque fil lié à son affaire |
+| Les conversations LinkedIn dans la boîte Kondo | LinkedIn connecté sous Connexions, chaque conversation liée à son affaire |
 | Une synchronisation HubSpot | Inutile, puisque l’affaire est déjà dans le CRM |
 
 Customermates multiplie la valeur de chaque affaire par la probabilité de son étape, et un widget de graphique du tableau de bord additionne les valeurs pondérées. C’est de l’arithmétique sur vos propres chiffres, pas une prévision.
@@ -235,9 +235,9 @@ Kondo garde vos conversations sur votre appareil : il n’y a donc rien à expo
 <Steps>
   <Step title="Lancer l’essai et laisser Kondo tourner">L’essai de [[commercial.trial.days]] jours compte comme Pro et ne demande pas de carte bancaire. Votre abonnement Kondo reste intact pendant le test.</Step>
   <Step title="Connecter un compte">Sous Paramètres › Connexions, connectez LinkedIn (Classic, ou avec Sales Navigator ou Recruiter). L’import de l’historique se fait en arrière-plan et peut durer jusqu’à une heure pour les gros comptes, comme l’explique le [guide des canaux](/docs/app-profile). L’essai autorise [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté par personne.</Step>
-  <Step title="Rattacher une vraie conversation">Ouvrez un fil que vous connaissez. Dans les Paramètres de la conversation, liez l’interlocuteur à un contact, ce qui ajoute l’identité LinkedIn aux coordonnées, et rattachez la conversation à son affaire sous Enregistrements de la conversation.</Step>
+  <Step title="Rattacher une vraie conversation">Ouvrez une conversation que vous connaissez. Dans les Paramètres de la conversation, liez l’interlocuteur à un contact, ce qui ajoute l’identité LinkedIn aux coordonnées, et rattachez la conversation à son affaire sous Enregistrements de la conversation.</Step>
   <Step title="Ajouter la prochaine étape">Créez un champ date « Prochaine étape », ajoutez une vue enregistrée triée dessus et partagez-la avec les personnes qui suivent les mêmes clients.</Step>
-  <Step title="Demander un brouillon">Demandez à Mate, ou à votre propre client IA via MCP, d’enregistrer un brouillon de réponse dans le fil. Modifiez-le et envoyez-le vous-même. Au bout d’une semaine, comparez l’outil que vous avez le plus ouvert.</Step>
+  <Step title="Demander un brouillon">Demandez à Mate, ou à votre propre client IA via MCP, d’enregistrer un brouillon de réponse dans la conversation. Modifiez-le et envoyez-le vous-même. Au bout d’une semaine, comparez l’outil que vous avez le plus ouvert.</Step>
 </Steps>
 
 ## Quelles autres alternatives à Kondo méritent un coup d’œil ?

@@ -16,14 +16,14 @@ sections:
     - title: "LinkedIn, WhatsApp et e-mail dans une seule boîte"
       description: "Dès Pro, la boîte de réception unifiée réunit dans une seule liste votre boîte Gmail, Outlook ou IMAP, LinkedIn (Sales Navigator et Recruiter compris), WhatsApp, Instagram et Telegram, et vous répondez sur le canal d’origine."
     - title: "Des réponses rédigées, des fiches mises à jour"
-      description: "Dans Customermates Cloud, Mate résume les fils, rédige des réponses, met à jour les enregistrements et construit des vues enregistrées : moins de saisie dans le CRM. Votre propre Claude ou ChatGPT travaille via MCP."
+      description: "Dans Customermates Cloud, Mate résume les conversations, rédige des réponses, met à jour les enregistrements et construit des vues enregistrées : moins de saisie dans le CRM. Votre propre Claude ou ChatGPT travaille via MCP."
     - title: "Pas de plafond d’enregistrements sur les formules payantes"
       description: "Pipedrive plafonne les leads et les affaires par poste sur chaque formule. Les formules payantes de Customermates n’ont aucun plafond d’enregistrements, la facturation est mensuelle et la Community Edition tourne sur votre propre serveur."
   switchSteps: true
 
 hero:
   title: "Alternative à Pipedrive au-delà de l’e-mail"
-  description: "Chez Pipedrive, la synchronisation e-mail dans les deux sens, WhatsApp et les automatisations commencent avec Growth, et leads et affaires sont plafonnés par poste. Customermates facture au mois, et dès Pro les fils LinkedIn, e-mail et WhatsApp sont sur la fiche client, avec un brouillon de réponse. Informations sur Pipedrive vérifiées le 24 décembre 2026."
+  description: "Chez Pipedrive, la synchronisation e-mail dans les deux sens, WhatsApp et les automatisations commencent avec Growth, et leads et affaires sont plafonnés par poste. Customermates facture au mois, et dès Pro les conversations LinkedIn, e-mail et WhatsApp sont sur la fiche client, avec un brouillon de réponse. Informations sur Pipedrive vérifiées le 24 décembre 2026."
   buttonLeftText: Essai gratuit de [[commercial.trial.days]] jours
   buttonLeftHref: /auth/signup
   buttonRightText: Voir la démo en direct
@@ -206,9 +206,9 @@ Pipedrive organise votre journée autour d’activités planifiées. Customermat
 
 **Une seule boîte de réception pour tous les canaux.** Dès Pro, la [boîte de réception unifiée](/features/unified-inbox) réunit dans une seule liste les boîtes Gmail, Outlook et IMAP, LinkedIn (y compris Sales Navigator et Recruiter), WhatsApp, Instagram et Telegram, et vous répondez sur le canal d’origine. WhatsApp se connecte quand vous scannez un QR code avec votre propre compte. Liez une fois un participant à un contact, et chaque conversation avec cette adresse ou cet identifiant apparaît dans la chronologie du contact. Starter n’a pas de boîte de réception.
 
-**Une IA qui fait la saisie des données.** Dans Customermates Cloud, Mate résume des fils, rédige des réponses, met à jour des enregistrements et construit des vues enregistrées. Il utilise des crédits d’IA hébergée, un quota mensuel par utilisateur actif indiqué sur la page des tarifs, sans recharges ni frais de dépassement. Mate demande une nouvelle validation avant chaque suppression, mais envoie les messages sans en demander : dites-lui d’enregistrer des brouillons quand vous voulez relire d’abord. Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change.
+**Une IA qui fait la saisie des données.** Dans Customermates Cloud, Mate résume des conversations, rédige des réponses, met à jour des enregistrements et construit des vues enregistrées. Il utilise des crédits d’IA hébergée, un quota mensuel par utilisateur actif indiqué sur la page des tarifs, sans recharges ni frais de dépassement. Mate demande une nouvelle validation avant chaque suppression, mais envoie les messages sans en demander : dites-lui d’enregistrer des brouillons quand vous voulez relire d’abord. Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change.
 
-Pipedrive a lui aussi un serveur MCP. La différence tient à la portée : le [serveur MCP](/docs/mcp) de Customermates propose jusqu’à [[derived.mcp.tools.total]] outils sur chaque formule et sur les installations auto-hébergées, et avec Pro ou supérieure dans Customermates Cloud, ils lisent aussi les fils de la boîte de réception et enregistrent des brouillons de messages. Les appels au modèle passent par votre propre fournisseur d’IA.
+Pipedrive a lui aussi un serveur MCP. La différence tient à la portée : le [serveur MCP](/docs/mcp) de Customermates propose jusqu’à [[derived.mcp.tools.total]] outils sur chaque formule et sur les installations auto-hébergées, et avec Pro ou supérieure dans Customermates Cloud, ils lisent aussi les conversations de la boîte de réception et enregistrent des brouillons de messages. Les appels au modèle passent par votre propre fournisseur d’IA.
 
 **Code source disponible, avec le choix de l’hébergement.** La Community Edition est sous Sustainable Use License et fonctionne sur votre propre serveur avec Docker Compose et PostgreSQL 16, REST, webhooks et MCP compris. Une [installation auto-hébergée](/features/self-hosted) n’a ni boîte de réception, ni Mate, ni crédits hébergés. Dans Customermates Cloud, la base de données est configurée dans la région AWS de Francfort, un accord de traitement des données est disponible, et les sous-traitants, fournisseurs américains compris, sont listés sur les pages légales. Customermates ne détient aucune certification de conformité. Le journal d’audit fait partie de chaque formule.
 
@@ -236,7 +236,7 @@ Prenons un cabinet de conseil avec trois associés et deux collaborateurs. Les a
 | Étiquettes | Un champ personnalisé à choix unique, par exemple « Source » |
 | Activités | Tâches, avec un champ date personnalisé quand la date compte |
 | Notes | Le champ de notes de l’enregistrement |
-| Fichiers | Non importés ; ajoutez-les ensuite à un champ Fichier. Les pièces jointes des e-mails restent dans les fils de la boîte de réception |
+| Fichiers | Non importés ; ajoutez-les ensuite à un champ Fichier. Les pièces jointes des e-mails restent dans les conversations de la boîte de réception |
 
 Ils renomment les options du champ Étape en Prospect, Qualifié, Proposition envoyée, Négociation, Gagnée et Perdue, et leur donnent dans Modèle de données, pour les affaires, des probabilités de 10, 25, 50, 75, 100 et 0 %. Customermates multiplie la valeur de chaque affaire par la probabilité de son étape, et un widget graphique du tableau de bord additionne les valeurs pondérées. C’est de l’arithmétique sur leurs propres chiffres, qui ne prédit rien.
 

@@ -64,7 +64,7 @@ comparison:
         source: Privés par défaut ; partage d’une conversation, ou d’un compte entier avec Business
         competitor: Visibles de l’équipe par défaut ; réglable en privé par défaut
       - name: LinkedIn
-        source: Chats, InMails, fils Sales Navigator et Recruiter dans la boîte de réception (Pro et au-dessus) ; pas d’extension de capture de profils
+        source: Chats, InMails, conversations Sales Navigator et Recruiter dans la boîte de réception (Pro et au-dessus) ; pas d’extension de capture de profils
         competitor: L’extension Chrome capture des profils dans des fiches ; la synchronisation des messages est annoncée « coming soon »
       - name: WhatsApp, Instagram, Telegram
         source: Dans la boîte de réception unifiée (Pro et au-dessus)
@@ -136,7 +136,7 @@ cta:
 | Votre situation | Meilleur choix | Pourquoi |
 |---|---|---|
 | Vous voulez le CRM dans Gmail : fiches de contact, tâches et rappels à côté de la boîte de réception | Copper | Son extension Chrome amène Copper dans Gmail et Google Agenda ; Customermates n’a pas de barre latérale Gmail, et le courrier ne lui parvient que par le compte connecté |
-| Vous voulez les conversations LinkedIn à côté de l’e-mail sur la fiche client | Customermates Pro ou Business | Les chats LinkedIn, les InMails et les fils Sales Navigator sont dans la boîte de réception ; la page LinkedIn de Copper décrit la capture de profils et annonce la synchronisation des messages comme « coming soon » |
+| Vous voulez les conversations LinkedIn à côté de l’e-mail sur la fiche client | Customermates Pro ou Business | Les chats LinkedIn, les InMails et les conversations Sales Navigator sont dans la boîte de réception ; la page LinkedIn de Copper décrit la capture de profils et annonce la synchronisation des messages comme « coming soon » |
 | Vous voulez de l’enrichissement, des e-mails en masse ou des séries d’e-mails | Copper | L’enrichissement et les formulaires sont sur toutes les formules Copper, les e-mails en masse dès Professional et les séries d’e-mails avec Business ; Customermates a des formulaires publics, mais rien d’autre de tout cela |
 | Vous voulez une formule gratuite après l’essai | Customermates | Free couvre [[commercial.limit.free.maxMembers]] personne et [[commercial.limit.free.maxRecords]] enregistrements ; la page tarifs de Copper indique un démarrage gratuit, pas une formule gratuite |
 | Vous voulez que Claude ou ChatGPT lise et mette à jour le CRM | Customermates | Le serveur MCP offre jusqu’à [[derived.mcp.tools.total]] outils sur toutes les formules ; le serveur MCP de Copper pour Claude est en bêta privée et, comme son Copper GPT, ne fait que lire |
@@ -190,7 +190,7 @@ Copper fonctionne avec LinkedIn grâce à une extension Chrome qui capture des p
 
 La même page présente les conversations LinkedIn comme absentes pour l’instant : « Coming soon: Sync direct messages from LinkedIn into the CRM », avec des résumés intelligents. La capture depuis LinkedIn Sales Navigator y est aussi annoncée pour plus tard. Aujourd’hui, Copper aide donc à faire entrer un contact LinkedIn dans le CRM, et la conversation avec cette personne reste sur LinkedIn.
 
-Customermates fait l’inverse. Il n’a ni extension de capture ni enrichissement, mais dès Pro les conversations elles-mêmes sont dans la boîte de réception : chats LinkedIn, InMails, fils Sales Navigator et Recruiter, chacun rattaché à un contact. Si votre équipe gagne des clients sur LinkedIn et veut l’historique du chat à côté du fil Gmail, c’est la différence. La [page sur l’intégration LinkedIn](/features/linkedin-integration) liste les limites, comme l’absence d’invitations en masse et de séquences.
+Customermates fait l’inverse. Il n’a ni extension de capture ni enrichissement, mais dès Pro les conversations elles-mêmes sont dans la boîte de réception : chats LinkedIn, InMails, échanges Sales Navigator et Recruiter, chacun rattaché à un contact. Si votre équipe gagne des clients sur LinkedIn et veut l’historique du chat à côté de la conversation Gmail, c’est la différence. La [page sur l’intégration LinkedIn](/features/linkedin-integration) liste les limites, comme l’absence d’invitations en masse et de séquences.
 
 ## Pourquoi chercher une alternative à Copper ?
 
@@ -214,7 +214,7 @@ Customermates est notre produit : vérifiez chaque ligne dans sa propre document
 
 **Une prochaine étape pour chaque client.** Ajoutez un champ date comme « Prochain contact » aux contacts ou aux affaires, triez une vue enregistrée selon ce champ et ajoutez un widget À venir au tableau de bord. Le [guide de la relance client](/features/follow-up) explique la mise en place pas à pas. Une automatisation sur cette date peut vous le rappeler, ou vous ouvrez la liste.
 
-**Une IA qui rédige pour vous.** Dans Customermates Cloud, Mate résume les fils, rédige des réponses, met à jour les fiches et construit des vues. Il utilise des crédits IA hébergés, avec une enveloppe mensuelle par utilisateur actif indiquée sur la [page des tarifs](/pricing). Mate envoie un message sans validation quand vous lui demandez d’envoyer : demandez-lui d’enregistrer des brouillons quand vous voulez relire d’abord. Vous préférez Claude ou ChatGPT ? Connectez-le au [serveur MCP](/docs/mcp), qui offre jusqu’à [[derived.mcp.tools.total]] outils sur toutes les formules, Free comprise, et sur les installations auto-hébergées. Les appels au modèle passent alors par votre propre fournisseur d’IA ; notre [guide des CRM avec Claude](/blog/claude-crm) compare les options.
+**Une IA qui rédige pour vous.** Dans Customermates Cloud, Mate résume les conversations, rédige des réponses, met à jour les fiches et construit des vues. Il utilise des crédits IA hébergés, avec une enveloppe mensuelle par utilisateur actif indiquée sur la [page des tarifs](/pricing). Mate envoie un message sans validation quand vous lui demandez d’envoyer : demandez-lui d’enregistrer des brouillons quand vous voulez relire d’abord. Vous préférez Claude ou ChatGPT ? Connectez-le au [serveur MCP](/docs/mcp), qui offre jusqu’à [[derived.mcp.tools.total]] outils sur toutes les formules, Free comprise, et sur les installations auto-hébergées. Les appels au modèle passent alors par votre propre fournisseur d’IA ; notre [guide des CRM avec Claude](/blog/claude-crm) compare les options.
 
 **Source-available, avec un choix d’hébergement.** La Community Edition tourne avec Docker Compose et PostgreSQL 16, REST, webhooks et MCP compris. Une [installation auto-hébergée](/features/self-hosted) n’a ni boîte de réception, ni Mate, ni crédits hébergés. Dans Customermates Cloud, la base de données est configurée dans la région AWS de Francfort, un [accord de sous-traitance des données](/dpa) est disponible, et les sous-traitants, y compris les fournisseurs américains, sont listés dans les pages légales. Customermates ne détient aucune certification de conformité.
 
@@ -241,7 +241,7 @@ Prenons une agence de trois personnes sur Google Workspace qui gagne ses clients
 | Personnes et entreprises | Contacts et organisations |
 | Un pipeline de vente avec des étapes | Des affaires avec un champ d’étape : Prospect 10 %, Proposition 40 %, Négociation 70 %, Gagnée 100 %, Perdue 0 % |
 | Une tâche avec un rappel | Un champ date « Prochain contact » avec une automatisation qui vous le rappelle, plus un widget À venir |
-| L’extension Chrome dans Gmail | Gmail connecté comme canal ; le fil apparaît dans la boîte de réception et sur le contact |
+| L’extension Chrome dans Gmail | Gmail connecté comme canal ; la conversation apparaît dans la boîte de réception et sur le contact |
 | Un profil LinkedIn capturé avec l’extension | La conversation LinkedIn dans la boîte de réception, liée au contact |
 | Enrichissement et e-mails en masse | Non disponibles ; notes à la main ou via votre client IA |
 
@@ -257,7 +257,7 @@ Les étapes du changement, au-dessus de l’article, couvrent l’essentiel. Tro
 
 - **Sortir les données.** D’après le [guide d’export](https://support.copper.com/en/articles/8823355-export-data-from-copper) de Copper, vérifié le 24 décembre 2026, les administrateurs exportent les personnes, entreprises, opportunités, projets, tâches et prospects depuis les paramètres de l’espace de travail. Copper envoie par e-mail un lien vers un fichier .xlsx. Les activités, qui contiennent appels, notes et e-mails consignés, ne font pas partie de cet export : pour un export unique des activités, Copper renvoie vers son support.
 - **Importer.** Customermates lit avec Ajouter depuis un fichier un export JSON d’une liste ainsi que des fichiers .xlsx, .xls et .csv, jusqu’à 10 Mio et 5 000 lignes non vides par feuille. Importez d’abord les organisations, puis les contacts, puis les affaires. Les colonnes de liaison associent les fiches par leur nom, et les nouveaux contacts ont besoin d’un prénom et d’un nom. Associez les adresses e-mail et les numéros de téléphone au champ Coordonnées du contact. Les prospects, projets et tâches de Copper n’ont pas d’équivalent prédéfini : créez une liste pour chacun dans Configurer, et ajoutez un champ date aux tâches qui en ont besoin. Les limites figurent dans le [guide des enregistrements](/docs/app-records).
-- **Conversations.** Vous n’avez pas besoin du journal d’e-mails de Copper. Connecter Gmail dans Customermates lance en arrière-plan un import de l’historique : les anciens fils apparaissent sur les contacts dont l’adresse correspond. Connectez LinkedIn de la même façon et liez le reste une fois à la main.
+- **Conversations.** Vous n’avez pas besoin du journal d’e-mails de Copper. Connecter Gmail dans Customermates lance en arrière-plan un import de l’historique : les anciennes conversations apparaissent sur les contacts dont l’adresse correspond. Connectez LinkedIn de la même façon et liez le reste une fois à la main.
 
 ## Quels autres CRM compare-t-on à Copper ?
 
