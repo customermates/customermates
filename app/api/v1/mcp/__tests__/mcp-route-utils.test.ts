@@ -761,7 +761,7 @@ describe("anonymous MCP discovery", () => {
   });
 
   it.each(["server.json", "server.directory.json"])(
-    "names in %s every request it serves without a sign-in, so not server/discover, which it only declines",
+    "names in %s every request that needs no sign-in, except server/discover",
     (file) => {
       const manifest = JSON.parse(readFileSync(join(process.cwd(), file), "utf8"));
 
@@ -791,7 +791,7 @@ describe("anonymous MCP discovery", () => {
     expect(executed).not.toHaveBeenCalled();
   });
 
-  it("names the versions it speaks to a client of a newer revision, signed in or not, so the client falls back", async () => {
+  it("tells a client of revision 2026-07-28, signed in or not, which fields its request lacks", async () => {
     const handler = createMcpRoute({ test: [discoverableTool] });
     const newer = { "mcp-protocol-version": "2026-07-28" };
 
@@ -800,9 +800,20 @@ describe("anonymous MCP discovery", () => {
 
       expect(response.status).toBe(400);
       expect(data).not.toHaveProperty("result");
-      expect(data?.error).toMatchObject({ code: -32000, message: expect.stringContaining(LATEST_PROTOCOL_VERSION) });
+      expect(data?.error).toMatchObject({ code: -32602, message: expect.stringContaining("_meta") });
     }
     expect(executed).not.toHaveBeenCalled();
+  });
+
+  it("names the versions it speaks to an earlier client that asks for one it does not", async () => {
+    const handler = createMcpRoute({ test: [discoverableTool] });
+
+    const { response, data } = await rpc(handler, requestBody("tools/list", 1), undefined, {
+      credential: { "mcp-protocol-version": "2024-01-01" },
+    });
+
+    expect(response.status).toBe(400);
+    expect(data?.error).toMatchObject({ code: -32000, message: expect.stringContaining(LATEST_PROTOCOL_VERSION) });
   });
 
   it("keeps the challenge for an invalid credential even on discovery, so the client signs in again", async () => {

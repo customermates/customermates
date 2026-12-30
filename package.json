@@ -21,6 +21,7 @@
     "@fumari/json-schema-ts": "0.0.2",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "@modelcontextprotocol/sdk": "1.32.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@orama/stemmers": "3.1.18",
     "@orama/stopwords": "3.1.18",
     "@prisma/adapter-pg": "^7.0.1",
@@ -118,6 +119,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
+    "@modelcontextprotocol/client": "2.6.0",
     "@next/eslint-plugin-next": "15.0.4",
     "@playwright/test": "1.63.0",
     "@react-email/preview-server": "4.3.2",
