@@ -954,6 +954,11 @@
     transform: none !important;
   }
 
+  /* A sheet can be as wide as the window in which Mate stands beside the page. Mate does not print, so nothing stays free */
+  :root:has([data-record-paper]) {
+    --assistant-clearance: 0rem !important;
+  }
+
   /* On its own: in one rule with "transform: none" the minifier folds the two into one and the shift stays */
   body:has([data-record-paper]) > [data-overlay-surface] {
     translate: none !important;

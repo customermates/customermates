@@ -7,9 +7,9 @@ import { extractText } from "unpdf";
 import { DEFAULT_DATA_VIEW_PAGE_SIZE } from "../../core/data-view/data-view-state.schema";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { postOk, readModel } from "./api";
+import { createRecord, postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
-import { expect, test } from "./fixtures";
+import { cloudOnly, expect, test } from "./fixtures";
 import { openRecordDetails, recordItem, recordWindow } from "./record-rows";
 
 test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium writes the sheets of a printed page to a file");
@@ -181,6 +181,34 @@ test("a record prints whole on light paper, from its page and from the drawer ab
   const list = await printed(page);
   expect(list.sheets).toHaveLength(1);
   expect(list.sheets[0]).toContain("New Deal");
+});
+
+test("a record uses the whole width of a wide sheet while Mate stands beside it on the screen", async ({
+  page,
+  companyId,
+}) => {
+  cloudOnly("Mate is part of the cloud service only");
+  await page.setViewportSize({ width: 1587, height: 1123 });
+  const { typeId, recordId } = await createRecord(page, companyId, "service", { name: "Harbour survey" });
+  await page.goto(companyPath(companyId, `/records/${typeId}/${recordId}`));
+  const paper = page.locator("[data-record-paper]");
+  const edges = async () => {
+    const { x, width } = (await paper.boundingBox())!;
+    return { left: Math.round(x), right: Math.round(x + width) };
+  };
+  await expect(paper).toBeVisible();
+  await page.waitForLoadState("networkidle");
+
+  await page.emulateMedia({ media: "print" });
+  const alone = await edges();
+  await page.emulateMedia({ media: "screen" });
+  await page.locator("#nav-assistant").click();
+  await expect(page.getByTestId("agent-panel")).toBeVisible();
+  const beside = await edges();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByTestId("agent-panel")).toBeHidden();
+  expect(await edges()).toEqual(alone);
+  expect(alone.right).toBeGreaterThan(beside.right + 300);
 });
 
 test("of a record, a record above it and a window above both only the uppermost prints", async ({
