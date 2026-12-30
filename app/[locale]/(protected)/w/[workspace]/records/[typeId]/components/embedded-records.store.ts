@@ -12,7 +12,7 @@ import { action, makeObservable, observable } from "mobx";
 
 import { getP13nAction, upsertP13nAction } from "@/app/actions";
 import { ViewMode } from "@/core/base/base-query-builder";
-import { captureApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { WorkspaceChangedError } from "@/core/errors/workspace-changed-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -189,6 +189,11 @@ export class EmbeddedRecordsStore extends RecordsStore {
       throw error;
     });
   };
+  override arrangeColumns({ columnOrder, hiddenColumns }: { columnOrder?: string[]; hiddenColumns?: string[] }) {
+    const order = columnOrder ?? this.orderedColumns.map((column) => column.uid);
+    const hidden = new Set(hiddenColumns ?? this.hiddenColumns);
+    runUserAction(() => this.setColumnChoice(order.filter((uid) => uid !== this.primaryColumnId && !hidden.has(uid))));
+  }
   private get shownColumns() {
     return this.layout.shown;
   }

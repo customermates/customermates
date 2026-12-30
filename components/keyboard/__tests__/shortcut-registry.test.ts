@@ -80,6 +80,15 @@ describe("modified shortcuts", () => {
     expect(shortcutKeyLabels("focusToasts", "other")).toEqual(["Alt+T"]);
   });
 
+  it("names Shift+F10 for the menu of a column or row and matches it only with Shift", () => {
+    expect(matchesShortcut(press("F10", "F10", { shiftKey: true }), "openItemMenu", "other")).toBe(true);
+    expect(matchesShortcut(press("F10", "F10"), "openItemMenu", "other")).toBe(false);
+    expect(shortcutKeyLabels("openItemMenu", "mac")).toEqual(["⇧F10"]);
+    expect(shortcutKeyLabels("openItemMenu", "other")).toEqual(["Shift+F10"]);
+    expect(shortcutKeyLabels("shortcuts", "other")).toEqual(["?"]);
+    expect(SHORTCUTS.filter(isSingleKeyShortcut).map((entry) => entry.id)).not.toContain("openItemMenu");
+  });
+
   it("matches Cmd/Ctrl+Enter on both Enter keys and Escape alone", () => {
     expect(matchesShortcut(press("Enter", "Enter", { metaKey: true }), "save", "mac")).toBe(true);
     expect(matchesShortcut(press("Enter", "NumpadEnter", { ctrlKey: true }), "save", "other")).toBe(true);

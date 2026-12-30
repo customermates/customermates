@@ -31,7 +31,7 @@ import { Button } from "@/components/ui/button";
 import { NUMBER_VALUE_TYPES, RecordsStore } from "./records.store";
 import { RecordsPageSkeleton } from "./records-page-skeleton";
 import { useRecordCardRenderer, useRecordTableColumns } from "./record-table-columns";
-import type { DataTableColumnStyle } from "@/components/data-view/data-table";
+import type { DataTableColumnStyle } from "@/components/data-view/data-table-column-style";
 import type { RecordFieldView } from "@/features/records/record-model.schema";
 import { RowActions } from "@/components/data-view/row-actions";
 import { recordDisplayName } from "@/features/records/record-display-name";

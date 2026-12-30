@@ -785,6 +785,14 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     return this.orderedColumns.filter((column) => !hidden.has(column.uid));
   }
 
+  get canArrangeColumns(): boolean {
+    return true;
+  }
+
+  arrangeColumns(arrangement: { columnOrder?: string[]; hiddenColumns?: string[] }): void {
+    this.setViewOptions(arrangement);
+  }
+
   setItems(args: GetResult<Entity>): void {
     if (args.grouping?.partial) {
       this.mergeGroupPage(args);

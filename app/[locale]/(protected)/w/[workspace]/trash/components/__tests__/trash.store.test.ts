@@ -94,6 +94,10 @@ describe("TrashStore", () => {
     expect(member.canEmpty).toBe(false);
   });
 
+  it("offers no moving and hiding of columns, because Trash has no place to bring one back", () => {
+    expect(makeStore().store.canArrangeColumns).toBe(false);
+  });
+
   it("restores the batch behind Undo and tells the deleting surface", async () => {
     const { store, invalidate } = makeStore();
     trashActions.restoreTrashAction.mockResolvedValue({

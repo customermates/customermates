@@ -6,6 +6,10 @@ import { linkedRecordNames, linkedRecordOpeners, openRecordDetails, recordWindow
 import { secondUser } from "./second-user";
 import { expectHydrated } from "./workspace-switching";
 import { pagePath } from "./app-paths";
+import { changeColumnWidth, columnHead, startColumnWidth } from "./column-head";
+import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+
+const { DataView } = englishMessages;
 
 test("shows the full name of truncated direct and derived relationship chips on focus and hover", async ({
   page,
@@ -456,21 +460,17 @@ test("fills a widened relationship column with chips before the remaining count"
   await expect(more).toBeVisible();
   const readable = () =>
     chips.evaluateAll((elements) => elements.every((element) => element.getBoundingClientRect().width >= 60));
-  const resize = page.getByRole("button", { name: "Resize Deals column", exact: true });
-  const width = () => resize.evaluate((element) => element.closest("th")!.getBoundingClientRect().width);
+  const width = async () => (await columnHead(page, "Deals").boundingBox())?.width;
+  const resize = await startColumnWidth(page, "Deals");
+  await expect(resize).toHaveAccessibleDescription(DataView.changeWidthHint);
   for (let step = 0; step < 20; step++) await resize.press("Shift+ArrowRight");
+  await resize.press("Enter");
   await expect.poll(width).toBeGreaterThan(700);
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Shift+Tab");
-  await expect(resize).toBeFocused();
-  await expect(resize).toHaveAccessibleDescription(
-    "Drag or use arrow keys to resize; double-tap or press Enter to reset.",
-  );
   await expect(chips).toHaveCount(6);
   await expect(more).toHaveCount(0);
   await expect.poll(readable).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("wide-relationship-column.png"), animations: "disabled" });
-  await resize.press("Home");
+  await changeColumnWidth(page, "Deals", ["Home"]);
   await expect.poll(width).toBeLessThan(200);
   await expect.poll(() => chips.count()).toBeLessThan(6);
   await expect(more).toBeVisible();

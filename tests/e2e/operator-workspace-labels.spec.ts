@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 import { publicPath } from "./app-paths";
+import { changeColumnWidth, columnHead } from "./column-head";
 import { cloudOnly, expect, test } from "./fixtures";
 import { openFilterPalette, pickPaletteField } from "./filter-palette";
 import { addBrowserWorkspace, createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
@@ -153,14 +154,8 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
       for (const section of ["workspaces", "users", "audit"]) {
         await page.goto(publicPath(`/operator/${section}`));
         await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
-        const resize = page.getByRole("button", { name: "Resize Workspace column", exact: true });
-        await expectHydrated(resize);
-        await resize.focus();
-        await expect(resize).toBeFocused();
-        await expect(async () => {
-          await resize.press("Home");
-          expect(await resize.evaluate((element) => element.closest("th")?.style.width)).toBe("80px");
-        }).toPass({ timeout: 15000 });
+        await changeColumnWidth(page, "Workspace", ["Home"]);
+        await expect(columnHead(page, "Workspace")).toHaveCSS("width", "80px");
         await expect
           .poll(() =>
             page

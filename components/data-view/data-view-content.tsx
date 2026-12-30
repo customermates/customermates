@@ -8,6 +8,7 @@ import type { RecordGroupSummaryResult } from "@/features/records/record-groupin
 import { observer } from "mobx-react-lite";
 import { useClientReady } from "@/core/utils/use-client-ready";
 
+import type { DataTableColumnStyle } from "./data-table-column-style";
 import type { DataViewView } from "./data-view-state";
 
 import { useColumnLabel } from "@/components/data-view/use-column-label";
@@ -17,7 +18,7 @@ import { DataKanbanView } from "./data-kanban-view";
 import { DataPhoneRows } from "./data-phone-rows";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 import { useWorkspaceSlug, workspaceHref } from "@/i18n/navigation";
-import { DataTable, type DataTableColumnStyle } from "./data-table";
+import { DataTable } from "./data-table";
 
 type Props<E extends HasId> = {
   columns: ColumnDef<E>[];

@@ -153,6 +153,7 @@ export function keyLabel(key: string, platform: KeyboardPlatform): string {
 export function chordLabel(chord: KeyChord, platform: KeyboardPlatform): string {
   const key = keyLabel(chord.key, platform);
   if (chord.alt) return platform === "mac" ? `⌥${key}` : `Alt+${key}`;
+  if (chord.shift && !producesItsOwnShift(chord.key)) return platform === "mac" ? `⇧${key}` : `Shift+${key}`;
   if (!chord.mod) return key;
   return platform === "mac" ? `⌘${key}` : `Ctrl+${key}`;
 }

@@ -195,6 +195,26 @@ describe("sub-list columns", () => {
     expect(store.visibleColumns.map((column) => column.uid)).toEqual([id("lineItem.quantity")]);
   });
 
+  it("saves a column that is moved or hidden from its head as the choice of this list", async () => {
+    const store = createStore();
+    await store.refresh();
+    const [name, second, third, ...others] = store.visibleColumns.map((column) => column.uid);
+    const saved = (columns: string[]) => ({
+      p13nId: `sublist-columns:${id("lineItem")}`,
+      settings: { columns, version: 2 },
+    });
+
+    store.arrangeColumns({ columnOrder: [name, third, second, ...others] });
+    expect(store.visibleColumns.map((column) => column.uid)).toEqual([name, third, second, ...others]);
+    await vi.waitFor(() =>
+      expect(p13n.upsertP13nAction).toHaveBeenLastCalledWith(saved([name, third, second, ...others])),
+    );
+
+    store.arrangeColumns({ hiddenColumns: [...store.hiddenColumns, third] });
+    expect(store.visibleColumns.map((column) => column.uid)).toEqual([name, second, ...others]);
+    await vi.waitFor(() => expect(p13n.upsertP13nAction).toHaveBeenLastCalledWith(saved([name, second, ...others])));
+  });
+
   it("rolls the choice back when it cannot be saved", async () => {
     p13n.upsertP13nAction.mockResolvedValue({ ok: false, error: { formErrors: ["Denied"], fieldErrors: {} } });
     const store = createStore();

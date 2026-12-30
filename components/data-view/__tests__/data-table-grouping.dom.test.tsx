@@ -257,9 +257,11 @@ describe("grouped table rows", () => {
 
   it("keeps the resize contract intact under grouping", () => {
     const source = readFileSync(resolve(process.cwd(), "components/data-view/data-table.tsx"), "utf8");
+    const head = readFileSync(resolve(process.cwd(), "components/data-view/data-table-head.tsx"), "utf8");
 
-    expect(source.match(/fixedWidthStyle\(liveWidth\)/g)).toHaveLength(2);
-    expect(source).toContain("withoutColumnWidth(store.columnWidths, columnId)");
+    expect(source).toContain("fixedWidthStyle(liveWidth)");
+    expect(head).toContain("fixedWidthStyle(width)");
+    expect(head).toContain("withoutColumnWidth(store.columnWidths, columnId)");
     expect(source).toContain("row.index + 1");
   });
 });

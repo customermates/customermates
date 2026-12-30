@@ -215,8 +215,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     NATIVE_CONTROL_REASON_IN_TEST,
   "native-controls.test.ts#CLICK_AREA_EXCEPTIONS: components/marketing/live-demo-link.tsx":
     NATIVE_CONTROL_REASON_IN_TEST,
-  "native-controls.test.ts#HANDLE_EXCEPTIONS: components/data-view/column-resize-handle.tsx":
-    NATIVE_CONTROL_REASON_IN_TEST,
   "native-controls.test.ts#HANDLE_EXCEPTIONS: components/shared/drag-handle.tsx": NATIVE_CONTROL_REASON_IN_TEST,
   "form-footer-actions.test.ts#EXEMPT: app/[locale]/(protected)/w/[workspace]/inbox/components/thread-reply-composer.tsx [rules: submit-button]":
     "unresolved C03: message composer whose submit sends the message",

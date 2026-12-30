@@ -22,7 +22,6 @@ const CLICK_AREA_EXCEPTIONS: Readonly<Record<string, string>> = {
 };
 
 const HANDLE_EXCEPTIONS: Readonly<Record<string, string>> = {
-  "components/data-view/column-resize-handle.tsx": "the edge of a column, dragged to a new width",
   "components/shared/drag-handle.tsx": "the one handle that moves an entry of a list",
 };
 
