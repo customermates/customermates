@@ -1,13 +1,10 @@
-import { randomUUID } from "node:crypto";
-
 import type { Page } from "@playwright/test";
 import type { Client as Database } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { currentLegalDocumentVersions } from "../../constants/legal-documents";
-import { DAY_MS } from "../../core/utils/date";
 import { appPath, appUrlPattern, publicPath } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
+import { announceChangedTerms } from "./legal-notice";
 import { openSidebar } from "./sidebar";
 import { addBrowserWorkspace } from "./workspace";
 import { activeWorkspaceOf, clickHydrated, expectCurrentWorkspace } from "./workspace-switching";
@@ -15,23 +12,6 @@ import { activeWorkspaceOf, clickHydrated, expectCurrentWorkspace } from "./work
 cloudOnly("Changed terms are accepted in the cloud only");
 
 const texts = englishMessages.LegalUpdateView;
-
-async function announceChangedTerms(database: Database, workspace: { companyId: string; userId: string }) {
-  await database.query(
-    'INSERT INTO "EventLog" ("companyId",id,"subjectKind","subjectId","actorId",kind,payload,"deliveredAt") VALUES ($1,$2,\'user\',$3,$3,\'legal.notice_sent\',$4,NOW())',
-    [
-      workspace.companyId,
-      randomUUID(),
-      workspace.userId,
-      JSON.stringify({
-        versions: currentLegalDocumentVersions(),
-        changedDocuments: ["terms", "dpa"],
-        recipientEmail: "administrator@example.com",
-        effectiveAt: new Date(Date.now() + 14 * DAY_MS).toISOString(),
-      }),
-    ],
-  );
-}
 
 async function acceptances(database: Database, companyId: string) {
   const { rows } = await database.query<{ subjectId: string }>(

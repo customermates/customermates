@@ -10,15 +10,18 @@ import { addBooking, addBookingPage, addCalendar, connectCalendarAccount } from 
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { expect, test } from "./fixtures";
 import { cutControls, LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
+import { announceChangedTerms, withdrawChangedTerms } from "./legal-notice";
+import { signInAsNewLogin } from "./onboarding-login";
 import { anonymous } from "./view-sharing-helpers";
 import { addBrowserWorkspace } from "./workspace";
 import { e2eAppMode } from "./workspace-switching";
 
 const SCHEMES = ["light", "dark"] as const;
 
-// A page that sends its visitor elsewhere can do so after its document has loaded (a redirect thrown below a loading
-// boundary arrives in the stream), which destroys the page under the measurement. Each capture therefore names the
-// path it lands on and waits for it, so it measures the page it names and a new redirect fails here, not by chance.
+// A page that sends its visitor elsewhere can do so after its document has loaded: a redirect thrown below a loading
+// boundary arrives in the stream as a refresh tag, and Next.js follows it about a second later. Until then the address
+// is still the old one. Each capture therefore names the path it lands on and reads the address only when neither a
+// loading view nor such a tag is left, so it measures the page it names.
 async function capture(
   page: Page,
   testInfo: TestInfo,
@@ -32,6 +35,7 @@ async function capture(
     for (const colorScheme of SCHEMES) {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
+      await expect(page.locator('[data-page-state="loading"], #__next-page-redirect')).toHaveCount(0);
       await expect(page).toHaveURL((url) => url.pathname === landsOn);
       await page.waitForLoadState("networkidle");
       const overflow = await sidewaysOverflow(page);
@@ -163,6 +167,11 @@ test.describe("layout audit", () => {
     for (const [name, path, landsOn] of pages) await capture(visitor.page, testInfo, name, path, problems, landsOn);
     await visitor.close();
 
+    const login = await anonymous(browser, testInfo);
+    await signInAsNewLogin(login.page.context(), database, { emailVerified: true, name: "Layout Audit" });
+    await capture(login.page, testInfo, "onboarding", publicPath("/onboarding"), problems);
+    await login.close();
+
     expect(problems).toEqual([]);
   });
 
@@ -181,13 +190,15 @@ test.describe("layout audit", () => {
     }
     for (const [name, path] of [
       ["app-shell", appPath(workspace.slug, "/dashboard")],
-      ["onboarding", publicPath("/onboarding")],
-      ["legal-update", appPath(workspace.slug, "/legal-update")],
       ["booking-panel", appPath(workspace.slug, "/calendar?panel=booking")],
     ] as const)
       await capture(page, testInfo, name, path, problems);
 
     if (e2eAppMode() === "cloud") {
+      await announceChangedTerms(database, workspace);
+      await capture(page, testInfo, "legal-update", appPath(workspace.slug, "/legal-update"), problems);
+      await withdrawChangedTerms(database, workspace.companyId);
+
       const before = await database.query<{ status: string }>(
         'SELECT status FROM "Subscription" WHERE "companyId"=$1',
         [workspace.companyId],
