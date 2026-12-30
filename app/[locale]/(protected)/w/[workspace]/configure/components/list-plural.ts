@@ -1,8 +1,19 @@
+import {
+  ENGLISH_RULES,
+  FRENCH_RULES,
+  GERMAN_RULES,
+  ITALIAN_RULES,
+  pluralByRule,
+  SPANISH_RULES,
+} from "./list-plural-rules";
+
 function withEnding(word: string, ending: string) {
   return word === word.toUpperCase() && /\p{Lu}{2}/u.test(word) ? `${word}${ending.toUpperCase()}` : `${word}${ending}`;
 }
 
 function englishPlural(word: string) {
+  const byRule = pluralByRule(word, ENGLISH_RULES);
+  if (byRule) return byRule;
   if (/[^su]s$/i.test(word) && !/is$/i.test(word)) return word;
   if (/[^aeiou]y$/i.test(word)) return withEnding(word.slice(0, -1), "ies");
   if (/(s|x|z|ch|sh)$/i.test(word)) return withEnding(word, "es");
@@ -10,6 +21,8 @@ function englishPlural(word: string) {
 }
 
 function germanPlural(word: string) {
+  const byRule = pluralByRule(word, GERMAN_RULES);
+  if (byRule) return byRule;
   if (/(en|s)$/i.test(word)) return word;
   if (/(ung|heit|keit|schaft|ion|tät|ei)$/i.test(word)) return withEnding(word, "en");
   if (/(er|el|en|chen|lein)$/i.test(word)) return word;
@@ -20,6 +33,8 @@ function germanPlural(word: string) {
 }
 
 function spanishPlural(word: string) {
+  const byRule = pluralByRule(word, SPANISH_RULES);
+  if (byRule) return byRule;
   if (/z$/i.test(word)) return withEnding(word.slice(0, -1), "ces");
   if (/[aeiouáéó]$/i.test(word)) return withEnding(word, "s");
   if (/s$/i.test(word)) return word;
@@ -27,6 +42,8 @@ function spanishPlural(word: string) {
 }
 
 function frenchPlural(word: string) {
+  const byRule = pluralByRule(word, FRENCH_RULES);
+  if (byRule) return byRule;
   if (/[sxz]$/i.test(word)) return word;
   if (/(eau|au|eu)$/i.test(word)) return withEnding(word, "x");
   if (/al$/i.test(word)) return withEnding(word.slice(0, -2), "aux");
@@ -34,6 +51,8 @@ function frenchPlural(word: string) {
 }
 
 function italianPlural(word: string) {
+  const byRule = pluralByRule(word, ITALIAN_RULES);
+  if (byRule) return byRule;
   if (/(ca|ga)$/i.test(word)) return withEnding(word.slice(0, -1), "he");
   if (/a$/i.test(word)) return withEnding(word.slice(0, -1), "e");
   if (/[oe]$/i.test(word)) return withEnding(word.slice(0, -1), "i");
