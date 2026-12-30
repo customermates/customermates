@@ -97,7 +97,28 @@ const RecordEventCauseSchema = z
   })
   .strict();
 
-export const RecordOperationCauseSchema = RecordEventCauseSchema.extend({ via: EventViaSchema.optional() }).strict();
+const RecordConfirmationBaseSchema = z.object({
+  at: z.iso.datetime().describe("When the person used the passkey; it stands for changes of the next 15 minutes."),
+  userId: z.uuid().describe("The member who used the passkey."),
+  passkeyId: z.uuid().describe("The passkey that was used."),
+});
+
+const RecordConfirmationSchema = RecordConfirmationBaseSchema.extend({
+  choices: z.array(z.object({ fieldId: z.uuid(), optionId: z.string() }).strict()),
+}).strict();
+
+const RecordConfirmationMarkSchema = RecordConfirmationBaseSchema.extend({
+  fieldIds: z.array(z.uuid()).describe("The fields whose new value was confirmed."),
+})
+  .strict()
+  .describe(
+    "Present when a person confirmed this change in the app with a passkey. Only the app sets it: a change through the API, an MCP client, an import or an automation never carries it.",
+  );
+
+export const RecordOperationCauseSchema = RecordEventCauseSchema.extend({
+  via: EventViaSchema.optional(),
+  confirmation: RecordConfirmationSchema.optional(),
+}).strict();
 
 export const RecordEventPayloadSchema = z
   .object({
@@ -119,9 +140,11 @@ export const RecordEventPayloadSchema = z
       .object({ before: z.array(RecordHistoryIdentitySchema), after: z.array(RecordHistoryIdentitySchema) })
       .nullable(),
     links: z.array(RecordEventLinkSchema),
+    confirmation: RecordConfirmationMarkSchema.optional(),
   })
   .strict();
 
+export type RecordConfirmation = z.infer<typeof RecordConfirmationSchema>;
 export type RecordHistoryValue = z.infer<typeof RecordHistoryValueSchema>;
 export type RecordHistorySnapshot = z.infer<typeof RecordHistorySnapshotSchema>;
 export type RecordJournalEntry = z.infer<typeof RecordJournalEntrySchema>;
@@ -145,6 +168,7 @@ export const RecordHistoryChangesSchema = RecordEventPayloadSchema.pick({
   assignments: true,
   identities: true,
   links: true,
+  confirmation: true,
 }).extend({
   related: z
     .array(
