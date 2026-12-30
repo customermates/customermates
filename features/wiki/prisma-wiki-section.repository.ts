@@ -27,13 +27,13 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
+import { TEXT_SEARCH_CONFIGS } from "@/i18n/locale-registry";
 
 import { wikiIdentifierPattern, wikiIdentifierTerms } from "./wiki-identifiers";
 import { UNCLAIMED_WIKI_INDEX_PAGE, staleWikiIndexPage, unembeddedWikiPage, unsyncedWikiPage } from "./wiki-index-sql";
 import { wikiSectionRows } from "./wiki-sections";
 import { currentWikiSummary } from "./wiki-summary";
 
-const WIKI_FULL_TEXT_CONFIGS = ["english", "german", "spanish", "french", "italian"] as const;
 const WIKI_SECTION_COLUMNS = ["pageId", "offset", "ordinal", "pageUpdatedAt"] as const;
 const WIKI_IDENTIFIER_MAX_PAGES = 3;
 const WIKI_SECTION_SYNC_LIMIT = 100;
@@ -73,7 +73,7 @@ export class PrismaWikiSectionRepo
       group: Prisma.sql`s."pageId"`,
       columns: WIKI_SECTION_COLUMNS,
       order: Prisma.sql`s."pageUpdatedAt" DESC, s."pageId" ASC, s."ordinal" ASC`,
-      configs: WIKI_FULL_TEXT_CONFIGS,
+      configs: TEXT_SEARCH_CONFIGS,
       stopConfig: textSearchConfigFor(this.user.displayLanguage),
     };
   }

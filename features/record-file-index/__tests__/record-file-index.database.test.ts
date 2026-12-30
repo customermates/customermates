@@ -411,6 +411,19 @@ describeDatabase("record file contents indexed like the Knowledge Base", () => {
     });
   });
 
+  it("finds a record by another form of a word in a Portuguese or Dutch file", async () => {
+    mockEnv.APP_MODE = "self-hosted";
+    const w = await workspace();
+    const contract = await w.upload("Contrato.txt", "text/plain", utf8("Os cancelamentos são confirmados."));
+    const books = await w.upload("Boekhouding.txt", "text/plain", utf8("Alle betalingen staan in de map."));
+    const portuguese = await w.createDeal("Lisboa", [contract]);
+    const dutch = await w.createDeal("Utrecht", [books]);
+    await w.index();
+
+    expect(await w.queryRecords(w.admin, "cancelar")).toEqual([portuguese.recordId]);
+    expect(await w.queryRecords(w.admin, "betalen")).toEqual([dutch.recordId]);
+  });
+
   it("corrects a misspelled word from readable file text only, without leaking other files", async () => {
     mockEnv.APP_MODE = "self-hosted";
     const w = await workspace();

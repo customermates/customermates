@@ -30,8 +30,7 @@ import {
 import { RETRIEVAL_SEMANTIC_MIN_SIMILARITY } from "@/core/retrieval/retrieval-pipeline";
 import { semanticIndexAvailable } from "@/core/retrieval/semantic-index-available";
 import { fieldReadPredicate, recordReadPredicate } from "@/features/records/record-read-predicate";
-
-import { RECORD_FILE_FULL_TEXT_CONFIGS } from "./record-file-content-query";
+import { TEXT_SEARCH_CONFIGS } from "@/i18n/locale-registry";
 
 const RECORD_FILE_HEADING_WEIGHT = 2;
 
@@ -135,7 +134,7 @@ export class PrismaRecordFileSearchRepo
     }
     const substrings = substringUnits(units);
     const rows = await this.prisma.$queryRaw<RankedFileRow[]>(Prisma.sql`
-      WITH ${fullTextUnitsCte({ units, configs: RECORD_FILE_FULL_TEXT_CONFIGS, stopConfig: this.stopConfig })},
+      WITH ${fullTextUnitsCte({ units, configs: TEXT_SEARCH_CONFIGS, stopConfig: this.stopConfig })},
       "substringUnits" AS (
         SELECT * FROM unnest(${substrings.map(({ text: term }) => term)}::text[], ${substrings.map(({ ord }) => ord)}::int[])
           AS sub("term", "ord")

@@ -1,11 +1,7 @@
 import { Prisma } from "@/generated/prisma";
 
 import { fullTextUnitQuery, fullTextUnits } from "@/core/retrieval/full-text-query";
-import { LOCALE_REGISTRY, REGISTERED_LOCALES } from "@/i18n/locale-registry";
-
-export const RECORD_FILE_FULL_TEXT_CONFIGS: readonly string[] = [
-  ...new Set(REGISTERED_LOCALES.map((code) => LOCALE_REGISTRY[code].textSearchConfig)),
-];
+import { TEXT_SEARCH_CONFIGS } from "@/i18n/locale-registry";
 
 export function recordFileContentMatch(search: string, chunk: Prisma.Sql): Prisma.Sql | null {
   const units = fullTextUnits(search);
@@ -16,7 +12,7 @@ export function recordFileContentMatch(search: string, chunk: Prisma.Sql): Prism
   if (words.length) {
     parts.unshift(
       Prisma.sql`${chunk}."searchVector" @@ (${Prisma.join(
-        words.map((unit) => fullTextUnitQuery(unit, ["simple", ...RECORD_FILE_FULL_TEXT_CONFIGS])),
+        words.map((unit) => fullTextUnitQuery(unit, ["simple", ...TEXT_SEARCH_CONFIGS])),
         " && ",
       )})`,
     );
