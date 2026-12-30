@@ -219,6 +219,10 @@ test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it",
   await expect(sidebar).toHaveAttribute("data-state", "expanded");
   await page.keyboard.press(`${mod.key}+Backslash`);
   await expect(sidebar).toHaveAttribute("data-state", "collapsed");
+  // The trigger moves along while the sidebar folds, away from under the pointer.
+  await sidebar
+    .locator('[data-slot="sidebar-gap"]')
+    .evaluate((gap) => Promise.all(gap.getAnimations().map((animation) => animation.finished)));
   await page.locator("#sidebar-trigger").hover();
   await expect(page.getByRole("tooltip")).toContainText(`${mod.label}\\`);
   await page.keyboard.press(`${mod.key}+Backslash`);
