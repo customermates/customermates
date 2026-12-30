@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { companyPath, companyUrlPattern } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
+import { openPalette } from "./search-palette";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { chooseTopBarAction } from "./top-bar";
 import { createView, openShareDialog, rail, teammate } from "./view-sharing-helpers";
@@ -10,15 +11,6 @@ import { e2eAppMode } from "./workspace-switching";
 
 const editWidget = (name: string) => englishMessages.Dashboard.widgetEditor.editTitle.replace("{name}", name);
 const connect = englishMessages.CommandPalette.labels.connect;
-
-async function openPalette(page: Page) {
-  const input = page.locator("#global-search-input input");
-  await expect(async () => {
-    await page.keyboard.press("ControlOrMeta+k");
-    await expect(input).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 20000 });
-  return input;
-}
 
 async function openWidget(page: Page, name: string) {
   const card = page.locator("[data-focus-target^='widget:']").filter({

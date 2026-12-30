@@ -186,7 +186,7 @@ test("switching from the command palette over a record dialog with an unsaved dr
   await page.keyboard.press("ControlOrMeta+k");
   const search = page.locator("#global-search-input input");
   const palette = page.getByRole("dialog").filter({ has: page.locator("#global-search-input") });
-  await expect(search).toBeVisible();
+  await expect(search).toBeFocused();
   await expect(palette).toHaveCSS("opacity", "1");
   await page.screenshot({ path: testInfo.outputPath("ws-palette-over-draft.png"), fullPage: true });
   await search.fill("Switch workspace");
@@ -201,7 +201,7 @@ test("switching from the command palette over a record dialog with an unsaved dr
   expect((await activeWorkspaceOf(database, workspace)).lastUsed).toBe(workspace.companyId);
 
   await page.keyboard.press("ControlOrMeta+k");
-  await expect(search).toBeVisible();
+  await expect(search).toBeFocused();
   await expect(palette).toHaveCSS("opacity", "1");
   await search.fill("Switch workspace");
   await palette.getByRole("option").filter({ hasText: "Switch workspace…" }).click();

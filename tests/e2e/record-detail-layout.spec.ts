@@ -5,6 +5,7 @@ import { pickUpWithKeyboard } from "./keyboard-drag";
 import { openRecordDetails, editFormattedText, recordWindow } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { BrowserDiagnostics } from "./browser-diagnostics";
+import { focusedSearchInput } from "./search-palette";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { chooseTopBarAction } from "./top-bar";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
@@ -37,7 +38,8 @@ for (const theme of ["light", "dark"] as const) {
     await expectHydrated(page.locator("#sidebar-trigger"));
     await expect(page.locator("#sidebar-trigger")).toHaveAttribute("aria-disabled", "false");
     await page.keyboard.press("Control+k");
-    await page.locator("#global-search-input input").fill("Example organization");
+    const search = await focusedSearchInput(page);
+    await search.fill("Example organization");
     await page.locator(`[role="option"][data-value="${typeId}:${recordId}"]`).click();
     const drawer = page.getByRole("dialog");
     await expect(drawer.getByRole("textbox", { name: "Name", exact: false })).toHaveValue("Example organization");

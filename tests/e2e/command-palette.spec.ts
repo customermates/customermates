@@ -4,6 +4,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { appApiPath, companyUrlPattern, pagePath } from "./app-paths";
 import { collectPageErrors, test, expect } from "./fixtures";
+import { openPalette } from "./search-palette";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -11,15 +12,6 @@ async function api(page: Page, path: string, data: unknown) {
   const response = await page.request.post(path, { data, timeout: 60000 });
   expect(response.ok(), await response.text()).toBe(true);
   return response.json();
-}
-
-async function openPalette(page: Page) {
-  const input = page.locator("#global-search-input input");
-  await expect(async () => {
-    await page.keyboard.press("ControlOrMeta+k");
-    await expect(input).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 20000 });
-  return input;
 }
 
 test("finds a list with its views, opens a view, and deep links a setting with a highlight", async ({

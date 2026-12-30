@@ -4,6 +4,7 @@ import { anyWorkspaceUrlPattern } from "./app-paths";
 import { addFromConfigure, openConfigure } from "./configure";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
+import { focusedSearchInput } from "./search-palette";
 import { e2eAppMode } from "./workspace-switching";
 
 test("searches custom records across pages, opens generic drawers, and attaches AI context", async ({
@@ -49,10 +50,9 @@ test("searches custom records across pages, opens generic drawers, and attaches 
   const openSearch = async () => {
     if (!(await page.locator("#nav-search").isVisible())) await page.locator("#sidebar-trigger").click();
     await page.locator("#nav-search").click();
-    await expect(page.locator("#global-search-input input")).toBeVisible();
+    return focusedSearchInput(page);
   };
-  await openSearch();
-  await page.locator("#global-search-input input").fill("Searchable");
+  await (await openSearch()).fill("Searchable");
   await expect(dialog.getByRole("option").filter({ hasText: "Searchable service" })).toHaveCount(40);
   await expect(dialog.getByRole("option").filter({ hasText: "Searchable project" })).toHaveCount(0);
   await dialog.getByRole("option", { name: "Load more", exact: true }).click();
@@ -61,8 +61,7 @@ test("searches custom records across pages, opens generic drawers, and attaches 
   await expect(dialog.getByRole("textbox", { name: "Projects", exact: false })).toHaveValue("Searchable project");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await openSearch();
-  await expect(page.locator("#global-search-input input")).toHaveValue("");
+  await expect(await openSearch()).toHaveValue("");
   await dialog.getByRole("option").filter({ hasText: "Searchable project" }).click();
   await dialog.getByRole("link", { name: "Open page", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/records/${typeId}/[a-f0-9-]+$`));

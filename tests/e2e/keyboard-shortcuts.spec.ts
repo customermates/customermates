@@ -5,6 +5,7 @@ import { SHORTCUT_SEQUENCE_TIMEOUT_MS } from "@/components/keyboard/shortcut-reg
 
 import { appPath, appUrlPattern } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, phoneOnly, test } from "./fixtures";
+import { focusedSearchInput } from "./search-palette";
 
 async function openApp(page: Page, path: string) {
   await page.goto(path);
@@ -54,7 +55,7 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   await expect(page.locator("#nav-add [data-shortcut=add]")).toHaveText("C");
 
   await page.keyboard.press(`${mod.key}+k`);
-  await expect(page.locator("#global-search-input")).toBeVisible();
+  await focusedSearchInput(page);
   await expect(page.locator('[cmdk-item] [data-shortcut="add"]')).toHaveText("C");
   await page.keyboard.type("dashb");
   await expect(page.locator('[cmdk-item] [data-shortcut="goDashboard"]')).toContainText("then");
