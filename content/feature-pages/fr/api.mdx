@@ -83,7 +83,7 @@ L’API REST fonctionne sur chaque liste du CRM. Un nouvel espace de travail dé
 | Téléverser un fichier dans un champ Fichier | `POST /api/v1/files/uploads`, puis `POST /api/v1/records/mutate` |
 | Additionner ou compter un champ, comme la valeur du pipeline | `POST /api/v1/reports/query` |
 
-Un enregistrement est adressé par une référence, `{ "typeId": "...", "recordId": "..." }`, pas par son URL. L’URL de base est l’adresse à laquelle vous ouvrez Customermates, dans le cloud comme sur votre propre serveur. D’autres routes couvrent les utilisateurs (`/api/v1/users/me`, `/api/v1/users/search`), les webhooks et la boîte de réception : fils, brouillons, envoi d’e-mails et de messages de chat, activités et calendriers en lecture seule.
+Un enregistrement est adressé par une référence, `{ "typeId": "...", "recordId": "..." }`, pas par son URL. L’URL de base est l’adresse à laquelle vous ouvrez Customermates, dans le cloud comme sur votre propre serveur. D’autres routes couvrent les utilisateurs (`/api/v1/users/me`, `/api/v1/users/search`), les webhooks et la boîte de réception : conversations, brouillons, envoi d’e-mails et de messages de chat, activités et calendriers en lecture seule.
 
 Quelques détails font gagner du temps dès le premier jour :
 
@@ -172,7 +172,7 @@ HubSpot et Zoho CRM ont tous deux des formules hébergées gratuites avec un acc
 Non. Une clé a exactement les permissions de l’utilisateur qui la possède. Créez la clé sous un membre avec un rôle restreint si une intégration ne doit que lire.
 </FaqItem>
 <FaqItem question="L’API inclut-elle la boîte de réception ?">
-Oui, dans Customermates Cloud avec Pro ou supérieur, où les utilisateurs connectent e-mail, LinkedIn, WhatsApp, Instagram ou Telegram. Les routes couvrent les fils, les brouillons, l’envoi d’e-mails et de messages de chat, et les activités. Chaque requête envoie un message ; il n’y a pas d’envoi en masse.
+Oui, dans Customermates Cloud avec Pro ou supérieur, où les utilisateurs connectent e-mail, LinkedIn, WhatsApp, Instagram ou Telegram. Les routes couvrent les conversations, les brouillons, l’envoi d’e-mails et de messages de chat, et les activités. Chaque requête envoie un message ; il n’y a pas d’envoi en masse.
 </FaqItem>
 <FaqItem question="Ai-je besoin de n8n ou de Zapier pour utiliser l’API ?">
 Non. N’importe quel langage capable d’envoyer des requêtes HTTPS convient. n8n est facultatif et s’exécute séparément ; la [vue d’ensemble des intégrations](/features/integrations) compare REST, les webhooks, MCP et n8n.
