@@ -100,7 +100,9 @@ The pull-request title decides the release. After each merge to `main`, the **Re
 
 The version lives only in the `vX.Y.Z` tag; no commit is pushed to `main`. The tag builds the image `ghcr.io/customermates/customermates:X.Y.Z` (also `X.Y`), with the version written into the image's `package.json`. Every merge to `main` still publishes `main` and `latest`, so the merge that a release tags has already moved `latest`. That image carries the version the release gives its commit (or the last release, when the merge makes none), computed by `.github/scripts/release-plan.mjs --image-version`, so `latest` and the release tag report the same version.
 
-A security fix is prepared in the private fork of its GitHub security advisory, not in a public branch. No check runs in that fork, so a maintainer runs `yarn verify:full --browsers vm` on it before the merge (see [The full end-to-end gate](../docs/engineering/verifying-a-change.md#the-full-end-to-end-gate)). It becomes public when it is merged and released, and the advisory is published with that release as its patched version.
+A security fix is prepared in the private fork of its GitHub security advisory, not in a public branch. No check runs in that fork, so a maintainer runs `yarn verify:full --browsers vm` on it before the merge (see [The full end-to-end gate](../docs/engineering/verifying-a-change.md#the-full-end-to-end-gate)). The organization rule `integrity` asks for checks that never run in the private fork, and nobody can bypass it, so the merge button there stays blocked. The verified commit reaches `main` through a public pull request that is opened and merged in one go: an organization administrator takes this repository out of the rule, pushes the branch, opens the pull request, merges it at once and puts the repository back, also when the merge fails. Nothing checks then that the branch is current, so the verified commit already contains the latest `main`. The rule also protects other repositories, so it is not switched off as a whole. The release workflow sees an ordinary merge there, so the pull request has a `fix:` title and a `Reported-by:` line. The fix becomes public with that merge and its release, and the advisory is published with that release as its patched version.
+
+On the hosted app, Skew Protection keeps older deployments answering open pages for up to 12 hours. As soon as the deployment with a security fix is live, a maintainer sets the Skew Protection Threshold on it in Vercel, so that no older deployment answers any more.
 
 Right after a release with an advisory, a maintainer edits its notes so that they have a **Security** section that links the advisory, as in [v1.1.1](https://github.com/customermates/customermates/releases/tag/v1.1.1). The workflow writes that section only for a change with a `Reported-by:` line or a merge from an advisory's private fork, and never the link. For such a merge the reporter is missing too, because the description of a pull request in that fork does not reach `main`.
 
@@ -116,7 +118,7 @@ Reviews follow the Code Owners listed in [CODEOWNERS](./CODEOWNERS):
 
 - A pull request from an external contributor, or from anyone who is not a Code Owner, requires an approving review from a Code Owner.
 - A Code Owner does not need a second person to approve their own pull request.
-- In every case, all CI and policy checks still apply, and no one can merge a pull request whose checks are failing or whose conversations are unresolved.
+- In every case, all CI and policy checks still apply, and no one can merge a pull request whose checks are failing or whose conversations are unresolved. The one exception is a security fix, as described under [Releases](#releases).
 
 ## Contributor License Agreement
 

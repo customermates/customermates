@@ -148,7 +148,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
   const clientReady = useClientReady();
   const [settings] = useState(() => {
     const timeZone = clientReady && !options.saved ? browserTimeZone() : options.config.timeZone;
-    return new PlannerSettingsStore({ ...options.config, timeZone });
+    return new PlannerSettingsStore({ ...options.config, timeZone }, root.appMode !== "demo");
   });
   const config = settings.config;
   const timeZones = useMemo(() => timeZoneNames(config.timeZone), [config.timeZone]);

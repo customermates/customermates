@@ -24,7 +24,7 @@ import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
 import { CALENDAR_SUBSCRIPTION_LIMIT } from "@/features/planner/calendar-subscription.schema";
-import { calendarSubscriptionsAction, exportPlannerAction } from "../actions";
+import { calendarSubscriptionsAction, exportPlannerAction, getCalendarSubscriptionsAction } from "../actions";
 import { PlannerSidePanel } from "./planner-side-panel";
 
 function refused<T>(result: TypedActionResult<T>): result is Extract<TypedActionResult<T>, { ok: false }> {
@@ -59,7 +59,7 @@ export function PlannerSubscriptionsPanel({
   useEffect(() => {
     let active = true;
     setFailed(false);
-    actionData(calendarSubscriptionsAction({ action: "list" }))
+    actionData(getCalendarSubscriptionsAction())
       .then((value) => {
         if (active) setState(value);
       })

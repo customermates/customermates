@@ -857,9 +857,17 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
     return String(900_000_000 + Math.floor(Math.random() * 1_000_000));
   }
 
-  it("refuses a delete while an unrecorded subscription paid after the checkout exists, and attaches it nowhere", async () => {
+  it.each([
+    ["first plan", null],
+    ["plan after an ended one", `ls-ended-${randomUUID()}`],
+  ])("refuses a delete while a paid, unrecorded %s exists, and attaches it nowhere", async (_paid, lemonSqueezyId) => {
     const creator = await createLogin("unrecorded");
-    const doomed = await createWorkspace({ name: "Unrecorded", createdBy: creator, admins: [creator] });
+    const doomed = await createWorkspace({
+      name: "Unrecorded",
+      createdBy: creator,
+      admins: [creator],
+      subscription: { status: "expired", lemonSqueezyId },
+    });
     await open(creator, doomed.companyId);
     await startCheckout(doomed.companyId, 45);
     const payer = `payer-${randomUUID()}@example.invalid`;
@@ -884,7 +892,7 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
     expect(listed).toHaveBeenCalledWith(payer);
     expect(listed).toHaveBeenCalledWith(creator.email.toLowerCase());
     expect(await exists(doomed.companyId)).toBe(true);
-    expect(await billing(doomed.companyId)).toEqual({ status: "expired", lemonSqueezyId: null });
+    expect(await billing(doomed.companyId)).toEqual({ status: "expired", lemonSqueezyId });
     const recorded = await client.query('SELECT 1 FROM "Subscription" WHERE "lemonSqueezyId" = $1', [unrecorded]);
     expect(recorded.rowCount).toBe(0);
     expect(sent).toHaveBeenCalledOnce();

@@ -31,8 +31,10 @@ function rememberAuthMethod(method: AuthMethod) {
   } catch {}
 }
 
-export function availableAuthMethods(hasSingleSignOn: boolean): AuthMethod[] {
-  return AUTH_METHODS.filter((method) => method !== "sso" || hasSingleSignOn);
+export function availableAuthMethods(hasSingleSignOn: boolean, sendsEmail: boolean): AuthMethod[] {
+  return AUTH_METHODS.filter(
+    (method) => (method !== "sso" || hasSingleSignOn) && (method !== "magicLink" || sendsEmail),
+  );
 }
 
 export class AuthMethodState {
@@ -61,6 +63,7 @@ export class AuthMethodState {
   restoreMethod = (available: readonly AuthMethod[] = AUTH_METHODS) => {
     const remembered = readRememberedAuthMethod();
     if (remembered && available.includes(remembered)) this.method = remembered;
+    else if (!available.includes(this.method)) this.method = "password";
   };
 
   markMagicLinkSent = (email: string) => {

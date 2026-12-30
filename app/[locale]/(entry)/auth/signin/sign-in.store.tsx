@@ -92,6 +92,7 @@ export class SignInStore extends BaseFormStore<EmailSignInData> {
 
     try {
       await this.entryRequest;
+      if (this.entry?.sendsEmail === false) return;
       const res = await requestMagicLinkAction({ email: this.form.email, callbackURL: this.form.callbackURL });
 
       if (res.ok) {

@@ -9,7 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   rootStore: {} as Record<string, unknown>,
-  subscriptions: vi.fn(),
+  manage: vi.fn(),
+  read: vi.fn(),
   toastSuccess: vi.fn(),
   report: vi.fn(),
 }));
@@ -28,7 +29,11 @@ vi.mock("@/components/records/record-value", () => ({
   useRecordValueFormat: () => ({ date: (value: Date) => value.toISOString().slice(0, 10) }),
 }));
 vi.mock("@/components/shared/copyable-code", () => ({ CopyableCode: ({ value }: { value: string }) => value }));
-vi.mock("../../actions", () => ({ calendarSubscriptionsAction: harness.subscriptions, exportPlannerAction: vi.fn() }));
+vi.mock("../../actions", () => ({
+  calendarSubscriptionsAction: harness.manage,
+  exportPlannerAction: vi.fn(),
+  getCalendarSubscriptionsAction: harness.read,
+}));
 vi.mock("../planner-side-panel", () => ({
   PlannerSidePanel: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
@@ -100,7 +105,8 @@ beforeEach(() => {
   harness.rootStore.deleteConfirmationModalStore = new DeleteConfirmationModalStore(
     harness.rootStore as unknown as RootStore,
   );
-  harness.subscriptions.mockReset().mockResolvedValue(answer(FIRST, SECOND));
+  harness.manage.mockReset();
+  harness.read.mockReset().mockResolvedValue(answer(FIRST, SECOND));
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -114,7 +120,7 @@ afterEach(() => {
 });
 
 it("says what could not be loaded and tries again", async () => {
-  harness.subscriptions.mockRejectedValueOnce(new Error("offline"));
+  harness.read.mockRejectedValueOnce(new Error("offline"));
   await open();
   const notice = host.querySelector('[role="alert"]');
   expect(notice?.textContent).toContain("Planner.subscriptionsLoadFailed");
@@ -140,27 +146,27 @@ describe("revoking the address of a calendar", () => {
     await open();
     await press(bins()[0]);
 
-    expect(harness.subscriptions).toHaveBeenCalledOnce();
+    expect(harness.manage).not.toHaveBeenCalled();
     expect(dialog()?.textContent).toContain("Planner.revokeConfirmDescription:2026-11-02");
 
     await press(document.getElementById("confirm-delete-cancel"));
     expect(dialog()).toBeNull();
-    expect(harness.subscriptions).toHaveBeenCalledOnce();
+    expect(harness.manage).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(bins()[0]);
   });
 
   it("revokes once it is confirmed and moves the keyboard to the next address, then to the button for a new one", async () => {
     await open();
-    harness.subscriptions.mockResolvedValueOnce(answer(SECOND));
+    harness.manage.mockResolvedValueOnce(answer(SECOND));
     await press(bins()[0]);
     await press(document.getElementById("confirm-delete"));
 
-    expect(harness.subscriptions).toHaveBeenLastCalledWith({ action: "revoke", id: "first" });
+    expect(harness.manage).toHaveBeenLastCalledWith({ action: "revoke", id: "first" });
     expect(harness.toastSuccess).toHaveBeenCalledOnce();
     expect(bins()).toHaveLength(1);
     expect(document.activeElement).toBe(bins()[0]);
 
-    harness.subscriptions.mockResolvedValueOnce(answer());
+    harness.manage.mockResolvedValueOnce(answer());
     await press(bins()[0]);
     await press(document.getElementById("confirm-delete"));
     expect(bins()).toHaveLength(0);

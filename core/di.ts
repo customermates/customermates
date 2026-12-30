@@ -3069,6 +3069,7 @@ import { ReadPlannerInteractor } from "@/features/planner/read-planner.interacto
 import { GetPlannerOptionsInteractor } from "@/features/planner/get-planner-options.interactor";
 import { PrismaCalendarSubscriptionRepo } from "@/features/planner/prisma-calendar-subscription.repository";
 import { ExportPlannerInteractor } from "@/features/planner/export-planner.interactor";
+import { GetCalendarSubscriptionsInteractor } from "@/features/planner/get-calendar-subscriptions.interactor";
 import { ManageCalendarSubscriptionsInteractor } from "@/features/planner/manage-calendar-subscriptions.interactor";
 import { SavePlannerInteractor } from "@/features/planner/save-planner.interactor";
 import { ReadCalendarSubscriptionInteractor } from "@/features/planner/read-calendar-subscription.interactor";
@@ -3092,6 +3093,8 @@ export const getGetPlannerOptionsInteractor = () =>
 const getCalendarSubscriptionRepo = () => new PrismaCalendarSubscriptionRepo();
 export const getExportPlannerInteractor = () =>
   new ExportPlannerInteractor(getReadPlannerInteractor(), getWorkspaceSlugResolver());
+export const getGetCalendarSubscriptionsInteractor = () =>
+  new GetCalendarSubscriptionsInteractor(getCalendarSubscriptionRepo());
 export const getManageCalendarSubscriptionsInteractor = () =>
   new ManageCalendarSubscriptionsInteractor(getCalendarSubscriptionRepo());
 export const getSavePlannerInteractor = () =>
@@ -3506,6 +3509,7 @@ export const getGetPublicFormEditorInteractor = () =>
 
 import { PrismaIncomingWebhookRepo } from "@/features/incoming-webhook/prisma-incoming-webhook.repository";
 import { INCOMING_WEBHOOK_LIMITS } from "@/features/incoming-webhook/incoming-webhook.schema";
+import { GetIncomingWebhookFieldsInteractor } from "@/features/incoming-webhook/get-incoming-webhook-fields.interactor";
 import { GetIncomingWebhooksInteractor } from "@/features/incoming-webhook/get-incoming-webhooks.interactor";
 import { IncomingWebhookEngine } from "@/features/incoming-webhook/incoming-webhook-engine";
 import { ManageIncomingWebhookInteractor } from "@/features/incoming-webhook/manage-incoming-webhook.interactor";
@@ -3542,6 +3546,9 @@ export const getGetIncomingWebhooksInteractor = () =>
     "interactive",
     getQueryParamsPrecheck(),
   );
+
+export const getGetIncomingWebhookFieldsInteractor = () =>
+  new GetIncomingWebhookFieldsInteractor(getRecordRepo(), getRecordAccessPolicy());
 
 export const getManageIncomingWebhookInteractor = () =>
   new ManageIncomingWebhookInteractor(

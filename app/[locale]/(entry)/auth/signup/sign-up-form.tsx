@@ -30,19 +30,19 @@ type Props = {
   callbackURL?: string;
   invitationIntent?: string;
   inviterName?: string;
-  passwordShownAtFirst?: boolean;
+  sendsEmail?: boolean;
   socialProviders: { google: boolean; microsoft: boolean };
   workspaceName?: string | null;
 };
 
 const SignUpFormContent = observer((props: Props) => {
-  const { callbackURL, invitationIntent, inviterName, passwordShownAtFirst, socialProviders, workspaceName } = props;
+  const { callbackURL, invitationIntent, inviterName, sendsEmail = true, socialProviders, workspaceName } = props;
   const t = useTranslations();
   const { signUpStore, appMode } = useEntryStore();
   useState(() => {
     signUpStore.onInitOrRefresh({ callbackURL, onboardingIntent: invitationIntent });
     signUpStore.setWithUnsavedChangesGuard(false);
-    if (passwordShownAtFirst) signUpStore.setShowPassword(true);
+    if (!sendsEmail) signUpStore.setShowPassword(true);
   });
   const { isLoading } = signUpStore;
   const isInvited = Boolean(invitationIntent && inviterName);
@@ -107,6 +107,7 @@ const SignUpFormContent = observer((props: Props) => {
               </>
             }
             providerLabel={(provider) => t("SignUpForm.buttonLabel", { provider })}
+            sendsEmail={sendsEmail}
             socialProviders={socialProviders}
             state={signUpStore.methods}
             onContinueWithProvider={signUpStore.continueWithProvider}
@@ -119,6 +120,7 @@ const SignUpFormContent = observer((props: Props) => {
               isLoading={isLoading}
               magicLinkCta={t("AuthMethods.magicLink.signUpCta")}
               passwordCta={isInvited ? t("SignUpForm.acceptInviteCta") : t("SignUpForm.signUpCta")}
+              sendsEmail={sendsEmail}
               socialProviders={socialProviders}
               state={signUpStore.methods}
               onResendMagicLink={signUpStore.requestMagicLink}

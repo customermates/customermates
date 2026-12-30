@@ -191,7 +191,7 @@ export class DeleteWorkspaceInteractor extends AuthenticatedInteractor<DeleteWor
 
   private async refuseUnrecordedSubscription(subject: WorkspaceDeletionSubject): Promise<InteractorFailure | null> {
     const billing = subject.subscription;
-    if (env.APP_MODE !== "cloud" || !billing?.checkoutStartedAt || billing.lemonSqueezyId) return null;
+    if (env.APP_MODE !== "cloud" || !billing?.checkoutStartedAt) return null;
 
     const members = await this.memberships.listCompanyMembersUnscoped(this.companyId);
     const outcome = await this.providerBilling.findUnscoped(

@@ -117,6 +117,14 @@ export const IncomingWebhookFieldOptionSchema = z
   })
   .strict();
 
+export const GetIncomingWebhookFieldsSchema = z.object({ typeId: z.uuid() }).strict();
+export type GetIncomingWebhookFieldsData = z.infer<typeof GetIncomingWebhookFieldsSchema>;
+
+export const IncomingWebhookFieldsSchema = z
+  .object({ typeLabel: z.string(), fields: z.array(IncomingWebhookFieldOptionSchema) })
+  .strict();
+export type IncomingWebhookFields = z.infer<typeof IncomingWebhookFieldsSchema>;
+
 export const IncomingWebhookPreviewSchema = z
   .object({
     ok: z.boolean(),

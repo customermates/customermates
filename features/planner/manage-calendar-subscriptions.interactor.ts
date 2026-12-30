@@ -14,6 +14,7 @@ import { calendarSubscriptionTokenHash } from "./calendar-subscription-tenant";
 
 import {
   CALENDAR_SUBSCRIPTION_LIMIT,
+  calendarSubscriptionList,
   ManageCalendarSubscriptionsSchema,
   type ManageCalendarSubscriptionsInput,
   type SubscriptionList,
@@ -50,7 +51,7 @@ export class ManageCalendarSubscriptionsInteractor extends AuthenticatedInteract
     return {
       ok: true,
       data: {
-        subscriptions: (await this.repo.list()).map((row) => ({ ...row, createdAt: row.createdAt.toISOString() })),
+        ...calendarSubscriptionList(await this.repo.list()),
         ...(created ? { created } : {}),
       },
     };

@@ -7,7 +7,7 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { IncomingWebhookModalStore } from "../incoming-webhook-modal.store";
 
-const actions = { manageIncomingWebhookAction: vi.fn() };
+const actions = { getIncomingWebhookFieldsAction: vi.fn(), manageIncomingWebhookAction: vi.fn() };
 const LEADS = "10000000-0000-4000-8000-000000000001";
 const DEALS = "10000000-0000-4000-8000-000000000002";
 const EMAIL_FIELD = "20000000-0000-4000-8000-000000000001";
@@ -124,6 +124,29 @@ describe("IncomingWebhookModalStore", () => {
     store.onChange("typeId", DEALS);
     expect(store.form.rows).toEqual([{ path: "", fieldId: "" }]);
     expect(store.form.matchFieldId).toBe("");
+  });
+
+  it("reads the fields of the list without a request that could write", async () => {
+    const field = {
+      fieldId: NAME_FIELD,
+      label: "Name",
+      valueType: "text",
+      required: true,
+      multiple: false,
+      options: [],
+    };
+    actions.getIncomingWebhookFieldsAction.mockResolvedValue({
+      ok: true,
+      data: { typeLabel: "Lead", fields: [field] },
+    });
+    const { store } = makeStore();
+    store.start(webhook());
+
+    await store.loadFields();
+
+    expect(actions.getIncomingWebhookFieldsAction).toHaveBeenCalledExactlyOnceWith({ typeId: LEADS });
+    expect(store.fields).toEqual([field]);
+    expect(actions.manageIncomingWebhookAction).not.toHaveBeenCalled();
   });
 
   it("lists the mapped fields as choices for the match field", () => {

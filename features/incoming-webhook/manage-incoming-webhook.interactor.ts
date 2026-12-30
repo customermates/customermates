@@ -22,6 +22,7 @@ import { formFieldOptions } from "@/features/public-form/public-form-config-vali
 import { Action, Resource } from "@/generated/prisma";
 
 import { parseIncomingMapping, toIncomingDeliveryDto, toIncomingWebhookDto } from "./incoming-webhook-dto";
+import { readIncomingWebhookFields } from "./incoming-webhook-fields";
 import { isMatchableField } from "./incoming-webhook-mapping";
 import { IncomingWebhookResultSchema, ManageIncomingWebhookSchema } from "./incoming-webhook.schema";
 
@@ -73,7 +74,7 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
       case "get":
         return this.get(data.id);
       case "fields":
-        return this.fields(data.typeId);
+        return readIncomingWebhookFields(this.records, this.policy, data.typeId);
       case "create":
         return this.create(data);
       case "update":
@@ -114,15 +115,6 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
     const webhook = stored ? this.dto(stored) : null;
     if (!webhook) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     return { ok: true as const, data: { webhook } };
-  }
-
-  private async fields(typeId: string): Outcome {
-    const [model, policy] = await Promise.all([this.records.getModel(), this.policy.load()]);
-    const type = model.types.find((entry) => entry.id === typeId && !entry.archived);
-    if (!type || !policy.actor || !policy.canReadType(type.id))
-      return failNotFound(CustomErrorCode.recordTypeNotFound, ["typeId"]);
-    const fields = formFieldOptions(model, type.id).map(({ mustInclude: _mustInclude, ...field }) => field);
-    return { ok: true as const, data: { typeLabel: type.label, fields } };
   }
 
   private async invalidMapping(typeId: string, mapping: IncomingWebhookMapping): Promise<string[] | null> {

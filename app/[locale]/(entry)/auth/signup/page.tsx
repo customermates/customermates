@@ -58,7 +58,7 @@ export default async function SignUpPage({ searchParams }: Props) {
         callbackURL={invitation ? undefined : signUpWayBack(params.callbackURL)}
         invitationIntent={invitation?.intent}
         inviterName={invitation?.inviterName}
-        passwordShownAtFirst={getAuthService().writesCodesToTheLog()}
+        sendsEmail={!getAuthService().writesCodesToTheLog()}
         signupJourney={signupJourney}
         socialProviders={enabledSocialProviders}
         workspaceName={invitation?.companyName}

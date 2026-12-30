@@ -73,13 +73,13 @@ describe("SignUpPage invitation", () => {
     expect(result.props.children.props.workspaceName).toBeUndefined();
   });
 
-  it.each([true, false])("shows the password at first only where no mail could reset it (%s)", async (withoutMail) => {
+  it.each([true, false])("tells the form whether this server can send mail (without: %s)", async (withoutMail) => {
     mocks.resolveOnboardingIntent.mockResolvedValue({ status: "absent" });
     mocks.writesCodesToTheLog.mockReturnValue(withoutMail);
 
     const result = await SignUpPage({ searchParams: Promise.resolve({}) });
 
-    expect(result.props.children.props.passwordShownAtFirst).toBe(withoutMail);
+    expect(result.props.children.props.sendsEmail).toBe(!withoutMail);
   });
 
   it("passes on only a way back it knows, and none beside an invitation", async () => {

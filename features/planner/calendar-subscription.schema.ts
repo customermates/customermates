@@ -14,10 +14,17 @@ export const ManageCalendarSubscriptionsSchema = z.discriminatedUnion("action", 
   z.object({ action: z.literal("revoke"), id: z.uuid() }).strict(),
 ]);
 export type ManageCalendarSubscriptionsInput = z.infer<typeof ManageCalendarSubscriptionsSchema>;
-export type SubscriptionList = {
-  subscriptions: Array<{ id: string; createdAt: string }>;
-  created?: { id: string; url: string };
-};
+export const SubscriptionListSchema = z
+  .object({
+    subscriptions: z.array(z.object({ id: z.string(), createdAt: z.string() }).strict()),
+    created: z.object({ id: z.string(), url: z.string() }).strict().optional(),
+  })
+  .strict();
+export type SubscriptionList = z.infer<typeof SubscriptionListSchema>;
+
+export function calendarSubscriptionList(rows: ReadonlyArray<{ id: string; createdAt: Date }>): SubscriptionList {
+  return { subscriptions: rows.map(({ id, createdAt }) => ({ id, createdAt: createdAt.toISOString() })) };
+}
 
 export const ExportPlannerSchema = PlannerQuerySchema.extend({
   includePersonalEvents: z.boolean().default(false),
