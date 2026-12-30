@@ -775,6 +775,7 @@ describe("WidgetsStore refresh compatibility", () => {
         return seed % count;
       };
       const steps = ["moveLeft", "moveRight", "moveUp", "moveDown", "wider", "narrower", "taller", "shorter"] as const;
+      const displayTypes = [DisplayType.number, DisplayType.areaChart, DisplayType.verticalBarChart] as const;
       for (let run = 0; run < 60; run++) {
         const store = await shownDashboard(items());
         const stored = savingServer(items());
@@ -790,7 +791,8 @@ describe("WidgetsStore refresh compatibility", () => {
           } else if (kind === 1) {
             added += 1;
             const id = `00000000-0000-4000-8000-${String(added).padStart(12, "0")}`;
-            const placed = placeWidget({ id, kind: WidgetKind.chart, widgets: [...stored.values()] });
+            const displayType = displayTypes[pick(displayTypes.length)];
+            const placed = placeWidget({ id, kind: WidgetKind.chart, displayType, widgets: [...stored.values()] });
             if (!placed.ok) throw new Error(placed.reason);
             const created = { ...widget(id, 0, 0), layout: { lg: { i: id, ...placed.placement } } };
             stored.set(id, created);
@@ -798,12 +800,10 @@ describe("WidgetsStore refresh compatibility", () => {
           }
           store.setBreakpoint(move < arrangedLater ? Breakpoint.lg : BREAKPOINTS[pick(4)]);
           const left = store.items.map(({ id }) => id);
-          const versions = JSON.stringify([...stored.values()].map(({ version }) => version));
           store.stepWidget(left[pick(left.length)], steps[pick(steps.length)]);
           await new Promise((resolve) => setTimeout(resolve, 0));
           expect(store.layoutsRestored, `run ${run}, move ${move}`).toBe(0);
-          if (JSON.stringify([...stored.values()].map(({ version }) => version)) !== versions)
-            expectReloadShowsTheSame(store, stored, `run ${run}, move ${move}`);
+          expectReloadShowsTheSame(store, stored, `run ${run}, move ${move}`);
         }
       }
     });

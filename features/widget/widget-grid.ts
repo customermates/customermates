@@ -164,11 +164,11 @@ export function occupiedGrid(widgets: StoredWidget[]): PlacedRect[] {
     const { w, h } = widgetLayoutGeometry(widget.kind, WIDGET_GRID_COLUMNS, saved);
     const spot =
       saved && saved.y !== null && saved.y !== undefined
-        ? pushBelowCollisions({ x: Math.min(saved.x, WIDGET_GRID_COLUMNS - w), y: saved.y, w, h }, placed)
+        ? { x: Math.min(saved.x, WIDGET_GRID_COLUMNS - w), y: saved.y }
         : firstFreeSpot(placed, WIDGET_GRID_COLUMNS, w, h);
     placed.push({ id: widget.id, ...spot, w, h });
   }
-  return compactGrid(placed);
+  return settleGrid([], placed);
 }
 
 type PlacementResult =
