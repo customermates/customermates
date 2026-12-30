@@ -3512,6 +3512,7 @@ import { INCOMING_WEBHOOK_LIMITS } from "@/features/incoming-webhook/incoming-we
 import { GetIncomingWebhookFieldsInteractor } from "@/features/incoming-webhook/get-incoming-webhook-fields.interactor";
 import { GetIncomingWebhooksInteractor } from "@/features/incoming-webhook/get-incoming-webhooks.interactor";
 import { IncomingWebhookEngine } from "@/features/incoming-webhook/incoming-webhook-engine";
+import { GetIncomingWebhookDeliveriesInteractor } from "@/features/incoming-webhook/get-incoming-webhook-deliveries.interactor";
 import { ManageIncomingWebhookInteractor } from "@/features/incoming-webhook/manage-incoming-webhook.interactor";
 import { PruneIncomingWebhookDeliveriesInteractor } from "@/features/incoming-webhook/prune-incoming-webhook-deliveries.interactor";
 import { ReceiveIncomingWebhookInteractor } from "@/features/incoming-webhook/receive-incoming-webhook.interactor";
@@ -3538,6 +3539,9 @@ const incomingWebhookLimiters = {
 
 export const getPruneIncomingWebhookDeliveriesInteractor = () =>
   new PruneIncomingWebhookDeliveriesInteractor(getIncomingWebhookRepo());
+
+export const getGetIncomingWebhookDeliveriesInteractor = () =>
+  new GetIncomingWebhookDeliveriesInteractor(getIncomingWebhookRepo(), getRecordAccessPolicy());
 
 export const getGetIncomingWebhooksInteractor = () =>
   new GetIncomingWebhooksInteractor(

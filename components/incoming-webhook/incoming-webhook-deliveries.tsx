@@ -50,10 +50,10 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     let active = true;
     setDeliveries(null);
     incomingWebhookActions
-      .manageIncomingWebhookAction({ action: "deliveries", id, limit: 50 })
+      .getIncomingWebhookDeliveriesAction({ id, limit: 50 })
       .then((result) => {
         if (!active) return;
-        if (result.ok) setDeliveries(result.data.deliveries ?? []);
+        if (result.ok) setDeliveries(result.data.deliveries);
         else toastZodErrorTree(result.error);
       })
       .catch(reportApplicationError);

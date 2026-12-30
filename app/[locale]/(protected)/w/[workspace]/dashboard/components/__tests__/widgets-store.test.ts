@@ -160,6 +160,85 @@ describe("WidgetsStore refresh compatibility", () => {
     ]);
   });
 
+  it.each([
+    ["is moved on a computer", "lg", 2, { x: 3, y: 4, w: 6, h: 2 }],
+    ["is resized on a computer", "lg", 2, { x: 0, y: 4, w: 4, h: 3 }],
+    ["changes places with the one above it on a phone", "xs", 2, { x: 0, y: 2, w: 2, h: 2 }],
+  ] as const)("shows the same phone order after a reload when a widget %s", async (_, breakpoint, index, place) => {
+    const root = {
+      localeStore: { getTranslation: (key: string) => key },
+      loadingOverlayStore: { withLoading: (run: () => Promise<unknown>) => run() },
+    } as unknown as RootStore;
+    const ids = ["1", "2", "3", "4"].map((digit) => `00000000-0000-4000-8000-00000000000${digit}`);
+    const items = ids.map((id, row) => ({
+      ...widget(id, 0, row * 2),
+      layout: { lg: { i: id, x: 0, y: row * 2, w: 6, h: 2 } },
+    }));
+    const phoneOrder = (store: WidgetsStore) =>
+      [...(store.layouts.xs ?? [])].sort((left, right) => left.y - right.y).map(({ i }) => i);
+    const store = new WidgetsStore(root);
+    refreshWidgetsAction.mockResolvedValueOnce({ ok: true, data: { items } });
+    await store.refresh();
+    expect(phoneOrder(store)).toEqual(ids);
+    updateWidgetLayoutsAction.mockImplementationOnce(({ layouts }: UpdateWidgetLayoutsData) =>
+      Promise.resolve(layoutResult(layouts)),
+    );
+
+    const above = { x: 0, y: 4, w: 2, h: 2 };
+    store.onLayoutChange([], {
+      ...store.layouts,
+      [breakpoint]: (store.layouts[breakpoint] ?? []).map((item) => {
+        if (item.i === ids[index]) return { ...item, ...place };
+        return breakpoint === "xs" && item.i === ids[index - 1] ? { ...item, ...above } : item;
+      }),
+    });
+    await vi.waitFor(() => expect(store.items[index]?.version).toBe(2));
+    const [{ expectedVersions, layouts }] = updateWidgetLayoutsAction.mock.calls[0] as [UpdateWidgetLayoutsData];
+    if (breakpoint === "lg") expect(expectedVersions).toEqual({ [ids[index]]: 1 });
+    const shown = phoneOrder(store);
+
+    const saved = new Map(layoutResult(layouts).data.map((entry) => [entry.id, entry.layout]));
+    const reloaded = new WidgetsStore(root);
+    reloaded.setItems({ items: items.map((item) => ({ ...item, layout: saved.get(item.id) ?? item.layout })) });
+    expect(phoneOrder(reloaded)).toEqual(shown);
+  });
+
+  it("puts widgets without a phone place back between the ones that have one", () => {
+    const store = new WidgetsStore({
+      localeStore: { getTranslation: (key: string) => key },
+      loadingOverlayStore: { isLoading: false },
+    } as unknown as RootStore);
+    const thirdId = "00000000-0000-4000-8000-000000000003";
+    const xs = { i: SECOND_ID, x: 0, y: 2, w: 2, h: 2 };
+    const second = widget(SECOND_ID, 0, 2);
+    store.setItems({
+      items: [widget(FIRST_ID, 0, 0), { ...second, layout: { ...second.layout, xs } }, widget(thirdId, 0, 4)],
+    });
+
+    expect(Object.fromEntries((store.layouts.xs ?? []).map(({ i, y }) => [i, y]))).toEqual({
+      [FIRST_ID]: 0,
+      [SECOND_ID]: 2,
+      [thirdId]: 4,
+    });
+  });
+
+  it("shows a new widget last on a phone after another one was deleted", () => {
+    const store = new WidgetsStore({
+      localeStore: { getTranslation: (key: string) => key },
+      loadingOverlayStore: { isLoading: false },
+    } as unknown as RootStore);
+    const stacked = (id: string, row: number, phoneRow?: number) => {
+      const xs = phoneRow === undefined ? {} : { xs: { i: id, x: 0, y: phoneRow, w: 2, h: 2 } };
+      const item = widget(id, 0, row);
+      return { ...item, layout: { ...item.layout, ...xs } } as WidgetDto;
+    };
+    const newId = "00000000-0000-4000-8000-000000000009";
+    store.setItems({ items: [stacked(newId, 4), stacked(FIRST_ID, 0, 2), stacked(SECOND_ID, 2, 4)] });
+
+    const phone = [...(store.layouts.xs ?? [])].sort((left, right) => left.y - right.y).map(({ i }) => i);
+    expect(phone).toEqual([FIRST_ID, SECOND_ID, newId]);
+  });
+
   it("reports a rejected layout write instead of leaving the dropped promise unhandled", async () => {
     const root = {
       localeStore: { getTranslation: (key: string) => key },

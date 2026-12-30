@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
 
@@ -7,6 +8,8 @@ import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { openItemContextMenu } from "./item-actions";
+import { requestEnd } from "./page-refreshes";
+import { openSidebar } from "./sidebar";
 import { pagePath } from "./app-paths";
 
 async function revision(page: Page) {
@@ -291,6 +294,136 @@ test("names the widgets of a view that is not shown and renames it from its chip
       ).rows,
     )
     .toEqual([{ name: "Site Bremen" }]);
+  expect(errors).toEqual([]);
+});
+
+async function addStackedNumbers(database: Client, companyId: string, userId: string, count: number) {
+  const ids = Array.from({ length: count }, () => randomUUID());
+  for (const [index, id] of ids.entries())
+    await database.query(
+      'INSERT INTO "Widget" (id,"companyId","userId",name,measure,"displayOptions",layout,"updatedAt") VALUES ($1,$2,$3,$4,$5,$6,$7,NOW())',
+      [
+        id,
+        companyId,
+        userId,
+        `Stacked number ${index + 1}`,
+        JSON.stringify({
+          source: { typeId: presetId(companyId, "service"), filters: [], relationships: [] },
+          aggregation: "count",
+          valueFieldId: null,
+          groupBy: null,
+          groupLimit: 100,
+        }),
+        JSON.stringify({ displayType: "number", barColors: ["success1"] }),
+        JSON.stringify({ lg: { i: id, x: 0, y: index * 2, w: 12, h: 2 } }),
+      ],
+    );
+  return ids;
+}
+
+test("keeps the phone order of the widgets after one of them was resized on a computer", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("The widget is resized with a mouse in a wide window first");
+  const errors = collectPageErrors(page);
+  const ids = await addStackedNumbers(database, companyId, workspace.userId, 3);
+  const card = (id: string) => page.locator(`[data-focus-target="widget:${id}"]`);
+  const phoneOrder = async () => {
+    const tops = await Promise.all(ids.map(async (id) => ({ id, top: (await card(id).boundingBox())?.y ?? 0 })));
+    return tops.sort((left, right) => left.top - right.top).map(({ id }) => id);
+  };
+  const expectSamePhoneOrder = async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(pagePath(page, "/dashboard"));
+    for (const id of ids) await expect(card(id)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await expect.poll(phoneOrder).toEqual(ids);
+  };
+  await expectSamePhoneOrder();
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(pagePath(page, "/dashboard"));
+  const last = card(ids[2]);
+  await expect(last).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const handle = last.locator(".react-resizable-handle-e");
+  await handle.hover();
+  const bounds = await handle.boundingBox();
+  if (!bounds) throw new Error("The resize handle is missing");
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.down();
+  await page.mouse.move(bounds.x - 180, y, { steps: 10 });
+  await expect(last).toHaveClass(/\bresizing\b/);
+  await page.mouse.up();
+  const saved = async () =>
+    (await database.query('SELECT version,layout FROM "Widget" WHERE id=$1', [ids[2]])).rows[0];
+  await expect.poll(async () => (await saved()).layout.lg.w).toBeLessThan(12);
+
+  await expectSamePhoneOrder();
+  expect(errors).toEqual([]);
+});
+
+test("keeps the widgets where the loading view showed them once the dashboard is there", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Both widths are measured in a desktop browser");
+  test.setTimeout(120000);
+  const errors = collectPageErrors(page);
+  const [first] = await addStackedNumbers(database, companyId, workspace.userId, 1);
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(pagePath(page, "/notifications"));
+    await page.waitForLoadState("networkidle");
+    const loadingViewFetched = requestEnd(page, (request) => {
+      const headers = request.headers();
+      return (
+        new URL(request.url()).pathname.endsWith("/dashboard") &&
+        headers["next-router-prefetch"] === "1" &&
+        headers["next-router-segment-prefetch"] === undefined
+      );
+    });
+    await openSidebar(page);
+    await page.locator("#nav-dashboard").hover();
+    await loadingViewFetched;
+    await page.evaluate(() => {
+      const tops = { loading: [] as number[], page: [] as number[] };
+      Object.assign(window, { cardTops: tops });
+      const look = () => {
+        const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
+        const seen = document.querySelector("#global-data-views") ? tops.page : tops.loading;
+        const top = card?.getBoundingClientRect().top;
+        if (top !== undefined && seen.at(-1) !== top) seen.push(top);
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await database.query("BEGIN");
+    try {
+      await database.query('LOCK TABLE "Widget" IN ACCESS EXCLUSIVE MODE');
+      await page.locator("#nav-dashboard").click();
+      await expect(page.locator("[data-dashboard-page-skeleton]")).toBeVisible();
+      await expect(page.locator("#global-data-views")).toHaveCount(0);
+      await page.waitForFunction(
+        () => (window as unknown as { cardTops: { loading: number[] } }).cardTops.loading.length > 0,
+      );
+    } finally {
+      await database.query("COMMIT");
+    }
+    await expect(page.locator(`[data-focus-target="widget:${first}"]`)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const tops = await page.evaluate(
+      () => (window as unknown as { cardTops: { loading: number[]; page: number[] } }).cardTops,
+    );
+    expect(tops.loading, `one place in the loading view at ${width} px`).toHaveLength(1);
+    expect(tops.page, `the same place on the page at ${width} px`).toEqual(tops.loading);
+  }
   expect(errors).toEqual([]);
 });
 

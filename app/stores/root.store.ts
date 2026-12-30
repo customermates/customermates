@@ -85,6 +85,7 @@ import {
   updateAgentRunnerAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-runner-actions";
 import {
+  getIncomingWebhookDeliveriesAction,
   getIncomingWebhookFieldsAction,
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
@@ -209,6 +210,7 @@ export class RootStore {
     updateAgentRunnerAction,
   };
   public readonly incomingWebhookActions = {
+    getIncomingWebhookDeliveriesAction,
     getIncomingWebhookFieldsAction,
     getIncomingWebhooksAction,
     manageIncomingWebhookAction,

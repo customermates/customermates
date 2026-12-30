@@ -19,6 +19,26 @@ function cardHeight(rows: number) {
 }
 
 const CARD_CLASS = "flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs";
+const SAVED_VIEWS = [0, 1, 2];
+
+export function DashboardRouteSkeleton() {
+  return (
+    <div data-page-skeleton-loading className="flex w-full flex-col">
+      <div
+        className="flex gap-1 border-b border-border px-4 ps-[calc(1rem+var(--safe-left,0px))] pe-[calc(1rem+var(--safe-right,0px))] pt-1 pb-4"
+        data-joins-top-bar=""
+      >
+        {SAVED_VIEWS.map((view) => (
+          <Shape key={view} animated className="h-7 w-20 shrink-0 rounded-full" motionPhase={1} />
+        ))}
+      </div>
+
+      <div className="p-4 md:p-6">
+        <DashboardPageSkeleton />
+      </div>
+    </div>
+  );
+}
 
 export function DashboardPageSkeleton({ animated = true, entrance = true }: Props) {
   return (

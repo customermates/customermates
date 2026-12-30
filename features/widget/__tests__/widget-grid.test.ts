@@ -237,7 +237,80 @@ describe("deriving a narrower breakpoint", () => {
   });
 
   it("starts below widgets that keep a stored position", () => {
-    expect(packBreakpointLayout([panel("a", 0, 0, 12)], 4, 5)).toEqual([{ id: "a", x: 0, y: 5, w: 4, h: 7 }]);
+    expect(packBreakpointLayout([panel("a", 0, 0, 12)], 4, [{ i: "k", x: 0, y: 0, w: 4, h: 5 }])).toEqual([
+      { id: "a", x: 0, y: 5, w: 4, h: 7 },
+    ]);
+  });
+
+  const wideMetric = (id: string, row: number) => ({ id, lg: { x: 0, y: row * 2, w: 12, h: 2 }, compact: true });
+
+  it("puts a new widget at the end below the ones it follows on the desktop", () => {
+    const stack = ["2", "3", "4", "new"].map(wideMetric);
+    const kept = ["2", "3", "4"].map((i, row) => ({ i, x: 0, y: row * 2 + 2, w: 2, h: 2 }));
+    expect(packBreakpointLayout(stack, 2, kept)).toEqual([{ id: "new", x: 0, y: 8, w: 2, h: 2 }]);
+  });
+
+  it("leaves the room of a deleted widget empty rather than moving a later one before its predecessor", () => {
+    const stack = ["2", "3"].map(wideMetric);
+    expect(packBreakpointLayout(stack, 2, [{ i: "2", x: 0, y: 2, w: 2, h: 2 }])).toEqual([
+      { id: "3", x: 0, y: 4, w: 2, h: 2 },
+    ]);
+    expect(packBreakpointLayout(stack, 2, [{ i: "2", x: 0, y: 4, w: 2, h: 2 }])).toEqual([
+      { id: "3", x: 0, y: 6, w: 2, h: 2 },
+    ]);
+  });
+
+  it("puts a widget back beside the one that keeps its place in the same row", () => {
+    const board = [panel("a", 0, 0, 6), panel("b", 6, 0, 6), panel("c", 0, 7, 6), panel("d", 6, 7, 6)];
+    expect(packBreakpointLayout(board, 8, [{ i: "d", x: 4, y: 7, w: 4, h: 7 }])).toEqual([
+      { id: "a", x: 0, y: 0, w: 4, h: 7 },
+      { id: "b", x: 4, y: 0, w: 4, h: 7 },
+      { id: "c", x: 0, y: 7, w: 4, h: 7 },
+    ]);
+  });
+
+  it("finds every widget its own place again, whichever of the others keep theirs", () => {
+    let seed = 7;
+    const pick = (count: number) => {
+      seed = (seed * 48271) % 2147483647;
+      return seed % count;
+    };
+    for (let run = 0; run < 400; run++) {
+      const stored = Array.from({ length: 3 + pick(7) }, (_, index) => ({
+        id: `${index}`,
+        kind: "chart" as const,
+        layout: { lg: { i: `${index}`, x: pick(12), y: pick(20), w: [3, 4, 6, 12][pick(4)], h: 2 + pick(6) } },
+      }));
+      const items = occupiedGrid(stored).map(({ id, ...lg }) => ({ id, lg, compact: pick(3) === 0 }));
+      for (const cols of [2, 4, 8]) {
+        const all = packBreakpointLayout(items, cols);
+        const kept = all.filter(() => pick(2) === 0).map(({ id: i, ...rect }) => ({ i, ...rect }));
+        const open = all.filter(({ id }) => !kept.some(({ i }) => i === id));
+        expect(packBreakpointLayout(items, cols, kept)).toEqual(open);
+
+        const elsewhere = kept.map((rect) => ({ ...rect, y: rect.y * 2 }));
+        const around = packBreakpointLayout(items, cols, elsewhere);
+        const shown = [...elsewhere, ...around];
+        expect(around.map(({ id }) => id)).toEqual(open.map(({ id }) => id));
+        expect(around.every(({ x, y, w }) => x >= 0 && y >= 0 && x + w <= cols)).toBe(true);
+        expect(shown.some((rect, index) => shown.slice(index + 1).some((other) => rectsOverlap(rect, other)))).toBe(
+          false,
+        );
+      }
+    }
+  });
+
+  it("fills the rows left between widgets that keep a stored position, in order", () => {
+    const kept = [
+      { i: "k", x: 0, y: 2, w: 2, h: 7 },
+      { i: "l", x: 0, y: 11, w: 2, h: 2 },
+    ];
+    const packed = packBreakpointLayout([metric("m1", 0), metric("m2", 3), panel("a", 0, 2, 12)], 2, kept);
+    expect(packed.map(({ id, y, h }) => ({ id, y, h }))).toEqual([
+      { id: "m1", y: 0, h: 2 },
+      { id: "m2", y: 9, h: 2 },
+      { id: "a", y: 13, h: 7 },
+    ]);
   });
 });
 
