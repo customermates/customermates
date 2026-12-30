@@ -41,7 +41,7 @@ function outcomeText(t: ReturnType<typeof useTranslations>, outcome: IncomingWeb
 export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
   const t = useTranslations();
   const intl = useHydratedIntlStore();
-  const { incomingWebhookActions } = useRootStore();
+  const { incomingWebhookDeliveryActions } = useRootStore();
   const [deliveries, setDeliveries] = useState<IncomingWebhookDeliveryDto[] | null>(null);
   const id = webhook?.id ?? null;
 
@@ -49,18 +49,18 @@ export function IncomingWebhookDeliveries({ webhook, onClose }: Props) {
     if (!id) return;
     let active = true;
     setDeliveries(null);
-    incomingWebhookActions
-      .manageIncomingWebhookAction({ action: "deliveries", id, limit: 50 })
+    incomingWebhookDeliveryActions
+      .getIncomingWebhookDeliveriesAction({ id, limit: 50 })
       .then((result) => {
         if (!active) return;
-        if (result.ok) setDeliveries(result.data.deliveries ?? []);
+        if (result.ok) setDeliveries(result.data.deliveries);
         else toastZodErrorTree(result.error);
       })
       .catch(reportApplicationError);
     return () => {
       active = false;
     };
-  }, [id, incomingWebhookActions]);
+  }, [id, incomingWebhookDeliveryActions]);
 
   if (!webhook) return null;
 

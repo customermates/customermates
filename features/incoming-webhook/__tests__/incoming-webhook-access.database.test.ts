@@ -21,7 +21,7 @@ vi.mock("next-intl/server", () => ({
 const { createRestRouteWorkspace, postAs, restRoute } = await import("@/tests/helpers/rest-route-workspace");
 const { prisma } = await import("@/prisma/db");
 const { runWithoutTenant } = await import("@/core/decorators/tenant-context");
-const { getGetIncomingWebhooksInteractor } = await import("@/core/di");
+const { getGetIncomingWebhookDeliveriesInteractor, getGetIncomingWebhooksInteractor } = await import("@/core/di");
 const { createMapping } = await import("./incoming-webhook-fixtures");
 
 const list = await restRoute("/v1/incoming-webhooks/list");
@@ -81,6 +81,11 @@ async function seedWebhook(w: Workspace, typeKey: string, name: string) {
   });
 }
 
+async function shownLog(w: Workspace, user: TenantUser, id: string): Promise<number | null> {
+  const result = await w.as(user, () => getGetIncomingWebhookDeliveriesInteractor().invoke({ id, limit: 50 }));
+  return result.ok ? result.data.deliveries.length : null;
+}
+
 const idsOf = (body: { items: Array<{ id: string }> }) => body.items.map(({ id }) => id);
 const stored = (id: string) =>
   runWithoutTenant(() =>
@@ -121,6 +126,8 @@ describeDatabase("incoming webhook access on PostgreSQL", { timeout: 180_000 }, 
     const log = await postAs(w, member, deliveries, { id: visible.id });
     expect(log.status).toBe(200);
     expect(log.body.deliveries).toHaveLength(1);
+    expect(await shownLog(w, member, visible.id)).toBe(1);
+    expect(await shownLog(w, member, hidden.id)).toBeNull();
     expect((await postAs(w, member, update, { id: visible.id, name: "Renamed" })).status).toBe(200);
   });
 
@@ -132,6 +139,7 @@ describeDatabase("incoming webhook access on PostgreSQL", { timeout: 180_000 }, 
 
     expect((await postAs(w, member, read, { id: webhook.id })).status).toBe(200);
     expect((await postAs(w, member, deliveries, { id: webhook.id })).status).toBe(404);
+    expect(await shownLog(w, member, webhook.id)).toBeNull();
     expect((await postAs(w, member, test, { id: webhook.id })).status).toBe(404);
   });
 
@@ -157,6 +165,7 @@ describeDatabase("incoming webhook access on PostgreSQL", { timeout: 180_000 }, 
     expect(idsOf(listed.body)).toEqual([]);
     expect((await postAs(other, other.admin, read, { id: webhook.id })).status).toBe(404);
     expect((await postAs(other, other.admin, deliveries, { id: webhook.id })).status).toBe(404);
+    expect(await shownLog(other, other.admin, webhook.id)).toBeNull();
     expect((await postAs(other, other.admin, update, { id: webhook.id, name: "Taken" })).status).toBe(404);
     expect((await postAs(other, other.admin, remove, { id: webhook.id })).status).toBe(404);
     expect(await stored(webhook.id)).toMatchObject({ name: "Organizations" });

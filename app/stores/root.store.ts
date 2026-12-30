@@ -89,6 +89,7 @@ import {
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-actions";
+import { getIncomingWebhookDeliveriesAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-delivery-actions";
 import {
   deleteDataViewAction,
   getDataViewShareOptionsAction,
@@ -214,6 +215,7 @@ export class RootStore {
     manageIncomingWebhookAction,
   };
   public readonly wikiActions = { getWikiHomepageSetupStateAction };
+  public readonly incomingWebhookDeliveryActions = { getIncomingWebhookDeliveriesAction };
 
   private _apiKeysStore?: ApiKeysStore;
   private _connectedAppsStore?: ConnectedAppsStore;

@@ -25,13 +25,9 @@ import { parseIncomingMapping, toIncomingDeliveryDto, toIncomingWebhookDto } fro
 import { readIncomingWebhookFields } from "./incoming-webhook-fields";
 import { isMatchableField } from "./incoming-webhook-mapping";
 import { IncomingWebhookResultSchema, ManageIncomingWebhookSchema } from "./incoming-webhook.schema";
+import { findManagedIncomingWebhook, mayManageIncomingWebhook } from "./managed-incoming-webhook";
 
 type Outcome = Validated<IncomingWebhookResult>;
-type Access = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
-
-function mayManage(access: Access, typeId: string): boolean {
-  return Boolean(access.actor && access.allowed(typeId, "create"));
-}
 
 function previewOf(plan: Awaited<ReturnType<IncomingWebhookEngine["plan"]>>): IncomingWebhookPreview {
   if (!plan.ok) {
@@ -96,16 +92,14 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
     return toIncomingWebhookDto(webhook, this.settings);
   }
 
-  private async managed(id: string, read = false): Promise<StoredIncomingWebhook | null> {
-    const [stored, access] = await Promise.all([this.repo.findWebhook(id), this.policy.load()]);
-    if (!stored || !mayManage(access, stored.typeId)) return null;
-    return !read || access.canReadType(stored.typeId) ? stored : null;
+  private managed(id: string, read = false): Promise<StoredIncomingWebhook | null> {
+    return findManagedIncomingWebhook(this.repo, this.policy, id, read);
   }
 
   private async list(typeId: string | undefined): Outcome {
     const [webhooks, access] = await Promise.all([this.repo.listWebhooks(typeId), this.policy.load()]);
     const items = webhooks
-      .filter((webhook) => mayManage(access, webhook.typeId))
+      .filter((webhook) => mayManageIncomingWebhook(access, webhook.typeId))
       .flatMap((webhook) => this.dto(webhook) ?? []);
     return { ok: true as const, data: { items } };
   }

@@ -106,6 +106,16 @@ export const IncomingWebhookDeliveryDtoSchema = z
   .strict();
 export type IncomingWebhookDeliveryDto = z.infer<typeof IncomingWebhookDeliveryDtoSchema>;
 
+export const GetIncomingWebhookDeliveriesSchema = z
+  .object({ id: z.uuid(), limit: z.number().int().min(1).max(INCOMING_WEBHOOK_LIMITS.maxDeliveriesListed) })
+  .strict();
+export type GetIncomingWebhookDeliveriesData = z.infer<typeof GetIncomingWebhookDeliveriesSchema>;
+
+export const IncomingWebhookDeliveriesSchema = z
+  .object({ deliveries: z.array(IncomingWebhookDeliveryDtoSchema) })
+  .strict();
+export type IncomingWebhookDeliveries = z.infer<typeof IncomingWebhookDeliveriesSchema>;
+
 export const IncomingWebhookFieldOptionSchema = z
   .object({
     fieldId: z.uuid(),
