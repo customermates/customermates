@@ -76,7 +76,7 @@ const SignUpFormContent = observer((props: Props) => {
         />
 
         <AppCardBody>
-          <SocialErrorToast />
+          <SocialErrorToast sendsEmail={sendsEmail} />
 
           {isInvited ? (
             <Alert className="mb-4" role="note">

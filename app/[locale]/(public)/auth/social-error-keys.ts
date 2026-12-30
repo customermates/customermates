@@ -34,7 +34,10 @@ export const SOCIAL_ERROR_KEYS: Record<string, string> = {
   user_info_is_missing: "userInfoIsMissing",
 };
 
+export const ADDRESS_NOT_CONFIRMED_KEY = "addressNotConfirmed";
+export const ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY = "addressNotConfirmedServerLog";
+
 export const socialErrorMessageKeys = (): string[] =>
-  [...new Set([...Object.values(SOCIAL_ERROR_KEYS), SOCIAL_ERROR_FALLBACK_KEY])]
+  [...new Set([...Object.values(SOCIAL_ERROR_KEYS), ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY, SOCIAL_ERROR_FALLBACK_KEY])]
     .sort()
     .map((key) => `AuthSocialErrors.${key}`);

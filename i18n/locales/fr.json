@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Votre fournisseur n’a pas confirmé cette adresse e-mail, nous n’avons donc pas pu la relier à votre compte existant. Connectez-vous plutôt avec votre mot de passe.",
     "accountNotLinkedAction": "Réinitialiser le mot de passe",
     "addressNotConfirmed": "Votre fournisseur n’a pas confirmé cette adresse e-mail, et elle appartient déjà à un espace de travail. Connectez-vous plutôt avec un lien magique envoyé à cette adresse.",
+    "addressNotConfirmedServerLog": "Votre fournisseur n’a pas confirmé cette adresse e-mail, et elle appartient déjà à un espace de travail. Créez plutôt un compte avec cette adresse et un mot de passe. La personne qui gère le serveur trouve le code de confirmation dans le journal de l’application.",
     "emailDoesNotMatch": "L’adresse e-mail renvoyée par le fournisseur ne correspond pas à celle de votre compte.",
     "emailIsMissing": "Le fournisseur n’a renvoyé aucune adresse e-mail.",
     "emailNotFound": "Aucune adresse e-mail n’a été trouvée pour ce compte social.",

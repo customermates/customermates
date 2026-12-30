@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Seu provedor não confirmou este endereço de e-mail, então não conseguimos vinculá-lo à sua conta existente. Entre com a sua senha.",
     "accountNotLinkedAction": "Redefinir senha",
     "addressNotConfirmed": "Seu provedor não confirmou este endereço de e-mail, e ele já pertence a um espaço de trabalho. Entre com um link mágico enviado para este endereço.",
+    "addressNotConfirmedServerLog": "Seu provedor não confirmou este endereço de e-mail, e ele já pertence a um espaço de trabalho. Em vez disso, crie uma conta com este endereço e uma senha. Quem administra o servidor encontra o código de confirmação no log do app.",
     "emailDoesNotMatch": "O e-mail retornado pelo provedor não corresponde ao e-mail da sua conta.",
     "emailIsMissing": "O provedor não retornou um endereço de e-mail.",
     "emailNotFound": "Nenhum endereço de e-mail foi encontrado para esta conta social.",
