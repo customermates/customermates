@@ -111,10 +111,16 @@ export function rectsOverlap(left: GridRect, right: GridRect) {
   );
 }
 
-export function firstFreeSpot(occupied: GridRect[], cols: number, w: number, h: number): { x: number; y: number } {
+export function firstFreeSpot(
+  occupied: GridRect[],
+  cols: number,
+  w: number,
+  h: number,
+  from = { x: 0, y: 0 },
+): { x: number; y: number } {
   const width = Math.min(w, cols);
-  for (let y = 0; ; y++) {
-    for (let x = 0; x <= cols - width; x++) {
+  for (let y = from.y; ; y++) {
+    for (let x = y === from.y ? from.x : 0; x <= cols - width; x++) {
       const candidate = { x, y, w: width, h };
       if (!occupied.some((rect) => rectsOverlap(rect, candidate))) return { x, y };
     }
@@ -205,6 +211,7 @@ export function placeWidgets(args: {
 }
 
 type BreakpointItem = { id: string; lg: GridRect; compact: boolean };
+type KeptRect = GridRect & { i: string };
 
 const WIDGET_COMPACT_SPAN: Record<number, number> = { 8: 4, 4: 2, 2: 2 };
 
@@ -227,11 +234,37 @@ function stretchRow(row: Array<{ id: string; w: number; h: number }>, cols: numb
   });
 }
 
-export function packBreakpointLayout(items: BreakpointItem[], cols: number, startY = 0): PlacedRect[] {
-  const ordered = [...items].sort((left, right) => left.lg.y - right.lg.y || left.lg.x - right.lg.x);
+function readingOrder(left: { x: number; y: number }, right: { x: number; y: number }) {
+  return left.y - right.y || left.x - right.x;
+}
+
+function standsOver(upper: GridRect | undefined, lower: GridRect | undefined) {
+  return upper && lower && upper.y < lower.y && upper.x < lower.x + lower.w && lower.x < upper.x + upper.w;
+}
+
+function placeAroundKept(packed: PlacedRect[], items: BreakpointItem[], cols: number, kept: KeptRect[]): PlacedRect[] {
+  const desktop = new Map(items.map((item) => [item.id, item.lg]));
+  const ordered = [...kept].sort(readingOrder);
+  const occupied: GridRect[] = [...kept];
+  let from = { x: 0, y: 0 };
+  return packed
+    .filter((rect) => !kept.some((item) => item.i === rect.id))
+    .map((rect) => {
+      const over = ordered.filter((item) => standsOver(desktop.get(item.i), desktop.get(rect.id))).at(-1);
+      if (over && readingOrder(from, over) < 0) from = over;
+      from = firstFreeSpot(occupied, cols, rect.w, rect.h, from);
+      const spot = { ...rect, ...from };
+      occupied.push(spot);
+      return spot;
+    });
+}
+
+export function packBreakpointLayout(items: BreakpointItem[], cols: number, kept: KeptRect[] = []): PlacedRect[] {
+  const ordered = [...items].sort((left, right) => readingOrder(left.lg, right.lg));
+  const keptHeights = new Map(kept.map((item) => [item.i, item.h]));
   const placed: PlacedRect[] = [];
   let row: Array<{ id: string; w: number; h: number; compact: boolean }> = [];
-  let y = startY;
+  let y = 0;
   const flush = () => {
     if (row.length === 0) return;
     const rects = stretchRow(row, cols, y);
@@ -243,10 +276,10 @@ export function packBreakpointLayout(items: BreakpointItem[], cols: number, star
     const w = Math.min(narrowSpan(item, cols), cols);
     const used = row.reduce((sum, entry) => sum + entry.w, 0);
     if (row.length > 0 && (used + w > cols || row[0].compact !== item.compact)) flush();
-    row.push({ id: item.id, w, h: item.lg.h, compact: item.compact });
+    row.push({ id: item.id, w, h: keptHeights.get(item.id) ?? item.lg.h, compact: item.compact });
   }
   flush();
-  return placed;
+  return kept.length === 0 ? placed : placeAroundKept(placed, items, cols, kept);
 }
 
 export function withLargePlacement(id: string, layout: WidgetLayout | null, placement: GridRect): WidgetLayout {

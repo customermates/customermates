@@ -113,10 +113,9 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
         layouts[breakpoint].push({ x: Math.min(x, Math.max(0, cols - geometry.w)), y, i: widget.id, ...geometry });
       });
       if (derived.length === 0) continue;
-      const bottom = Math.max(0, ...layouts[breakpoint].map((item) => item.y + item.h));
       const desktop = new Map(layouts.lg.map((item) => [item.i, item]));
       const packed = packBreakpointLayout(
-        derived.map((widget) => {
+        this.items.map((widget) => {
           const lg = desktop.get(widget.id);
           return {
             id: widget.id,
@@ -125,7 +124,7 @@ export class WidgetsStore extends BaseDataViewStore<WidgetDto> {
           };
         }),
         cols,
-        bottom,
+        layouts[breakpoint],
       );
       const byId = new Map(derived.map((widget) => [widget.id, widget]));
       for (const rect of packed) {
