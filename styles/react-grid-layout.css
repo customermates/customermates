@@ -54,6 +54,10 @@
   z-index: 10;
 }
 
+.react-grid-item.react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+
 .react-grid-item:hover > .react-resizable-handle {
   opacity: 1;
 }

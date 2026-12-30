@@ -272,6 +272,8 @@ test("shares a dashboard view with one role, then everyone, read-only for teamma
     await expect(outsiderChip).toHaveAttribute("data-view-shared", "others");
     await expect(outsider.page.getByRole("heading", { name: "Shared number", exact: true })).toBeVisible();
     await expect(outsider.page.locator("#dashboard-add-widget")).toHaveCount(0);
+    const resizeHandles = outsider.page.locator(".react-resizable-handle").filter({ visible: true });
+    await expect(resizeHandles).toHaveCount(0);
 
     const duplicateMenu = await openViewMenu(outsider.page);
     await duplicateMenu.getByRole("menuitem", { name: views.duplicate, exact: true }).click();
@@ -290,6 +292,7 @@ test("shares a dashboard view with one role, then everyone, read-only for teamma
         name: englishMessages.Dashboard.widgetEditor.editTitle.replace("{name}", "Shared number"),
       }),
     ).toBeVisible();
+    await expect(resizeHandles).toHaveCount(8);
     const copies = await database.query(
       'SELECT w."userId" FROM "Widget" w WHERE w."viewId"=$1 AND w."deletedAt" IS NULL',
       [copyId],
