@@ -14,8 +14,8 @@ const pin = (
 
 const PINNED = [
   pin("anthropic/claude-haiku-5.5", "vertexAnthropic", "eu"),
-  pin("anthropic/claude-sonnet-5.5", "vertexAnthropic", "eu"),
-  pin("typesafe-ai/jev", "digitalocean", null),
+  pin("anthropic/claude-sonnet-5.6", "vertexAnthropic", "eu"),
+  pin("typesafe-ai/jev", "typesafe-ai", null),
 ];
 
 type CatalogTier = { cost: string; min?: number; max?: number };
