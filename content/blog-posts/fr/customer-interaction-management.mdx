@@ -106,7 +106,7 @@ L’agence compte deux fondateurs, deux responsables de projet et un responsable
 
 **Liaison.** Dans les **Paramètres de la conversation**, chaque participant est lié à un contact ou créé comme nouveau contact. L’adresse ou l’identifiant est ensuite ajouté au contact, de sorte que chaque conversation ultérieure avec cette personne arrive sur le même contact. Le bloc **Coordonnées** du contact comporte un lien qui ouvre dans la boîte de réception toutes les conversations avec ce contact. Les contacts sont liés à des entreprises et à des affaires : le responsable de projet voit donc l’affaire et les utilisateurs qui lui sont attribués depuis la même fiche. Les bases du modèle de données sont sur la page [gestion des contacts](/features/contact-management).
 
-**États.** Chaque conversation est **Non lue**, **Ouverte**, **Fermée** ou **Spam**. L’état est partagé, pas propre à chaque personne, et un nouveau message entrant le ramène à **Non lue** : un fil fermé ne peut donc pas cacher une question toute fraîche.
+**États.** Chaque conversation est **Non lue**, **Ouverte**, **Fermée** ou **Spam**. L’état est partagé, pas propre à chaque personne, et un nouveau message entrant le ramène à **Non lue** : une conversation fermée ne peut donc pas cacher une question toute fraîche.
 
 **Deux vues enregistrées dans la boîte de réception.** Les filtres de la boîte de réception s’enregistrent comme vues, et vous pouvez partager une vue avec l’équipe. Une vue ne liste que les conversations que la personne qui l’ouvre peut voir : ses propres canaux et ce que ses collègues ont partagé. Avec Pro, une liste d’attente pour toute l’équipe dépend donc du partage des conversations une par une ; avec Business, les comptes partagés la rendent automatique.
 
@@ -117,13 +117,13 @@ L’agence compte deux fondateurs, deux responsables de projet et un responsable
 
 **Une routine (Customermates Cloud uniquement, utilise des crédits d’IA hébergée).** Une routine exécute Mate, l’assistant intégré, selon un planning ou sur un évènement. Le responsable commercial en crée une avec l’évènement « e-mail reçu » et cette instruction :
 
-> Lorsqu’un nouvel e-mail arrive d’un contact lié à une affaire ouverte, lisez le fil et l’affaire, puis enregistrez une réponse comme brouillon dans le fil. N’envoyez rien. Ajoutez une ligne aux notes de l’affaire pour résumer ce que le client a demandé.
+> Lorsqu’un nouvel e-mail arrive d’un contact lié à une affaire ouverte, lisez l’échange et l’affaire, puis enregistrez une réponse comme brouillon dans la conversation. N’envoyez rien. Ajoutez une ligne aux notes de l’affaire pour résumer ce que le client a demandé.
 
 L’instruction dit « brouillon » à dessein. Mate peut envoyer des messages sans nouvelle validation lorsqu’on le lui demande, et une routine s’exécute en tant que son propriétaire, avec les canaux de celui-ci : elle ne voit donc que les e-mails qui arrivent sur les canaux du responsable commercial, les siens ou ceux qui sont partagés. Les routines ont aussi des plafonds d’exécutions et de crédits, et les e-mails qui arrivent pendant qu’une exécution est en cours ou après le plafond horaire ne déclenchent aucune exécution : la routine aide donc, mais ne remplace pas le point de contrôle hebdomadaire. La [documentation des routines](/docs/app-routines) liste les limites.
 
 **Ce que cela coûte.** Cinq utilisateurs sur Pro reviennent à [[commercial.price.pro.monthly.seats.5]] par mois ; sur Business, avec des comptes partagés et davantage de comptes connectés, à [[commercial.price.business.monthly.seats.5]]. Les deux incluent des crédits d’IA hébergée mensuels par utilisateur actif, voir les [tarifs](/pricing). La facturation est mensuelle.
 
-Si vous préférez votre propre client IA, Claude, ChatGPT et d’autres clients MCP peuvent lire des fils, enregistrer des brouillons et mettre à jour des enregistrements via le [serveur MCP](/docs/mcp). Le serveur MCP n’impose pas de confirmation avant l’envoi ; que le client demande d’abord ou non dépend du client.
+Si vous préférez votre propre client IA, Claude, ChatGPT et d’autres clients MCP peuvent lire des conversations, enregistrer des brouillons et mettre à jour des enregistrements via le [serveur MCP](/docs/mcp). Le serveur MCP n’impose pas de confirmation avant l’envoi ; que le client demande d’abord ou non dépend du client.
 
 ## Mesurer la qualité des interactions sans centre de contact
 
@@ -170,7 +170,7 @@ La plupart utilisent un CRM avec une boîte de réception qui relie leurs compte
 </FaqItem>
 
 <FaqItem question="L’IA peut-elle gérer les interactions clients ?">
-L’IA peut lire un fil, le résumer et rédiger une réponse. Pour les conversations avec des clients, gardez une personne qui vérifie le brouillon et appuie sur envoyer, sauf si le cas est routinier. Dans Customermates Cloud, Mate rédige des réponses et exécute des routines avec des crédits d’IA hébergée ; les clients IA externes se connectent via MCP.
+L’IA peut lire une conversation, la résumer et rédiger une réponse. Pour les conversations avec des clients, gardez une personne qui vérifie le brouillon et appuie sur envoyer, sauf si le cas est routinier. Dans Customermates Cloud, Mate rédige des réponses et exécute des routines avec des crédits d’IA hébergée ; les clients IA externes se connectent via MCP.
 </FaqItem>
 </Faq>
 

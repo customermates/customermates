@@ -38,7 +38,7 @@ Customermates publie ce guide et est le CRM de l’exemple de migration à la fi
   <SummaryItem label="Ce que vous construisez">Cinq onglets : Lists, Contacts, Deals, Activities et un Dashboard avec des tableaux de relances et de pipeline en direct.</SummaryItem>
   <SummaryItem label="Ce qu’ajoute Google">Des réponses de formulaire qui arrivent seules dans la feuille, des alertes de modification par e-mail, et Apps Script pour un e-mail du matin listant les prochaines étapes dépassées.</SummaryItem>
   <SummaryItem label="Pour qui">Une à trois personnes, un seul processus de vente, des conversations surtout par e-mail.</SummaryItem>
-  <SummaryItem label="Où cela casse">L’accès se règle par fichier, pas par ligne. Les liens entre onglets sont du texte brut, et les fils LinkedIn ou WhatsApp n’arrivent jamais dans la feuille si personne ne les saisit.</SummaryItem>
+  <SummaryItem label="Où cela casse">L’accès se règle par fichier, pas par ligne. Les liens entre onglets sont du texte brut, et les conversations LinkedIn ou WhatsApp n’arrivent jamais dans la feuille si personne ne les saisit.</SummaryItem>
   <SummaryItem label="Comment migrer">Téléchargez en .xlsx et importez un onglet à la fois : entreprises, puis contacts, puis affaires.</SummaryItem>
 </ArticleSummary>
 
@@ -155,7 +155,7 @@ La taille est rarement le problème. Google autorise jusqu’à 20 millions de c
 
 - **Tout le monde voit tout.** Le partage fonctionne par fichier. Les plages protégées empêchent les modifications, mais l’[aide sur la protection](https://support.google.com/docs/answer/1218656) de Google dit clairement que les personnes peuvent toujours copier et exporter une feuille protégée, et que la protection « ne doit pas être utilisée comme mesure de sécurité ». Un indépendant que vous ajoutez pour mettre à jour deux affaires peut lire toute la liste de clients.
 - **Les liens sont du texte.** Si vous renommez une entreprise, tous les contacts et affaires qui utilisaient l’ancien nom ne pointent plus vers rien tant que vous n’avez pas lancé Rechercher et remplacer.
-- **Les conversations restent ailleurs.** Les fils Gmail, les messages LinkedIn et les discussions WhatsApp n’arrivent dans la feuille que si quelqu’un les résume dans Activities.
+- **Les conversations restent ailleurs.** Les échanges Gmail, les messages LinkedIn et les discussions WhatsApp n’arrivent dans la feuille que si quelqu’un les résume dans Activities.
 - **Les données personnelles se multiplient.** Chaque téléchargement, chaque copie et chaque « créer une copie pour moi » est un lieu de plus où se trouvent les données d’une personne. Quand quelqu’un fait valoir ses droits au titre du [RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj) pour consulter ses données (article 15) ou les faire effacer (article 17), vous devez toutes les retrouver.
 
 ## Rester dans Sheets, ajouter un outil ou changer ?
@@ -165,7 +165,7 @@ La taille est rarement le problème. Google autorise jusqu’à 20 millions de c
 | Une personne, quelques centaines de contacts, surtout par e-mail | Gardez le modèle ci-dessus et l’e-mail Apps Script |
 | Deux ou trois personnes, une liste d’affaires partagée, tout le monde peut tout voir | Gardez la feuille, ajoutez des vues filtrées par personne et des règles de notification |
 | Vous voulez des fonctions de CRM mais votre équipe refuse de quitter Sheets | Regardez les modules complémentaires CRM de la Place de marché Google Workspace, qui fonctionnent dans Sheets ou Gmail |
-| Plusieurs personnes se partagent des affaires, des relances sont oubliées, ou des affaires avancent dans des fils LinkedIn et WhatsApp | Passez à un CRM, en commençant par l’import ci-dessous |
+| Plusieurs personnes se partagent des affaires, des relances sont oubliées, ou des affaires avancent dans des conversations LinkedIn et WhatsApp | Passez à un CRM, en commençant par l’import ci-dessous |
 | Vous utilisez Excel ou Microsoft 365 plutôt que Google | Utilisez le [modèle de CRM Excel](/blog/excel-crm-template), qui a la même structure plus un suivi hebdomadaire par commercial |
 
 Une règle simple : dès que deux personnes modifient les mêmes affaires chaque semaine et qu’une relance a été oubliée, changez. Avant, la feuille suffit.
@@ -194,7 +194,7 @@ Les valeurs d’affaires fonctionnent différemment : dans Customermates, la va
 
 Une routine s’exécute au nom de son propriétaire, et Mate envoie des messages quand on le lui demande : la dernière phrase compte donc. Starter inclut [[commercial.entitlement.starter.includedRoutinesPerUser]] routine par utilisateur et Pro [[commercial.entitlement.pro.includedRoutinesPerUser]] ; la [documentation des routines](/docs/app-routines) donne les limites d’exécution.
 
-- **L’onglet Activities** cède la place, à partir de Pro, à la [boîte de réception unifiée](/features/unified-inbox), où les fils Gmail, Outlook, IMAP, LinkedIn, WhatsApp, Instagram et Telegram sont rattachés au contact. Starter n’a pas de boîte de réception.
+- **L’onglet Activities** cède la place, à partir de Pro, à la [boîte de réception unifiée](/features/unified-inbox), où les conversations Gmail, Outlook, IMAP, LinkedIn, WhatsApp, Instagram et Telegram sont rattachées au contact. Starter n’a pas de boîte de réception.
 
 Si vous voulez quand même une copie de reporting dans Google Sheets, des webhooks peuvent envoyer les modifications d’enregistrements à une instance [n8n](/docs/n8n) exploitée séparément, qui les écrit dans une feuille.
 
