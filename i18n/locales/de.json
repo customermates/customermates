@@ -4993,6 +4993,8 @@
       "description": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",
       "noPasskey": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt, und du hast noch keinen. Füge einen in deinem Profil hinzu und wähle den Wert dann noch einmal.",
       "openProfile": "Profil öffnen",
+      "removeDescription": "Dieser Workspace verlangt einen Passkey, bevor ein Schutz entfernt wird. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",
+      "removeNoPasskey": "Dieser Workspace verlangt einen Passkey, bevor ein Schutz entfernt wird, und du hast noch keinen. Füge einen in deinem Profil hinzu und entferne den Schutz dann noch einmal.",
       "title": "Änderung bestätigen"
     },
     "description": "Bestätige wichtige Änderungen mit deinem Fingerabdruck, deinem Gesicht oder der PIN deines Geräts. Du meldest dich an wie bisher.",

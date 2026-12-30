@@ -206,7 +206,9 @@ Certaines valeurs déclenchent quelque chose d’irréversible, par exemple un s
 
 Toute personne qui définit ensuite cette valeur dans l’application la confirme avec une clé d’accès, au plus une fois toutes les 15 minutes dans le même navigateur. Cela vaut pour un nouvel enregistrement, une modification et la modification de plusieurs enregistrements à la fois. Si un enregistrement a déjà la valeur, la question n’est pas posée de nouveau. Les membres sans clé d’accès sont invités à en ajouter une d’abord.
 
-L’historique de l’enregistrement affiche alors **confirmé avec une clé d’accès** avec la personne et l’heure. Avec l’API REST et MCP, la même entrée contient `changes.confirmation` avec `at`, `userId`, `passkeyId` et `fieldIds`.
+Pour enlever de nouveau la protection, cliquez sur **Retirer** à côté de la valeur. Il faut **Modifier** sur **Entreprise** et la même confirmation ; une seule clé d’accès suffit. Si vous n’en avez plus, reconnectez-vous et [ajoutez-en d’abord une nouvelle](/docs/app-profile#passkeys).
+
+Lorsqu’une valeur a été confirmée, l’historique de l’enregistrement affiche **confirmé avec une clé d’accès** avec la personne et l’heure. Avec l’API REST et MCP, la même entrée contient `changes.confirmation` avec `at`, `userId`, `passkeyId` et `fieldIds`.
 
 L’API, les applications d’IA connectées, les importations et les automatisations peuvent toujours définir la valeur, mais elles ne peuvent ni confirmer ni ajouter cette marque. Si un programme réagit à la valeur, faites-lui donc vérifier `changes.confirmation` d’abord. L’ajout et le retrait d’une valeur protégée figurent dans le [Journal d’audit](app:settings/activity).
 

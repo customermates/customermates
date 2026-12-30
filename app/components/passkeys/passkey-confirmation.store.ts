@@ -14,25 +14,32 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { passkeyObstacle, passkeyRefusal, type PasskeyObstacle } from "./passkey-obstacle";
 
 type PasskeyConfirmationStatus = "loading" | "ready" | "notUsed" | "noPasskey" | PasskeyObstacle;
+type PasskeyConfirmationPurpose = "takeValue" | "removeProtection";
 
 export class PasskeyConfirmationStore extends BaseModalStore {
   status: PasskeyConfirmationStatus = "loading";
+  purpose: PasskeyConfirmationPurpose = "takeValue";
   private options: PasskeyConfirmationOptions | null = null;
   private waiting: Array<(confirmed: boolean) => void> = [];
 
   constructor(rootStore: RootStore) {
     super(rootStore, {});
-    makeObservable(this, { status: observable, setStatus: action });
+    makeObservable(this, { status: observable, purpose: observable, setStatus: action, setPurpose: action });
   }
+
+  setPurpose = (purpose: PasskeyConfirmationPurpose) => {
+    this.purpose = purpose;
+  };
 
   setStatus = (status: PasskeyConfirmationStatus) => {
     this.status = status;
   };
 
-  request = (): Promise<boolean> =>
+  request = (purpose: PasskeyConfirmationPurpose = "takeValue"): Promise<boolean> =>
     new Promise((resolve) => {
       this.waiting.push(resolve);
       if (this.isOpen) return;
+      this.setPurpose(purpose);
       this.open();
       runUserAction(this.prepare);
     });

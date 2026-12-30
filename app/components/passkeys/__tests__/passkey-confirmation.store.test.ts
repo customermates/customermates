@@ -76,6 +76,17 @@ describe("PasskeyConfirmationStore", () => {
     expect(actions.startPasskeyConfirmationAction).toHaveBeenCalledOnce();
   });
 
+  it("says what the passkey is for, and speaks of a value again the next time", async () => {
+    const { store } = newStore();
+    void store.request("removeProtection");
+    await status(store, "ready");
+    expect(store.purpose).toBe("removeProtection");
+    store.close();
+
+    void store.request();
+    expect(store.purpose).toBe("takeValue");
+  });
+
   it("stays open for another try when the device did not answer", async () => {
     const { store } = newStore();
     void store.request();

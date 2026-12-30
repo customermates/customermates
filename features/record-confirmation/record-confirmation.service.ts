@@ -9,8 +9,7 @@ import type { RecordConfirmationRepo } from "./record-confirmation.repo";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { passkeyLogin } from "@/features/passkey/passkey-login";
-import { PASSKEY_CONFIRMATION_MS } from "@/features/passkey/passkey.schema";
+import { passkeyLogin, recentPasskeyConfirmation } from "@/features/passkey/passkey-login";
 import { holdsOption, selectedOptionIds } from "@/features/records/record-model-validation";
 import { decodeRecordValue } from "@/features/records/record-storage";
 
@@ -37,9 +36,7 @@ export class RecordConfirmationService extends UserAccessor {
 
     const now = this.clock();
     const login = await passkeyLogin(this.authService, this.user, now);
-    const confirmation =
-      login &&
-      (await this.passkeys.findConfirmation(login.sessionId, new Date(now.getTime() - PASSKEY_CONFIRMATION_MS)));
+    const confirmation = login && (await recentPasskeyConfirmation(this.passkeys, login, now));
     if (!confirmation) throw unwindFailure(CustomErrorCode.recordConfirmationRequired, "conflict");
 
     return {

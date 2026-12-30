@@ -206,7 +206,9 @@ Niektóre wartości uruchamiają coś, czego nie da się cofnąć, na przykład 
 
 Kto potem ustawia tę wartość w aplikacji, potwierdza ją kluczem dostępu, najwyżej raz na 15 minut w tej samej przeglądarce. Dotyczy to nowego rekordu, zmiany rekordu i zmiany wielu rekordów naraz. Jeśli rekord ma już tę wartość, pytanie się nie powtarza. Członkowie bez klucza dostępu widzą prośbę, aby najpierw go dodać.
 
-Historia rekordu pokazuje wtedy **potwierdzono kluczem dostępu** wraz z osobą i godziną. W REST API i MCP ten sam wpis zawiera `changes.confirmation` z polami `at`, `userId`, `passkeyId` i `fieldIds`.
+Aby znów wyłączyć ochronę, kliknij **Usuń** obok wartości. Potrzebujesz do tego uprawnienia **Firma** **Edycja** i takiego samego potwierdzenia; wystarczy jeden klucz dostępu. Jeśli nie masz już żadnego, zaloguj się ponownie i [najpierw dodaj nowy](/docs/app-profile#passkeys).
+
+Gdy wartość została potwierdzona, historia rekordu pokazuje **potwierdzono kluczem dostępu** wraz z osobą i godziną. W REST API i MCP ten sam wpis zawiera `changes.confirmation` z polami `at`, `userId`, `passkeyId` i `fieldIds`.
 
 API, połączone aplikacje AI, importy i automatyzacje nadal mogą ustawić tę wartość, ale nie mogą jej potwierdzić ani dodać tego oznaczenia. Jeśli więc jakiś program reaguje na tę wartość, niech najpierw sprawdzi `changes.confirmation`. Dodanie i usunięcie chronionej wartości zapisuje [Dziennik audytu](app:settings/activity).
 

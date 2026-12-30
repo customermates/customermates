@@ -206,7 +206,9 @@ Some values start something you cannot take back, for example a status that says
 
 Whoever then sets this value in the app confirms with a passkey, at most once every 15 minutes in the same browser. This applies to a new record, a change and a change of several records at once. A record that already has the value is not asked about again. Members without a passkey are asked to add one first.
 
-The history of the record then shows **confirmed with a passkey** with the person and the time. Over the REST API and MCP, the same history entry carries `changes.confirmation` with `at`, `userId`, `passkeyId` and `fieldIds`.
+To take the protection away again, click **Remove** next to the value. This needs **Company** **Edit** and the same confirmation; one passkey is enough. If you no longer have one, sign in again and [add a new one](/docs/app-profile#passkeys) first.
+
+Once a value has been confirmed, the history of the record shows **confirmed with a passkey** with the person and the time. Over the REST API and MCP, the same history entry carries `changes.confirmation` with `at`, `userId`, `passkeyId` and `fieldIds`.
 
 The API, connected AI apps, imports and automations can still set the value, but they can neither confirm nor add this mark. So if a program acts on the value, let it check `changes.confirmation` first. Adding and removing a protected value is recorded in [Audit log](app:settings/activity).
 

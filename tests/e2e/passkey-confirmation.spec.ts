@@ -125,6 +125,35 @@ for (const viewport of VIEWPORTS) {
       await picture("7-history");
 
       await database.query(
+        'UPDATE "PasskeySession" SET "confirmedAt" = NOW() - INTERVAL \'16 minutes\' WHERE "confirmedAt" IS NOT NULL AND "sessionId" IN (SELECT "id" FROM "AuthSession" WHERE "userId" = $1)',
+        [workspace.authUserId],
+      );
+      await page.goto(companyPath(companyId, "/settings/general"));
+      const removeButton = setting.getByRole("button", { name: /^Remove protection:/ });
+      const removing = page.getByRole("alertdialog", { name: "Remove this protection?", exact: true });
+      await clickHydrated(removeButton);
+      await removing.getByRole("button", { name: "Remove", exact: true }).click();
+      await expect(question).toContainText("asks for a passkey before a protection is removed");
+      await expect(question.getByRole("button", { name: "Confirm with passkey", exact: true })).toBeEnabled();
+      await picture("8-confirm-removal");
+      await question.getByRole("button", { name: "Cancel", exact: true }).click();
+      await expect(question).not.toBeVisible();
+      await expect(removing).not.toBeVisible();
+      await expect(removeButton).toBeFocused();
+      await page.reload();
+      await expect(setting.locator("[data-record-confirmation]")).toContainText("Won");
+
+      await clickHydrated(removeButton);
+      await removing.getByRole("button", { name: "Remove", exact: true }).click();
+      await question.getByRole("button", { name: "Confirm with passkey", exact: true }).click();
+      await expect(question).not.toBeVisible();
+      await expect(removing).not.toBeVisible();
+      await messageShownAndGone(page, "Protection removed");
+      await expect(setting).toContainText("No value needs a confirmation yet.");
+      await page.reload();
+      await expect(setting).toContainText("No value needs a confirmation yet.");
+
+      await database.query(
         'UPDATE "AuthSession" SET "createdAt" = NOW() - INTERVAL \'16 minutes\' WHERE "userId" = $1',
         [workspace.authUserId],
       );
@@ -133,7 +162,7 @@ for (const viewport of VIEWPORTS) {
       await expect(page.locator("#settings-passkeys-add")).toHaveCount(0);
       await expect(section).toContainText(/added \w+ \d+, \d{4} · last used \S/);
       await section.scrollIntoViewIfNeeded();
-      await picture("8-sign-in-again");
+      await picture("9-sign-in-again");
       await clickHydrated(page.locator("#settings-passkeys-sign-in"));
       await expect(page).toHaveURL(/\/auth\/signin\?callbackURL=/);
     });

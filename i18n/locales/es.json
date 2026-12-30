@@ -4993,6 +4993,8 @@
       "description": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor. Tu confirmación vale 15 minutos en este navegador.",
       "noPasskey": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a elegir el valor.",
       "openProfile": "Abrir el perfil",
+      "removeDescription": "Este espacio de trabajo pide una llave de acceso antes de quitar una protección. Tu confirmación vale 15 minutos en este navegador.",
+      "removeNoPasskey": "Este espacio de trabajo pide una llave de acceso antes de quitar una protección, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a quitar la protección.",
       "title": "Confirma este cambio"
     },
     "description": "Confirma los cambios importantes con tu huella, tu cara o el PIN de tu dispositivo. Inicias sesión como siempre.",

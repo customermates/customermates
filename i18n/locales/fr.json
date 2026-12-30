@@ -4993,6 +4993,8 @@
       "description": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur. Votre confirmation vaut 15 minutes dans ce navigateur.",
       "noPasskey": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis choisissez de nouveau la valeur.",
       "openProfile": "Ouvrir le profil",
+      "removeDescription": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "removeNoPasskey": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis retirez de nouveau la protection.",
       "title": "Confirmez cette modification"
     },
     "description": "Confirmez les modifications importantes avec votre empreinte, votre visage ou le code PIN de votre appareil. Vous vous connectez comme avant.",

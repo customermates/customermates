@@ -530,13 +530,81 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     );
   });
 
+  const removeRule = (browser: Browser, ruleId: string) =>
+    inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: ruleId }));
+
+  async function protectedValues(browser: Browser): Promise<string[]> {
+    const settings = await inBrowser(browser, () => di.getGetRecordConfirmationSettingsInteractor().invoke());
+    if (!settings.ok) throw new Error(JSON.stringify(settings));
+    return settings.data.rules.map((rule) => rule.id);
+  }
+
+  it("removes a protected value only after a confirmation in the same browser from the last 15 minutes", async () => {
+    const { browser, passkey, ruleId } = await protectedBrowser();
+    const secondBrowser = await signIn(owner);
+    const refused = refusedWith("recordConfirmationRequired");
+
+    expect(await removeRule(browser, ruleId)).toMatchObject(refused);
+    expect(await removeRule(browser, randomUUID())).toMatchObject(refusedWith("recordConfirmationChoiceNotFound"));
+
+    await confirm(browser, passkey);
+    expect(await removeRule(secondBrowser, ruleId)).toMatchObject(refused);
+    await client.query('UPDATE "PasskeySession" SET "confirmedAt" = $1 WHERE "sessionId" = $2', [
+      new Date(Date.now() - EXPIRED_MS),
+      browser.sessionId,
+    ]);
+    expect(await removeRule(browser, ruleId)).toMatchObject(refused);
+    expect(await protectedValues(browser)).toEqual([ruleId]);
+
+    await confirm(browser, passkey);
+    expect(await removeRule(browser, ruleId)).toEqual({ ok: true, data: ruleId });
+    expect(await protectedValues(browser)).toEqual([]);
+  });
+
+  it("keeps the protection when every passkey is gone, and takes one new passkey to remove it", async () => {
+    const { browser, passkey, ruleId } = await protectedBrowser();
+    await confirm(browser, passkey);
+    const passkeys = await inBrowser(browser, () => di.getGetPasskeysInteractor().invoke());
+    if (!passkeys.ok) throw new Error(JSON.stringify(passkeys));
+    for (const { id: passkeyId } of passkeys.data.passkeys)
+      await inBrowser(browser, () => di.getRemovePasskeyInteractor().invoke({ id: passkeyId }));
+
+    expect(await removeRule(browser, ruleId)).toMatchObject(refusedWith("recordConfirmationRequired"));
+    expect(await inBrowser(browser, () => di.getStartPasskeyConfirmationInteractor().invoke())).toEqual({
+      ok: true,
+      data: null,
+    });
+
+    const oldBrowser = await signIn(owner, new Date(Date.now() - EXPIRED_MS));
+    const added = createSoftwarePasskey({ origin: ORIGIN });
+    expect(await addPasskey(oldBrowser, added)).toMatchObject(refusedWith("passkeyFreshSignInRequired"));
+
+    const newBrowser = await signIn(owner);
+    expect(await addPasskey(newBrowser, added)).toMatchObject({ ok: true });
+    expect(await removeRule(newBrowser, ruleId)).toMatchObject(refusedWith("recordConfirmationRequired"));
+    await confirm(newBrowser, added);
+    expect(await removeRule(newBrowser, ruleId)).toEqual({ ok: true, data: ruleId });
+  });
+
+  it("lets a colleague who may manage the workspace remove it with a passkey of their own", async () => {
+    const { ruleId } = await protectedBrowser();
+    const colleagueBrowser = await signIn(colleague);
+    expect(await removeRule(colleagueBrowser, ruleId)).toMatchObject(refusedWith("recordConfirmationRequired"));
+
+    const passkey = createSoftwarePasskey({ origin: ORIGIN });
+    await addPasskey(colleagueBrowser, passkey);
+    await confirm(colleagueBrowser, passkey);
+    expect(await removeRule(colleagueBrowser, ruleId)).toEqual({ ok: true, data: ruleId });
+  });
+
   it("protects a value only for a person with two passkeys, once per value, and stops when the rule is removed", async () => {
     const browser = await signIn(owner);
+    const passkey = createSoftwarePasskey({ origin: ORIGIN });
     const addRule = () => inBrowser(browser, () => di.getAddRecordConfirmationRuleInteractor().invoke(wonDeals()));
     const twoPasskeys = refusedWith("recordConfirmationTwoPasskeys");
 
     expect(await addRule()).toMatchObject(twoPasskeys);
-    await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }));
+    await addPasskey(browser, passkey);
     expect(await addRule()).toMatchObject(twoPasskeys);
     await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }), "Laptop");
     const rule = await addRule();
@@ -547,9 +615,11 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
       asksForPasskey,
     );
-    expect(
-      await inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: rule.data.id })),
-    ).toMatchObject({ ok: true });
+    await confirm(browser, passkey);
+    expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
+    await client.query('UPDATE "PasskeySession" SET "confirmedAt" = NULL, "passkeyId" = NULL WHERE "sessionId" = $1', [
+      browser.sessionId,
+    ]);
     expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject({
       ok: true,
     });

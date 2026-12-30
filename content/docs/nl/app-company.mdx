@@ -206,7 +206,9 @@ Sommige waarden zetten iets in gang dat je niet kunt terugdraaien, bijvoorbeeld 
 
 Wie deze waarde daarna in de app instelt, bevestigt met een passkey, hooguit één keer per 15 minuten in dezelfde browser. Dat geldt voor een nieuw record, een wijziging en een wijziging van meerdere records tegelijk. Heeft een record de waarde al, dan wordt er niet opnieuw gevraagd. Leden zonder passkey krijgen de vraag er eerst een toe te voegen.
 
-De geschiedenis van het record toont dan **bevestigd met passkey** met de persoon en het tijdstip. Via de REST API en MCP bevat dezelfde vermelding `changes.confirmation` met `at`, `userId`, `passkeyId` en `fieldIds`.
+Wil je de beveiliging weer opheffen, klik dan naast de waarde op **Verwijderen**. Daarvoor heb je **Bedrijf** **Bewerken** en dezelfde bevestiging nodig; één passkey is genoeg. Heb je er geen meer, log dan opnieuw in en [voeg eerst een nieuwe toe](/docs/app-profile#passkeys).
+
+Is een waarde bevestigd, dan toont de geschiedenis van het record **bevestigd met passkey** met de persoon en het tijdstip. Via de REST API en MCP bevat dezelfde vermelding `changes.confirmation` met `at`, `userId`, `passkeyId` en `fieldIds`.
 
 De API, verbonden AI-apps, imports en automatiseringen kunnen de waarde nog steeds instellen, maar ze kunnen niet bevestigen en deze markering niet toevoegen. Laat een programma dat op de waarde reageert dus eerst `changes.confirmation` controleren. Het toevoegen en verwijderen van een beveiligde waarde staat in de [Auditlog](app:settings/activity).
 

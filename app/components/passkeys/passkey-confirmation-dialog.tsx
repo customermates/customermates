@@ -14,6 +14,7 @@ export const PasskeyConfirmationDialog = observer(() => {
   const router = useRouter();
   const { navigationGuard, passkeyConfirmationStore: store } = useRootStore();
   const { status } = store;
+  const removesProtection = store.purpose === "removeProtection";
 
   function openProfile() {
     store.close();
@@ -24,7 +25,9 @@ export const PasskeyConfirmationDialog = observer(() => {
     status === "noPasskey"
       ? {
           confirmLabel: t("Passkeys.confirmation.openProfile"),
-          description: t("Passkeys.confirmation.noPasskey"),
+          description: removesProtection
+            ? t("Passkeys.confirmation.removeNoPasskey")
+            : t("Passkeys.confirmation.noPasskey"),
           onConfirm: openProfile,
         }
       : status === "unsupported"
@@ -33,7 +36,9 @@ export const PasskeyConfirmationDialog = observer(() => {
           ? { description: t("Common.errors.passkeyWrongAddress") }
           : {
               confirmLabel: t("Passkeys.confirmation.confirm"),
-              description: t("Passkeys.confirmation.description"),
+              description: removesProtection
+                ? t("Passkeys.confirmation.removeDescription")
+                : t("Passkeys.confirmation.description"),
               onConfirm: store.confirm,
             };
 

@@ -4993,6 +4993,8 @@
       "description": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore. La tua conferma vale 15 minuti in questo browser.",
       "noPasskey": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi scegli di nuovo il valore.",
       "openProfile": "Apri il profilo",
+      "removeDescription": "Questo spazio di lavoro chiede una passkey prima che una protezione venga rimossa. La tua conferma vale 15 minuti in questo browser.",
+      "removeNoPasskey": "Questo spazio di lavoro chiede una passkey prima che una protezione venga rimossa, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi rimuovi di nuovo la protezione.",
       "title": "Conferma questa modifica"
     },
     "description": "Conferma le modifiche importanti con l’impronta, il volto o il PIN del dispositivo. Accedi come prima.",

@@ -3459,6 +3459,7 @@ export const getRemoveRecordConfirmationRuleInteractor = () =>
     getRecordConfirmationRepo(),
     getRecordRepo(),
     getRecordAccessPolicy(),
+    getPasskeyRepo(),
     getAuthService(),
     getEventService(),
   );

@@ -206,7 +206,9 @@ Algunos valores inician algo que no se puede deshacer, por ejemplo un estado que
 
 Quien asigne después ese valor en la app lo confirma con una llave de acceso, como máximo una vez cada 15 minutos en el mismo navegador. Esto vale para un registro nuevo, un cambio y un cambio de varios registros a la vez. Si un registro ya tiene el valor, no se pregunta de nuevo. A los miembros sin llave de acceso se les pide que añadan una primero.
 
-El historial del registro muestra entonces **confirmado con llave de acceso** con la persona y la hora. En la API REST y MCP, la misma entrada lleva `changes.confirmation` con `at`, `userId`, `passkeyId` y `fieldIds`.
+Para volver a quitar la protección, haz clic en **Quitar** junto al valor. Necesitas **Empresa** **Editar** y la misma confirmación; basta con una llave de acceso. Si ya no tienes ninguna, vuelve a iniciar sesión y [añade antes una nueva](/docs/app-profile#passkeys).
+
+Cuando se ha confirmado un valor, el historial del registro muestra **confirmado con llave de acceso** con la persona y la hora. En la API REST y MCP, la misma entrada lleva `changes.confirmation` con `at`, `userId`, `passkeyId` y `fieldIds`.
 
 La API, las apps de IA conectadas, las importaciones y las automatizaciones pueden seguir asignando el valor, pero no pueden confirmarlo ni añadir esta marca. Por eso, si un programa actúa según el valor, haz que compruebe antes `changes.confirmation`. Añadir y quitar un valor protegido queda en el [Registro de auditoría](app:settings/activity).
 

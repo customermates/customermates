@@ -4993,6 +4993,8 @@
       "description": "This workspace asks for a passkey before a record takes this value. Your confirmation counts for 15 minutes in this browser.",
       "noPasskey": "This workspace asks for a passkey before a record takes this value, and you have none yet. Add one in your profile, then choose the value again.",
       "openProfile": "Open profile",
+      "removeDescription": "This workspace asks for a passkey before a protection is removed. Your confirmation counts for 15 minutes in this browser.",
+      "removeNoPasskey": "This workspace asks for a passkey before a protection is removed, and you have none yet. Add one in your profile, then remove the protection again.",
       "title": "Confirm this change"
     },
     "description": "Confirm important changes with your fingerprint, your face or your device PIN. You sign in as before.",

@@ -206,7 +206,9 @@ Alcuni valori avviano qualcosa che non si può annullare, per esempio uno stato 
 
 Chi poi imposta questo valore nell’app lo conferma con una passkey, al massimo una volta ogni 15 minuti nello stesso browser. Vale per un nuovo record, per una modifica e per la modifica di più record insieme. Se un record ha già il valore, la domanda non viene ripetuta. Ai membri senza passkey viene chiesto di aggiungerne prima una.
 
-La cronologia del record mostra poi **confermato con passkey** con la persona e l’ora. Con l’API REST e MCP, la stessa voce contiene `changes.confirmation` con `at`, `userId`, `passkeyId` e `fieldIds`.
+Per togliere di nuovo la protezione, fai clic su **Rimuovi** accanto al valore. Servono **Modifica** su **Azienda** e la stessa conferma; basta una passkey. Se non ne hai più nessuna, accedi di nuovo e [aggiungine prima una nuova](/docs/app-profile#passkeys).
+
+Quando un valore è stato confermato, la cronologia del record mostra **confermato con passkey** con la persona e l’ora. Con l’API REST e MCP, la stessa voce contiene `changes.confirmation` con `at`, `userId`, `passkeyId` e `fieldIds`.
 
 L’API, le app di IA collegate, le importazioni e le automazioni possono ancora impostare il valore, ma non possono confermare né aggiungere questo segno. Se quindi un programma reagisce al valore, fagli prima controllare `changes.confirmation`. L’aggiunta e la rimozione di un valore protetto si trovano nel [Registro attività](app:settings/activity).
 

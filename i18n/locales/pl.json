@@ -4993,6 +4993,8 @@
       "description": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",
       "noPasskey": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość, a Ty nie masz jeszcze żadnego. Dodaj go w swoim profilu, a potem wybierz wartość ponownie.",
       "openProfile": "Otwórz profil",
+      "removeDescription": "Ta przestrzeń robocza wymaga klucza dostępu przed usunięciem ochrony. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",
+      "removeNoPasskey": "Ta przestrzeń robocza wymaga klucza dostępu przed usunięciem ochrony, a Ty nie masz jeszcze żadnego. Dodaj go w swoim profilu, a potem usuń ochronę ponownie.",
       "title": "Potwierdź tę zmianę"
     },
     "description": "Potwierdzaj ważne zmiany odciskiem palca, twarzą lub kodem PIN urządzenia. Logowanie działa tak jak dotąd.",

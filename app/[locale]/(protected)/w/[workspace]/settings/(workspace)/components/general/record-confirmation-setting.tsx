@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { toChipColor } from "@/constants/chip-colors";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 import { confirmableChoice, confirmableChoiceName } from "@/features/record-confirmation/confirmable-lists";
 
 import { removeRecordConfirmationRuleAction } from "../../actions";
@@ -48,7 +49,14 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
       confirmLabel: t("Common.actions.remove"),
       successKey: "RecordConfirmation.removed",
       onConfirm: async () => {
-        const result = await removeRecordConfirmationRuleAction({ id });
+        let result = await removeRecordConfirmationRuleAction({ id });
+        if (!result.ok && result.code === CustomErrorCode.recordConfirmationRequired) {
+          if (!(await rootStore.passkeyConfirmationStore.request("removeProtection"))) {
+            rootStore.deleteConfirmationModalStore.close();
+            return false;
+          }
+          result = await removeRecordConfirmationRuleAction({ id });
+        }
         if (!result.ok) {
           toastZodErrorTree(result.error);
           return false;

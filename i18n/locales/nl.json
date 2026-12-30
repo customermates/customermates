@@ -4993,6 +4993,8 @@
       "description": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt. Je bevestiging geldt 15 minuten in deze browser.",
       "noPasskey": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt, en je hebt er nog geen. Voeg er een toe in je profiel en kies de waarde daarna opnieuw.",
       "openProfile": "Profiel openen",
+      "removeDescription": "Deze werkruimte vraagt om een passkey voordat een beveiliging wordt verwijderd. Je bevestiging geldt 15 minuten in deze browser.",
+      "removeNoPasskey": "Deze werkruimte vraagt om een passkey voordat een beveiliging wordt verwijderd, en je hebt er nog geen. Voeg er een toe in je profiel en verwijder de beveiliging daarna opnieuw.",
       "title": "Bevestig deze wijziging"
     },
     "description": "Bevestig belangrijke wijzigingen met je vingerafdruk, je gezicht of de pincode van je apparaat. Je logt in zoals voorheen.",

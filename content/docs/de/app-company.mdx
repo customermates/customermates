@@ -206,7 +206,9 @@ Manche Werte lösen etwas aus, das sich nicht zurücknehmen lässt, zum Beispiel
 
 Wer diesen Wert danach in der App setzt, bestätigt mit einem Passkey, höchstens einmal in 15 Minuten im selben Browser. Das gilt für einen neuen Datensatz, eine Änderung und eine Änderung mehrerer Datensätze auf einmal. Hat ein Datensatz den Wert schon, wird nicht noch einmal gefragt. Mitglieder ohne Passkey werden gebeten, zuerst einen hinzuzufügen.
 
-Der Verlauf des Datensatzes zeigt dann **mit Passkey bestätigt** mit Person und Zeitpunkt. Über die REST API und MCP enthält derselbe Eintrag `changes.confirmation` mit `at`, `userId`, `passkeyId` und `fieldIds`.
+Um den Schutz wieder aufzuheben, klicken Sie neben dem Wert auf **Entfernen**. Dafür brauchen Sie **Unternehmen** **Bearbeiten** und dieselbe Bestätigung; ein Passkey genügt. Haben Sie keinen mehr, melden Sie sich neu an und [fügen zuerst einen neuen hinzu](/docs/app-profile#passkeys).
+
+Wurde ein Wert bestätigt, zeigt der Verlauf des Datensatzes **mit Passkey bestätigt** mit Person und Zeitpunkt. Über die REST API und MCP enthält derselbe Eintrag `changes.confirmation` mit `at`, `userId`, `passkeyId` und `fieldIds`.
 
 Die API, verbundene KI-Apps, Importe und Automationen können den Wert weiterhin setzen, aber weder bestätigen noch diese Kennzeichnung setzen. Wenn also ein Programm auf den Wert reagiert, lassen Sie es zuerst `changes.confirmation` prüfen. Das Hinzufügen und Entfernen eines geschützten Werts steht im [Audit-Log](app:settings/activity).
 
