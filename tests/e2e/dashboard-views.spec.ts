@@ -380,13 +380,15 @@ async function openDashboardSlowly(page: Page, database: Client, whileLoading?: 
   await page.locator("#nav-dashboard").hover();
   await loadingViewFetched;
   await page.evaluate(() => {
-    const tops = { loading: [] as number[], page: [] as number[] };
+    const tops = { loading: [] as number[], page: [] as number[], pageWidths: [] as number[] };
     Object.assign(window, { cardTops: tops });
     const look = () => {
       const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
       const seen = document.querySelector("#global-data-views") ? tops.page : tops.loading;
       const top = card?.getBoundingClientRect().top;
       if (top !== undefined && seen.at(-1) !== top) seen.push(top);
+      const width = card?.matches("[data-focus-target]") ? card.getBoundingClientRect().width : undefined;
+      if (width !== undefined && tops.pageWidths.at(-1) !== width) tops.pageWidths.push(width);
       requestAnimationFrame(look);
     };
     look();
@@ -409,10 +411,12 @@ async function openDashboardSlowly(page: Page, database: Client, whileLoading?: 
 async function expectOnePlaceOfTheFirstCard(page: Page, when: string) {
   await page.waitForLoadState("networkidle");
   const tops = await page.evaluate(
-    () => (window as unknown as { cardTops: { loading: number[]; page: number[] } }).cardTops,
+    () =>
+      (window as unknown as { cardTops: { loading: number[]; page: number[]; pageWidths: number[] } }).cardTops,
   );
   expect(tops.loading, `one place in the loading view ${when}`).toHaveLength(1);
   expect(tops.page, `the same place on the page ${when}`).toEqual(tops.loading);
+  expect(tops.pageWidths, `one width on the page ${when}`).toHaveLength(1);
 }
 
 test("keeps the widgets where the loading view showed them once the dashboard is there", async ({
@@ -463,6 +467,8 @@ test("shows as many cards in a row while it loads as the dashboard then has, alo
   await page.setViewportSize({ width: 1440, height: 900 });
 
   for (const besideMate of [false, true]) {
+    // Resting on the link, the mouse would fetch the loading view before `openDashboardSlowly` waits for it.
+    await page.mouse.move(720, 450);
     await page.goto(pagePath(page, "/notifications"));
     await page.waitForLoadState("networkidle");
     if (besideMate) {

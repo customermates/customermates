@@ -4,7 +4,7 @@ import type { DiscoveredRecordTypes } from "@/features/records/discover-record-t
 import type { DashboardWidgets } from "@/features/widget/get-widgets.interactor";
 import type { UnfinishedSetup } from "@/ee/workspace-setup/unfinished-setup";
 import type { ExampleRecordsNotice as ExampleRecords } from "@/ee/workspace-setup/example-record.schema";
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Layout, ResponsiveLayouts } from "react-grid-layout/legacy";
 
 import { BarChart3 } from "lucide-react";
@@ -38,7 +38,7 @@ import { useOpenCreateList } from "@/app/components/create-palette/use-open-crea
 
 import { DashboardAccentContext, dashboardAccent } from "./dashboard-accent";
 import { DashboardPageSkeleton } from "./dashboard-page-skeleton";
-import { DASHBOARD_GRID_MARGIN, DASHBOARD_ROW_HEIGHT, GRID_BREAKPOINTS, GRID_COLS } from "./grid.constants";
+import { DASHBOARD_GRID_MARGIN, DASHBOARD_ROW_HEIGHT } from "./grid.constants";
 import { useWidgetSteps } from "./use-widget-steps";
 import { WidgetCard } from "./widget-card";
 import {
@@ -61,13 +61,10 @@ function GridLoading() {
   );
 }
 
-const ResponsiveGridLayout = dynamic(
-  () =>
-    import("react-grid-layout/legacy").then(
-      ({ Responsive, WidthProvider }) => WidthProvider(Responsive) as ComponentType<any>,
-    ),
-  { ssr: false, loading: GridLoading },
-);
+const DashboardGrid = dynamic(() => import("./dashboard-grid").then((mod) => mod.DashboardGrid), {
+  ssr: false,
+  loading: GridLoading,
+});
 
 type Props = {
   dashboard: DashboardWidgets;
@@ -313,14 +310,12 @@ const DashboardPageViewContent = observer(function DashboardPageView({
       break;
     case "content":
       body = (
-        <ResponsiveGridLayout
-          breakpoints={GRID_BREAKPOINTS}
+        <DashboardGrid
           className={
             touchInput
               ? "layout touch-scrollable animate-page-result-in motion-reduce:animate-none"
               : "layout animate-page-result-in motion-reduce:animate-none"
           }
-          cols={GRID_COLS}
           compactType="vertical"
           containerPadding={[0, 0]}
           draggableCancel={WIDGET_INTERACTIVE_SELECTOR}
@@ -359,7 +354,7 @@ const DashboardPageViewContent = observer(function DashboardPageView({
               />
             </div>
           ))}
-        </ResponsiveGridLayout>
+        </DashboardGrid>
       );
       break;
     default: {
