@@ -1,6 +1,6 @@
 # Making a product change
 
-Every change to the product repository is built and proven locally on its own change branch, reviewed by someone other than its author, then published as one pull request to protected `main`. `main` accepts only a squash-merged pull request whose required checks pass and that carries a Code Owner approval. A maintainer merges in the GitHub interface, and the merge is the production release. Branch names, commit headers, pull-request titles and the four required description sections are defined in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md); this page covers the rest of the route and what trips people up.
+Every change to the product repository is built and proven locally on its own change branch, reviewed by someone other than its author, then published as one pull request to protected `main`. `main` accepts only a squash-merged pull request whose required checks pass and that carries a Code Owner approval; [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) names the one exception to the checks, a security fix. A maintainer merges in the GitHub interface, and the merge is the production release. Branch names, commit headers, pull-request titles and the four required description sections are defined in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md); this page covers the rest of the route and what trips people up.
 
 Two rules apply throughout:
 
