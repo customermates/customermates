@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Browser, Page, TestInfo } from "@playwright/test";
 
 import { marketingLocalesForPath } from "../../i18n/locale-registry";
 
@@ -17,6 +17,7 @@ const VIEWPORTS = [
 const TILES = ["chatgpt", "claude", "linkedin", "whatsapp"] as const;
 const COLUMN_CLEARANCE_PX = 24;
 const SAMPLES = 12;
+const PAINTED_FRAMES = 30;
 
 type Box = { left: number; top: number; right: number; bottom: number };
 type LabelAt = { fraction: number; tile: Box; label: Box; hero: Box; column: Box };
@@ -97,6 +98,45 @@ function labelProblems(where: string, at: LabelAt): string[] {
     problems.push(`${where}: label is ${Math.round(gap)}px from the headline column`);
   return problems;
 }
+
+/** Whether WebKit painted the moving home page; false when the page crashed under it. */
+async function paintsHomepage(browser: Browser, testInfo: TestInfo): Promise<boolean> {
+  const visitor = await anonymous(browser, testInfo);
+  const { page } = visitor;
+  let crashed = false;
+  page.on("crash", () => {
+    crashed = true;
+  });
+  try {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize(VIEWPORTS[0]);
+    await page.goto(publicPath("/", LOCALES[0]));
+    await page.evaluate(
+      (frames) =>
+        new Promise<void>((resolve) => {
+          const paint = (left: number) => (left === 0 ? resolve() : requestAnimationFrame(() => paint(left - 1)));
+          paint(frames);
+        }),
+      PAINTED_FRAMES,
+    );
+    return true;
+  } catch (error) {
+    if (!crashed) throw error;
+    console.warn("WebKit crashed on a visit of the home page before the measurements");
+    return false;
+  } finally {
+    await visitor.close();
+  }
+}
+
+// On a new runner Playwright's Linux WebKit compiles its shaders on the first visit, which freezes or crashes the page;
+// Safari does not. One visit fills the shader cache before anything is measured.
+test.beforeAll(async ({ browser, browserName }, testInfo) => {
+  if (browserName !== "webkit" || testInfo.project.use.isMobile) return;
+  test.setTimeout(240_000);
+  for (let visit = 0; visit < 3; visit += 1) if (await paintsHomepage(browser, testInfo)) return;
+  throw new Error("WebKit crashed on every visit of the home page");
+});
 
 // One test per viewport and locale: each opens its own page, so the page calls never pile up in one WebKit page
 // (it crashed after about 400 of them), and a failure names the locale.
