@@ -125,7 +125,7 @@ export function ConfigureGraphSkeleton({ animated = true, className }: { animate
     <div
       aria-hidden="true"
       className={cn(
-        "relative size-full min-h-0 overflow-hidden bg-background sm:bg-[radial-gradient(circle,var(--border)_0.75px,transparent_1px)] sm:bg-size-[18px_18px]",
+        "@container relative size-full min-h-0 overflow-hidden bg-background sm:bg-[radial-gradient(circle,var(--border)_0.75px,transparent_1px)] sm:bg-size-[18px_18px]",
         className,
       )}
       data-configure-graph-skeleton=""
@@ -141,7 +141,7 @@ export function ConfigureGraphSkeleton({ animated = true, className }: { animate
           <SkeletonNodeCard
             key={`${node.x}-${node.y}`}
             animated={animated}
-            className="absolute -translate-1/2 scale-[0.6] xl:scale-[0.7] 2xl:scale-[0.85]"
+            className="absolute -translate-1/2 scale-[0.6] @min-[63rem]:scale-[0.7] @min-[79rem]:scale-[0.85]"
             group={index}
             rows={node.rows}
             style={{ left: `${node.x}%`, top: `${node.y}%` }}
