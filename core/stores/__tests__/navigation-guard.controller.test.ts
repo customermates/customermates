@@ -216,6 +216,109 @@ describe("NavigationGuardController", () => {
     expect(controller.pendingNavigation).toBeNull();
   });
 
+  describe("when the guard ends while its question is open", () => {
+    function openQuestion() {
+      const store = observable({ hasUnsavedChanges: true, isLoading: true, withUnsavedChangesGuard: true });
+      const navigate = vi.fn();
+      controller.register(store);
+      expect(controller.tryNavigate(navigate)).toBe(false);
+      return { navigate, store };
+    }
+
+    async function expectClosedOnThePage(navigate: () => void) {
+      await Promise.resolve();
+      expect(controller.isPending).toBe(false);
+      expect(navigate).not.toHaveBeenCalled();
+    }
+
+    it("closes the question and goes on once the changes are saved", async () => {
+      const { navigate, store } = openQuestion();
+
+      runInAction(() => {
+        store.hasUnsavedChanges = false;
+        controller.continueAfterSave();
+      });
+
+      expect(controller.isPending).toBe(false);
+      expect(navigate).not.toHaveBeenCalled();
+      await Promise.resolve();
+      expect(navigate).toHaveBeenCalledOnce();
+    });
+
+    it("keeps the question when the save fails", async () => {
+      const { navigate, store } = openQuestion();
+
+      runInAction(() => {
+        store.isLoading = false;
+      });
+      await Promise.resolve();
+
+      expect(controller.isPending).toBe(true);
+      expect(navigate).not.toHaveBeenCalled();
+      controller.confirm();
+      expect(navigate).toHaveBeenCalledOnce();
+    });
+
+    it("only closes the question when the changes are discarded elsewhere, even while loading", async () => {
+      const { navigate, store } = openQuestion();
+
+      runInAction(() => {
+        store.hasUnsavedChanges = false;
+      });
+
+      await expectClosedOnThePage(navigate);
+    });
+
+    it("only closes the question when the window closes, the record is deleted or the store is disposed", async () => {
+      const { navigate, store } = openQuestion();
+
+      controller.unregister(store);
+
+      await expectClosedOnThePage(navigate);
+    });
+
+    it("only closes the question when the store stops guarding", async () => {
+      const { navigate, store } = openQuestion();
+
+      runInAction(() => {
+        store.withUnsavedChangesGuard = false;
+      });
+
+      await expectClosedOnThePage(navigate);
+    });
+
+    it("keeps the question while another store still has unsaved changes", async () => {
+      const { navigate, store } = openQuestion();
+      const other = observable({ hasUnsavedChanges: true, isLoading: false, withUnsavedChangesGuard: true });
+      controller.register(other);
+
+      runInAction(() => {
+        store.hasUnsavedChanges = false;
+        controller.continueAfterSave();
+      });
+      await Promise.resolve();
+      expect(controller.isPending).toBe(true);
+
+      runInAction(() => {
+        other.hasUnsavedChanges = false;
+      });
+
+      await expectClosedOnThePage(navigate);
+    });
+
+    it("does not go anywhere after a save when the question was already answered with staying", async () => {
+      const { navigate, store } = openQuestion();
+      controller.cancel();
+
+      runInAction(() => {
+        store.hasUnsavedChanges = false;
+        controller.continueAfterSave();
+      });
+
+      await expectClosedOnThePage(navigate);
+    });
+  });
+
   it("leaves the document without asking again once a full navigation has started", () => {
     const assign = vi.fn();
     vi.stubGlobal("window", { location: { assign } });

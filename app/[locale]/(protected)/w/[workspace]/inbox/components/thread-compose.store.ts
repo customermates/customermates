@@ -1389,6 +1389,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         this.editingDraftId = null;
         this.editingDraftRevision = null;
         this.onInitOrRefresh(this.form);
+        this.rootStore.navigationGuard.continueAfterSave();
       });
 
       if (!threadId) {
