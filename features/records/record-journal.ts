@@ -16,7 +16,7 @@ import type {
 import { RecordJournalEntrySchema } from "./record-event.schema";
 import { compareRecordKey } from "./record-json";
 import { calculationDependencyHash } from "./calculation-dependency-hash";
-import { expressionFieldDependencies } from "./record-model-validation";
+import { expressionFieldDependencies, holdsOption } from "./record-model-validation";
 import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
 import { decodeRecordValue } from "./record-storage";
@@ -196,7 +196,7 @@ function confirmationMark(
   if (!confirmation) return undefined;
   const { choices, ...by } = confirmation;
   const chosen = (value: RecordHistoryValue | null, optionId: string) =>
-    value?.value.state === "value" && value.value.value.kind === "select" && value.value.value.value === optionId;
+    value?.value.state === "value" && holdsOption(value.value.value, optionId);
   const fieldIds = fields
     .filter((change) =>
       choices.some(

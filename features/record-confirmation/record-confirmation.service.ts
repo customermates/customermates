@@ -11,14 +11,10 @@ import { unwindFailure } from "@/core/validation/failure-unwind";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { passkeyLogin } from "@/features/passkey/passkey-login";
 import { PASSKEY_CONFIRMATION_MS } from "@/features/passkey/passkey.schema";
+import { holdsOption } from "@/features/records/record-model-validation";
 import { decodeRecordValue } from "@/features/records/record-storage";
 
 type TakenChoice = RecordConfirmation["choices"][number];
-
-function holdsOption(value: { kind: string; value?: unknown } | null | undefined, optionId: string): boolean {
-  if (value?.kind === "selectList") return Array.isArray(value.value) && value.value.includes(optionId);
-  return value?.kind === "select" && value.value === optionId;
-}
 
 export class RecordConfirmationService extends UserAccessor {
   constructor(
@@ -60,8 +56,10 @@ export class RecordConfirmationService extends UserAccessor {
     validateAccess: () => Promise<void>,
   ): Promise<TakenChoice[]> {
     if (mutation.action !== "create" && mutation.action !== "update" && mutation.action !== "updateMany") return [];
-    const rules = await this.rules.findConfirmationRules();
-    if (!rules.length) return [];
+    const saved = await this.rules.findConfirmationRules();
+    if (!saved.length) return [];
+    const fields = new Map(model.fields.filter((field) => !field.archived).map((field) => [field.id, field]));
+    const rules = saved.filter((rule) => fields.has(rule.fieldId));
 
     const assigned = new Map(
       mutation.fields.flatMap((field) => ("value" in field ? [[field.fieldId, field.value] as const] : [])),
