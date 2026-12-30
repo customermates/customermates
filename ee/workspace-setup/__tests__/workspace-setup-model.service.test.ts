@@ -61,7 +61,7 @@ describe("workspace setup model calls", () => {
     expect(usage.reserveWorkspacePlatform).toHaveBeenCalledWith({
       companyId: "company-setup",
       purpose: "workspaceSetup",
-      model: "anthropic/claude-sonnet-5.5",
+      model: "anthropic/claude-sonnet-5.6",
       worstCaseMicrocents: 5_000,
       capMicrocents: WORKSPACE_SETUP_BUDGETS.plan.capMicrocents,
     });
@@ -90,7 +90,7 @@ describe("workspace setup model calls", () => {
   it("settles a failed call at its reported charge and names the failure", async () => {
     const { usage, service } = harness();
     const charge = {
-      model: "anthropic/claude-sonnet-5.5",
+      model: "anthropic/claude-sonnet-5.6",
       inputTokens: 0,
       costMicrocents: 5_000,
       costSource: "estimated",

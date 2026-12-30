@@ -171,14 +171,14 @@ describe("generateStructuredObject", () => {
   });
 
   it.each([
-    ["wikiSynthesis", 16_384, 90_000],
-    ["wikiSummary", 512, 90_000],
-    ["setupDrafting", 8_192, 90_000],
-    ["setupPlanning", 16_384, 180_000],
-    ["chat", 8_192, 90_000],
+    ["wikiSynthesis", 16_384, 90_000, "none"],
+    ["wikiSummary", 512, 90_000, "none"],
+    ["setupDrafting", 8_192, 90_000, "none"],
+    ["setupPlanning", 16_384, 180_000, "low"],
+    ["chat", 8_192, 90_000, "none"],
   ] as const)(
-    "sends %s without thinking or Gateway caching, with its output ceiling and timeout",
-    async (purpose, maxOutputTokens, timeoutMs) => {
+    "sends %s without Gateway caching, with its output ceiling and timeout, and thinks only where the model cannot stop",
+    async (purpose, maxOutputTokens, timeoutMs, reasoning) => {
       const timeout = vi.spyOn(AbortSignal, "timeout");
       provider.generate.mockResolvedValue({ output: { title: "x" }, usage: { inputTokens: 1, outputTokens: 1 } });
       try {
@@ -190,7 +190,7 @@ describe("generateStructuredObject", () => {
           prompt: "prompt",
         });
         const [request] = provider.generate.mock.calls[0];
-        expect(request).toMatchObject({ model: AGENT_MODELS[purpose].modelId, maxOutputTokens, reasoning: "none" });
+        expect(request).toMatchObject({ model: AGENT_MODELS[purpose].modelId, maxOutputTokens, reasoning });
         expect(request.providerOptions).toEqual({
           gateway: {
             only: ["vertexAnthropic"],
@@ -339,7 +339,7 @@ function nestedCall() {
 }
 
 describe("structured output the provider did not constrain", () => {
-  it("never thinks, even for an entry whose turns do", async () => {
+  it("never thinks on a model that can stop, even for an entry whose turns do", async () => {
     provider.generate.mockResolvedValue({ output: { title: "x" }, usage: { inputTokens: 1, outputTokens: 1 } });
     await generateStructuredObject({
       label: "Workspace setup pre-fill",

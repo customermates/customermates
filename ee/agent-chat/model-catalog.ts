@@ -26,7 +26,7 @@ const HAIKU = {
 
 const SONNET = {
   ...HAIKU,
-  modelId: "anthropic/claude-sonnet-5.5",
+  modelId: "anthropic/claude-sonnet-5.6",
 } as const satisfies Omit<AgentModelEntry, "reasoningEffort">;
 
 export const AGENT_MODELS = {
@@ -39,7 +39,7 @@ export const AGENT_MODELS = {
   },
   wikiSummary: { ...HAIKU, maxOutputTokens: 512, reasoningEffort: "none" },
   setupDrafting: { ...HAIKU, reasoningEffort: "none" },
-  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "none", timeoutMs: 3 * MINUTE_MS },
+  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "low", timeoutMs: 3 * MINUTE_MS },
 } as const satisfies Record<string, AgentModelEntry>;
 
 type AgentModelPurpose = keyof typeof AGENT_MODELS;

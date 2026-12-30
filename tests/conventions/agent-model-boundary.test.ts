@@ -115,7 +115,7 @@ describe("agent model budget boundary", () => {
     expect(workflow).not.toContain("thinkingConfig");
   });
 
-  it.each(["anthropic/claude-haiku-5.5", "anthropic/claude-sonnet-5.5"])(
+  it.each(["anthropic/claude-haiku-5.5", "anthropic/claude-sonnet-5.6"])(
     "serves %s, which was checked for zero data retention",
     (modelId) => {
       expect(() => assertServableEntry("chat", { ...AGENT_MODELS.chat, modelId })).not.toThrow();

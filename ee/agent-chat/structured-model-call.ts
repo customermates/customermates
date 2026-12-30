@@ -4,7 +4,11 @@ import type { AgentRetrievalCharge } from "./agent-usage.service";
 import { generateText, NoObjectGeneratedError, Output } from "ai";
 import { z } from "zod";
 
-import { AGENT_MIN_BYTES_PER_PROVIDER_TOKEN, AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS } from "./agent-model";
+import {
+  AGENT_MIN_BYTES_PER_PROVIDER_TOKEN,
+  AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS,
+  agentModelAlwaysThinks,
+} from "./agent-model";
 import { getStructuredCallProviderOptions } from "./agent-provider-options";
 import { readAgentProviderCharge } from "./gateway-cost";
 import { computeCostMicrocents } from "./model-pricing";
@@ -90,6 +94,12 @@ function callFailure(label: string, model: string, error: unknown): string {
 
 export const STRUCTURED_OUTPUT_MAX_UNION_TYPES = 16;
 const STRUCTURED_OUTPUT_REASONING = "none";
+
+function structuredCallReasoning(model: AgentModelEntry) {
+  return agentModelAlwaysThinks(model.modelId) && model.reasoningEffort
+    ? model.reasoningEffort
+    : STRUCTURED_OUTPUT_REASONING;
+}
 
 export function structuredOutputUnionTypes(schema: z.ZodType): number {
   let unions = 0;
@@ -264,7 +274,7 @@ export async function generateStructuredObject<T>(args: {
       system: args.system,
       prompt: args.prompt,
       maxOutputTokens: args.model.maxOutputTokens,
-      reasoning: STRUCTURED_OUTPUT_REASONING,
+      reasoning: structuredCallReasoning(args.model),
       maxRetries: 0,
       abortSignal: AbortSignal.timeout(args.timeoutMs ?? args.model.timeoutMs ?? TIMEOUT_MS),
       providerOptions: getStructuredCallProviderOptions(args.model.servingProvider, args.model.inferenceRegion),
