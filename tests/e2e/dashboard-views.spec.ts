@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
 
@@ -291,6 +292,75 @@ test("names the widgets of a view that is not shown and renames it from its chip
       ).rows,
     )
     .toEqual([{ name: "Site Bremen" }]);
+  expect(errors).toEqual([]);
+});
+
+async function addStackedNumbers(database: Client, companyId: string, userId: string, count: number) {
+  const ids = Array.from({ length: count }, () => randomUUID());
+  for (const [index, id] of ids.entries())
+    await database.query(
+      'INSERT INTO "Widget" (id,"companyId","userId",name,measure,"displayOptions",layout,"updatedAt") VALUES ($1,$2,$3,$4,$5,$6,$7,NOW())',
+      [
+        id,
+        companyId,
+        userId,
+        `Stacked number ${index + 1}`,
+        JSON.stringify({
+          source: { typeId: presetId(companyId, "service"), filters: [], relationships: [] },
+          aggregation: "count",
+          valueFieldId: null,
+          groupBy: null,
+          groupLimit: 100,
+        }),
+        JSON.stringify({ displayType: "number", barColors: ["success1"] }),
+        JSON.stringify({ lg: { i: id, x: 0, y: index * 2, w: 12, h: 2 } }),
+      ],
+    );
+  return ids;
+}
+
+test("keeps the phone order of the widgets after one of them was resized on a computer", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("The widget is resized with a mouse in a wide window first");
+  const errors = collectPageErrors(page);
+  const ids = await addStackedNumbers(database, companyId, workspace.userId, 3);
+  const card = (id: string) => page.locator(`[data-focus-target="widget:${id}"]`);
+  const phoneOrder = async () => {
+    const tops = await Promise.all(ids.map(async (id) => ({ id, top: (await card(id).boundingBox())?.y ?? 0 })));
+    return tops.sort((left, right) => left.top - right.top).map(({ id }) => id);
+  };
+  const expectSamePhoneOrder = async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(pagePath(page, "/dashboard"));
+    for (const id of ids) await expect(card(id)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await expect.poll(phoneOrder).toEqual(ids);
+  };
+  await expectSamePhoneOrder();
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(pagePath(page, "/dashboard"));
+  const last = card(ids[2]);
+  await expect(last).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const handle = last.locator(".react-resizable-handle-e");
+  await handle.hover();
+  const bounds = await handle.boundingBox();
+  if (!bounds) throw new Error("The resize handle is missing");
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.down();
+  await page.mouse.move(bounds.x - 180, y, { steps: 10 });
+  await expect(last).toHaveClass(/\bresizing\b/);
+  await page.mouse.up();
+  const saved = async () =>
+    (await database.query('SELECT version,layout FROM "Widget" WHERE id=$1', [ids[2]])).rows[0];
+  await expect.poll(async () => (await saved()).layout.lg.w).toBeLessThan(12);
+
+  await expectSamePhoneOrder();
   expect(errors).toEqual([]);
 });
 
