@@ -89,7 +89,7 @@ Les livraisons ne sont pas strictement ordonnées : traitez-les donc comme des 
 
 ## API REST
 
-L’API est versionnée sous `/api/v1`, authentifiée par un en-tête `x-api-key` et décrite par un document OpenAPI. Les mêmes points de terminaison d’action servent chaque liste que crée votre espace de travail et adressent un enregistrement par `typeId` et `recordId` : `POST /api/v1/records/query` et `/records/search` lisent, `POST /api/v1/records/mutate` crée, met à jour, supprime, lie et délie, et ses actions `updateMany` et `deleteMany` modifient jusqu’à 100 enregistrements par requête. `POST /api/v1/model/read` renvoie vos champs et leurs ID d’option, dont vous avez besoin parce que l’**Étape** de l’affaire est un champ à choix unique configurable, pas une valeur fixe.
+L’API est versionnée sous `/api/v1`, authentifiée par un en-tête `x-api-key` et décrite par un document OpenAPI. Les mêmes points de terminaison d’action servent chaque liste que crée votre espace de travail et adressent un enregistrement par `typeId` et `recordId` : `POST /api/v1/records/query` et `/records/search` lisent, `POST /api/v1/records/mutate` crée, met à jour, supprime, lie et dissocie, et ses actions `updateMany` et `deleteMany` modifient jusqu’à 100 enregistrements par requête. `POST /api/v1/model/read` renvoie vos champs et leurs ID d’option, dont vous avez besoin parce que l’**Étape** de l’affaire est un champ à choix unique configurable, pas une valeur fixe.
 
 Une clé API hérite des autorisations de l’utilisateur qui l’a créée. Il n’y a pas de périmètre par clé : créez donc les clés depuis un utilisateur dont le rôle convient à l’intégration. Plus de détails sur la [page de fonctionnalité API](/features/api).
 
