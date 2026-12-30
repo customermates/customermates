@@ -8,6 +8,8 @@ import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { openItemContextMenu } from "./item-actions";
+import { requestEnd } from "./page-refreshes";
+import { openSidebar } from "./sidebar";
 import { pagePath } from "./app-paths";
 
 async function revision(page: Page) {
@@ -361,6 +363,64 @@ test("keeps the phone order of the widgets after one of them was resized on a co
   await expect.poll(async () => (await saved()).layout.lg.w).toBeLessThan(12);
 
   await expectSamePhoneOrder();
+  expect(errors).toEqual([]);
+});
+
+test("keeps the widgets where the loading view showed them once the dashboard is there", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Both widths are measured in a desktop browser");
+  test.setTimeout(120000);
+  const errors = collectPageErrors(page);
+  const [first] = await addStackedNumbers(database, companyId, workspace.userId, 1);
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(pagePath(page, "/notifications"));
+    await page.waitForLoadState("networkidle");
+    const loadingViewFetched = requestEnd(page, (request) => {
+      const headers = request.headers();
+      return (
+        new URL(request.url()).pathname.endsWith("/dashboard") &&
+        headers["next-router-prefetch"] === "1" &&
+        headers["next-router-segment-prefetch"] === undefined
+      );
+    });
+    await openSidebar(page);
+    await page.locator("#nav-dashboard").hover();
+    await loadingViewFetched;
+    await page.evaluate(() => {
+      const tops = { loading: [] as number[], page: [] as number[] };
+      Object.assign(window, { cardTops: tops });
+      const look = () => {
+        const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
+        const seen = document.querySelector("#global-data-views") ? tops.page : tops.loading;
+        const top = card?.getBoundingClientRect().top;
+        if (top !== undefined && seen.at(-1) !== top) seen.push(top);
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await database.query("BEGIN");
+    try {
+      await database.query('LOCK TABLE "Widget" IN ACCESS EXCLUSIVE MODE');
+      await page.locator("#nav-dashboard").click();
+      await expect(page.locator("[data-dashboard-page-skeleton]")).toBeVisible();
+      await expect(page.locator("#global-data-views")).toHaveCount(0);
+    } finally {
+      await database.query("COMMIT");
+    }
+    await expect(page.locator(`[data-focus-target="widget:${first}"]`)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const tops = await page.evaluate(
+      () => (window as unknown as { cardTops: { loading: number[]; page: number[] } }).cardTops,
+    );
+    expect(tops.loading, `one place in the loading view at ${width} px`).toHaveLength(1);
+    expect(tops.page, `the same place on the page at ${width} px`).toEqual(tops.loading);
+  }
   expect(errors).toEqual([]);
 });
 
