@@ -1,11 +1,13 @@
 export const SOCIAL_ERROR_FALLBACK_KEY = "generic";
+export const ADDRESS_NOT_CONFIRMED_KEY = "addressNotConfirmed";
+export const ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY = "addressNotConfirmedServerLog";
 
 export const SOCIAL_ERROR_KEYS: Record<string, string> = {
   INVALID_TOKEN: "magicLinkInvalid",
   access_denied: "accessDenied",
   account_already_linked_to_different_user: "accountAlreadyLinkedToDifferentUser",
   account_not_linked: "accountNotLinked",
-  address_not_confirmed: "addressNotConfirmed",
+  address_not_confirmed: ADDRESS_NOT_CONFIRMED_KEY,
   "email_doesn't_match": "emailDoesNotMatch",
   email_is_missing: "emailIsMissing",
   email_not_found: "emailNotFound",
@@ -33,9 +35,6 @@ export const SOCIAL_ERROR_KEYS: Record<string, string> = {
   user_creation_failed: "userCreationFailed",
   user_info_is_missing: "userInfoIsMissing",
 };
-
-export const ADDRESS_NOT_CONFIRMED_KEY = "addressNotConfirmed";
-export const ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY = "addressNotConfirmedServerLog";
 
 export const socialErrorMessageKeys = (): string[] =>
   [...new Set([...Object.values(SOCIAL_ERROR_KEYS), ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY, SOCIAL_ERROR_FALLBACK_KEY])]

@@ -91,6 +91,7 @@ afterEach(() => {
   container.remove();
   window.history.replaceState({}, "", "/");
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe("a provider that does not confirm the address of a member", () => {
