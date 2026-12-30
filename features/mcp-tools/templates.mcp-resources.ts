@@ -1,7 +1,5 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { McpTool } from "./mcp-tool";
 
-import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { z } from "zod";
 
@@ -18,6 +16,7 @@ import { DEFAULT_LOCALE, isAppLocale } from "@/i18n/locale-registry";
 import { MCP_ENDPOINT_PATH } from "@/features/auth/mcp-resource";
 import { env } from "@/env";
 
+import { registerMcpPrompt, registerMcpResource, type AnyMcpServer } from "./mcp-server";
 import { MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO, MCP_TEMPLATE_RESOURCE_INFO } from "./server-metadata";
 
 const TEMPLATE_UNAVAILABLE = "This template is not available in this workspace.";
@@ -46,9 +45,8 @@ function offeredTemplateSlugs(): TemplateSlug[] {
   );
 }
 
-function offeredSlug(value: unknown): TemplateSlug {
-  if (!isTemplateSlug(value) || !offeredTemplateSlugs().includes(value)) throw new Error(TEMPLATE_UNAVAILABLE);
-  return value;
+function offeredSlug(value: unknown): TemplateSlug | null {
+  return isTemplateSlug(value) && offeredTemplateSlugs().includes(value) ? value : null;
 }
 
 async function templateResourceContents(slug: TemplateSlug, locale: string) {
@@ -82,74 +80,54 @@ function slugCompletions(value: string): string[] {
   return offeredTemplateSlugs().filter((slug) => slug.startsWith(prefix));
 }
 
-function registerTemplatePrompt(server: McpServer) {
-  server.registerPrompt(
-    MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.name,
-    {
-      title: MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.title,
-      description: MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.description,
-      argsSchema: {
-        template: completable(
-          z.string().min(1).max(60).describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[0].description),
-          slugCompletions,
-        ),
-        workspace: z
-          .string()
-          .min(1)
-          .max(100)
-          .optional()
-          .describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[1].description),
-      },
+function registerTemplatePrompt(server: AnyMcpServer) {
+  registerMcpPrompt(server, {
+    ...MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO,
+    argsSchema: {
+      template: completable(
+        z.string().min(1).max(60).describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[0].description),
+        slugCompletions,
+      ),
+      workspace: z
+        .string()
+        .min(1)
+        .max(100)
+        .optional()
+        .describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[1].description),
     },
-    async ({ template, workspace }) => {
-      const slug = offeredSlug(template.trim().toLowerCase());
-      const text = await templatePromptText(slug, await workspaceLocale(), workspace?.trim() || undefined);
-      return {
-        messages: [{ role: "user" as const, content: { type: "text" as const, text } }],
-      };
+    notFoundMessage: TEMPLATE_UNAVAILABLE,
+    read: async ({ template, workspace }) => {
+      const slug = offeredSlug(template?.trim().toLowerCase());
+      return slug && templatePromptText(slug, await workspaceLocale(), workspace?.trim() || undefined);
     },
-  );
+  });
 }
 
-function registerTemplateResources(server: McpServer, signedIn: boolean) {
-  server.registerResource(
-    MCP_TEMPLATE_RESOURCE_INFO.name,
-    new ResourceTemplate(MCP_TEMPLATE_RESOURCE_INFO.uriTemplate, {
-      list: async () => {
-        const locale = signedIn ? await workspaceLocale() : DEFAULT_LOCALE;
-        return {
-          resources: listOfferedTemplates({ locale, deployment: templateDeployment() }).map((listing) => ({
-            uri: `templates://${listing.slug}`,
-            name: listing.slug,
-            title: listing.name,
-            description: listing.summary,
-            mimeType: MCP_TEMPLATE_RESOURCE_INFO.mimeType,
-          })),
-        };
-      },
-      complete: { slug: slugCompletions },
-    }),
-    {
-      title: MCP_TEMPLATE_RESOURCE_INFO.title,
-      description: MCP_TEMPLATE_RESOURCE_INFO.description,
-      mimeType: MCP_TEMPLATE_RESOURCE_INFO.mimeType,
+function registerTemplateResources(server: AnyMcpServer, signedIn: boolean) {
+  registerMcpResource(server, {
+    ...MCP_TEMPLATE_RESOURCE_INFO,
+    list: async () => {
+      const locale = signedIn ? await workspaceLocale() : DEFAULT_LOCALE;
+      return {
+        resources: listOfferedTemplates({ locale, deployment: templateDeployment() }).map((listing) => ({
+          uri: `templates://${listing.slug}`,
+          name: listing.slug,
+          title: listing.name,
+          description: listing.summary,
+          mimeType: MCP_TEMPLATE_RESOURCE_INFO.mimeType,
+        })),
+      };
     },
-    async (uri, variables) => {
+    complete: { slug: slugCompletions },
+    notFoundMessage: TEMPLATE_UNAVAILABLE,
+    read: async (variables) => {
       const slug = offeredSlug(String(variables.slug ?? "").toLowerCase());
-      return {
-        contents: [
-          {
-            uri: uri.href,
-            mimeType: MCP_TEMPLATE_RESOURCE_INFO.mimeType,
-            text: JSON.stringify(await templateResourceContents(slug, await workspaceLocale())),
-          },
-        ],
-      };
+      return slug && JSON.stringify(await templateResourceContents(slug, await workspaceLocale()));
     },
-  );
+  });
 }
 
-export function registerTemplateMcpFeatures(server: McpServer, tools: readonly McpTool[], signedIn: boolean) {
+export function registerTemplateMcpFeatures(server: AnyMcpServer, tools: readonly McpTool[], signedIn: boolean) {
   const names = new Set(tools.map((tool) => tool.name));
   if (!names.has("get_workspace_context") || !names.has("discover_record_types")) return;
   registerTemplatePrompt(server);

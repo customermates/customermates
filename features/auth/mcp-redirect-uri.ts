@@ -1,6 +1,7 @@
 export const MCP_CLIENT_REGISTRATION_PATH = "/mcp/register";
 export const MCP_REDIRECT_URI_MAX_LENGTH = 2048;
 export const MCP_REDIRECT_URIS_MAX_COUNT = 10;
+export const MCP_CLIENT_METADATA_MAX_BYTES = 16 * 1024;
 
 const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -8,7 +9,10 @@ const DESKTOP_CLIENT_SCHEMES_WITHOUT_REVERSE_DOMAIN = new Set(["cursor"]);
 
 const WHITESPACE_CONTROL_OR_LIST_SEPARATOR = /[\p{Cc}\s,]/u;
 
-export type McpClientRegistrationRefusal = { error: "invalid_redirect_uri"; error_description: string };
+export type McpClientRegistrationRefusal = {
+  error: "invalid_redirect_uri" | "invalid_client_metadata";
+  error_description: string;
+};
 
 function isAppOwnScheme(scheme: string): boolean {
   return scheme.includes(".") || DESKTOP_CLIENT_SCHEMES_WITHOUT_REVERSE_DOMAIN.has(scheme);
@@ -45,10 +49,7 @@ function refusal(description: string): McpClientRegistrationRefusal {
   return { error: "invalid_redirect_uri", error_description: description };
 }
 
-export function mcpClientRegistrationRefusal(body: unknown): McpClientRegistrationRefusal | null {
-  if (!body || typeof body !== "object") return null;
-
-  const uris = (body as Record<string, unknown>).redirect_uris;
+function redirectUrisRefusal(uris: unknown): McpClientRegistrationRefusal | null {
   if (uris === undefined) return null;
   if (!Array.isArray(uris)) return refusal("redirect_uris must be a list of URIs");
   if (uris.length > MCP_REDIRECT_URIS_MAX_COUNT)
@@ -61,4 +62,16 @@ export function mcpClientRegistrationRefusal(body: unknown): McpClientRegistrati
   }
 
   return null;
+}
+
+export function mcpClientRegistrationRefusal(body: unknown): McpClientRegistrationRefusal | null {
+  if (!body || typeof body !== "object") return null;
+
+  const refused = redirectUrisRefusal((body as Record<string, unknown>).redirect_uris);
+  if (refused) return refused;
+  if (Buffer.byteLength(JSON.stringify(body)) <= MCP_CLIENT_METADATA_MAX_BYTES) return null;
+  return {
+    error: "invalid_client_metadata",
+    error_description: `The client metadata may be at most ${MCP_CLIENT_METADATA_MAX_BYTES} bytes long`,
+  };
 }

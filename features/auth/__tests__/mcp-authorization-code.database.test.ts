@@ -588,6 +588,52 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
     expect(await prisma.oauthApplication.count({ where: { name: clientName } })).toBe(0);
   });
 
+  it.each(["client_name", "logo_uri", "metadata"])(
+    "refuses to register a client whose %s fills more than 16 KB and stores nothing",
+    async (field) => {
+      const marker = randomUUID();
+      const long = `https://client.example.test/${marker}/${"a".repeat(16 * 1024)}`;
+      const oversized = field === "metadata" ? { note: long } : long;
+
+      const { status, json } = await registerClient({
+        client_name: marker,
+        redirect_uris: [REDIRECT_URI],
+        [field]: oversized,
+      });
+
+      expect(status).toBe(400);
+      expect(json).toEqual({ error: "invalid_client_metadata", error_description: expect.any(String) });
+      const prisma = await db();
+      expect(await prisma.oauthApplication.count({ where: { name: { contains: marker } } })).toBe(0);
+    },
+  );
+
+  it("refuses the registration that exceeds the hourly limit of an address and stores nothing", async () => {
+    const { MCP_CLIENT_REGISTRATIONS_PER_HOUR, admitMcpClientRegistration } = await import(
+      "@/features/auth/mcp-client-registration-limit"
+    );
+    const { CLIENT_ADDRESS_HEADER } = await import("@/core/network/client-address");
+    const { auth } = await import("@/features/auth/better-auth");
+    const headers = new Headers({ "content-type": "application/json", [CLIENT_ADDRESS_HEADER]: "203.0.113.50" });
+    for (let sent = 0; sent < MCP_CLIENT_REGISTRATIONS_PER_HOUR; sent += 1) admitMcpClientRegistration(headers);
+    const clientName = `Limited client ${randomUUID()}`;
+    const body = { client_name: clientName, redirect_uris: [REDIRECT_URI], token_endpoint_auth_method: "none" };
+
+    const response = await auth.handler(
+      new Request("http://localhost:4000/api/auth/mcp/register", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      }),
+    );
+
+    expect(response.status).toBe(429);
+    expect(Number(response.headers.get("retry-after"))).toBeGreaterThan(0);
+    const prisma = await db();
+    expect(await prisma.oauthApplication.count({ where: { name: clientName } })).toBe(0);
+    expect((await registerClient({ client_name: "Other address", redirect_uris: [REDIRECT_URI] })).status).toBe(201);
+  });
+
   it.each([true, false])(
     "refuses the consent decision of a client registered with an unusable redirect URI and forgets it (accept: %s)",
     async (accept) => {

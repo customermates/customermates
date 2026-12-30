@@ -1,9 +1,11 @@
 import { createMcpHandler } from "mcp-handler";
+import { DEFAULT_MAX_REQUEST_BODY_SIZE, readRequestBody, type Tool } from "@modelcontextprotocol/server";
 import { ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import * as ErrorReporter from "@/core/observability/server";
-import { mcpToolDefinitions } from "@/features/mcp-tools/tool-definitions";
+import { mcpToolDefinitions, type McpToolDefinition } from "@/features/mcp-tools/tool-definitions";
 
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
+import { isModernMcpServer, registerMcpPrompt, type AnyMcpServer } from "@/features/mcp-tools/mcp-server";
 import { executeMcpTool, type McpTool } from "@/features/mcp-tools/mcp-tool";
 import { buildMcpServerInstructions, getStartedPrompt } from "@/features/mcp-tools/server-instructions";
 import { mcpToolsForToolsets } from "@/features/mcp-tools/toolsets";
@@ -47,6 +49,7 @@ import {
 } from "@/features/auth/mcp-workspace-context";
 
 import { withJsonAnswer } from "./mcp-json-answer";
+import { isModernMcpRequest, modernMcpResult, serveModernMcp } from "./mcp-modern";
 
 const UNEXPECTED_FAILURE_MESSAGE = "The operation could not be completed because of an unexpected server error.";
 const FOREIGN_TOKEN_MESSAGE = "The access token belongs to another workspace. Connect again through this MCP URL.";
@@ -154,86 +157,84 @@ async function recordAgentFirstCall(): Promise<void> {
   }
 }
 
-function registerAllTools(
-  server: Parameters<Parameters<typeof createMcpHandler>[0]>[0],
-  tools: McpTool[],
-  directory: boolean,
-) {
+async function callTool(tool: McpTool, rawArgs: unknown[], directory: boolean) {
+  try {
+    const args = withoutWorkspaceArgument(rawArgs);
+    const job = currentAgentJobRequest();
+    const refused = job ? await agentJobToolRefusal(job, tool, args[0], countAgentJobToolCall) : null;
+    const result =
+      refused ??
+      (job
+        ? await runInCausation(agentJobRequestCausation(job), () => executeMcpTool(tool, args))
+        : await executeMcpTool(tool, args));
+    if (!result.ok) {
+      const plan = isPlanFailure(result.failure);
+      const link = plan ? await planRefusalLink(null, directory) : null;
+      const refusal =
+        plan && directory ? neutralPlanRefusal(result.failure) : { text: result.result, failure: result.failure };
+      return {
+        ...createTextContent(link ? `${refusal.text}\n${link.label}: ${link.url}` : refusal.text, true),
+        _meta: { failure: refusal.failure, ...planRefusalFields(link) },
+      };
+    }
+    await recordAgentConnected(tool.name);
+    return {
+      ...createTextContent(result.result),
+      ...(result.structuredContent ? { structuredContent: result.structuredContent } : {}),
+    };
+  } catch (error) {
+    ErrorReporter.captureException(redactUnexpectedError(error, "The MCP tool could not be completed."));
+    return {
+      ...createTextContent(`Error: ${UNEXPECTED_FAILURE_MESSAGE}`, true),
+      _meta: { failure: UNEXPECTED_FAILURE },
+    };
+  }
+}
+
+function modernToolDefinition(definition: McpToolDefinition): Tool {
+  const { name, title, description, annotations, inputSchema, outputSchema } = definition;
+  return {
+    name,
+    title,
+    description,
+    inputSchema: inputSchema as Tool["inputSchema"],
+    ...(annotations ? { annotations } : {}),
+    ...(outputSchema ? { outputSchema } : {}),
+  };
+}
+
+function registerAllTools(server: AnyMcpServer, tools: McpTool[], directory: boolean) {
   for (const tool of tools) {
-    server.registerTool(
-      tool.name,
-      {
-        title: tool.title,
-        description: tool.description,
-        inputSchema: mcpToolInputSchema(tool),
-        ...(tool.outputSchema ? { outputSchema: tool.outputSchema } : {}),
-        annotations: tool.annotations,
-      },
-      async (...rawArgs: unknown[]) => {
-        try {
-          const args = withoutWorkspaceArgument(rawArgs);
-          const job = currentAgentJobRequest();
-          const refused = job ? await agentJobToolRefusal(job, tool, args[0], countAgentJobToolCall) : null;
-          const result =
-            refused ??
-            (job
-              ? await runInCausation(agentJobRequestCausation(job), () => executeMcpTool(tool, args))
-              : await executeMcpTool(tool, args));
-          if (!result.ok) {
-            const plan = isPlanFailure(result.failure);
-            const link = plan ? await planRefusalLink(null, directory) : null;
-            const refusal =
-              plan && directory ? neutralPlanRefusal(result.failure) : { text: result.result, failure: result.failure };
-            return {
-              ...createTextContent(link ? `${refusal.text}\n${link.label}: ${link.url}` : refusal.text, true),
-              _meta: { failure: refusal.failure, ...planRefusalFields(link) },
-            };
-          }
-          await recordAgentConnected(tool.name);
-          return {
-            ...createTextContent(result.result),
-            ...(result.structuredContent ? { structuredContent: result.structuredContent } : {}),
-          };
-        } catch (error) {
-          ErrorReporter.captureException(redactUnexpectedError(error, "The MCP tool could not be completed."));
-          return {
-            ...createTextContent(`Error: ${UNEXPECTED_FAILURE_MESSAGE}`, true),
-            _meta: { failure: UNEXPECTED_FAILURE },
-          };
-        }
-      },
-    );
+    const config = {
+      title: tool.title,
+      description: tool.description,
+      inputSchema: mcpToolInputSchema(tool),
+      ...(tool.outputSchema ? { outputSchema: tool.outputSchema } : {}),
+      annotations: tool.annotations,
+    };
+    if (isModernMcpServer(server)) {
+      server.registerTool(tool.name, config, (args: unknown, context) =>
+        callTool(tool, [args, { requestId: context.mcpReq.id }], directory),
+      );
+    } else server.registerTool(tool.name, config, (...rawArgs: unknown[]) => callTool(tool, rawArgs, directory));
   }
   if (tools.length === 0) return;
   const definitions = mcpToolDefinitions(tools);
-  server.server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: definitions }));
+  if (isModernMcpServer(server)) {
+    const modernDefinitions = definitions.map(modernToolDefinition);
+    server.server.setRequestHandler("tools/list", () => ({ tools: modernDefinitions }));
+  } else server.server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: definitions }));
 }
-
-type McpServer = Parameters<Parameters<typeof createMcpHandler>[0]>[0];
 
 export type McpRouteOptions = {
   edition?: "directory";
   resourceMetadataUrl?: (baseUrl: string) => string;
 };
 
-function registerPrompts(server: McpServer, tools: McpTool[], offeredToolNames: ReadonlySet<string>) {
+function registerPrompts(server: AnyMcpServer, tools: McpTool[], offeredToolNames: ReadonlySet<string>) {
   const names = new Set(tools.map((tool) => tool.name));
   if (!names.has("get_workspace_context") || !names.has("discover_record_types")) return;
-  server.registerPrompt(
-    MCP_GET_STARTED_PROMPT_INFO.name,
-    {
-      title: MCP_GET_STARTED_PROMPT_INFO.title,
-      description: MCP_GET_STARTED_PROMPT_INFO.description,
-    },
-    () => ({
-      messages: [
-        {
-          role: "user" as const,
-          content: { type: "text" as const, text: getStartedPrompt(offeredToolNames) },
-        },
-      ],
-    }),
-  );
+  registerMcpPrompt(server, { ...MCP_GET_STARTED_PROMPT_INFO, read: () => getStartedPrompt(offeredToolNames) });
 }
 
 export const ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE = 120;
@@ -242,6 +243,17 @@ export const ACCOUNT_TOOL_CALLS_PER_MINUTE = 30;
 
 const ANONYMOUS_MESSAGES_PER_REQUEST = 10;
 const MESSAGES_PER_REQUEST = 20;
+
+function toolResultAnswer(toolCall: McpToolCallInfo, result: Record<string, unknown>, headers: Record<string, string>) {
+  return new Response(
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: toolCall.singleToolCallId,
+      result: toolCall.modern ? modernMcpResult(result) : result,
+    }),
+    { status: 200, headers },
+  );
+}
 
 function accountToolsRateLimited(retryAfterSeconds: number, toolCall: McpToolCallInfo) {
   const message = `Too many workspace listing or creation calls for this account. Retry in ${retryAfterSeconds} seconds.`;
@@ -252,16 +264,13 @@ function accountToolsRateLimited(retryAfterSeconds: number, toolCall: McpToolCal
     "Access-Control-Allow-Origin": "*",
   };
   if (toolCall.singleToolCallId !== null) {
-    return new Response(
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: toolCall.singleToolCallId,
-        result: {
-          ...createTextContent(message, true),
-          structuredContent: { error: "rate_limited", retryAfterSeconds },
-        },
-      }),
-      { status: 200, headers },
+    return toolResultAnswer(
+      toolCall,
+      {
+        ...createTextContent(message, true),
+        structuredContent: { error: "rate_limited", retryAfterSeconds },
+      },
+      headers,
     );
   }
   return new Response(JSON.stringify({ error: "rate_limited", message, retryAfterSeconds }), { status: 429, headers });
@@ -382,6 +391,8 @@ type McpRpcCall = { method?: unknown; id?: unknown; params?: unknown };
 
 type McpToolCallTarget = { name: string | null; workspace: string | null };
 
+type ModernMcpCall = { id: string | number | null; body: unknown };
+
 type McpToolCallInfo = {
   toolCall: boolean;
   singleToolCallId: string | number | null;
@@ -389,6 +400,13 @@ type McpToolCallInfo = {
   promptWorkspace: string | null;
   methods: string[];
   invalidJson: boolean;
+  modern?: ModernMcpCall;
+};
+
+type McpAudience = {
+  toolsetKey: string;
+  caller: "anonymous" | "member" | "operator";
+  modern?: { body: unknown };
 };
 
 function toolCallTarget(call: McpRpcCall): McpToolCallTarget {
@@ -402,7 +420,7 @@ function toolCallTarget(call: McpRpcCall): McpToolCallTarget {
   return { name, workspace };
 }
 
-async function readRpcMessages(request: Request): Promise<unknown[] | null> {
+async function readRpcBody(request: Request): Promise<{ body: unknown; messages: unknown[] } | null> {
   if (request.method !== "POST") return null;
   let body: unknown;
   try {
@@ -410,11 +428,15 @@ async function readRpcMessages(request: Request): Promise<unknown[] | null> {
   } catch {
     return null;
   }
-  return Array.isArray(body) ? body : [body];
+  return { body, messages: Array.isArray(body) ? body : [body] };
 }
 
 function isRpcCall(message: unknown): message is McpRpcCall {
   return typeof message === "object" && message !== null;
+}
+
+function rpcId(message: unknown): string | number | null {
+  return isRpcCall(message) && (typeof message.id === "string" || typeof message.id === "number") ? message.id : null;
 }
 
 export const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
@@ -428,14 +450,15 @@ export const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "resources/templates/list",
 ]);
 
-async function publicDiscoveryMessageCount(request: Request): Promise<number> {
-  const messages = (await readRpcMessages(request)) ?? [];
-  const isPublic = messages.every((message) => isRpcCall(message) && PUBLIC_DISCOVERY_METHODS.has(message.method));
-  return isPublic ? messages.length : 0;
+async function readPublicDiscovery(request: Request): Promise<{ body: unknown; messages: number } | null> {
+  const rpc = await readRpcBody(request);
+  if (!rpc || rpc.messages.length === 0) return null;
+  const isPublic = rpc.messages.every((message) => isRpcCall(message) && PUBLIC_DISCOVERY_METHODS.has(message.method));
+  return isPublic ? { body: rpc.body, messages: rpc.messages.length } : null;
 }
 
-function rpcRefusal(code: number, message: string) {
-  return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code, message }, id: null }), {
+function rpcRefusal(code: number, message: string, id: string | number | null = null) {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code, message }, id }), {
     status: 400,
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
   });
@@ -448,9 +471,16 @@ function tooManyMessages(limit: number) {
   );
 }
 
+async function bodySizeRefusal(request: Request): Promise<Response | null> {
+  const { tooLarge } = await readRequestBody(request.clone());
+  if (!tooLarge) return null;
+  const message = `Payload Too Large: Request body must not exceed ${DEFAULT_MAX_REQUEST_BODY_SIZE} bytes`;
+  return Response.json({ jsonrpc: "2.0", error: { code: -32000, message }, id: null }, { status: 413 });
+}
+
 export async function readMcpToolCall(request: Request): Promise<McpToolCallInfo> {
-  const messages = await readRpcMessages(request);
-  if (!messages) {
+  const rpc = await readRpcBody(request);
+  if (!rpc) {
     return {
       toolCall: false,
       singleToolCallId: null,
@@ -460,20 +490,21 @@ export async function readMcpToolCall(request: Request): Promise<McpToolCallInfo
       invalidJson: request.method === "POST",
     };
   }
+  const { body, messages } = rpc;
   const calls = messages.filter(isRpcCall);
   const toolCalls = calls.filter((call) => call.method === "tools/call");
   const only = calls.length === 1 ? toolCalls[0] : undefined;
-  const id = only && (typeof only.id === "string" || typeof only.id === "number") ? only.id : null;
   const promptCall = calls.find((call) => call.method === "prompts/get");
   return {
     toolCall: toolCalls.length > 0,
-    singleToolCallId: id,
+    singleToolCallId: rpcId(only),
     calls: toolCalls.map(toolCallTarget),
     promptWorkspace: promptCall ? toolCallTarget(promptCall).workspace : null,
     methods: messages.map((message) =>
       isRpcCall(message) && typeof message.method === "string" ? message.method : "",
     ),
     invalidJson: false,
+    ...((await isModernMcpRequest(request, body)) ? { modern: { id: rpcId(body), body } } : {}),
   };
 }
 
@@ -502,7 +533,7 @@ function rateLimitOffer(error: ApiRateLimitExceededError, link: PlanRefusalLink 
 
 function rateLimitedToolResult(
   error: ApiRateLimitExceededError,
-  id: string | number,
+  toolCall: McpToolCallInfo,
   link: PlanRefusalLink | null,
   directory: boolean,
 ) {
@@ -515,9 +546,10 @@ function rateLimitedToolResult(
     retryAfterSeconds: error.retryAfterSeconds,
     ...offer.fields,
   };
-  return new Response(
-    JSON.stringify({ jsonrpc: "2.0", id, result: { ...createTextContent(offer.message, true), structuredContent } }),
-    { status: 200, headers: RATE_LIMIT_HEADERS(error) },
+  return toolResultAnswer(
+    toolCall,
+    { ...createTextContent(offer.message, true), structuredContent },
+    RATE_LIMIT_HEADERS(error),
   );
 }
 
@@ -527,8 +559,7 @@ function rateLimited(
   link: PlanRefusalLink | null,
   directory: boolean,
 ) {
-  if (toolCall.singleToolCallId !== null)
-    return rateLimitedToolResult(error, toolCall.singleToolCallId, link, directory);
+  if (toolCall.singleToolCallId !== null) return rateLimitedToolResult(error, toolCall, link, directory);
   const offer = rateLimitOffer(error, link, directory);
   const body = { error: "rate_limited", message: offer.message, plan: "free", ...offer.fields };
   return new Response(JSON.stringify(body), { status: 429, headers: RATE_LIMIT_HEADERS(error) });
@@ -540,15 +571,13 @@ function toolCallRefusal(message: string, toolCall: McpToolCallInfo) {
     issues: [{ code: "custom", path: [WORKSPACE_ARGUMENT], message }],
   };
   if (toolCall.singleToolCallId !== null) {
-    return new Response(
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: toolCall.singleToolCallId,
-        result: { ...createTextContent(message, true), _meta: { failure } },
-      }),
-      { status: 200, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } },
+    return toolResultAnswer(
+      toolCall,
+      { ...createTextContent(message, true), _meta: { failure } },
+      { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
     );
   }
+  if (toolCall.modern) return rpcRefusal(-32602, message, toolCall.modern.id);
   return new Response(JSON.stringify({ error: "workspace_required", message }), {
     status: 400,
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
@@ -647,7 +676,7 @@ export function createMcpRoute(
   toolGroups: Record<string, McpTool[]>,
   alwaysOn: McpTool[] = [],
   endpoint = MCP_ENDPOINT_PATH,
-  registerFeatures?: (server: McpServer, tools: McpTool[], signedIn: boolean) => void,
+  registerFeatures?: (server: AnyMcpServer, tools: McpTool[], signedIn: boolean) => void,
   operatorTools: McpTool[] = [],
   options: McpRouteOptions = {},
 ) {
@@ -680,30 +709,39 @@ export function createMcpRoute(
     return toolset;
   }
 
-  function handlerFor(toolsetKey: string, caller: "anonymous" | "member" | "operator") {
+  async function answerByRevision(
+    request: Request,
+    { toolsetKey, caller, modern }: McpAudience,
+    answerEarlier: (handle: (request: Request) => Promise<Response>) => Promise<Response>,
+  ) {
+    const tooLarge = await bodySizeRefusal(request);
+    if (tooLarge) return tooLarge;
     const { tools, instructions } = toolsetFor(toolsetKey, caller === "operator");
-    return createMcpHandler(
-      (server) => {
-        registerAllTools(server, tools, directory);
-        registerPrompts(server, tools, offeredToolNames);
-        registerFeatures?.(server, tools, caller !== "anonymous");
-      },
-      { serverInfo: MCP_SERVER_INFO, instructions },
-      { streamableHttpEndpoint: endpoint },
+    const register = (server: AnyMcpServer) => {
+      registerAllTools(server, tools, directory);
+      registerPrompts(server, tools, offeredToolNames);
+      registerFeatures?.(server, tools, caller !== "anonymous");
+    };
+    if (modern) return serveModernMcp(request, modern.body, instructions, register);
+    return answerEarlier(
+      createMcpHandler(register, { serverInfo: MCP_SERVER_INFO, instructions }, { streamableHttpEndpoint: endpoint }),
     );
   }
 
   const discoveryLimiter = new TokenBucketRateLimiter(ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE, MINUTE_MS);
   const accountToolLimiter = new TokenBucketRateLimiter(ACCOUNT_TOOL_CALLS_PER_MINUTE, MINUTE_MS);
 
-  function anonymousDiscovery(request: Request, messages: number) {
+  async function anonymousDiscovery(request: Request, body: unknown, messages: number) {
     if (messages > ANONYMOUS_MESSAGES_PER_REQUEST) return tooManyMessages(ANONYMOUS_MESSAGES_PER_REQUEST);
     const address = requestAddress(request);
     const admission = address ? discoveryLimiter.admit(address, messages) : null;
     if (admission && !admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
     const toolsets = resolveToolsetKey(request, knownKeys);
     if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
-    return withJsonAnswer(request, handlerFor(toolsets.key, "anonymous"), PUBLIC_DISCOVERY_METHODS);
+    const modern = (await isModernMcpRequest(request, body)) ? { body } : undefined;
+    return answerByRevision(request, { toolsetKey: toolsets.key, caller: "anonymous", modern }, (handle) =>
+      withJsonAnswer(request, handle, PUBLIC_DISCOVERY_METHODS),
+    );
   }
 
   const accountToolNames = new Set(
@@ -808,10 +846,12 @@ export function createMcpRoute(
       }
       const toolsets = resolveToolsetKey(request, knownKeys);
       if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
-      const operator = await isOperatorRequest(operatorTools);
-      const handler = handlerFor(toolsets.key, operator ? "operator" : "member");
-      const target = workspaceId ? await atEndpoint(request, endpoint) : request;
-      return toolCall.toolCall ? handler(target) : withJsonAnswer(target, handler);
+      const caller = (await isOperatorRequest(operatorTools)) ? "operator" : "member";
+      const audience = { toolsetKey: toolsets.key, caller, modern: toolCall.modern } as const;
+      return answerByRevision(request, audience, async (handle) => {
+        const target = workspaceId ? await atEndpoint(request, endpoint) : request;
+        return toolCall.toolCall ? handle(target) : withJsonAnswer(target, handle);
+      });
     };
     return scope.workspace ? runInMcpWorkspace(scope.workspace, run) : run();
   }
@@ -823,8 +863,10 @@ export function createMcpRoute(
     if (!workspaceId) {
       if (!(await isMcpRequestAuthorized(request))) {
         const unsigned = !request.headers.has("x-api-key") && !request.headers.has("authorization");
-        const messages = unsigned ? await publicDiscoveryMessageCount(request) : 0;
-        return messages > 0 ? anonymousDiscovery(request, messages) : unauthorizedChallenge(resourceMetadataUrl);
+        const discovery = unsigned ? await readPublicDiscovery(request) : null;
+        return discovery
+          ? anonymousDiscovery(request, discovery.body, discovery.messages)
+          : unauthorizedChallenge(resourceMetadataUrl);
       }
       const toolCall = await readMcpToolCall(request);
       const refused = signedInMessagesRefusal(toolCall);

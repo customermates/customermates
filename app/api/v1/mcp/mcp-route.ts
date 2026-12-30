@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { AnyMcpServer } from "@/features/mcp-tools/mcp-server";
 import type { McpTool } from "@/features/mcp-tools/mcp-tool";
 
 import {
@@ -13,7 +13,7 @@ import { createMcpRoute } from "./mcp-route-utils";
 import { registerTemplateMcpFeatures } from "@/features/mcp-tools/templates.mcp-resources";
 import { registerWikiMcpResources } from "@/features/mcp-tools/wiki.mcp-resources";
 
-function registerFeatures(server: McpServer, tools: McpTool[], signedIn: boolean) {
+function registerFeatures(server: AnyMcpServer, tools: McpTool[], signedIn: boolean) {
   registerWikiMcpResources(server);
   registerTemplateMcpFeatures(server, tools, signedIn);
 }

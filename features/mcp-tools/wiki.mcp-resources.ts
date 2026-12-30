@@ -1,6 +1,3 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-
-import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import * as ErrorReporter from "@/core/observability/server";
 import { z } from "zod";
 
@@ -9,6 +6,7 @@ import { env } from "@/env";
 import { appErrorDetailsInCauseChain } from "@/core/errors/app-errors";
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
+import { registerMcpResource, type AnyMcpServer } from "./mcp-server";
 import { mcpWorkspaceSlug } from "./mcp-workspace-slug";
 import { withoutForgedMarkers } from "@/core/validation/untrusted-markers";
 import {
@@ -20,10 +18,9 @@ import {
 
 const RESOURCE_UNAVAILABLE = "Knowledge Base resource is unavailable.";
 
-async function wikiResourceBoundary<T>(read: () => Promise<T | null>): Promise<T> {
-  let result: T | null;
+async function wikiResourceBoundary(read: () => Promise<string | null>): Promise<string | null> {
   try {
-    result = await read();
+    return withoutForgedMarkers(await read());
   } catch (error) {
     if (!appErrorDetailsInCauseChain(error)) {
       ErrorReporter.captureException(
@@ -32,8 +29,6 @@ async function wikiResourceBoundary<T>(read: () => Promise<T | null>): Promise<T
     }
     throw new Error(RESOURCE_UNAVAILABLE);
   }
-  if (result === null) throw new Error(RESOURCE_UNAVAILABLE);
-  return withoutForgedMarkers(result);
 }
 
 async function wikiCatalogText(page: number | null) {
@@ -71,65 +66,36 @@ function wikiPageId(value: unknown): string | null {
   return parsed.data;
 }
 
-export function registerWikiMcpResources(server: McpServer) {
-  server.registerResource(
-    "workspace-wiki-catalog",
-    "customermates://wiki/catalog?page=1",
-    {
-      title: "Knowledge Base catalog",
-      description:
-        "Permission-checked entry point: the Operating Guide, the procedure index with when-to-use triggers, and the first knowledge catalog page",
-      mimeType: "application/json",
-    },
-    async (uri) => ({
-      contents: [
-        {
-          uri: uri.href,
-          mimeType: "application/json",
-          text: await wikiResourceBoundary(() => wikiCatalogText(1)),
-        },
-      ],
-    }),
-  );
+export function registerWikiMcpResources(server: AnyMcpServer) {
+  registerMcpResource(server, {
+    name: "workspace-wiki-catalog",
+    uri: "customermates://wiki/catalog?page=1",
+    title: "Knowledge Base catalog",
+    description:
+      "Permission-checked entry point: the Operating Guide, the procedure index with when-to-use triggers, and the first knowledge catalog page",
+    mimeType: "application/json",
+    notFoundMessage: RESOURCE_UNAVAILABLE,
+    read: () => wikiResourceBoundary(() => wikiCatalogText(1)),
+  });
 
-  server.registerResource(
-    "workspace-wiki-catalog-page",
-    new ResourceTemplate("customermates://wiki/catalog{?page}", {
-      list: undefined,
-    }),
-    {
-      title: "Knowledge Base catalog page",
-      description: "A paginated Knowledge Base catalog page",
-      mimeType: "application/json",
-    },
-    async (uri, variables) => ({
-      contents: [
-        {
-          uri: uri.href,
-          mimeType: "application/json",
-          text: await wikiResourceBoundary(() => wikiCatalogText(catalogPage(variables.page))),
-        },
-      ],
-    }),
-  );
+  registerMcpResource(server, {
+    name: "workspace-wiki-catalog-page",
+    uriTemplate: "customermates://wiki/catalog{?page}",
+    title: "Knowledge Base catalog page",
+    description: "A paginated Knowledge Base catalog page",
+    mimeType: "application/json",
+    notFoundMessage: RESOURCE_UNAVAILABLE,
+    read: (variables) => wikiResourceBoundary(() => wikiCatalogText(catalogPage(variables.page))),
+  });
 
-  server.registerResource(
-    "workspace-wiki-page",
-    new ResourceTemplate("customermates://wiki/page/{id}", { list: undefined }),
-    {
-      title: "Knowledge Base page",
-      description:
-        "A permission-checked Knowledge Base page addressed by its stable UUID; an unverified page's text arrives between untrusted-content markers",
-      mimeType: "text/markdown",
-    },
-    async (uri, variables) => ({
-      contents: [
-        {
-          uri: uri.href,
-          mimeType: "text/markdown",
-          text: await wikiResourceBoundary(() => wikiPageText(wikiPageId(variables.id))),
-        },
-      ],
-    }),
-  );
+  registerMcpResource(server, {
+    name: "workspace-wiki-page",
+    uriTemplate: "customermates://wiki/page/{id}",
+    title: "Knowledge Base page",
+    description:
+      "A permission-checked Knowledge Base page addressed by its stable UUID; an unverified page's text arrives between untrusted-content markers",
+    mimeType: "text/markdown",
+    notFoundMessage: RESOURCE_UNAVAILABLE,
+    read: (variables) => wikiResourceBoundary(() => wikiPageText(wikiPageId(variables.id))),
+  });
 }

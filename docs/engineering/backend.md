@@ -85,18 +85,20 @@ Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failur
 
 ### MCP protocol versions
 
-The server speaks the versions that begin with `initialize` (2025-11-25 and older, the list of `@modelcontextprotocol/sdk` 1.x). The version 2026-07-28 has no such greeting: every request carries its version, and `server/discover` tells what a server offers. Our answer to that call is a refusal on purpose: HTTP 400 with the code `-32000` and the versions we speak. The [standard](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions) takes exactly this, a 4xx without one of its new error codes, as the sign of an older server, and the client goes on with `initialize`.
+Every MCP address (main, directory edition, a workspace's own) serves two kinds of clients side by side:
 
-- Do not answer with a `DiscoverResult` that lists only the older versions. It would be true, but the standard takes any such result as the sign of a new server. The TypeScript, Python, Go and C# clients still go back to `initialize`; the automatic mode of the Rust client (`rmcp` 3.17; Goose uses it, and Codex when its 2026-07-28 option is on) stops with `NoCompatibleProtocolVersion`, or goes on without `initialize` when it also prefers 2025-11-25. The error `-32022` with a list of older versions stops it as well.
-- Never list 2026-07-28 before the server speaks it: the client then sends every request in the new form and each one is refused.
+- Versions that begin with `initialize` (2025-11-25 and older): `mcp-handler` 1.x with `@modelcontextprotocol/sdk` 1.x, unchanged.
+- [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), where every request carries its version and `server/discover` tells what the server offers: `createMcpHandler` of `@modelcontextprotocol/server` 2.x in `app/api/v1/mcp/mcp-modern.ts`. `mcp-handler` 2.x would serve both, but with new answers for the earlier clients, so the two handlers stand beside each other.
 
-Speaking 2026-07-28 is a change of its own, and `server/discover` comes with it from the library:
+`isModernMcpRequest` decides per request: the request has to name 2026-07-28 or later in the header `MCP-Protocol-Version`, or any version in its `_meta`, and the library has to agree. An `initialize` without the new `_meta` always takes the earlier way.
 
-1. `mcp-handler` 2.x with `@modelcontextprotocol/server` 2.x in place of `mcp-handler` 1.x and `@modelcontextprotocol/sdk` 1.x. It serves both kinds of clients from one handler. Tools, prompts and resources are registered in a new form.
-2. The answers we write ourselves in `mcp-route-utils.ts` (rate limits, plan, workspace, too many messages) in both forms: `resultType` in results, the new error codes, 404 for an unknown method.
-3. `ttlMs` and `cacheScope` on `server/discover`, the lists and `resources/read`. The scope is `private` wherever the answer depends on the caller, such as operator tools.
-4. The headers `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` compared with the body, also behind the rewrite of the directory edition.
-5. Transport and browser tests with a client of each kind, on the main, the directory and the workspace address.
+- Sign-in, permissions, workspace choice, limits, plan messages, counting and the size of a request (413 above 4 MiB) stay in `createMcpRoute` in front of both handlers. They take the method, the tool and the workspace from the body, never from the `Mcp-*` headers. A new check belongs there, never in one handler, so that no call is easier to reach one way than the other. The library compares the headers `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` with the body (`-32020`), names the served version to a client that asks for another one (`-32022`) and answers an unknown method with 404.
+- Tools, prompts and resources are registered once for both servers. `features/mcp-tools/mcp-server.ts` holds the two types; `registerMcpPrompt` and `registerMcpResource` take either. A `read` that returns `null` means that there is no such page or template: `-32602` for the new version, `-32603` for the earlier ones.
+- An unexpected failure of the new handler (500) is reported once, without the content of the request. A request the library refuses is not reported.
+- A tool result we write ourselves (limits, workspace) goes through `toolResultAnswer`, which adds `resultType` and the server's name for the new version. Refusals before the protocol (401, 403, 413, 429) are the same for both.
+- `server/discover` and the lists may be kept for five minutes, `private`, because operators see more tools and templates follow the member's language. `resources/read` is not kept.
+- `server/discover` names only what is built: no change notices (`listChanged` is false, so `subscriptions/listen` ends at once), no tasks, no logging, no extensions.
+- `mcp-client-negotiation.test.ts` connects the official 2.x client to all three addresses, once choosing the version itself and once with the earlier handshake only. The 1.x client is used in `tests/e2e/workspace-mcp-url.spec.ts`.
 
 ### REST JSON boundary
 

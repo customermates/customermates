@@ -45,6 +45,7 @@ vi.mock("@/features/mcp-tools/docs.mcp-tools", () => ({
 import { createMcpRoute } from "../mcp-route-utils";
 import { fetchTool, searchTool } from "@/features/mcp-tools/deep-research.mcp-tools";
 import { registerWikiMcpResources } from "@/features/mcp-tools/wiki.mcp-resources";
+import { modernMcp } from "@/tests/helpers/modern-mcp-request";
 import {
   UNTRUSTED_RECORD_TEXT_CLOSE,
   UNTRUSTED_RECORD_TEXT_HANDLING,
@@ -439,5 +440,27 @@ describe("Wiki MCP transport", () => {
     expect(result.text).toContain("Knowledge Base resource is unavailable");
     expect(calls.catalog).not.toHaveBeenCalled();
     expect(sentry.captureException).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["a page that does not exist", `customermates://wiki/page/${PAGE_ID}`, -32602],
+    ["a page id that is not one", "customermates://wiki/page/invalid", -32602],
+    ["a catalog page that is not a number", "customermates://wiki/catalog?page=abc", -32602],
+    ["a failure while reading", "customermates://wiki/catalog?page=1", -32603],
+  ])("answers %s by the revision of the client", async (_label, uri, modernCode) => {
+    const { handler, sessionId } = await initializedHandler();
+    calls.get.mockResolvedValue({ ok: false });
+    calls.catalog.mockRejectedValue(new Error("database-password=must-not-leak"));
+    const message = "Knowledge Base resource is unavailable.";
+
+    const earlier = await rpc(handler, requestBody("resources/read", 2, { uri }), sessionId);
+    const modern = await modernMcp(handler, "resources/read", { uri });
+
+    expect(earlier.data?.error).toEqual({ code: -32603, message });
+    expect(modern.reply.error).toEqual({
+      code: modernCode,
+      message,
+      ...(modernCode === -32602 ? { data: { uri } } : {}),
+    });
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  MCP_CLIENT_METADATA_MAX_BYTES,
   MCP_REDIRECT_URI_MAX_LENGTH,
   MCP_REDIRECT_URIS_MAX_COUNT,
   isUsableMcpRedirectUri,
@@ -93,5 +94,36 @@ describe("MCP dynamic client registration", () => {
     ["a list with a non-string entry", { redirect_uris: [42] }],
   ])("refuses redirect URIs that are %s", (_label, body) => {
     expect(mcpClientRegistrationRefusal(body)).toMatchObject({ error: "invalid_redirect_uri" });
+  });
+
+  it("takes metadata up to the cap in bytes, whichever field fills it", () => {
+    const withName = (name: string) => ({ redirect_uris: ["https://client.example/cb"], client_name: name });
+    const room = MCP_CLIENT_METADATA_MAX_BYTES - JSON.stringify(withName("")).length;
+    const refused = { error: "invalid_client_metadata", error_description: expect.stringContaining("16384 bytes") };
+
+    expect(mcpClientRegistrationRefusal(withName("a".repeat(room)))).toBeNull();
+    expect(mcpClientRegistrationRefusal(withName("a".repeat(room + 1)))).toEqual(refused);
+    expect(mcpClientRegistrationRefusal(withName("ä".repeat(room - 1)))).toEqual(refused);
+    expect(mcpClientRegistrationRefusal({ metadata: { note: "a".repeat(20_000) } })).toEqual(refused);
+  });
+
+  it("leaves the registration of a real client far below the cap", () => {
+    const visualStudioCode = {
+      client_name: "Visual Studio Code",
+      client_uri: "https://code.visualstudio.com",
+      grant_types: ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"],
+      response_types: ["code"],
+      redirect_uris: [
+        "https://insiders.vscode.dev/redirect",
+        "https://vscode.dev/redirect",
+        "http://127.0.0.1/",
+        "http://127.0.0.1:33418/",
+      ],
+      token_endpoint_auth_method: "none",
+      application_type: "native",
+    };
+
+    expect(mcpClientRegistrationRefusal(visualStudioCode)).toBeNull();
+    expect(JSON.stringify(visualStudioCode).length * 10).toBeLessThan(MCP_CLIENT_METADATA_MAX_BYTES);
   });
 });

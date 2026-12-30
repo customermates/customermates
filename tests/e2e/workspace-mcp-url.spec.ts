@@ -8,6 +8,10 @@ import type {
   OAuthTokens,
 } from "@modelcontextprotocol/sdk/shared/auth.js";
 
+import {
+  Client as NegotiatingClient,
+  StreamableHTTPClientTransport as NegotiatingTransport,
+} from "@modelcontextprotocol/client";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { auth } from "@modelcontextprotocol/sdk/client/auth.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -93,6 +97,22 @@ async function companyReachedBy(mcpUrl: string, provider: ConnectorProvider) {
   const client = new Client({ name: "workspace-mcp-url", version: "1.0.0" });
   await client.connect(new StreamableHTTPClientTransport(new URL(mcpUrl), { authProvider: provider }));
   try {
+    const result = await client.callTool({ name: "get_workspace_context", arguments: {} });
+    expect(result.isError, "get_workspace_context returned a tool error").not.toBe(true);
+    return z.looseObject({ company: z.looseObject({ id: z.string() }) }).parse(result.structuredContent).company.id;
+  } finally {
+    await client.close();
+  }
+}
+
+async function companyReachedByNegotiatingClient(mcpUrl: string, headers: Record<string, string>) {
+  const client = new NegotiatingClient(
+    { name: "workspace-mcp-url", version: "1.0.0" },
+    { versionNegotiation: { mode: "auto" } },
+  );
+  await client.connect(new NegotiatingTransport(new URL(mcpUrl), { requestInit: { headers } }));
+  try {
+    expect(client.getNegotiatedProtocolVersion()).toBe("2026-07-28");
     const result = await client.callTool({ name: "get_workspace_context", arguments: {} });
     expect(result.isError, "get_workspace_context returned a tool error").not.toBe(true);
     return z.looseObject({ company: z.looseObject({ id: z.string() }) }).parse(result.structuredContent).company.id;
@@ -300,6 +320,9 @@ test("older per-workspace MCP URLs keep working for existing connectors, each to
   try {
     expect(await companyReachedBy(browserUrl, first.provider)).toBe(workspace.companyId);
     expect(await companyReachedBy(bergmannUrl, second.provider)).toBe(bergmann.companyId);
+    const bergmannToken = { authorization: `Bearer ${second.provider.tokens()?.access_token}` };
+    expect(await companyReachedByNegotiatingClient(bergmannUrl, bergmannToken)).toBe(bergmann.companyId);
+    await expect(companyReachedByNegotiatingClient(browserUrl, bergmannToken)).rejects.toThrow();
     const tokens = await database.query<{ accessToken: string; companyId: string }>(
       'SELECT "accessToken","companyId" FROM "OauthAccessToken" WHERE "clientId"=$1',
       [clientId],
@@ -356,6 +379,10 @@ test("a workspace's MCP URL refuses an API key of another workspace and the bare
   const { key } = await mintApiKey(database, workspace, "Browser workspace key");
 
   expect((await mcpWorkspaceName(key)).id).toBe(workspace.companyId);
+  const mainUrl = `${localE2eEnvironment().baseUrl}/api/v1/mcp`;
+  const addresses = e2eAppMode() === "cloud" ? [mainUrl, `${mainUrl}/directory`] : [mainUrl];
+  for (const address of addresses)
+    expect(await companyReachedByNegotiatingClient(address, { "x-api-key": key }), address).toBe(workspace.companyId);
   expect(await initialize(workspaceMcpUrl(workspace.companyId), { "x-api-key": key })).toMatchObject({ status: 200 });
   expect(await initialize(workspaceMcpUrl(bergmann.companyId), { "x-api-key": key })).toEqual({
     status: 403,
