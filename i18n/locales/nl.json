@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Je kunt maximaal {limit} passkeys hebben. Verwijder er een die je niet meer gebruikt.",
       "passkeyNotAccepted": "De passkey is niet geaccepteerd. Probeer het opnieuw.",
       "passkeyNotFound": "Deze passkey bestaat niet meer. Laad de pagina opnieuw.",
+      "passkeyWrongAddress": "Passkeys werken niet op dit adres. Ze hebben HTTPS nodig en de hostnaam waarmee de app is ingesteld; een IP-adres werkt niet.",
       "passwordGuessable": "Dit wachtwoord is makkelijk te raden. Kies er een dat geen veelgebruikt wachtwoord is en je e-mailadres niet bevat.",
       "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",

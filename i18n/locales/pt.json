@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Você pode ter no máximo {limit} chaves de acesso. Remova uma que não usa mais.",
       "passkeyNotAccepted": "A chave de acesso não foi aceita. Tente novamente.",
       "passkeyNotFound": "Esta chave de acesso não existe mais. Recarregue a página.",
+      "passkeyWrongAddress": "As chaves de acesso não funcionam neste endereço. Elas precisam de HTTPS e do nome de host configurado para o app; um endereço IP não serve.",
       "passwordGuessable": "Esta senha é fácil de adivinhar. Escolha uma que não seja uma senha comum e que não contenha o seu endereço de e-mail.",
       "passwordInvalid": "A senha deve ter entre 8 e 128 caracteres e conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.",
       "passwordMismatch": "As senhas devem ser iguais.",

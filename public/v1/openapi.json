@@ -174172,6 +174172,7 @@
                         "passkeyLimitReached",
                         "passkeyNotAccepted",
                         "passkeyNotFound",
+                        "passkeyWrongAddress",
                         "recordReadOnlyField",
                         "recordIdempotencyConflict",
                         "recordIdUnavailable",

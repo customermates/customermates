@@ -12,8 +12,10 @@ import {
   verifyAuthenticationResponse,
   verifyRegistrationResponse,
 } from "@simplewebauthn/server";
+import { decodeClientDataJSON } from "@simplewebauthn/server/helpers";
 
 import { BRAND_NAME } from "@/core/config/brand";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { PASSKEY_CHALLENGE_MS } from "./passkey.schema";
 
@@ -46,6 +48,15 @@ export class PasskeyCeremonyService {
       excludeCredentials: descriptors(passkeys),
       authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
     });
+  }
+
+  refusal({ response }: PasskeyRegistrationResponse | PasskeyConfirmationResponse) {
+    try {
+      const { origin } = decodeClientDataJSON(response.clientDataJSON);
+      return origin === this.origin ? CustomErrorCode.passkeyNotAccepted : CustomErrorCode.passkeyWrongAddress;
+    } catch {
+      return CustomErrorCode.passkeyNotAccepted;
+    }
   }
 
   confirmationOptions(passkeys: KnownPasskey[]): Promise<PasskeyConfirmationOptions> {

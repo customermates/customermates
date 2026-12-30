@@ -462,7 +462,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     const unchecked = createSoftwarePasskey({ origin: ORIGIN, userVerified: false });
     expect(await addPasskey(browser, unchecked)).toMatchObject(refusedWith("passkeyNotAccepted"));
     const elsewhere = createSoftwarePasskey({ origin: "http://localhost:4999" });
-    expect(await addPasskey(browser, elsewhere)).toMatchObject(refusedWith("passkeyNotAccepted"));
+    expect(await addPasskey(browser, elsewhere)).toMatchObject(refusedWith("passkeyWrongAddress"));
 
     const passkey = createSoftwarePasskey({ origin: ORIGIN });
     await addPasskey(browser, passkey);

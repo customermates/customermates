@@ -5,27 +5,28 @@ import type { PasskeyDto } from "@/features/passkey/passkey.schema";
 import { startRegistration, WebAuthnAbortService } from "@simplewebauthn/browser";
 import { action, makeObservable, observable } from "mobx";
 
+import { passkeyRefusal } from "@/app/components/passkeys/passkey-obstacle";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 
 import { finishPasskeyRegistrationAction, startPasskeyRegistrationAction } from "../actions";
 
 export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
-  notUsed = false;
+  refusal: ReturnType<typeof passkeyRefusal> | null = null;
 
   constructor(
     rootStore: RootStore,
     private readonly onAdded: (passkey: PasskeyDto) => void,
   ) {
     super(rootStore, { name: "" }, undefined, { register: false });
-    makeObservable(this, { notUsed: observable, setNotUsed: action });
+    makeObservable(this, { refusal: observable, setRefusal: action });
   }
 
-  setNotUsed = (notUsed: boolean) => {
-    this.notUsed = notUsed;
+  setRefusal = (refusal: ReturnType<typeof passkeyRefusal> | null) => {
+    this.refusal = refusal;
   };
 
   add = () => {
-    this.setNotUsed(false);
+    this.setRefusal(null);
     this.openWith({ name: "" });
   };
 
@@ -38,7 +39,7 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
     event?.preventDefault();
     if (!this.isOpen || this.isLoading) return;
 
-    this.setNotUsed(false);
+    this.setRefusal(null);
     this.setError(undefined);
     this.setIsLoading(true);
     try {
@@ -48,10 +49,10 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
         return;
       }
 
-      const response = await startRegistration({ optionsJSON: started.data }).catch(() => null);
+      const response = await startRegistration({ optionsJSON: started.data }).catch(passkeyRefusal);
       if (!this.isOpen) return;
-      if (!response) {
-        this.setNotUsed(true);
+      if (typeof response === "string") {
+        this.setRefusal(response);
         return;
       }
 

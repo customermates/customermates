@@ -28,7 +28,14 @@ export const PasskeyModal = observer(function PasskeyModal({ store }: { store: P
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             <p className="text-x-sm text-subdued">{t("Passkeys.addDescription")}</p>
 
-            {store.notUsed ? <Alert description={t("Passkeys.notUsed")} variant="warning" /> : null}
+            {store.refusal ? (
+              <Alert
+                description={
+                  store.refusal === "wrongAddress" ? t("Common.errors.passkeyWrongAddress") : t("Passkeys.notUsed")
+                }
+                variant="warning"
+              />
+            ) : null}
 
             <FormInput
               required

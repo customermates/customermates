@@ -2,11 +2,11 @@
 
 import type { PasskeyDto, Passkeys } from "@/features/passkey/passkey.schema";
 
-import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
+import { passkeyObstacle } from "@/app/components/passkeys/passkey-obstacle";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useModalRegistration } from "@/components/modal/use-modal-registration";
 import {
@@ -42,6 +42,7 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
     () => new PasskeyModalStore(rootStore, (passkey) => setPasskeys((current) => [...current, passkey])),
   );
   useModalRegistration(modalStore);
+  const obstacle = clientReady ? passkeyObstacle() : null;
 
   function remove({ id, name }: PasskeyDto) {
     showConfirmation({
@@ -111,8 +112,10 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
         <SettingsPanelMessage>{t("Passkeys.empty")}</SettingsPanelMessage>
       )}
 
-      {clientReady && !browserSupportsWebAuthn() ? (
-        <SettingsPanelMessage>{t("Passkeys.unsupported")}</SettingsPanelMessage>
+      {obstacle ? (
+        <SettingsPanelMessage>
+          {obstacle === "wrongAddress" ? t("Common.errors.passkeyWrongAddress") : t("Passkeys.unsupported")}
+        </SettingsPanelMessage>
       ) : initial.freshSignIn ? (
         <SettingsPanelAddRow>
           <SettingsPanelAddButton

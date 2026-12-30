@@ -131,3 +131,24 @@ for (const viewport of VIEWPORTS) {
     });
   });
 }
+
+test("a browser that refuses passkeys at an IP address is told so, not blamed", async ({ page, companyId }, testInfo) => {
+  await page.goto(companyPath(companyId, "/settings/profile"));
+  const section = page.locator("#settings-passkeys");
+  const reason = "Passkeys do not work at this address.";
+  await expect(section).toContainText("You have no passkey yet.");
+  if (await page.evaluate(() => typeof window.PublicKeyCredential !== "function")) {
+    await expect(section).toContainText("This browser does not support passkeys.");
+    await expect(section).not.toContainText(reason);
+    return;
+  }
+
+  await clickHydrated(page.locator("#settings-passkeys-add"));
+  const dialog = page.getByRole("dialog", { name: "Add a passkey", exact: true });
+  await dialog.getByRole("textbox", { name: "Name", exact: false }).fill("Phone");
+  await dialog.getByRole("button", { name: "Continue", exact: true }).click();
+
+  await expect(dialog).toContainText(reason);
+  await expect(dialog).not.toContainText("The passkey was not used.");
+  await page.screenshot({ path: testInfo.outputPath("wrong-address.png"), animations: "disabled" });
+});

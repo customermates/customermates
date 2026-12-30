@@ -24,7 +24,7 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
   constructor(
     private readonly repo: Pick<PasskeyRepo, "takeChallenge" | "createPasskey">,
     private readonly authService: Pick<AuthService, "getInteractiveSession">,
-    private readonly ceremony: Pick<PasskeyCeremonyService, "registered">,
+    private readonly ceremony: Pick<PasskeyCeremonyService, "registered" | "refusal">,
     private readonly events: EventService,
     private readonly clock: () => Date = () => new Date(),
   ) {
@@ -40,7 +40,7 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
 
     const challenge = await this.repo.takeChallenge(login.sessionId, "registration", now);
     const registered = challenge ? await this.ceremony.registered(response, challenge) : null;
-    if (!registered) return failConflict(CustomErrorCode.passkeyNotAccepted);
+    if (!registered) return failConflict(this.ceremony.refusal(response));
 
     return runInTransaction(async (): Validated<PasskeyDto> => {
       const passkey = await this.repo.createPasskey(login.authUserId, { ...registered, name });

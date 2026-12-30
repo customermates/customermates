@@ -1,7 +1,7 @@
 import type { RootStore } from "@/core/stores/root.store";
 import type { MutateRecordInput } from "@/features/records/record-query.schema";
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const browser = vi.hoisted(() => ({
   browserSupportsWebAuthn: vi.fn(),
@@ -42,11 +42,14 @@ const status = (store: PasskeyConfirmationStore, expected: string) =>
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubGlobal("isSecureContext", true);
   browser.browserSupportsWebAuthn.mockReturnValue(true);
   browser.startAuthentication.mockResolvedValue(RESPONSE);
   actions.startPasskeyConfirmationAction.mockResolvedValue({ ok: true, data: OPTIONS });
   actions.finishPasskeyConfirmationAction.mockResolvedValue({ ok: true, data: true });
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("PasskeyConfirmationStore", () => {
   it("closes and answers yes once the server has accepted the passkey", async () => {
@@ -110,6 +113,32 @@ describe("PasskeyConfirmationStore", () => {
     const oldBrowser = newStore().store;
     void oldBrowser.request();
     await status(oldBrowser, "unsupported");
+  });
+
+  it("names the address when the page is open over plain HTTP, where every browser hides passkeys", async () => {
+    browser.browserSupportsWebAuthn.mockReturnValue(false);
+    vi.stubGlobal("isSecureContext", false);
+    const { store } = newStore();
+
+    void store.request();
+
+    await status(store, "wrongAddress");
+    expect(actions.startPasskeyConfirmationAction).not.toHaveBeenCalled();
+  });
+
+  it("names the address when the browser refuses it, such as an IP address or another host", async () => {
+    const { store } = newStore();
+    void store.request();
+    await status(store, "ready");
+    browser.startAuthentication.mockRejectedValueOnce(
+      Object.assign(new Error("192.0.2.1 is an invalid domain"), { name: "SecurityError" }),
+    );
+
+    await store.confirm();
+
+    expect(store.status).toBe("wrongAddress");
+    expect(store.isOpen).toBe(true);
+    expect(actions.finishPasskeyConfirmationAction).not.toHaveBeenCalled();
   });
 });
 

@@ -29,6 +29,7 @@ export enum CustomErrorCode {
   passkeyLimitReached = "passkeyLimitReached",
   passkeyNotAccepted = "passkeyNotAccepted",
   passkeyNotFound = "passkeyNotFound",
+  passkeyWrongAddress = "passkeyWrongAddress",
   recordReadOnlyField = "recordReadOnlyField",
   recordIdempotencyConflict = "recordIdempotencyConflict",
   recordIdUnavailable = "recordIdUnavailable",

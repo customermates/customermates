@@ -28,11 +28,13 @@ export const PasskeyConfirmationDialog = observer(() => {
         }
       : status === "unsupported"
         ? { description: t("Passkeys.unsupported") }
-        : {
-            confirmLabel: t("Passkeys.confirmation.confirm"),
-            description: t("Passkeys.confirmation.description"),
-            onConfirm: store.confirm,
-          };
+        : status === "wrongAddress"
+          ? { description: t("Common.errors.passkeyWrongAddress") }
+          : {
+              confirmLabel: t("Passkeys.confirmation.confirm"),
+              description: t("Passkeys.confirmation.description"),
+              onConfirm: store.confirm,
+            };
 
   return (
     <ConfirmDialog

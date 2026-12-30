@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Puoi avere al massimo {limit} passkey. Rimuovine una che non usi più.",
       "passkeyNotAccepted": "La passkey non è stata accettata. Riprova.",
       "passkeyNotFound": "Questa passkey non esiste più. Ricarica la pagina.",
+      "passkeyWrongAddress": "Le passkey non funzionano a questo indirizzo. Richiedono HTTPS e il nome host con cui è configurata l’app; un indirizzo IP non basta.",
       "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo e-mail.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
       "passwordMismatch": "Le password devono coincidere.",

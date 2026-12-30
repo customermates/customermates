@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Puedes tener como máximo {limit} llaves de acceso. Quita una que ya no uses.",
       "passkeyNotAccepted": "La llave de acceso no se ha aceptado. Inténtalo de nuevo.",
       "passkeyNotFound": "Esta llave de acceso ya no existe. Recarga la página.",
+      "passkeyWrongAddress": "Las llaves de acceso no funcionan en esta dirección. Necesitan HTTPS y el nombre de host con el que está configurada la app; una dirección IP no sirve.",
       "passwordGuessable": "Esta contraseña es fácil de adivinar. Elige una que no sea una contraseña común y que no contenga tu dirección de correo.",
       "passwordInvalid": "La contraseña debe tener entre 8 y 128 caracteres e incluir al menos una mayúscula, una minúscula, un número y un carácter especial.",
       "passwordMismatch": "Las contraseñas deben coincidir.",

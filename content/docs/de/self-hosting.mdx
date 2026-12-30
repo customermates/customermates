@@ -108,7 +108,7 @@ Kommt eine Anfrage unter einem anderen Hostnamen, einer anderen IP-Adresse oder 
 
 Drei Adressen, die die App zum Kopieren anzeigt, verwenden stattdessen die Adresse, unter der der Browser die App geöffnet hat: der **Einladungslink** im Tab **Link teilen** von **Mitglieder einladen**, die MCP-Adresse bei den **Schnellverbindungen** sowie Links über **Link kopieren** einer gespeicherten Ansicht. Kopieren Sie sie aus einem Browser, der die öffentliche Adresse nutzt.
 
-Wenn Sie die Domain oder `APP_PORT` ändern, passen Sie auch `BASE_URL` an und führen `docker compose up -d` aus. Bei einer `https://`-Adresse sind die Anmelde-Cookies als Secure markiert; die App muss dann über HTTPS geöffnet werden.
+Wenn Sie die Domain oder `APP_PORT` ändern, passen Sie auch `BASE_URL` an und führen `docker compose up -d` aus. Bei einer `https://`-Adresse sind die Anmelde-Cookies als Secure markiert; die App muss dann über HTTPS geöffnet werden. [Passkeys](/docs/app-profile#passkeys) funktionieren nur, wenn `BASE_URL` aus `https://` und einem Hostnamen besteht oder `http://localhost` ist und die App unter dieser Adresse geöffnet wird; über einfaches HTTP und unter einer IP-Adresse lehnen Browser sie ab.
 
 ## Wie betreibe ich Customermates hinter einem Reverse-Proxy mit HTTPS? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

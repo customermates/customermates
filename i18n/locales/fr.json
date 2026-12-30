@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Vous pouvez avoir au maximum {limit} clés d’accès. Retirez-en une que vous n’utilisez plus.",
       "passkeyNotAccepted": "La clé d’accès n’a pas été acceptée. Réessayez.",
       "passkeyNotFound": "Cette clé d’accès n’existe plus. Actualisez la page.",
+      "passkeyWrongAddress": "Les clés d’accès ne fonctionnent pas à cette adresse. Elles ont besoin de HTTPS et du nom d’hôte configuré pour l’application ; une adresse IP ne suffit pas.",
       "passwordGuessable": "Ce mot de passe est facile à deviner. Choisissez-en un qui ne soit pas un mot de passe courant et qui ne contienne pas votre adresse e-mail.",
       "passwordInvalid": "Le mot de passe doit comporter entre 8 et 128 caractères et contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial.",
       "passwordMismatch": "Les mots de passe doivent correspondre.",

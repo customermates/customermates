@@ -2103,6 +2103,7 @@
       "passkeyLimitReached": "Możesz mieć najwyżej {limit} kluczy dostępu. Usuń ten, którego już nie używasz.",
       "passkeyNotAccepted": "Klucz dostępu nie został przyjęty. Spróbuj ponownie.",
       "passkeyNotFound": "Ten klucz dostępu już nie istnieje. Odśwież stronę.",
+      "passkeyWrongAddress": "Klucze dostępu nie działają pod tym adresem. Wymagają HTTPS i nazwy hosta, dla której skonfigurowano aplikację; adres IP nie wystarczy.",
       "passwordGuessable": "To hasło łatwo odgadnąć. Wybierz takie, które nie jest popularnym hasłem i nie zawiera Twojego adresu e-mail.",
       "passwordInvalid": "Hasło musi mieć od 8 do 128 znaków i zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny.",
       "passwordMismatch": "Hasła muszą być takie same.",

@@ -1,7 +1,7 @@
 import type { RootStore } from "@/core/stores/root.store";
 import type { PasskeyConfirmationOptions } from "@/features/passkey/passkey.schema";
 
-import { browserSupportsWebAuthn, startAuthentication, WebAuthnAbortService } from "@simplewebauthn/browser";
+import { startAuthentication, WebAuthnAbortService } from "@simplewebauthn/browser";
 import { action, makeObservable, observable } from "mobx";
 
 import {
@@ -11,7 +11,9 @@ import {
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { runUserAction } from "@/core/errors/report-application-error";
 
-type PasskeyConfirmationStatus = "loading" | "ready" | "notUsed" | "noPasskey" | "unsupported";
+import { passkeyObstacle, passkeyRefusal, type PasskeyObstacle } from "./passkey-obstacle";
+
+type PasskeyConfirmationStatus = "loading" | "ready" | "notUsed" | "noPasskey" | PasskeyObstacle;
 
 export class PasskeyConfirmationStore extends BaseModalStore {
   status: PasskeyConfirmationStatus = "loading";
@@ -42,10 +44,10 @@ export class PasskeyConfirmationStore extends BaseModalStore {
 
     this.setIsLoading(true);
     try {
-      const response = await startAuthentication({ optionsJSON: this.options }).catch(() => null);
+      const response = await startAuthentication({ optionsJSON: this.options }).catch(passkeyRefusal);
       if (!isCurrent()) return;
-      if (!response) {
-        this.setStatus("notUsed");
+      if (typeof response === "string") {
+        this.setStatus(response);
         return;
       }
 
@@ -74,8 +76,9 @@ export class PasskeyConfirmationStore extends BaseModalStore {
   private prepare = async () => {
     this.options = null;
     this.setStatus("loading");
-    if (!browserSupportsWebAuthn()) {
-      this.setStatus("unsupported");
+    const obstacle = passkeyObstacle();
+    if (obstacle) {
+      this.setStatus(obstacle);
       return;
     }
 

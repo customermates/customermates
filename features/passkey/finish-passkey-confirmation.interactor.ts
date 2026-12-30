@@ -21,7 +21,7 @@ export class FinishPasskeyConfirmationInteractor extends AuthenticatedInteractor
   constructor(
     private readonly repo: Pick<PasskeyRepo, "findPasskeysOfLogin" | "takeChallenge" | "saveConfirmation">,
     private readonly authService: Pick<AuthService, "getInteractiveSession">,
-    private readonly ceremony: Pick<PasskeyCeremonyService, "confirmedCounter">,
+    private readonly ceremony: Pick<PasskeyCeremonyService, "confirmedCounter" | "refusal">,
     private readonly clock: () => Date = () => new Date(),
   ) {
     super();
@@ -39,7 +39,7 @@ export class FinishPasskeyConfirmationInteractor extends AuthenticatedInteractor
     if (!passkey || !challenge) return failConflict(CustomErrorCode.passkeyNotAccepted);
 
     const counter = await this.ceremony.confirmedCounter(response, challenge, passkey);
-    if (counter === null) return failConflict(CustomErrorCode.passkeyNotAccepted);
+    if (counter === null) return failConflict(this.ceremony.refusal(response));
 
     await runInTransaction(() =>
       this.repo.saveConfirmation(login.sessionId, { passkeyId: passkey.id, confirmedAt: now }, counter),
