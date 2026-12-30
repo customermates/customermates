@@ -4,6 +4,9 @@ import type {
   RetrievalTiming,
   RetrievalTimingCorpus,
 } from "./retrieval-context";
+
+import { logRuntimeEvent } from "@/core/utils/audit-log";
+
 import { recordRetrievalTiming } from "./retrieval-context";
 import { elapsed } from "./retrieval-pipeline";
 
@@ -39,6 +42,8 @@ export class RetrievalStopwatch {
       rerankMs: this.rerankMs,
     };
     recordRetrievalTiming(timing);
+    if (timing.embedding === "timeout")
+      logRuntimeEvent({ level: "info", kind: "retrieval-timeout", at: new Date().toISOString(), ...timing });
     return timing;
   }
 }
