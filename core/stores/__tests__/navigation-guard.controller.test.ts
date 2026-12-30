@@ -269,7 +269,22 @@ describe("NavigationGuardController", () => {
       await expectClosedOnThePage(navigate);
     });
 
-    it("only closes the question when the window closes, the record is deleted or the store is disposed", async () => {
+    it("goes on with the last of two navigations once the changes are saved", async () => {
+      const { navigate, store } = openQuestion();
+      const latest = vi.fn();
+      controller.tryNavigate(latest);
+
+      runInAction(() => {
+        store.hasUnsavedChanges = false;
+        controller.continueAfterSave();
+      });
+      await Promise.resolve();
+
+      expect(navigate).not.toHaveBeenCalled();
+      expect(latest).toHaveBeenCalledOnce();
+    });
+
+    it("only closes the question when the store is no longer registered", async () => {
       const { navigate, store } = openQuestion();
 
       controller.unregister(store);

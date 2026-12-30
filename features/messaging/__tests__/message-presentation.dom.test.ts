@@ -22,6 +22,7 @@ const harness = vi.hoisted(() => ({
   editRefused: vi.fn(),
   hasUnsavedChanges: false,
   tryNavigate: vi.fn((navigate: () => void) => navigate()),
+  messages: [] as MessagingMessageDto[],
   messageStatus: {} as Record<string, string>,
   askToConfirm: vi.fn((_question: { message: string; onConfirm: () => unknown }) => undefined),
   thread: null as {
@@ -47,6 +48,9 @@ vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harn
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     messagingThreadDetailStore: {
+      get messages() {
+        return harness.messages;
+      },
       messageStatus: harness.messageStatus,
       thread: harness.thread,
       movingThreadIds: new Set(),
@@ -182,6 +186,7 @@ beforeEach(() => {
   harness.canRetry.mockReset();
   harness.canEditRefused.mockReset();
   harness.hasUnsavedChanges = false;
+  harness.messages = [];
   harness.messageStatus = {};
   harness.thread = { isOwner: true, accountShared: false, type: "single", provider: "google", participants: [] };
   harness.timelineEntry = null;
@@ -517,6 +522,21 @@ describe("Inbox and activity consumers", () => {
     render(createElement(TimelineDetailModal));
     expect(container.querySelector("section")?.getAttribute("data-modal-title")).toBe("Inbox.messageDeleted");
     expect(container.innerHTML).not.toContain("Email subject");
+  });
+
+  it("edits the draft as it was saved while the question about unsaved changes was open", () => {
+    const shown = { ...BASE, isDraft: true, bodyText: "Old text", draftRevision: "2026-09-05T12:00:00.000Z" };
+    const saved = { ...shown, bodyText: "New text", draftRevision: "2026-09-05T12:01:00.000Z" };
+    harness.messages = [shown];
+    harness.hasUnsavedChanges = true;
+    harness.tryNavigate.mockImplementationOnce(() => undefined);
+    render(createElement(MessageItem, { message: shown, isMine: true, accountOwner: null }));
+    act(() => button("Inbox.compose.draftEdit").click());
+    expect(harness.loadDraft).not.toHaveBeenCalled();
+
+    harness.messages = [saved];
+    act(() => harness.tryNavigate.mock.lastCall?.[0]());
+    expect(harness.loadDraft).toHaveBeenCalledExactlyOnceWith(saved);
   });
 
   it("preserves Inbox draft actions and recipient/attachment rendering", () => {

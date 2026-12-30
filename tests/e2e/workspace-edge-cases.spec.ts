@@ -7,6 +7,7 @@ import type { Client } from "pg";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { presetId } from "../../features/records/crm-preset";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { focusedSearchInput } from "./search-palette";
 import { addBrowserWorkspace } from "./workspace";
 import {
   activeWorkspaceOf,
@@ -184,9 +185,8 @@ test("switching from the command palette over a record dialog with an unsaved dr
   const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
   const draft = await startOrganization(page, workspace.companyId, "Ungespeicherte Firma");
   await page.keyboard.press("ControlOrMeta+k");
-  const search = page.locator("#global-search-input input");
+  const search = await focusedSearchInput(page);
   const palette = page.getByRole("dialog").filter({ has: page.locator("#global-search-input") });
-  await expect(search).toBeFocused();
   await expect(palette).toHaveCSS("opacity", "1");
   await page.screenshot({ path: testInfo.outputPath("ws-palette-over-draft.png"), fullPage: true });
   await search.fill("Switch workspace");
@@ -201,7 +201,7 @@ test("switching from the command palette over a record dialog with an unsaved dr
   expect((await activeWorkspaceOf(database, workspace)).lastUsed).toBe(workspace.companyId);
 
   await page.keyboard.press("ControlOrMeta+k");
-  await expect(search).toBeFocused();
+  await focusedSearchInput(page);
   await expect(palette).toHaveCSS("opacity", "1");
   await search.fill("Switch workspace");
   await palette.getByRole("option").filter({ hasText: "Switch workspace…" }).click();
