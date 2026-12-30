@@ -67,7 +67,7 @@ export class RecordConfirmationService extends UserAccessor {
     if (mutation.action === "create") {
       const created = rules.filter((rule) => {
         if (rule.typeId !== mutation.typeId) return false;
-        const field = model.fields.find((candidate) => candidate.id === rule.fieldId);
+        const field = fields.get(rule.fieldId);
         const starting = field?.behavior.kind === "input" ? field.behavior.defaultValue : null;
         return holdsOption(assigned.has(rule.fieldId) ? assigned.get(rule.fieldId) : starting, rule.optionId);
       });
@@ -83,7 +83,7 @@ export class RecordConfirmationService extends UserAccessor {
     const rows = await this.records.getRecordsCompanyWide(refs);
     return requested
       .filter((rule) => {
-        const field = model.fields.find((candidate) => candidate.id === rule.fieldId);
+        const field = fields.get(rule.fieldId);
         return rows.some((row) => {
           if (!field || row.typeId !== rule.typeId) return false;
           const stored = decodeRecordValue(

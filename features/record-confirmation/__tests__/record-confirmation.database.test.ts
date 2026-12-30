@@ -1,6 +1,7 @@
 import type * as recordActions from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import type * as container from "@/core/di";
 import type * as tenantContext from "@/core/decorators/tenant-context";
+import type { ConfigurationChange } from "@/features/records/configuration.schema";
 import type { SoftwarePasskey } from "@/tests/helpers/software-passkey";
 import type { TenantUser } from "@/features/user/user.schema";
 
@@ -305,6 +306,56 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject({
       ok: true,
     });
+  });
+
+  it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {
+    const { browser } = await protectedBrowser();
+    const readModel = () => inBrowser(browser, () => di.getRecordRepo().getModel());
+    const configure = async (operations: ConfigurationChange["operations"]) => {
+      const result = await inBrowser(browser, () =>
+        di
+          .getApplyRecordConfigurationInteractor()
+          .invoke({ operations, expectedRevision: revision, idempotencyKey: randomUUID() }),
+      );
+      if (!result.ok || result.data.status !== "completed") throw new Error(JSON.stringify(result));
+      revision = (await readModel()).revision;
+      return result.data;
+    };
+    const fieldId = randomUUID();
+    const optionId = randomUUID();
+    await configure([
+      {
+        operation: "putField",
+        field: {
+          id: fieldId,
+          typeId: id("deal"),
+          label: "Approval",
+          valueType: "select",
+          behavior: { kind: "input", defaultValue: { kind: "select", value: optionId } },
+          required: false,
+          multiple: false,
+          options: [{ id: optionId, label: "Approved", color: "success", attributes: [] }],
+          position: 20,
+        },
+      },
+    ]);
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
+
+    const rule = { typeId: id("deal"), fieldId, optionId };
+    expect(await inBrowser(browser, () => di.getAddRecordConfirmationRuleInteractor().invoke(rule))).toMatchObject({
+      ok: true,
+    });
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
+
+    const { trashBatchId } = await configure([{ operation: "delete", target: { kind: "field", id: fieldId } }]);
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
+
+    const restored = await inBrowser(browser, () =>
+      di.getRestoreTrashInteractor().invoke({ batchId: trashBatchId ?? "" }),
+    );
+    expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
+    revision = (await readModel()).revision;
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
   });
 
   it("counts a confirmation for 15 minutes and only in the browser that made it", async () => {
