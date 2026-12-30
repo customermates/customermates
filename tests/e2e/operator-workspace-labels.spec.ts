@@ -154,6 +154,8 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
       for (const section of ["workspaces", "users", "audit"]) {
         await page.goto(publicPath(`/operator/${section}`));
         await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
+        // The list restores its saved filters after it opens, which draws the table anew.
+        await page.waitForLoadState("networkidle");
         await changeColumnWidth(page, "Workspace", ["Home"]);
         await expect(columnHead(page, "Workspace")).toHaveCSS("width", "80px");
         await expect
