@@ -52,7 +52,7 @@ Le tableau suit une affaire de la première recherche à la revue du pipeline. L
 | Recherche de prospects | Interroge une base par secteur, fonction et taille d’entreprise et propose des comptes pertinents | Une base de prospection comme LinkedIn Sales Navigator | Décider qui mérite un message |
 | Préparation de rendez-vous | Rassemble les derniers e-mails et messages, l’affaire ouverte et les tâches ouvertes dans une courte synthèse | Les conversations et les affaires au même endroit | Quoi demander et quoi proposer |
 | Comptes rendus d’appel | Transcrit un appel et liste les décisions et les prochaines étapes | Un enregistreur de réunions et l’accord de l’autre partie | Quels engagements ont vraiment été pris |
-| Relances | Rédige une réponse dans le fil, dans la langue du client, qui renvoie à l’affaire ouverte | Le fil, l’affaire et votre ton | La relire avant l’envoi |
+| Relances | Rédige une réponse dans la conversation, dans la langue du client, qui renvoie à l’affaire ouverte | La conversation, l’affaire et votre ton | La relire avant l’envoi |
 | Mise à jour du CRM | Fait passer les affaires à l’étape suivante, rédige des notes et relie les nouveaux contacts après une conversation | Un CRM que l’IA peut piloter par une API ou par MCP | Les règles sur ce que l’IA peut modifier sans demander |
 | Revue du pipeline | Repère les affaires sans prochaine étape ou sans contact depuis des semaines | Des étapes propres et un historique d’activité | Quelle affaire en panne relancer, et laquelle clore comme perdue |
 | Scoring des leads | Classe les leads selon leur ressemblance avec les affaires gagnées | Des centaines d’affaires gagnées et perdues avec des champs cohérents ; avec moins, le classement n’est pas fiable | Si le score correspond à un compte que vous connaissez |
@@ -86,13 +86,13 @@ Ce n’est pas un classement. Chaque ligne nomme un type d’outil, des exemples
 | Recherche de prospects | Base de prospection avec IA | [LinkedIn Sales Navigator](https://business.linkedin.com/sell/sales-navigator/ai-for-sales) : Account IQ résume l’activité des comptes et les conférences de résultats, Lead IQ résume l’essentiel sur un lead, son activité et son entreprise, Message Assist rédige les messages d’approche | Vous prospectez à froid, surtout sur LinkedIn |
 | Tenir le CRM à jour à partir des conversations | CRM à IA native | Customermates (section ci-dessous) et les produits comparés dans le [guide du CRM IA](/blog/ai-crm) | Les conversations clients passent par l’e-mail, LinkedIn et WhatsApp |
 
-Une équipe qui écrit vingt relances par semaine gagne plus avec un assistant qui voit le CRM et les fils de discussion qu’avec un enregistreur d’appels. Une équipe qui passe sa journée au téléphone gagne plus avec l’enregistreur. Si vous cherchez surtout un meilleur partenaire de rédaction, commencez par le guide de [ChatGPT pour la vente](/blog/chatgpt-for-sales).
+Une équipe qui écrit vingt relances par semaine gagne plus avec un assistant qui voit le CRM et les conversations qu’avec un enregistreur d’appels. Une équipe qui passe sa journée au téléphone gagne plus avec l’enregistreur. Si vous cherchez surtout un meilleur partenaire de rédaction, commencez par le guide de [ChatGPT pour la vente](/blog/chatgpt-for-sales).
 
 ## Comment démarrer : un scénario, quatre semaines
 
 <Steps>
   <Step title="Choisissez la tâche que vous répétez le plus">Notez la fréquence et le temps qu’elle prend. Exemple : les relances de propositions ouvertes, dix par semaine à environ dix minutes chacune.</Step>
-  <Step title="Réunissez le contexte au même endroit">Une IA ne rédige une relance utilisable que si elle voit le fil, l’affaire et ce qui a été promis. Collez-les dans un chat, connectez votre client IA au CRM, ou utilisez un CRM qui contient les conversations.</Step>
+  <Step title="Réunissez le contexte au même endroit">Une IA ne rédige une relance utilisable que si elle voit la conversation, l’affaire et ce qui a été promis. Collez-les dans un chat, connectez votre client IA au CRM, ou utilisez un CRM qui contient les conversations.</Step>
   <Step title="Une semaine en lecture seule">Demandez uniquement des synthèses et des listes. Comparez-les à ce que vous savez de chaque affaire et notez chaque détail inventé.</Step>
   <Step title="Passez aux brouillons, pas aux envois">Laissez l’IA enregistrer des brouillons que vous modifiez et envoyez vous-même. Comptez combien partent avec de simples retouches.</Step>
   <Step title="Écrivez les règles">Une page : le ton, ce que l’IA ne doit jamais promettre (prix, dates, remises) et les actions qui exigent une personne. Passez-la en revue avec l’équipe et conservez-la, car elle documente aussi les mesures de maîtrise de l’IA décrites plus bas.</Step>
@@ -106,7 +106,7 @@ Cette section montre une configuration dans Customermates, le CRM qui publie ce 
 Prenons un cabinet de conseil de trois personnes sur la formule Pro :
 
 - **Fiches :** contacts, organisations et affaires. L’étape de l’affaire est un champ Choix unique avec des probabilités par étape : Premier appel 10 %, Cadrage 30 %, Proposition envoyée 60 %, Gagnée 100 %, Perdue 0 %.
-- **Boîte de réception :** chaque consultant connecte [[commercial.entitlement.pro.includedAccountsPerUser]] compte, en général la messagerie professionnelle sur Gmail ou Outlook. La [boîte de réception unifiée](/features/unified-inbox) affiche ces fils à côté des contacts et des affaires, et sur Pro Customermates peut lire l’agenda de ce compte sans y écrire.
+- **Boîte de réception :** chaque consultant connecte [[commercial.entitlement.pro.includedAccountsPerUser]] compte, en général la messagerie professionnelle sur Gmail ou Outlook. La [boîte de réception unifiée](/features/unified-inbox) affiche ces conversations à côté des contacts et des affaires, et sur Pro Customermates peut lire l’agenda de ce compte sans y écrire.
 - **Base de connaissances :** une page avec les prestations, la façon dont le cabinet écrit à ses clients et ce que Mate ne doit jamais promettre. Mate lit la base de connaissances dans les chats et dans les exécutions de routines : les règles de l’étape cinq vivent donc à un seul endroit au lieu de figurer dans chaque prompt.
 
 Chaque consultant ajoute ensuite une [routine](/docs/app-routines) qui s’exécute **Selon une planification**, **Chaque jour** à 07:30 :
@@ -126,8 +126,8 @@ Les synthèses apparaissent dans les **Détails de l’exécution**, où le cons
 ```text
 Trouvez mes affaires à l’étape « Proposition envoyée » pour lesquelles
 notre dernier message date de plus de sept jours. Pour chacune,
-enregistrez une relance de deux phrases en brouillon dans le fil le
-plus récent, dans la langue de cette conversation.
+enregistrez une relance de deux phrases en brouillon dans la conversation
+la plus récente, dans la langue de celle-ci.
 N’envoyez rien.
 ```
 
@@ -135,7 +135,7 @@ Les deux consignes disent « Ne rien envoyer », et ce n’est pas un hasard. 
 
 **Ce que cela coûte :** Pro pour trois personnes revient à [[commercial.price.pro.monthly.seats.3]] par mois, facturé mensuellement. Cela comprend la boîte de réception, [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté et jusqu’à [[commercial.entitlement.pro.includedRoutinesPerUser]] routines par personne, plus des crédits IA hébergés mensuels par utilisateur actif ; voir les [tarifs](/pricing). Starter, à [[commercial.price.starter.monthly.seats.3]] par mois, comprend Mate et [[commercial.entitlement.starter.includedRoutinesPerUser]] routine par personne, mais ni boîte de réception ni agenda : la synthèse ne verrait donc que les enregistrements du CRM. Votre premier espace de travail démarre avec Pro gratuit pendant [[commercial.trial.days]] jours, sans carte bancaire.
 
-C’est le suivi en pratique : une synthèse avant chaque rendez-vous, un brouillon qui attend ensuite dans le fil, et les propositions restées sans réponse listées pour que vous les relanciez. Pour le faire avec vos propres clients, [lancez l’essai gratuit de [[commercial.trial.days]] jours](/auth/signup?job=followup).
+C’est le suivi en pratique : une synthèse avant chaque rendez-vous, un brouillon qui attend ensuite dans la conversation, et les propositions restées sans réponse listées pour que vous les relanciez. Pour le faire avec vos propres clients, [lancez l’essai gratuit de [[commercial.trial.days]] jours](/auth/signup?job=followup).
 
 **Avec votre propre client IA :** Claude, ChatGPT et d’autres clients peuvent faire le même travail via le [serveur MCP de Customermates](/docs/mcp), sur toutes les formules et sur une instance auto-hébergée. Le modèle fonctionne alors avec votre propre abonnement IA. Les outils de messagerie et d’agenda exigent Pro ou une formule supérieure dans le cloud. Le serveur demande aux clients de confirmer avant d’envoyer ou de supprimer, mais l’affichage de cette confirmation dépend du client.
 
@@ -155,7 +155,7 @@ Pas de scoring des leads, pas d’enrichissement de données et pas de prévisio
 
 <Faq>
 <FaqItem question="Comment utilise-t-on l’IA dans la vente ?">
-Surtout pour la lecture et l’écriture autour d’une affaire : rechercher des comptes, préparer des rendez-vous, résumer des appels et des fils, rédiger des relances et mettre à jour le CRM. Les grandes équipes l’utilisent aussi pour analyser des appels enregistrés en vue du coaching. Le scoring des leads et la prévision du chiffre d’affaires sont d’autres usages, mais ils exigent un long historique d’affaires pour valoir quelque chose.
+Surtout pour la lecture et l’écriture autour d’une affaire : rechercher des comptes, préparer des rendez-vous, résumer des appels et des conversations, rédiger des relances et mettre à jour le CRM. Les grandes équipes l’utilisent aussi pour analyser des appels enregistrés en vue du coaching. Le scoring des leads et la prévision du chiffre d’affaires sont d’autres usages, mais ils exigent un long historique d’affaires pour valoir quelque chose.
 </FaqItem>
 
 <FaqItem question="Quel outil d’IA est le meilleur pour la vente ?">

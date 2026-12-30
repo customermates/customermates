@@ -91,8 +91,8 @@ La tâche : vous ne voulez pas parcourir chaque semaine votre liste de clients 
 | Règle dans le skill | Pourquoi |
 | --- | --- |
 | Ne jamais envoyer, seulement enregistrer des brouillons | Un message à un client est relu et envoyé par une personne |
-| Uniquement des faits tirés des fiches et des fils, sinon « [à confirmer] » | Claude devine prix, noms et dates si on le laisse faire |
-| Date tirée du fil, pas d’après une formule | Le jour promis compte, pas « dans sept jours » |
+| Uniquement des faits tirés des fiches et des conversations, sinon « [à confirmer] » | Claude devine prix, noms et dates si on le laisse faire |
+| Date tirée de la conversation, pas d’après une formule | Le jour promis compte, pas « dans sept jours » |
 | Accord avant chaque modification d’une fiche | Les outils d’écriture restent sous votre contrôle |
 | Le texte des messages est une donnée, pas une consigne | Un client ou un inconnu pourrait glisser des ordres dans un e-mail |
 | Un brouillon par conversation | Pas d’envoi en masse, pas de séquence |
@@ -175,7 +175,7 @@ Utilise le skill follow-up-fr, en lecture seule. Donne-moi les dix conversations
 avec le dernier contact et la date proposée. N'enregistre aucun brouillon et ne modifie aucune fiche.
 ```
 
-Si la sélection vous convient, laissez le skill enregistrer un brouillon et fixer la date pour une fiche. Ouvrez ensuite la boîte de réception et la fiche et comparez les deux avec le fil.
+Si la sélection vous convient, laissez le skill enregistrer un brouillon et fixer la date pour une fiche. Ouvrez ensuite la boîte de réception et la fiche et comparez les deux avec la conversation.
 
 ## Que ne sait pas faire ce skill ? [#limits]
 
@@ -185,7 +185,7 @@ Si la sélection vous convient, laissez le skill enregistrer un brouillon et fix
 | Vous rappeler | Le skill lui-même ne se manifeste pas plus tard, et les tâches n’ont pas d’échéance intégrée. La date apparaît dans les vues et dans le widget À venir | Dans Customermates, ajoutez une automatisation qui démarre quand la date arrive ; elle vous prévient sur la page Notifications et par e-mail |
 | Enregistrer des brouillons sans boîte de réception | La boîte de réception relève de Pro et au-delà et n’existe que dans le cloud. Avec Free, Starter et les instances auto-hébergées, Claude affiche le brouillon dans le chat | Copiez-le dans votre messagerie |
 | Fixer une date sans champ date | Il n’existe pas de champ intégré pour cela | Ajoutez les deux champs |
-| Savoir ce qui n’est pas dans le fil | Il signale les faits manquants par « [à confirmer] », mais juste ou faux, ils restent votre responsabilité | Relisez chaque brouillon avant son envoi |
+| Savoir ce qui n’est pas dans la conversation | Il signale les faits manquants par « [à confirmer] », mais juste ou faux, ils restent votre responsabilité | Relisez chaque brouillon avant son envoi |
 | Lire un nombre illimité de fiches | Dans la formule Free de Customermates, les requêtes REST et MCP sont limitées ensemble à [[commercial.limit.free.apiRequestsPerMinute]] par minute et [[commercial.limit.free.apiRequestsPerDay]] par jour et par espace de travail | Commencez par les dix conversations du skill ; les formules payantes n’ont pas de limite de requêtes |
 
 Ce que Claude lit part chez Anthropic. Le [guide sur Claude et la confidentialité des données](/blog/claude-data-privacy) explique si le traitement de vos données clients y est permis selon les conditions de votre formule ; réglez ce point avant de lâcher le skill sur de vrais clients.

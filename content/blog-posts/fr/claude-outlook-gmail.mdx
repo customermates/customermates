@@ -50,12 +50,12 @@ Il y en a sept. Le tableau indique qui exploite chacune et ce que Claude obtient
 | Serveur MCP Gmail de Google | Google | Rechercher et lire des fils, libellés, créer des brouillons&nbsp;; aucun outil n’envoie | Developer Preview dans le Google Workspace Developer Preview Program&nbsp;; projet Google Cloud et client OAuth propre nécessaires |
 | Offres MCP de Microsoft (Work IQ MCP, anciens outils Mail) | Microsoft | Lire, écrire et envoyer du courrier via un serveur protégé par Entra | Work IQ demande un Global Administrator et un forfait de facturation à l’usage dans Copilot Studio&nbsp;; Microsoft réserve les outils Mail à la compatibilité ascendante |
 | Passerelles communautaires | Des développeurs individuels, listées dans des annuaires | Très variable selon le projet | Aucun engagement d’un éditeur&nbsp;; vous confiez l’accès à votre messagerie au programme d’un inconnu |
-| Un CRM avec la boîte mail connectée, comme connecteur (Customermates) | Customermates | Fils rattachés au client, fiches, activité, notes, base de connaissances, enregistrement d’un brouillon, planification de réunions dans un agenda connecté | Customermates Cloud à partir de Pro, ou essai |
+| Un CRM avec la boîte mail connectée, comme connecteur (Customermates) | Customermates | Conversations rattachées au client, fiches, activité, notes, base de connaissances, enregistrement d’un brouillon, planification de réunions dans un agenda connecté | Customermates Cloud à partir de Pro, ou essai |
 
 Le bon choix dépend de la tâche&nbsp;:
 
 - **Parcourir une boîte mail et répondre à des e-mails isolés&nbsp;:** le connecteur d’Anthropic pour Gmail ou Microsoft 365, ou pour Outlook le complément Claude for Outlook. Il n’y a rien à exploiter.
-- **Des réponses qui connaissent le client&nbsp;:** un connecteur CRM qui fournit fil, affaire et engagements antérieurs. Gmail et Outlook ne savent pas ce que vous avez promis à un client. La façon dont d’autres CRM travaillent avec Claude est comparée dans le [guide Claude et CRM](/blog/claude-crm).
+- **Des réponses qui connaissent le client&nbsp;:** un connecteur CRM qui fournit conversation, affaire et engagements antérieurs. Gmail et Outlook ne savent pas ce que vous avez promis à un client. La façon dont d’autres CRM travaillent avec Claude est comparée dans le [guide Claude et CRM](/blog/claude-crm).
 - **Essayer le serveur de Google&nbsp;:** seulement si vous participez au Developer Preview Program et acceptez un serveur qui ne peut pas envoyer.
 
 ## Que peut faire le connecteur Gmail de Claude, et que demande-t-il&nbsp;? [#claude-gmail]
@@ -126,7 +126,7 @@ La plupart des questions sur «&nbsp;Claude et Outlook&nbsp;» mélangent trois 
 
 | Accès | Pourquoi Claude en a besoin | Gmail | Outlook | Customermates |
 | --- | --- | --- | --- | --- |
-| Boîte mail | Lire le fil, formuler la réponse | Connecteur Gmail | Claude for Outlook ou connecteur Microsoft 365 | Fils de la boîte connectée dans la boîte de réception, seulement les dossiers que vous avez activés |
+| Boîte mail | Lire le fil, formuler la réponse | Connecteur Gmail | Claude for Outlook ou connecteur Microsoft 365 | Conversations de la boîte connectée dans la boîte de réception, seulement les dossiers que vous avez activés |
 | Agenda | Proposer des créneaux, vérifier la disponibilité | Connecteur Google Calendar, avec accès en écriture | Claude for Outlook (trouver des créneaux, invitation en brouillon) ou connecteur Microsoft 365, outils d’écriture après accord d’un admin | `get_calendars` pour lire, `schedule_meeting` pour planifier, déplacer et annuler des réunions (Cloud, à partir de Pro) |
 | Historique client | Qui est-ce, quelle affaire, qu’a-t-on promis | Absent | Absent | Fiches, activité, notes, fichiers, base de connaissances |
 | Envoi | Envoyer la réponse | Claude demande d’abord par défaut | Complément&nbsp;: n’envoie jamais, le brouillon reste dans Outlook&nbsp;; connecteur, comptes personnels&nbsp;: Claude demande d’abord&nbsp;; comptes professionnels&nbsp;: seulement après activation des outils d’écriture par un admin | `save_message_draft` enregistre un brouillon&nbsp;; `send_email` envoie aussitôt si vous autorisez l’outil |
@@ -135,7 +135,7 @@ Une règle simple en découle&nbsp;: ne donnez à chaque accès que ce dont la t
 
 ## Comment faire répondre Claude à un e-mail client avec l’historique&nbsp;? Mise en place avec Customermates [#customermates-steps]
 
-Customermates intègre Gmail, Outlook ou IMAP côté serveur dans la [boîte de réception unifiée](/features/unified-inbox), rattache les fils au contact par l’adresse e-mail et fournit un serveur MCP distant que Claude utilise comme connecteur personnalisé. Il faut Customermates Cloud avec Pro ou un essai&nbsp;; Starter et les installations auto-hébergées n’ont pas de boîte de réception. Votre rôle doit avoir **Accès en lecture** **Tous** sur **Messages de la boîte de réception** et sur **API et webhooks**&nbsp;; le rôle Administrateur a les deux. Pro comprend [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté par utilisateur.
+Customermates intègre Gmail, Outlook ou IMAP côté serveur dans la [boîte de réception unifiée](/features/unified-inbox), rattache les conversations au contact par l’adresse e-mail et fournit un serveur MCP distant que Claude utilise comme connecteur personnalisé. Il faut Customermates Cloud avec Pro ou un essai&nbsp;; Starter et les installations auto-hébergées n’ont pas de boîte de réception. Votre rôle doit avoir **Accès en lecture** **Tous** sur **Messages de la boîte de réception** et sur **API et webhooks**&nbsp;; le rôle Administrateur a les deux. Pro comprend [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté par utilisateur.
 
 <Steps>
   <Step title="Connecter la boîte mail">
@@ -148,14 +148,14 @@ Customermates intègre Gmail, Outlook ou IMAP côté serveur dans la [boîte de 
     Dans Claude, ouvrez les **Tool permissions** de Customermates. Les outils de lecture (`get_messaging_threads`, `get_activities`, `search_crm_records`, `read_crm_record`) peuvent passer sur Always allow. Tout le reste reste sur Needs approval, surtout `send_email` et `send_chat_message`, qui envoient aussitôt. Sur Team et Enterprise, un Owner peut mettre des outils sur Blocked.
   </Step>
   <Step title="Faire rédiger une réponse">
-    Écrivez par exemple&nbsp;: « Trouve dans ma boîte de réception le dernier fil avec Sarah Lee. Regarde sur le contact et l’affaire ce que nous avons convenu en dernier et enregistre une réponse comme brouillon. N’envoie rien. » Claude lit le fil avec `get_messaging_threads`, la fiche avec `search_crm_records` et `read_crm_record`, l’historique avec `get_activities` et dépose la réponse avec `save_message_draft`. Chaque espace de travail a ses propres listes et champs&nbsp;: demandez donc à Claude d’appeler d’abord `discover_record_types` et `get_record_model`.
+    Écrivez par exemple&nbsp;: « Trouve dans ma boîte de réception la dernière conversation avec Sarah Lee. Regarde sur le contact et l’affaire ce que nous avons convenu en dernier et enregistre une réponse comme brouillon. N’envoie rien. » Claude lit la conversation avec `get_messaging_threads`, la fiche avec `search_crm_records` et `read_crm_record`, l’historique avec `get_activities` et dépose la réponse avec `save_message_draft`. Chaque espace de travail a ses propres listes et champs&nbsp;: demandez donc à Claude d’appeler d’abord `discover_record_types` et `get_record_model`.
   </Step>
   <Step title="Relire le brouillon et l’envoyer vous-même">
     Ouvrez la conversation dans la boîte de réception. Le brouillon y attend, vous le modifiez et vous l’envoyez vous-même. Customermates ajoute la signature du compte à l’envoi, Claude n’écrit donc pas de formule de politesse. Si vous n’envoyez rien, le brouillon reste en place.
   </Step>
 </Steps>
 
-Les conversations que Claude voit dépendent de votre compte&nbsp;: un canal nouvellement connecté est privé, même les admins ne voient pas les fils privés d’un collègue, et via MCP Claude n’atteint que ce que votre utilisateur peut voir. L’aspect des fils sur le contact et la manière de relancer avec eux sont présentés sur les pages de l’[intégration Outlook](/features/unified-inbox) et de la [fonction de relance](/features/follow-up).
+Les conversations que Claude voit dépendent de votre compte&nbsp;: un canal nouvellement connecté est privé, même les admins ne voient pas les échanges privés d’un collègue, et via MCP Claude n’atteint que ce que votre utilisateur peut voir. L’aspect des conversations sur le contact et la manière de relancer avec elles sont présentés sur les pages de l’[intégration Outlook](/features/unified-inbox) et de la [fonction de relance](/features/follow-up).
 
 Pour essayer avec votre propre compte Claude, [testez [[commercial.trial.days]] jours gratuitement](/auth/signup?job=followup). Sans carte bancaire.
 
@@ -174,7 +174,7 @@ Un message entrant est un texte venu d’un inconnu, et Claude le lit. Le guide 
 - **Vous voulez seulement parcourir une boîte mail.** Le connecteur d’Anthropic pour Gmail ou Microsoft 365 suffit, et il n’exige aucun CRM.
 - **Claude doit fixer des rendez-vous.** Dans Customermates Cloud dès Pro, Claude planifie via Customermates de nouvelles réunions dans votre agenda Google ou Microsoft connecté, mais ne modifie ni ne déplace les autres évènements. Ajoutez pour cela le connecteur Google Calendar ou Microsoft 365.
 - **Vous êtes sur Free, Starter ou une instance auto-hébergée.** La boîte de réception et les outils de messagerie commencent à Pro dans le cloud. En auto-hébergement, MCP, fiches et base de connaissances restent, mais sans boîte mail.
-- **Vous ne voulez pas de copie de l’historique des fils.** Customermates importe dans sa boîte de réception les dossiers que vous avez activés, et déconnecter le compte supprime l’import. Les connecteurs d’Anthropic ne gardent les données récupérées que dans la conversation.
+- **Vous ne voulez pas de copie de l’historique des conversations.** Customermates importe dans sa boîte de réception les dossiers que vous avez activés, et déconnecter le compte supprime l’import. Les connecteurs d’Anthropic ne gardent les données récupérées que dans le chat.
 - **Il vous faut des séquences.** Customermates n’a ni séquences ni envoi en masse&nbsp;; chaque message est écrit individuellement.
 - **Vous voulez le CRM dans Outlook ou Gmail.** Il n’y a ni complément Outlook ni barre latérale Gmail.
 

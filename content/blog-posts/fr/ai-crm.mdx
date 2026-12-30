@@ -34,7 +34,7 @@ Customermates, un CRM IA native, publie ce guide et apparaît dans sa propre sec
 <ArticleSummary title="En bref">
   <SummaryItem label="Définition">Un CRM où l’IA lit et modifie les enregistrements et les conversations, au lieu de se contenter de résumer ce qui est à l’écran.</SummaryItem>
   <SummaryItem label="IA native">L’IA agit par les mêmes opérations et les mêmes droits qu’une personne, et peut s’exécuter sans surveillance avec des plafonds d’exécutions et de dépenses.</SummaryItem>
-  <SummaryItem label="Comment juger">Demandez ce qu’elle modifie sans approbation, si elle voit vos fils d’e-mails et de messageries, qui paie le modèle et si votre propre client IA peut se connecter.</SummaryItem>
+  <SummaryItem label="Comment juger">Demandez ce qu’elle modifie sans approbation, si elle voit vos conversations par e-mail et messagerie, qui paie le modèle et si votre propre client IA peut se connecter.</SummaryItem>
   <SummaryItem label="Customermates">Mate travaille dans Customermates Cloud et consomme des crédits IA hébergés. Claude, ChatGPT et d’autres clients se connectent via MCP sur toutes les formules, auto-hébergement compris.</SummaryItem>
   <SummaryItem label="Limites">Customermates n’a ni scoring de leads, ni enrichissement de données, ni prévision du chiffre d’affaires.</SummaryItem>
 </ArticleSummary>
@@ -46,7 +46,7 @@ La plupart de ce qui se vend comme de l’IA dans la gestion de la relation clie
 | Tâche | Exemple | À vérifier |
 |---|---|---|
 | Résumer | « Que s’est-il passé avec Acme depuis juin ? » à partir des notes, des e-mails et des messages LinkedIn | Lit-elle les conversations, ou seulement le champ de notes ? |
-| Rédiger | Une réponse dans le fil, dans la langue du contact, qui renvoie à l’affaire ouverte | Enregistre-t-elle un brouillon, ou peut-elle aussi envoyer ? |
+| Rédiger | Une réponse dans la conversation, dans la langue du contact, qui renvoie à l’affaire ouverte | Enregistre-t-elle un brouillon, ou peut-elle aussi envoyer ? |
 | Mettre à jour les enregistrements | Passer une affaire à l’étape suivante, ajouter une note, relier un nouveau contact à son organisation | Chaque modification est-elle journalisée, et respecte-t-elle les rôles des utilisateurs ? |
 | Répondre à des questions sur les données | « Quelles propositions ouvertes ont la valeur la plus élevée et aucun message de notre part depuis deux semaines ? » | Calcule-t-elle sur tous les enregistrements, ou devine-t-elle à partir de la première page de résultats ? |
 | S’exécuter sans surveillance | Un passage quotidien sur les affaires ouvertes, ou une réaction quand une affaire est gagnée | Y a-t-il des plafonds d’exécutions et de dépenses, et que peut-elle faire quand personne ne regarde ? |
@@ -76,7 +76,7 @@ Posez-les pendant une démonstration ou cherchez les réponses dans la documenta
 |---|---|---|
 | 1. L’IA peut-elle modifier les enregistrements, ou seulement suggérer ? | Elle met à jour elle-même les enregistrements, les notes et les liens, et indique ce qui a changé | Oui. Mate modifie directement les enregistrements et signale chaque modification |
 | 2. Que fait-elle sans demander ? | Une liste écrite des actions qui demandent une approbation | Les suppressions, le renommage de listes, les invitations d’équipe, les renvois de webhooks et les demandes d’assistance demandent une confirmation à chaque fois. L’envoi de messages n’en demande pas : demandez donc un brouillon quand vous voulez relire d’abord |
-| 3. Voit-elle les conversations ? | Les fils d’e-mails et de messageries sont à côté de l’affaire à laquelle ils se rapportent | À partir de Pro, la [boîte de réception unifiée](/features/unified-inbox) réunit les fils e-mail, LinkedIn, WhatsApp, Instagram et Telegram. Starter n’a pas de boîte de réception |
+| 3. Voit-elle les conversations ? | Les conversations par e-mail et messagerie sont à côté de l’affaire à laquelle elles se rapportent | À partir de Pro, la [boîte de réception unifiée](/features/unified-inbox) réunit les conversations e-mail, LinkedIn, WhatsApp, Instagram et Telegram. Starter n’a pas de boîte de réception |
 | 4. Peut-elle travailler sans vous ? | Des planifications et des évènements d’enregistrement, avec des plafonds d’exécutions et de dépenses | Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change, avec un plafond par exécution et par heure |
 | 5. Votre propre client IA peut-il se connecter ? | Un serveur MCP ou une API complète, sous les droits de l’utilisateur | Un serveur MCP avec jusqu’à [[derived.mcp.tools.total]] outils, sur toutes les formules et en auto-hébergement |
 | 6. Qui paie le modèle ? | Une unité vérifiable à l’avance : des crédits, une option ou votre propre fournisseur d’IA | Mate utilise des crédits IA hébergés mensuels par utilisateur actif, voir les [tarifs](/pricing). Avec un client MCP, le modèle tourne chez votre propre fournisseur d’IA |
@@ -142,7 +142,7 @@ La première, « Relances des propositions », s’exécute **Selon une planif
 Examinez les affaires ouvertes qui me sont attribuées à l’étape « Proposition envoyée ».
 Pour chaque affaire, lisez la dernière conversation avec ses contacts.
 Si notre message est le dernier et date de plus de cinq jours,
-enregistrez une courte relance comme brouillon dans ce fil, dans la langue
+enregistrez-y une courte relance comme brouillon, dans la langue
 de la conversation. N’envoyez rien.
 Terminez par la liste des brouillons enregistrés.
 ```
@@ -159,9 +159,9 @@ autre, ne faites rien.
 
 Une routine s’exécute au nom de son propriétaire, avec les canaux et les droits de celui-ci. Une exécution sans surveillance refuse tout ce qui demanderait une approbation, et les modifications faites par une routine ne déclenchent jamais une autre routine. Mate envoie des messages quand on le lui demande, c’est pourquoi la première instruction dit « N’envoie rien ».
 
-**Ce que cela coûte :** sur Pro, cette équipe paie [[commercial.price.pro.monthly.seats.5]] par mois pour la boîte de réception, [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté et jusqu’à [[commercial.entitlement.pro.includedRoutinesPerUser]] routines par personne, avec des crédits IA hébergés mensuels par utilisateur actif pour Mate et les routines (voir les [tarifs](/pricing)). Starter coûte [[commercial.price.starter.monthly.seats.5]] par mois à la même équipe et inclut Mate, MCP et [[commercial.entitlement.starter.includedRoutinesPerUser]] routine par personne, mais pas de boîte de réception : la routine de relance n’aurait donc aucun fil à lire. La facturation est mensuelle.
+**Ce que cela coûte :** sur Pro, cette équipe paie [[commercial.price.pro.monthly.seats.5]] par mois pour la boîte de réception, [[commercial.entitlement.pro.includedAccountsPerUser]] compte connecté et jusqu’à [[commercial.entitlement.pro.includedRoutinesPerUser]] routines par personne, avec des crédits IA hébergés mensuels par utilisateur actif pour Mate et les routines (voir les [tarifs](/pricing)). Starter coûte [[commercial.price.starter.monthly.seats.5]] par mois à la même équipe et inclut Mate, MCP et [[commercial.entitlement.starter.includedRoutinesPerUser]] routine par personne, mais pas de boîte de réception : la routine de relance n’aurait donc aucune conversation à lire. La facturation est mensuelle.
 
-Cette configuration, c’est le suivi en pratique : les fils LinkedIn et e-mail sur la fiche du client, un brouillon qui attend chaque matin pour chaque proposition restée sans réponse, et une tâche de lancement dès qu’une affaire est gagnée. Pour construire la première routine sur vos propres propositions, [lancez l’essai gratuit de [[commercial.trial.days]] jours](/auth/signup?job=followup). Sans carte bancaire.
+Cette configuration, c’est le suivi en pratique : les conversations LinkedIn et e-mail sur la fiche du client, un brouillon qui attend chaque matin pour chaque proposition restée sans réponse, et une tâche de lancement dès qu’une affaire est gagnée. Pour construire la première routine sur vos propres propositions, [lancez l’essai gratuit de [[commercial.trial.days]] jours](/auth/signup?job=followup). Sans carte bancaire.
 
 ### Ce que Customermates ne fait pas
 
