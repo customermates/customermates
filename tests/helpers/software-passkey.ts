@@ -25,23 +25,24 @@ function cbor(value: unknown): Buffer {
 /**
  * A device with one passkey, in software: it answers the options a server sends the way a browser and its
  * authenticator do, so a test can register a passkey and confirm with it without a browser or a real device.
+ * A test changes `device` to let it answer wrongly.
  */
 export function createSoftwarePasskey({ origin, userVerified = true }: SoftwarePasskeyOptions) {
   const { publicKey, privateKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
   const { x, y } = publicKey.export({ format: "jwk" });
   const credentialId = randomBytes(32);
   const id = base64Url(credentialId);
-  let counter = 0;
+  const device = { origin, userVerified, counter: 0 };
 
   const clientData = (type: "webauthn.create" | "webauthn.get", challenge: string) =>
-    Buffer.from(JSON.stringify({ type, challenge, origin, crossOrigin: false }));
+    Buffer.from(JSON.stringify({ type, challenge, origin: device.origin, crossOrigin: false }));
 
   const authenticatorData = (domain: string, flags: number, credential: Buffer = Buffer.alloc(0)) => {
     const signCount = Buffer.alloc(4);
-    signCount.writeUInt32BE(counter);
+    signCount.writeUInt32BE(device.counter);
     return Buffer.concat([
       sha256(domain),
-      Buffer.from([flags | USER_PRESENT | (userVerified ? USER_VERIFIED : 0)]),
+      Buffer.from([flags | USER_PRESENT | (device.userVerified ? USER_VERIFIED : 0)]),
       signCount,
       credential,
     ]);
@@ -49,6 +50,7 @@ export function createSoftwarePasskey({ origin, userVerified = true }: SoftwareP
 
   return {
     id,
+    device,
 
     register(options: PasskeyRegistrationOptions): PasskeyRegistrationResponse {
       const idLength = Buffer.alloc(2);
@@ -83,7 +85,7 @@ export function createSoftwarePasskey({ origin, userVerified = true }: SoftwareP
     },
 
     confirm(options: PasskeyConfirmationOptions): PasskeyConfirmationResponse {
-      counter += 1;
+      device.counter += 1;
       const authData = authenticatorData(options.rpId ?? new URL(origin).hostname, 0);
       const client = clientData("webauthn.get", options.challenge);
       return {

@@ -466,14 +466,34 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
     const passkey = createSoftwarePasskey({ origin: ORIGIN });
     await addPasskey(browser, passkey);
-    const options = await confirmationOptions(browser);
-    const restarted = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
-    expect(restarted.ok).toBe(true);
+    const registration = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
+    if (!registration.ok) throw new Error(JSON.stringify(registration));
+    const { challenge } = registration.data;
     expect(
       await inBrowser(browser, () =>
-        di.getFinishPasskeyConfirmationInteractor().invoke({ response: passkey.confirm(options) }),
+        di.getFinishPasskeyConfirmationInteractor().invoke({ response: passkey.confirm({ challenge }) }),
       ),
     ).toMatchObject(refusedWith("passkeyNotAccepted"));
+  });
+
+  it("refuses a confirmation from another address, without a check of the person, and from a copied device", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const { device } = passkey;
+    expect(await confirm(browser, passkey)).toEqual({ ok: true, data: true });
+
+    device.origin = "http://localhost:4999";
+    expect(await confirm(browser, passkey)).toMatchObject(refusedWith("passkeyWrongAddress"));
+    device.origin = ORIGIN;
+
+    device.userVerified = false;
+    expect(await confirm(browser, passkey)).toMatchObject(refusedWith("passkeyNotAccepted"));
+    device.userVerified = true;
+
+    device.counter = 0;
+    expect(await confirm(browser, passkey)).toMatchObject(refusedWith("passkeyNotAccepted"));
+
+    device.counter = 10;
+    expect(await confirm(browser, passkey)).toEqual({ ok: true, data: true });
   });
 
   it("adds and removes a passkey only shortly after a sign-in", async () => {

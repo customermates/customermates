@@ -123,9 +123,9 @@ User-facing behaviour (verification banner, resend, sign-in options) is in the p
 
   | Proof | Revokes | Keeps |
   | --- | --- | --- |
-  | Linking a vouching provider | Other sign-in methods, all sessions, API keys and connected app codes, tokens and consents (`handOverToProvenOwner`); the holder is emailed what was removed | Nothing else |
+  | Linking a vouching provider | Other sign-in methods, all sessions, passkeys, API keys and connected app codes, tokens and consents (`handOverToProvenOwner`); the holder is emailed what was removed | Nothing else |
   | Magic-link sign-in that verifies the address | The same; Better Auth removes the password and the sessions first, so a login that held nothing else gets no email | Nothing else |
-  | Password reset | All sessions, API keys and connected app codes, tokens and consents | Sign-in providers |
+  | Password reset | All sessions, passkeys, API keys and connected app codes, tokens and consents | Sign-in providers |
 
   When the magic link removed a password, the `before` hook of the deleted account sets a sealed cookie with the login id (`features/auth/password-removed-mark.ts`, 15 minutes); Better Auth runs `after` hooks once the response is built, too late for a cookie. The app shell shows the notice only to that login and forgets the cookie with it; its button sends the ordinary password mail to the address of the session. `/auth/reset-password` therefore also opens for signed-in people.
 

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Alert } from "@/components/shared/alert";
+import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useRouter } from "@/i18n/navigation";
 
@@ -47,7 +48,18 @@ export const PasskeyConfirmationDialog = observer(() => {
       onCancel={store.close}
       {...dialog}
     >
-      {status === "notUsed" ? <Alert description={t("Passkeys.notUsed")} variant="warning" /> : null}
+      {status === "notUsed" ? (
+        <Alert
+          stacked
+          action={
+            <Button id="passkey-confirmation-profile" size="sm" variant="secondary" onClick={openProfile}>
+              {t("Passkeys.confirmation.openProfile")}
+            </Button>
+          }
+          description={t("Passkeys.notUsed")}
+          variant="warning"
+        />
+      ) : null}
     </ConfirmDialog>
   );
 });

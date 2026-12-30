@@ -108,6 +108,7 @@ for (const viewport of VIEWPORTS) {
       passkeys.decline();
       await question.getByRole("button", { name: "Confirm with passkey", exact: true }).click();
       await expect(question).toContainText("The passkey was not used. Try again.");
+      await expect(question.getByRole("button", { name: "Open profile", exact: true })).toBeEnabled();
       await question.getByRole("button", { name: "Confirm with passkey", exact: true }).click();
       await expect(question).not.toBeVisible();
       await expect(rowOpener(page, "Yearly contract").first()).toBeVisible();
