@@ -1,4 +1,4 @@
-import type { NewPasskey, StoredPasskey } from "./passkey.repo";
+import type { NewPasskey, PasskeyPurpose, StoredPasskey } from "./passkey.repo";
 import type {
   PasskeyConfirmationOptions,
   PasskeyConfirmationResponse,
@@ -15,11 +15,30 @@ import {
 import { decodeClientDataJSON } from "@simplewebauthn/server/helpers";
 
 import { BRAND_NAME } from "@/core/config/brand";
+import { logRuntimeEvent } from "@/core/utils/audit-log";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { PASSKEY_CHALLENGE_MS } from "./passkey.schema";
 
 type KnownPasskey = Pick<StoredPasskey, "credentialId" | "transports">;
+
+const UNVERIFIED_REASONS = [
+  [/^Unexpected \w+ response type/, "purpose"],
+  [/^Unexpected \w+ response challenge/, "challenge"],
+  [/^(?:Unexpected|Detected) (?!tokenBinding)[^"]* origin/, "address"],
+  [/^Unexpected RP ID hash/, "domain"],
+  [/^User /, "person"],
+  [/^Response counter value/, "counter"],
+] as const;
+
+function unverifiedReason(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  return UNVERIFIED_REASONS.find(([pattern]) => pattern.test(message))?.[1] ?? "other";
+}
+
+function logUnverified(purpose: PasskeyPurpose, reason: ReturnType<typeof unverifiedReason> | "signature") {
+  logRuntimeEvent({ level: "info", kind: "passkey-unverified", at: new Date().toISOString(), purpose, reason });
+}
 
 function descriptors(passkeys: KnownPasskey[]) {
   return passkeys.map(({ credentialId, transports }) => ({ id: credentialId, transports }));
@@ -77,10 +96,14 @@ export class PasskeyCeremonyService {
         expectedRPID: this.domain,
         requireUserVerification: true,
       });
-      if (!registrationInfo) return null;
+      if (!registrationInfo) {
+        logUnverified("registration", "signature");
+        return null;
+      }
       const { id, publicKey, counter } = registrationInfo.credential;
       return { credentialId: id, publicKey, counter, transports: response.response.transports ?? [] };
-    } catch {
+    } catch (error) {
+      logUnverified("registration", unverifiedReason(error));
       return null;
     }
   }
@@ -104,8 +127,11 @@ export class PasskeyCeremonyService {
         },
         requireUserVerification: true,
       });
-      return verified ? authenticationInfo.newCounter : null;
-    } catch {
+      if (verified) return authenticationInfo.newCounter;
+      logUnverified("confirmation", "signature");
+      return null;
+    } catch (error) {
+      logUnverified("confirmation", unverifiedReason(error));
       return null;
     }
   }
