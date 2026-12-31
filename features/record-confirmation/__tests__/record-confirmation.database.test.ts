@@ -295,6 +295,42 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     }
   });
 
+  it("keeps the mark when a confirmed change is staged and finished in the background", async () => {
+    const { browser, passkey, passkeyId } = await protectedBrowser();
+    const recordId = await newDeal(browser);
+    await confirm(browser, passkey);
+    const { RecordWriteService } = await import("@/features/records/record-write.service");
+    const { BackgroundTaskService } = await import("@/core/utils/background-task.service");
+    const { unwindFailure } = await import("@/core/validation/failure-unwind");
+    const { CustomErrorCode } = await import("@/core/validation/validation.types");
+    const tooLarge = vi
+      .spyOn(RecordWriteService.prototype, "apply")
+      .mockRejectedValueOnce(unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict"));
+    const dispatched = vi.spyOn(BackgroundTaskService.prototype, "dispatch").mockResolvedValue();
+
+    try {
+      const staged = await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")));
+      if (!staged.ok || staged.data.status !== "pending") throw new Error(JSON.stringify(staged));
+      const { operationId } = staged.data;
+      let done = false;
+      for (let step = 0; step < 40 && !done; step++)
+        done = (await runWithTenant(owner.user, () => di.getRecordOperationService().advance(operationId))).done;
+      expect(done).toBe(true);
+    } finally {
+      tooLarge.mockRestore();
+      dispatched.mockRestore();
+    }
+
+    const [updated] = await history(recordId);
+    expect(updated.event).toBe("record.updated");
+    expect(updated.changes.confirmation).toEqual({
+      at: expect.any(String),
+      userId: owner.user.id,
+      passkeyId,
+      fieldIds: [id("deal.stage")],
+    });
+  });
+
   it("does not ask again when the record already has the value", async () => {
     const { browser, passkey } = await protectedBrowser();
     await confirm(browser, passkey);
