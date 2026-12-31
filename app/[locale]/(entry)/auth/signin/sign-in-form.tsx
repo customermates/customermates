@@ -78,7 +78,7 @@ const SignInFormContent = observer((props: Props) => {
 
         <AppCardBody>
           <Suspense>
-            <SocialErrorToast />
+            <SocialErrorToast entrySettled={entrySettled} sendsEmail={sendsEmail} />
           </Suspense>
 
           {isInvited ? (

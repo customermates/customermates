@@ -6,21 +6,38 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { useRouter } from "@/i18n/navigation";
-import { SOCIAL_ERROR_FALLBACK_KEY, SOCIAL_ERROR_KEYS } from "./social-error-keys";
+import {
+  ADDRESS_NOT_CONFIRMED_KEY,
+  ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY,
+  SOCIAL_ERROR_FALLBACK_KEY,
+  SOCIAL_ERROR_KEYS,
+} from "./social-error-keys";
 
 const RECOVERABLE_BY_PASSWORD = "accountNotLinked";
 const RECOVERY_TOAST_DURATION_MS = 15000;
 
-export function SocialErrorToast() {
+type Props = {
+  entrySettled?: boolean;
+  sendsEmail?: boolean;
+};
+
+function messageKeyOf(error: string | null, entrySettled: boolean, sendsEmail: boolean): string | null {
+  if (error === null) return null;
+  const key = SOCIAL_ERROR_KEYS[error] ?? SOCIAL_ERROR_FALLBACK_KEY;
+  if (key !== ADDRESS_NOT_CONFIRMED_KEY) return key;
+  if (!entrySettled) return null;
+  return sendsEmail ? key : ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY;
+}
+
+export function SocialErrorToast({ entrySettled = true, sendsEmail = true }: Props) {
   const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const key = messageKeyOf(searchParams.get("error"), entrySettled, sendsEmail);
 
   useEffect(() => {
-    const error = searchParams.get("error");
-    if (error === null) return;
+    if (key === null) return;
 
-    const key = SOCIAL_ERROR_KEYS[error] ?? SOCIAL_ERROR_FALLBACK_KEY;
     const timer = setTimeout(() => {
       if (key === RECOVERABLE_BY_PASSWORD) {
         toast.error(t(`AuthSocialErrors.${key}`), {
@@ -30,6 +47,11 @@ export function SocialErrorToast() {
             onClick: () => router.push("/auth/forgot-password"),
           },
         });
+        return;
+      }
+
+      if (key === ADDRESS_NOT_CONFIRMED_SERVER_LOG_KEY) {
+        toast.error(t(`AuthSocialErrors.${key}`), { duration: RECOVERY_TOAST_DURATION_MS });
         return;
       }
 
@@ -43,7 +65,7 @@ export function SocialErrorToast() {
     window.history.replaceState(null, "", query ? `${path}?${query}` : path);
 
     return () => clearTimeout(timer);
-  }, [router, searchParams, t]);
+  }, [key, router, searchParams, t]);
 
   return null;
 }

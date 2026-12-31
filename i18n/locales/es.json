@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Tu proveedor no confirmó esta dirección de correo, así que no pudimos vincularla a tu cuenta existente. Inicia sesión con tu contraseña.",
     "accountNotLinkedAction": "Restablecer contraseña",
     "addressNotConfirmed": "Tu proveedor no confirmó esta dirección de correo, y ya pertenece a un espacio de trabajo. Inicia sesión con un enlace mágico enviado a esta dirección.",
+    "addressNotConfirmedServerLog": "Tu proveedor no confirmó esta dirección de correo, y ya pertenece a un espacio de trabajo. Crea en su lugar una cuenta con esta dirección y una contraseña. Quien administra el servidor encuentra el código de confirmación en el registro de la aplicación.",
     "emailDoesNotMatch": "El correo devuelto por el proveedor no coincide con el de tu cuenta.",
     "emailIsMissing": "El proveedor no devolvió ninguna dirección de correo.",
     "emailNotFound": "No se encontró ninguna dirección de correo para esta cuenta social.",

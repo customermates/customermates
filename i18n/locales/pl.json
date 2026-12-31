@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Twój dostawca nie potwierdził tego adresu e-mail, więc nie mogliśmy połączyć go z Twoim istniejącym kontem. Zaloguj się za pomocą hasła.",
     "accountNotLinkedAction": "Zresetuj hasło",
     "addressNotConfirmed": "Twój dostawca nie potwierdził tego adresu e-mail, a należy on już do przestrzeni roboczej. Zaloguj się zamiast tego magicznym linkiem wysłanym na ten adres.",
+    "addressNotConfirmedServerLog": "Twój dostawca nie potwierdził tego adresu e-mail, a należy on już do przestrzeni roboczej. Zamiast tego utwórz konto z tym adresem i hasłem. Osoba zarządzająca serwerem znajdzie kod potwierdzający w logu aplikacji.",
     "emailDoesNotMatch": "Adres e-mail zwrócony przez dostawcę nie zgadza się z adresem e-mail Twojego konta.",
     "emailIsMissing": "Dostawca nie zwrócił adresu e-mail.",
     "emailNotFound": "Nie znaleziono adresu e-mail dla tego konta społecznościowego.",

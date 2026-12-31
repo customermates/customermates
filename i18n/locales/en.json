@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Your provider did not confirm this email address, so we could not connect it to your existing account. Sign in with your password instead.",
     "accountNotLinkedAction": "Reset password",
     "addressNotConfirmed": "Your provider did not confirm this email address, and it already belongs to a workspace. Sign in with a magic link to this address instead.",
+    "addressNotConfirmedServerLog": "Your provider did not confirm this email address, and it already belongs to a workspace. Create an account with this address and a password instead. The person who runs this server finds the code to confirm it in the app log.",
     "emailDoesNotMatch": "The email returned by the provider does not match the email of your account.",
     "emailIsMissing": "The provider did not return an email address.",
     "emailNotFound": "No email address was found for this social account.",

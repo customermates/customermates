@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Il tuo fornitore non ha confermato questo indirizzo e-mail, quindi non abbiamo potuto collegarlo al tuo account esistente. Accedi invece con la password.",
     "accountNotLinkedAction": "Reimposta password",
     "addressNotConfirmed": "Il tuo fornitore non ha confermato questo indirizzo e-mail, che appartiene già a uno spazio di lavoro. Accedi invece con un magic link inviato a questo indirizzo.",
+    "addressNotConfirmedServerLog": "Il tuo fornitore non ha confermato questo indirizzo e-mail, che appartiene già a uno spazio di lavoro. Crea invece un account con questo indirizzo e una password. Chi gestisce il server trova il codice di conferma nel log dell’app.",
     "emailDoesNotMatch": "L’e-mail restituita dal fornitore non corrisponde a quella del tuo account.",
     "emailIsMissing": "Il fornitore non ha restituito alcun indirizzo e-mail.",
     "emailNotFound": "Non è stato trovato alcun indirizzo e-mail per questo account social.",
