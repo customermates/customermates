@@ -2,7 +2,8 @@ import { failureUnwindCause, unwindFailure } from "@/core/validation/failure-unw
 import type { RecordRevisionChange } from "./record-revision.schema";
 
 import type { ConfigurationChange, ConfigurationPreview } from "./configuration.schema";
-import type { RecordModel } from "./record-model.schema";
+import type { RecordField, RecordModel } from "./record-model.schema";
+import type { RecordConfirmationRepo } from "@/features/record-confirmation/record-confirmation.repo";
 import type { ConfigurationConsumerCleanup, RecordDefinitionDeletion, RecordRepo } from "./record.repo";
 import type { RecordAccess } from "./record-access";
 import type { DroppedViewReferences } from "@/features/trash/trash.schema";
@@ -63,8 +64,15 @@ export function canConfigureRecords(input: ConfigurationChange, policy: RecordAc
   );
 }
 
+function selectableOptionIds(field: RecordField | undefined): string[] {
+  return field?.valueType === "select" && field.behavior.kind === "input" ? field.options.map(({ id }) => id) : [];
+}
+
 export class RecordConfigurationService extends UserAccessor {
-  constructor(private records: RecordRepo) {
+  constructor(
+    private records: RecordRepo,
+    private confirmations?: Pick<RecordConfirmationRepo, "findConfirmationRules">,
+  ) {
     super();
   }
 
@@ -94,6 +102,7 @@ export class RecordConfigurationService extends UserAccessor {
       previousGrants,
       validRoles: (roleIds) => this.records.validRecordRolesCompanyWide(roleIds),
     });
+    await this.keepProtectedChoices(current, model);
     const addedTypes = model.types.filter((type) => !current.types.some((candidate) => candidate.id === type.id));
     if (addedTypes.length) {
       const deletedLists = await this.records.getDeletedLists();
@@ -381,5 +390,25 @@ export class RecordConfigurationService extends UserAccessor {
         ...(lifecycle ? { deletion: { blockers, cleaned, removed: deletion } } : {}),
       },
     };
+  }
+
+  private async keepProtectedChoices(current: RecordModel, model: RecordModel) {
+    const dropped = current.fields.flatMap((field) => {
+      const kept = new Set(selectableOptionIds(model.fields.find((candidate) => candidate.id === field.id)));
+      return selectableOptionIds(field)
+        .filter((optionId) => !kept.has(optionId))
+        .map((optionId) => ({ field, optionId }));
+    });
+    if (!dropped.length || !this.confirmations) return;
+
+    const rules = await this.confirmations.findConfirmationRules();
+    const refused = dropped.find(({ field, optionId }) =>
+      rules.some((rule) => rule.fieldId === field.id && rule.optionId === optionId),
+    );
+    if (!refused) return;
+    throw unwindFailure(CustomErrorCode.recordConfirmationProtectsChoice, "conflict", [], {
+      field: refused.field.label,
+      value: refused.field.options.find((option) => option.id === refused.optionId)?.label ?? "",
+    });
   }
 }

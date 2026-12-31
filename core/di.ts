@@ -813,7 +813,7 @@ export const getPurgeCompanyFileObjectsInteractor = () =>
     env.FILE_STORAGE_DRIVER === "database" ? [] : [getFileStorageDriver(env.FILE_STORAGE_DRIVER)],
   );
 export const getRecordConfigurationService = (records: RecordRepo = getRecordRepo()) =>
-  new RecordConfigurationService(records);
+  new RecordConfigurationService(records, getRecordConfirmationRepo());
 export const getRecordConfigurationWriter = (records: RecordRepo = getRecordRepo(), companyId?: string) =>
   new RecordConfigurationWriter(records, getRecordCalculationService(records), getWebhookPauseNotifier(companyId));
 export const getGetRecordModelInteractor = () => new GetRecordModelInteractor(getRecordRepo(), getRecordAccessPolicy());

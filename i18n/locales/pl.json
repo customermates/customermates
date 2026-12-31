@@ -2128,6 +2128,7 @@
       "recordConfirmationChoiceNotFound": "Ta wartość jest niedostępna. Odśwież stronę i wybierz ją ponownie.",
       "recordConfirmationExists": "Ta wartość już wymaga klucza dostępu.",
       "recordConfirmationLimitReached": "Przestrzeń robocza może chronić kluczem dostępu najwyżej {limit} wartości.",
+      "recordConfirmationProtectsChoice": "Nie zmieniono: klucz dostępu chroni wartość {value} w polu {field}. Najpierw usuń tę ochronę w ustawieniach, na stronie Ogólne.",
       "recordConfirmationRequired": "Nie zapisano: tę wartość trzeba potwierdzić kluczem dostępu.",
       "recordConfirmationTwoPasskeys": "Najpierw dodaj w swoim profilu dwa klucze dostępu, najlepiej na dwóch urządzeniach. Dzięki temu nadal potwierdzisz zmiany, gdy stracisz jedno z nich.",
       "recordDateInvalid": "Wpisz prawidłową datę.",

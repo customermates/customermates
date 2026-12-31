@@ -527,6 +527,44 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     }
   });
 
+  it("keeps a protected choice selectable in its field until the protection is removed", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const [fieldId, optionId] = [randomUUID(), randomUUID()];
+    const { operation, field } = approvalField(fieldId, optionId);
+    const [option] = field.options;
+    const choice = { ...field, behavior: { kind: "input" as const } };
+    await configure(browser, [{ operation, field: choice }]);
+    const rule = await inBrowser(browser, () =>
+      di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
+    );
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    const change = (changed: object) => ({
+      operations: [{ operation, field: { ...choice, ...changed } }],
+      expectedRevision: revision,
+      idempotencyKey: randomUUID(),
+    });
+    const asText = { valueType: "text" as const, options: [] };
+    const withoutIt = { options: [{ ...option, id: randomUUID() }] };
+
+    for (const changed of [asText, withoutIt]) {
+      expect(
+        await inBrowser(browser, () => di.getPreviewRecordConfigurationInteractor().invoke(change(changed))),
+      ).toMatchObject(refusedWith("recordConfirmationProtectsChoice"));
+      expect(
+        await inBrowser(browser, () => di.getApplyRecordConfigurationInteractor().invoke(change(changed))),
+      ).toMatchObject(refusedWith("recordConfirmationProtectsChoice"));
+    }
+    await configure(browser, [
+      { operation, field: { ...choice, options: [{ ...option, label: "Approved to send" }] } },
+    ]);
+
+    await confirm(browser, passkey);
+    expect(
+      await inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: rule.data.id })),
+    ).toMatchObject({ ok: true });
+    await configure(browser, [{ operation, field: { ...choice, ...asText } }]);
+  });
+
   it("removes a protection together with its field, and keeps it while the field is in the trash", async () => {
     const { browser } = await protectedBrowser();
     const [fieldId, optionId] = [randomUUID(), randomUUID()];
