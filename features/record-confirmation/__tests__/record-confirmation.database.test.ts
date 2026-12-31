@@ -625,12 +625,6 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     return rows.map((item) => item.id);
   }
 
-  async function restore(browser: Browser, batchId: string | undefined) {
-    const restored = await inBrowser(browser, () => di.getRestoreTrashInteractor().invoke({ batchId: batchId ?? "" }));
-    expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
-    revision = await readRevision(browser);
-  }
-
   async function expectKeptInTrash(browser: Browser, batchId: string | undefined, fieldId: string) {
     const itemIds = await trashItemIds(batchId);
     expect(itemIds).toHaveLength(1);
@@ -725,16 +719,14 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
       di.getAddRecordConfirmationRuleInteractor().invoke({ typeId, fieldId, optionId }),
     );
     if (!rule.ok) throw new Error(JSON.stringify(rule));
-    const deleteList = { operation: "delete" as const, target: { kind: "type" as const, id: typeId } };
-    const { trashBatchId } = await configure(browser, [deleteList]);
+    const { trashBatchId } = await configure(browser, [{ operation: "delete", target: { kind: "type", id: typeId } }]);
 
     await expectKeptInTrash(browser, trashBatchId, fieldId);
 
-    await restore(browser, trashBatchId);
+    expect(await protectedValues(browser)).toContain(rule.data.id);
     await confirm(browser, passkey);
     expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
-    const again = await configure(browser, [deleteList]);
-    await deleteItemsForGood(browser, await trashItemIds(again.trashBatchId));
+    await deleteItemsForGood(browser, await trashItemIds(trashBatchId));
   });
 
   it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {
@@ -755,7 +747,11 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     ]);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
 
-    await restore(browser, trashBatchId);
+    const restored = await inBrowser(browser, () =>
+      di.getRestoreTrashInteractor().invoke({ batchId: trashBatchId ?? "" }),
+    );
+    expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
+    revision = await readRevision(browser);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
   });
 

@@ -174,6 +174,21 @@ describe("removing a protected value", () => {
     await vi.waitFor(() => expect(document.activeElement?.id).toBe("settings-general-confirmation-add"));
   });
 
+  it("names a value whose field is in the trash as such and offers no new one for it", () => {
+    const [list] = SETTINGS.lists;
+    const [field] = list.fields;
+    expect(container.textContent).not.toContain("Trash.inTrash");
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() =>
+      root.render(settingWith({ rules: [RULE], lists: [{ ...list, fields: [{ ...field, archived: true }] }] })),
+    );
+
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0].textContent).toContain("Trash.inTrash");
+    expect(document.querySelector("#settings-general-confirmation-add")).toBeNull();
+  });
+
   it("keeps the value and closes both questions when the person cancels", async () => {
     settingActions.removeRecordConfirmationRuleAction.mockResolvedValue(ASKS);
 

@@ -9,6 +9,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { MINUTE_MS } from "@/core/utils/date";
 import { PreviewTrashDeletionSchema, type PreviewTrashDeletionData, type TrashDeletionPreview } from "./trash.schema";
 import { trashDeletionPreview, trashDeletionRefusal, trashVisibility } from "./trash-handlers";
 
@@ -40,7 +41,7 @@ export class PreviewTrashDeletionInteractor extends AuthenticatedInteractor<
         }
         return { ok: true as const, data: await trashDeletionPreview(this.handlers, items) };
       },
-      { readOnly: true, timeout: 20000 },
+      { readOnly: true, timeout: MINUTE_MS },
     );
   }
 }

@@ -78,7 +78,9 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
 
   const rows = rules.flatMap((rule) => {
     const choice = confirmableChoice(lists, rule);
-    return choice ? [{ rule, choice, name: confirmableChoiceName(choice) }] : [];
+    if (!choice) return [];
+    const name = confirmableChoiceName(choice);
+    return [{ rule, choice, name: choice.field.archived ? `${name} · ${t("Trash.inTrash")}` : name }];
   });
 
   return (
@@ -96,6 +98,8 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
               <span className="text-muted-foreground">{choice.field.label}</span>
 
               <AppChip variant={toChipColor(choice.option.color)}>{choice.option.label}</AppChip>
+
+              {choice.field.archived ? <span className="text-muted-foreground">{t("Trash.inTrash")}</span> : null}
             </span>
 
             {editable ? (
