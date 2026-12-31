@@ -504,7 +504,8 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     await addPasskey(browser, passkey);
     const register = (name: string) =>
       inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke({ name }));
-    expect(await register(" ")).toMatchObject({ ok: false, error: { properties: { name: {} } } });
+    const blankName = { issues: [{ code: "too_small", path: ["name"] }] };
+    expect(await register(" ")).toMatchObject({ ok: false, error: blankName });
     const registration = await register("Tablet");
     if (!registration.ok) throw new Error(JSON.stringify(registration));
     const { challenge } = registration.data;

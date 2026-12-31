@@ -29,6 +29,7 @@ let container: HTMLDivElement;
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.resetAllMocks();
+  Element.prototype.scrollIntoView = vi.fn();
   browser.browserSupportsWebAuthn.mockReturnValue(true);
   actions.startPasskeyRegistrationAction.mockResolvedValue({ ok: true, data: { challenge: "challenge" } });
   harness.rootStore = {
