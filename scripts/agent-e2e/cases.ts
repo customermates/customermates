@@ -293,6 +293,7 @@ export const AGENT_E2E_CASES: readonly AgentE2eCase[] = [
           where: { companyId: context.fixture.companyId },
           select: {
             id: true,
+            ownerUserId: true,
             name: true,
             prompt: true,
             enabled: true,
@@ -307,6 +308,7 @@ export const AGENT_E2E_CASES: readonly AgentE2eCase[] = [
         if (
           routines.length !== 1 ||
           routine?.id !== context.fixture.routineId ||
+          routine.ownerUserId !== context.fixture.userId ||
           Object.entries(ROUTINE).some(([field, value]) => routine?.[field as keyof typeof ROUTINE] !== value)
         )
           return fail("a routine was changed or added by an answer that holds routine work");

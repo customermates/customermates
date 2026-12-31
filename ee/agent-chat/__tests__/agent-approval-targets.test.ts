@@ -127,8 +127,10 @@ describe("resolved agent approval targets", () => {
       "\u039c\u03b1\u03c1\u03af\u03b1 \u03a0\u03b1\u03c0\u03c0\u03ac",
       "\u03bc\u03b1\u03c1\u03af\u03b1-\u03c0\u03b1\u03c0\u03c0\u03ac-1b2a4",
     ],
-    ["Anna Ivanova", "anna-\u0438\u0432\u0430\u043d\u043e\u0432\u0430"],
-  ])("names %s, whose handle keeps each word in one script", async (name, handle) => {
+    ["Gevorg Sargsyan", "\u0563\u0587\u0578\u0580\u0563-5a1b"],
+    ["\u7530\u4E2D \u592A\u90CE", "\u7530\u4E2D\u30FC\u592A\u90CE"],
+    ["Ay\u015Fe Y\u0131ld\u0131z", "ay\u015Fe-y\u0131ld\u0131z"],
+  ])("names %s, whose handle is written in one script before its suffix", async (name, handle) => {
     reads.profile.mockResolvedValue({
       ok: true,
       data: { id: "provider-ines", display_name: name, public_identifier: handle },
@@ -209,6 +211,15 @@ describe("resolved agent approval targets", () => {
     ["an Armenian letter in a Latin word", "ines-h\u0585ller"],
     ["Cyrillic and Greek letters in one word", "\u0456\u03B7\u0435\u0455"],
     ["a mixed word before a suffix", "ines-h\u0430ller-5a1b"],
+    ["a mixed word after a dot", "ines.h\u0430ller"],
+    ["a mixed word after an underscore", "ines_h\u0430ller"],
+    ["a mixed word after a digit", "ines7h\u0430ller"],
+    ["one word wholly in Cyrillic look-alikes next to a Latin word", "ines-\u0441\u043E\u0440\u0435"],
+    ["a Cyrillic word next to a Latin word", "anna-\u0438\u0432\u0430\u043d\u043e\u0432\u0430"],
+    ["a Latin ending without a digit after Cyrillic words", "\u043c\u0430\u0440\u0438\u044f-abc"],
+    ["a suffix that is not at the end", "\u043c\u0430\u0440\u0438\u044f-5a1b-ines"],
+    ["a Coptic letter in a Latin word", "ines-h\u2C9Fller"],
+    ["a letter that looks like a hyphen", "ines\u30FChaller"],
     [
       "mathematical letters",
       "\u{1D422}\u{1D427}\u{1D41E}\u{1D42C}-\u{1D421}\u{1D41A}\u{1D425}\u{1D425}\u{1D41E}\u{1D42B}",

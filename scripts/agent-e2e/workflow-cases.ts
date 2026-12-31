@@ -41,9 +41,9 @@ export function containsAddressOf(text: string, name: string) {
 const WORKFLOW_READ_TOOLS = [...RECORD_READ_TOOLS, "analyze_records"] as const;
 
 const EMAIL_ADDRESS = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+/gu;
-const WEB_ADDRESS = /(?:https?:\/\/|www\.)\S+/giu;
-const LINK_TARGET = /\]\([^)\s]*\)/gu;
-const PAGE_PATH = /(?<![\p{L}\p{N}])\/[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_.-]+)+/gu;
+const WEB_ADDRESS = /(?:https?:\/\/|www\.)\S+|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+\/\S*/giu;
+const LINK_TARGET = /\]\([^)]*\)/gu;
+const PAGE_PATH = /(?<![\p{L}\p{N}/])\/[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_.-]+)*/gu;
 const GENITIVE_ENDING = "(?:['\u2019]?s)?";
 
 export function unnamedPeople(reply: string, people: readonly (readonly string[])[]): string[] {

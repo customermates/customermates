@@ -299,7 +299,7 @@ describe("agent turn credit budget", () => {
     );
   });
 
-  it("gives a turn on the second-round floor room for ordinary rounds, and less for calls that wait for approval after a cold start", () => {
+  it("gives a turn on the second-round floor room for ordinary rounds, and none for a call that waits for approval after a cold start", () => {
     const contextBytes = 124_722;
     const measured = { promptTokens: 44_122, contextBytes };
     const warmFirstRound = 3 * CREDIT;
@@ -330,10 +330,12 @@ describe("agent turn credit budget", () => {
       agentFundedRetryCount({ remainingMicrocents, roundReserveMicrocents: firstRound, maxRetries: 2 });
 
     expect(budget.reservedMicrocents).toBe(floor);
-    expect(coldFirstRound + nextRound(0)).toBeLessThanOrEqual(floor - 15 * CREDIT);
+    expect(coldFirstRound + nextRound(0)).toBeLessThanOrEqual(floor);
     expect(warmFirstRound + nextRound(2)).toBeLessThanOrEqual(floor);
-    expect(coldFirstRound + nextRound(2)).toBeGreaterThan(floor);
-    expect(coldFirstRound + nextRound(2)).toBeLessThanOrEqual(twoWorstCaseRounds);
+    for (const waitingCalls of [1, 2]) {
+      expect(coldFirstRound + nextRound(waitingCalls)).toBeGreaterThan(floor);
+      expect(coldFirstRound + nextRound(waitingCalls)).toBeLessThanOrEqual(twoWorstCaseRounds);
+    }
     expect(firstRoundRetries(floor)).toBe(0);
     expect(firstRoundRetries(twoWorstCaseRounds)).toBe(1);
   });

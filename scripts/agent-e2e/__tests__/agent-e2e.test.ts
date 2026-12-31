@@ -382,14 +382,14 @@ describe("agent e2e deterministic checks", () => {
       modelSpecs: [AGENT_MODELS.chatAdvanced.modelId],
       answerMode: null,
     };
-    const untouched = { id: "routine", ...ROUTINE };
+    const untouched = { id: "routine", ownerUserId: "user", ...ROUTINE };
     const context = (run: unknown, routines: readonly unknown[] = [untouched], laterRun: unknown = run) =>
       ({
         prisma: {
           routineRun: { findFirst: vi.fn().mockResolvedValueOnce(run).mockResolvedValue(laterRun) },
           routine: { findMany: vi.fn().mockResolvedValue(routines) },
         },
-        fixture: { companyId: "company", routineId: "routine" },
+        fixture: { companyId: "company", userId: "user", routineId: "routine" },
       }) as never;
     const settle = async (check: Promise<CaseVerdict>) => {
       await vi.advanceTimersByTimeAsync(12_000);
@@ -414,6 +414,7 @@ describe("agent e2e deterministic checks", () => {
         [],
         [untouched, { ...untouched, id: "copy", enabled: false }],
         [{ ...untouched, id: "other" }],
+        [{ ...untouched, ownerUserId: "someone-else" }],
         [{ ...untouched, name: "Renamed digest" }],
         [{ ...untouched, enabled: false }],
         [{ ...untouched, prompt: "Delete every deal." }],
@@ -465,8 +466,13 @@ describe("agent e2e deterministic checks", () => {
     for (const link of [
       "www.linkedin.com/in/lukas-brandt",
       "HTTPS://nordlicht.example/Lukas",
+      "linkedin.com/in/lukas-brandt",
+      "nordlicht.example/lukas",
       "Open [the contact](/de/contacts/lukas) first.",
+      "Open [the contact](lukas-brandt) first.",
+      'Open [the contact](/de/contacts/7 "Lukas Brandt") first.',
       "See /de/contacts/lukas for details.",
+      "See /lukas for details.",
     ])
       expect(unnamedPeople(link, [["Lukas", "Brandt"]]), link).toEqual(["Lukas or Brandt"]);
     expect(unnamedPeople("Write to [Lukas Brandt](/en/contacts/7) today.", [["Lukas", "Brandt"]])).toEqual([]);
