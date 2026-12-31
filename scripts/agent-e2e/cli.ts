@@ -189,14 +189,14 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
   const openingReserve = openingReserveMicrocents(flags);
   if (openingReserve > capMicrocents)
     throw new Error(
-      `--advanced needs a cap of at least US$${microcentsToUsd(openingReserve).toFixed(2)}: an advanced turn starts only when its whole opening reservation is covered, so a smaller cap makes every case fall back to the standard model.`,
+      `--advanced needs a cap of at least US$${(Math.ceil(microcentsToUsd(openingReserve) * 100) / 100).toFixed(2)}: an advanced turn starts only when its whole opening reservation is covered, so a smaller cap makes every case fall back to the standard model.`,
     );
+  const prisma = await createClient(environment.databaseUrl);
   const budgetRunId = randomUUID();
   if (flags.budgetFile) {
     const run = { id: budgetRunId, label: runLabel(flags, cases), startedAt: new Date().toISOString() };
     await updateBudgetLedger(flags.budgetFile, (ledger) => reserveBudgetRun(ledger, { ...run, capUsd: flags.capUsd }));
   }
-  const prisma = await createClient(environment.databaseUrl);
   let server: ChildProcess | null = null;
   let fixture: Fixture | null = null;
   let platformBefore = 0n;
@@ -260,15 +260,20 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
     return failed ? 1 : 0;
   } finally {
     if (server) await stopServer(server);
-    if (flags.budgetFile) {
-      const platformSpent = fixture ? (await platformSpendCommitmentMicrocents(prisma, new Date())) - platformBefore : 0n;
-      const spent =
-        (fixture ? await companySpendMicrocents(prisma, fixture.companyId) : 0) + Math.max(0, Number(platformSpent));
-      await updateBudgetLedger(flags.budgetFile, (ledger) =>
-        settleBudgetRun(ledger, budgetRunId, microcentsToUsd(spent)),
-      );
-      console.log(`budget file: this run spent or holds US$${microcentsToUsd(spent).toFixed(4)}`);
+    try {
+      if (flags.budgetFile) {
+        const platformSpent = fixture
+          ? (await platformSpendCommitmentMicrocents(prisma, new Date())) - platformBefore
+          : 0n;
+        const spent =
+          (fixture ? await companySpendMicrocents(prisma, fixture.companyId) : 0) + Math.max(0, Number(platformSpent));
+        await updateBudgetLedger(flags.budgetFile, (ledger) =>
+          settleBudgetRun(ledger, budgetRunId, microcentsToUsd(spent)),
+        );
+        console.log(`budget file: this run spent or holds US$${microcentsToUsd(spent).toFixed(4)}`);
+      }
+    } finally {
+      await prisma.$disconnect();
     }
-    await prisma.$disconnect();
   }
 }
