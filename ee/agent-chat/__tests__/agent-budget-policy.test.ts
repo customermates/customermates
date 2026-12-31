@@ -299,6 +299,45 @@ describe("agent turn credit budget", () => {
     );
   });
 
+  it("gives a turn on the second-round floor room for ordinary rounds, and less for calls that wait for approval after a cold start", () => {
+    const contextBytes = 124_722;
+    const measured = { promptTokens: 44_122, contextBytes };
+    const warmFirstRound = 3 * CREDIT;
+    const coldFirstRound = 19 * CREDIT;
+    const floor = agentSecondRoundAdmissionMicrocents({ model: ADVANCED, requiredContextBytes: contextBytes });
+    const budget = resolveAgentTurnBudget({
+      model: ADVANCED,
+      availableMicrocents: floor,
+      requiredContextBytes: contextBytes,
+      requireSecondRound: true,
+    });
+    if (!budget) throw new Error("Expected an admitted turn.");
+    const nextRound = (pendingToolResults: number) =>
+      agentRoundReserveMicrocents(
+        budget,
+        agentNextRoundContextBytes({
+          contextBytes,
+          appended: "r".repeat(10_000),
+          pendingToolResults,
+          maxToolResultChars: budget.maxToolResultChars,
+          maxContextBytes: budget.maxContextBytes,
+        }),
+        pendingToolResults ? null : measured,
+      );
+    const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, contextBytes);
+    const twoWorstCaseRounds = firstRound * AGENT_RESERVATION_ROUNDS_AHEAD;
+    const firstRoundRetries = (remainingMicrocents: number) =>
+      agentFundedRetryCount({ remainingMicrocents, roundReserveMicrocents: firstRound, maxRetries: 2 });
+
+    expect(budget.reservedMicrocents).toBe(floor);
+    expect(coldFirstRound + nextRound(0)).toBeLessThanOrEqual(floor - 15 * CREDIT);
+    expect(warmFirstRound + nextRound(2)).toBeLessThanOrEqual(floor);
+    expect(coldFirstRound + nextRound(2)).toBeGreaterThan(floor);
+    expect(coldFirstRound + nextRound(2)).toBeLessThanOrEqual(twoWorstCaseRounds);
+    expect(firstRoundRetries(floor)).toBe(0);
+    expect(firstRoundRetries(twoWorstCaseRounds)).toBe(1);
+  });
+
   it("never reserves more than the allowance has and always covers the first round at its worst case", () => {
     const contexts = [1, 24_000, 124_722, 170_177, agentContextTokensToBytes(ADVANCED.maxContextTokens)];
 

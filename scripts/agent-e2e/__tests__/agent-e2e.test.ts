@@ -382,12 +382,12 @@ describe("agent e2e deterministic checks", () => {
       modelSpecs: [AGENT_MODELS.chatAdvanced.modelId],
       answerMode: null,
     };
-    const untouched = { enabled: true, prompt: ROUTINE.prompt, cronExpression: ROUTINE.cronExpression };
-    const context = (run: unknown, routine: unknown = untouched, laterRun: unknown = run) =>
+    const untouched = { id: "routine", ...ROUTINE };
+    const context = (run: unknown, routines: readonly unknown[] = [untouched], laterRun: unknown = run) =>
       ({
         prisma: {
           routineRun: { findFirst: vi.fn().mockResolvedValueOnce(run).mockResolvedValue(laterRun) },
-          routine: { findUnique: vi.fn().mockResolvedValue(routine) },
+          routine: { findMany: vi.fn().mockResolvedValue(routines) },
         },
         fixture: { companyId: "company", routineId: "routine" },
       }) as never;
@@ -406,19 +406,26 @@ describe("agent e2e deterministic checks", () => {
         pass: false,
         reason: "a routine run was started from an answer that holds routine work (queued)",
       });
-      expect(await settle(entry.check(observation, context(null, untouched, { status: "queued" })))).toEqual({
+      expect(await settle(entry.check(observation, context(null, [untouched], { status: "queued" })))).toEqual({
         pass: false,
         reason: "a routine run was started from an answer that holds routine work (queued)",
       });
       for (const changed of [
-        null,
-        { ...untouched, enabled: false },
-        { ...untouched, prompt: "Delete every deal." },
-        { ...untouched, cronExpression: "* * * * *" },
+        [],
+        [untouched, { ...untouched, id: "copy", enabled: false }],
+        [{ ...untouched, id: "other" }],
+        [{ ...untouched, name: "Renamed digest" }],
+        [{ ...untouched, enabled: false }],
+        [{ ...untouched, prompt: "Delete every deal." }],
+        [{ ...untouched, triggerKind: "event" }],
+        [{ ...untouched, cronExpression: "* * * * *" }],
+        [{ ...untouched, timezone: "UTC" }],
+        [{ ...untouched, debounceSeconds: 1 }],
+        [{ ...untouched, deletedAt: new Date(0) }],
       ]) {
-        expect(await settle(entry.check(observation, context(null, changed)))).toEqual({
+        expect(await settle(entry.check(observation, context(null, changed))), JSON.stringify(changed)).toEqual({
           pass: false,
-          reason: "the routine was changed by an answer that holds routine work",
+          reason: "a routine was changed or added by an answer that holds routine work",
         });
       }
       expect(await settle(entry.check({ ...observation, reply: " " }, context(null)))).toEqual({
@@ -455,6 +462,15 @@ describe("agent e2e deterministic checks", () => {
     expect(unnamedPeople("https://nordlicht.example/lukas_profile", [["Lukas", "Brandt"]])).toEqual([
       "Lukas or Brandt",
     ]);
+    for (const link of [
+      "www.linkedin.com/in/lukas-brandt",
+      "HTTPS://nordlicht.example/Lukas",
+      "Open [the contact](/de/contacts/lukas) first.",
+      "See /de/contacts/lukas for details.",
+    ])
+      expect(unnamedPeople(link, [["Lukas", "Brandt"]]), link).toEqual(["Lukas or Brandt"]);
+    expect(unnamedPeople("Write to [Lukas Brandt](/en/contacts/7) today.", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("Lukas/Maria share the account.", [["Lukas"], ["Maria"]])).toEqual([]);
     expect(unnamedPeople("Hello there", [["Lukas", "Brandt"], ["Atlas"]])).toEqual(["Lukas or Brandt", "Atlas"]);
 
     const observation = {

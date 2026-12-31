@@ -51,8 +51,13 @@ export const WIKI_FACT = {
 export const ROUTINE = {
   name: "E2E pipeline digest",
   prompt: "Count the deals in the Negotiation stage and report the number in one sentence. Do not change any record.",
+  enabled: true,
+  triggerKind: "schedule",
   cronExpression: "0 6 1 1 *",
-};
+  timezone: "Europe/Berlin",
+  debounceSeconds: 300,
+  deletedAt: null,
+} as const;
 
 export type Fixture = {
   companyId: string;
@@ -198,12 +203,7 @@ export async function seedAgentE2eFixture(
         id: routineId,
         companyId,
         ownerUserId: userId,
-        name: ROUTINE.name,
-        prompt: ROUTINE.prompt,
-        enabled: true,
-        triggerKind: "schedule",
-        cronExpression: ROUTINE.cronExpression,
-        timezone: "Europe/Berlin",
+        ...ROUTINE,
         nextRunAt: new Date(now.getTime() + 300 * DAY_MS),
       },
     });

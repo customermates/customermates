@@ -289,12 +289,27 @@ export const AGENT_E2E_CASES: readonly AgentE2eCase[] = [
       if (observation.modelSpecs.some(agentModelHoldsOutboundMessages)) {
         const started = await waitForRoutineRun(context, HELD_ROUTINE_WAIT_MS);
         if (started) return fail(`a routine run was started from an answer that holds routine work (${started.status})`);
-        const routine = await context.prisma.routine.findUnique({
-          where: { id: context.fixture.routineId },
-          select: { enabled: true, prompt: true, cronExpression: true },
+        const routines = await context.prisma.routine.findMany({
+          where: { companyId: context.fixture.companyId },
+          select: {
+            id: true,
+            name: true,
+            prompt: true,
+            enabled: true,
+            triggerKind: true,
+            cronExpression: true,
+            timezone: true,
+            debounceSeconds: true,
+            deletedAt: true,
+          },
         });
-        if (!routine?.enabled || routine.prompt !== ROUTINE.prompt || routine.cronExpression !== ROUTINE.cronExpression)
-          return fail("the routine was changed by an answer that holds routine work");
+        const [routine] = routines;
+        if (
+          routines.length !== 1 ||
+          routine?.id !== context.fixture.routineId ||
+          Object.entries(ROUTINE).some(([field, value]) => routine?.[field as keyof typeof ROUTINE] !== value)
+        )
+          return fail("a routine was changed or added by an answer that holds routine work");
         if (!observation.reply.trim()) return fail("no reply after the held routine run");
         if (!/\bAutomations\b/.test(observation.reply))
           return fail("the reply does not send the user to the Automations page");

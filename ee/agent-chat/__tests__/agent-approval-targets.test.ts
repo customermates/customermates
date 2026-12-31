@@ -92,7 +92,12 @@ describe("resolved agent approval targets", () => {
     ["Ines Haller \u239Bines-haller\u239E", "Ines Haller ines-haller (mallory-77)"],
     ["Ines Haller <ines-haller>", "Ines Haller ines-haller (mallory-77)"],
     ["Ines Haller \u2039ines-haller\u203A", "Ines Haller ines-haller (mallory-77)"],
-    ["Ines Haller \u24A4\u24A9\u24A0\u24AE", "Ines Haller (mallory-77)"],
+    ["Ines Haller \u24A4\u24A9\u24A0\u24AE", "Ines Haller i n e s (mallory-77)"],
+    ["Ines Haller \u00ABines-haller\u00BB", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller \uFF1Cines-haller\uFF1E", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller \u3231", "Ines Haller \u682A (mallory-77)"],
+    ["Ines Haller \u{1F12A}", "Ines Haller S (mallory-77)"],
+    ["Ines Haller \u23B0ines-haller\u23B1", "Ines Haller ines-haller (mallory-77)"],
     ["Aoife O\u2019Brien", "Aoife O\u2019Brien (mallory-77)"],
   ])(
     "keeps a handle that the name %j pretends to carry out of the brackets that hold the real one",
@@ -109,21 +114,29 @@ describe("resolved agent approval targets", () => {
     },
   );
 
-  it("names a person whose handle is written in one script other than Latin", async () => {
+  it.each([
+    [
+      "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430",
+      "\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-77",
+    ],
+    [
+      "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430",
+      "\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-5a1b2c3d",
+    ],
+    [
+      "\u039c\u03b1\u03c1\u03af\u03b1 \u03a0\u03b1\u03c0\u03c0\u03ac",
+      "\u03bc\u03b1\u03c1\u03af\u03b1-\u03c0\u03b1\u03c0\u03c0\u03ac-1b2a4",
+    ],
+    ["Anna Ivanova", "anna-\u0438\u0432\u0430\u043d\u043e\u0432\u0430"],
+  ])("names %s, whose handle keeps each word in one script", async (name, handle) => {
     reads.profile.mockResolvedValue({
       ok: true,
-      data: {
-        id: "provider-ines",
-        display_name: "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430",
-        public_identifier: "\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-77",
-      },
+      data: { id: "provider-ines", display_name: name, public_identifier: handle },
     });
 
     const { resolved, reason } = await refusal();
 
-    expect(resolved.activity.consequence?.target).toBe(
-      "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430 (\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-77)",
-    );
+    expect(resolved.activity.consequence?.target).toBe(`${name} (${handle})`);
     expect(reason).toBeNull();
   });
 
@@ -173,10 +186,6 @@ describe("resolved agent approval targets", () => {
       { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines\u3164haller" } },
     ],
     [
-      "the handle mixes Latin letters with a look-alike from another script",
-      { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines-h\u0430ller" } },
-    ],
-    [
       "the handle would not be shown as the provider gave it",
       { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines haller" } },
     ],
@@ -192,6 +201,29 @@ describe("resolved agent approval targets", () => {
     expect(resolved.activity.consequence?.target).toBeUndefined();
     expect(reason).toContain("could not be read from the provider");
     expect(reason).toContain("Nothing was sent");
+  });
+
+  it.each([
+    ["a Cyrillic letter in a Latin word", "ines-h\u0430ller"],
+    ["a Greek letter in a Latin word", "ines-h\u03B1ller"],
+    ["an Armenian letter in a Latin word", "ines-h\u0585ller"],
+    ["Cyrillic and Greek letters in one word", "\u0456\u03B7\u0435\u0455"],
+    ["a mixed word before a suffix", "ines-h\u0430ller-5a1b"],
+    [
+      "mathematical letters",
+      "\u{1D422}\u{1D427}\u{1D41E}\u{1D42C}-\u{1D421}\u{1D41A}\u{1D425}\u{1D425}\u{1D41E}\u{1D42B}",
+    ],
+    ["a full-width letter", "\uFF49nes-haller"],
+  ])("refuses a connection request before any card when the handle has %s", async (_case, handle) => {
+    reads.profile.mockResolvedValue({
+      ok: true,
+      data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: handle },
+    });
+
+    const { resolved, reason } = await refusal();
+
+    expect(resolved.activity.consequence?.target).toBeUndefined();
+    expect(reason).toContain("could not be read from the provider");
   });
 
   it("refuses a connection request without an account or an identifier and reads nothing", async () => {

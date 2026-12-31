@@ -41,11 +41,16 @@ export function containsAddressOf(text: string, name: string) {
 const WORKFLOW_READ_TOOLS = [...RECORD_READ_TOOLS, "analyze_records"] as const;
 
 const EMAIL_ADDRESS = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+/gu;
-const WEB_ADDRESS = /https?:\/\/\S+/gu;
+const WEB_ADDRESS = /(?:https?:\/\/|www\.)\S+/giu;
+const LINK_TARGET = /\]\([^)\s]*\)/gu;
+const PAGE_PATH = /(?<![\p{L}\p{N}])\/[\p{L}\p{N}_-]+(?:\/[\p{L}\p{N}_.-]+)+/gu;
 const GENITIVE_ENDING = "(?:['\u2019]?s)?";
 
 export function unnamedPeople(reply: string, people: readonly (readonly string[])[]): string[] {
-  const text = reply.replace(WEB_ADDRESS, " ").replace(EMAIL_ADDRESS, " ");
+  const text = [LINK_TARGET, WEB_ADDRESS, PAGE_PATH, EMAIL_ADDRESS].reduce(
+    (rest, address) => rest.replace(address, " "),
+    reply,
+  );
   const named = (name: string) =>
     new RegExp(
       `(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${GENITIVE_ENDING}(?![\\p{L}\\p{N}])`,
