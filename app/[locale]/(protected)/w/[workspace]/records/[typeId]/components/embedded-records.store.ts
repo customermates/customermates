@@ -5,6 +5,7 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
+import type { RecordColumn } from "@/features/records/record-columns";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { EmbeddedSublistPage } from "@/features/records/embedded-sublist";
 
@@ -47,6 +48,12 @@ export function embeddedPresentation(
   };
 }
 
+function linkedColumnIds(columns: Pick<RecordColumn, "id" | "kind">[]): string[] {
+  return columns.flatMap((column) =>
+    column.kind === "relationship" || column.kind === "relationshipPath" ? [column.id] : [],
+  );
+}
+
 export class EmbeddedRecordsStore extends RecordsStore {
   parent: RecordRef | null = null;
   totals: RecordGroupSummaryResult[] = [];
@@ -57,6 +64,9 @@ export class EmbeddedRecordsStore extends RecordsStore {
   private pagedRecordId: string | null = null;
   private choiceRequest: Promise<void> | null = null;
   private choiceSaving: Promise<unknown> = Promise.resolve();
+  private choiceChanges = 0;
+  private savedColumnChoice: string[] | null = null;
+  private fetchedLinkColumns = new Set<string>();
   constructor(
     rootStore: RootStore,
     presentation: RecordPresentationResult,
@@ -145,11 +155,15 @@ export class EmbeddedRecordsStore extends RecordsStore {
     this.hiddenColumns = hiddenColumns;
     if (this.savedAppearance) this.savedAppearance = { ...this.savedAppearance, columnOrder, hiddenColumns };
   });
+  private readColumnChoice(columns: string[] | null) {
+    this.savedColumnChoice = columns;
+    this.applyColumnChoice(columns);
+  }
   private loadColumnChoice() {
     this.choiceRequest ??= getP13nAction({ p13nId: this.columnChoiceP13nId })
       .then((result) => {
         if (result.ok)
-          this.applyColumnChoice(readSublistColumns(result.data?.settings, this.type?.primaryFieldId)?.columns ?? null);
+          this.readColumnChoice(readSublistColumns(result.data?.settings, this.type?.primaryFieldId)?.columns ?? null);
         else if (!notifyIfWorkspaceChanged(result)) this.choiceRequest = null;
       })
       .catch((error: unknown) => {
@@ -159,36 +173,36 @@ export class EmbeddedRecordsStore extends RecordsStore {
     return this.choiceRequest;
   }
   setColumnChoice = (columns: string[] | null) => {
-    const previous = this.columnChoice;
-    const fetched = () =>
-      new Set(
-        this.shownColumns.flatMap((column) =>
-          column.kind === "relationship" || column.kind === "relationshipPath" ? [column.id] : [],
-        ),
-      );
-    const before = fetched();
+    const change = ++this.choiceChanges;
     this.applyColumnChoice(columns);
-    const needsRows = [...fetched()].some((id) => !before.has(id));
     const saved = this.choiceSaving.then(async () => {
-      if (this.rootStore.appMode !== "demo") {
-        const result = await upsertP13nAction({
-          p13nId: this.columnChoiceP13nId,
-          settings: columns ? { columns, version: 2 } : null,
-        });
-        if (!result.ok) {
-          this.applyColumnChoice(previous);
-          toastZodErrorTree(result.error);
-          return;
-        }
+      try {
+        await this.saveColumnChoice(columns);
+      } finally {
+        if (change === this.choiceChanges) await this.showSavedColumnChoice();
       }
-      if (needsRows && this.parent) await this.refresh();
     });
     this.choiceSaving = saved.catch(() => undefined);
-    return saved.catch((error: unknown) => {
-      this.applyColumnChoice(previous);
-      throw error;
-    });
+    return saved;
   };
+  private async saveColumnChoice(columns: string[] | null) {
+    if (this.rootStore.appMode !== "demo") {
+      const result = await upsertP13nAction({
+        p13nId: this.columnChoiceP13nId,
+        settings: columns ? { columns, version: 2 } : null,
+      });
+      if (!result.ok) {
+        toastZodErrorTree(result.error);
+        return;
+      }
+    }
+    this.savedColumnChoice = columns;
+  }
+  private async showSavedColumnChoice() {
+    this.applyColumnChoice(this.savedColumnChoice);
+    const missesRows = linkedColumnIds(this.shownColumns).some((id) => !this.fetchedLinkColumns.has(id));
+    if (missesRows && this.parent) await this.refresh();
+  }
   override arrangeColumns({ columnOrder, hiddenColumns }: { columnOrder?: string[]; hiddenColumns?: string[] }) {
     const order = columnOrder ?? this.orderedColumns.map((column) => column.uid);
     const hidden = new Set(hiddenColumns ?? this.hiddenColumns);
@@ -199,7 +213,8 @@ export class EmbeddedRecordsStore extends RecordsStore {
   }
   hydrate = (page: EmbeddedSublistPage) => {
     this.choiceRequest = Promise.resolve();
-    this.applyColumnChoice(page.columns);
+    this.readColumnChoice(page.columns);
+    this.fetchedLinkColumns = new Set(linkedColumnIds(this.shownColumns));
     this.setTotals(page.totals, page.rows.total);
     this.setItems(this.rowsResult(page.rows, EMBEDDED_PAGE_SIZE));
     this.setLoadFailed(false);
@@ -251,11 +266,12 @@ export class EmbeddedRecordsStore extends RecordsStore {
     await this.loadColumnChoice();
     const page = params?.pagination?.page ?? params?.page ?? 1;
     const pageSize = params?.pagination?.pageSize ?? this.pagination?.pageSize ?? EMBEDDED_PAGE_SIZE;
+    const shown = this.shownColumns;
     const queries = embeddedSublistQueries({
       typeId: type.id,
       parentRelationId: this.parentRelationId,
       parentRecordId: parent.recordId,
-      shown: this.shownColumns,
+      shown,
       page,
       pageSize,
       sort,
@@ -271,6 +287,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
         : loaded;
     if (notifyIfWorkspaceChanged(rows) || notifyIfWorkspaceChanged(totals)) throw new WorkspaceChangedError();
     if (!rows.ok) throw new Error("The sub-list could not be loaded.");
+    this.fetchedLinkColumns = new Set(linkedColumnIds(shown));
     this.setTotals(embeddedTotals(totals?.ok ? totals.data : null), rows.data.total);
     return this.rowsResult(rows.data, pageSize, sort);
   }

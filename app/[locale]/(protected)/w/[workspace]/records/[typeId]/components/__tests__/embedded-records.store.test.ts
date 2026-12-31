@@ -223,6 +223,65 @@ describe("sub-list columns", () => {
     expect(store.columnChoice).toBeNull();
     expect(store.visibleColumns.map((column) => column.uid)).toEqual([...ownFields, serviceColumnId]);
   });
+
+  it.each([
+    { outcome: "the second one when only the first cannot be saved", second: true, kept: [id("lineItem.amount")] },
+    { outcome: "the stored one when neither can be saved", second: false, kept: null },
+  ])("keeps, of two choices made in a row, $outcome", async ({ second, kept }) => {
+    const denied = { ok: false, error: { formErrors: ["Denied"], fieldErrors: {} } };
+    p13n.upsertP13nAction
+      .mockResolvedValueOnce(denied)
+      .mockResolvedValueOnce(second ? { ok: true, data: { p13nId: "stored" } } : denied);
+    const store = createStore();
+    await store.refresh();
+
+    await Promise.all([
+      store.setColumnChoice([id("lineItem.quantity")]),
+      store.setColumnChoice([id("lineItem.amount")]),
+    ]);
+
+    expect(store.columnChoice).toEqual(kept);
+  });
+
+  const saved = () => Promise.resolve({ ok: true, data: { p13nId: "stored" } });
+  const denied = () => Promise.resolve({ ok: false, error: { formErrors: ["Denied"], fieldErrors: {} } });
+  const lost = () => Promise.reject(new Error("lost"));
+  it.each([
+    { outcome: "the choice that first showed it is refused", answers: [denied, saved], hidesAgain: false },
+    { outcome: "hiding it again is refused", answers: [saved, denied], hidesAgain: true },
+    { outcome: "hiding it again gets no answer", answers: [saved, lost], hidesAgain: true },
+  ])("fetches the values of a linked list that stays visible when $outcome", async ({ answers, hidesAgain }) => {
+    const quantity = id("lineItem.quantity");
+    p13n.getP13nAction.mockResolvedValue({ ok: true, data: { settings: { columns: [quantity], version: 2 } } });
+    for (const answer of answers) p13n.upsertP13nAction.mockImplementationOnce(answer);
+    const store = createStore();
+    await store.refresh();
+    const asksForServices = () =>
+      mocks.queryRecordsAction.mock.calls.some((call) => JSON.stringify(call).includes(id("lineItem.service")));
+    expect(asksForServices()).toBe(false);
+
+    await Promise.allSettled([
+      store.setColumnChoice([quantity, serviceColumnId]),
+      store.setColumnChoice(hidesAgain ? [quantity] : [serviceColumnId, id("lineItem.amount")]),
+    ]);
+
+    expect(store.columnChoice).toContain(serviceColumnId);
+    expect(asksForServices()).toBe(true);
+  });
+
+  it("keeps a saved choice when the values cannot be fetched afterwards", async () => {
+    p13n.getP13nAction.mockResolvedValue({
+      ok: true,
+      data: { settings: { columns: [id("lineItem.quantity")], version: 2 } },
+    });
+    const store = createStore();
+    await store.refresh();
+    mocks.queryRecordsAction.mockResolvedValue({ ok: false, error: { errors: [] } });
+
+    await expect(store.setColumnChoice([serviceColumnId])).rejects.toThrow();
+
+    expect(store.columnChoice).toEqual([serviceColumnId]);
+  });
 });
 
 describe("two changes of the same row of a sub-list", () => {

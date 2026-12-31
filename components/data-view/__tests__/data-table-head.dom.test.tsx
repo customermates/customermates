@@ -243,6 +243,8 @@ describe("changing the width with the keyboard", () => {
     press(edge, "ArrowRight", { shiftKey: true });
     press(edge, "ArrowLeft");
     expect(edge.getAttribute("aria-valuenow")).toBe("230");
+    expect(edge.getAttribute("aria-valuemin")).toBe("80");
+    expect(edge.getAttribute("aria-valuemax")).toBe(String(window.innerWidth));
     expect(edge.getAttribute("aria-valuetext")).toBe("DataView.columnWidth:230");
     expect(head("City").style.width).toBe("230px");
     await until(() =>

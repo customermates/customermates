@@ -188,6 +188,7 @@ export function ColumnResizeHandle({
           "aria-keyshortcuts": "ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Home Enter Escape",
           "aria-label": label,
           "aria-orientation": "vertical",
+          "aria-valuemax": Math.max(shownWidth, window.innerWidth),
           "aria-valuemin": MIN_COLUMN_WIDTH,
           "aria-valuenow": shownWidth,
           "aria-valuetext": t("DataView.columnWidth", { width: shownWidth }),
