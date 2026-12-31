@@ -112,7 +112,7 @@ const RecordConfirmationMarkSchema = RecordConfirmationBaseSchema.extend({
 })
   .strict()
   .describe(
-    "Present when a person confirmed this change in the app with a passkey. Only the app sets it: a change through the API, an MCP client, an import or an automation never carries it.",
+    "Present when a person confirmed this change in the app with a passkey. Only the app sets it: a change through the API, an MCP client, an import, a form, an incoming webhook or an automation never carries it.",
   );
 
 export const RecordOperationCauseSchema = RecordEventCauseSchema.extend({
