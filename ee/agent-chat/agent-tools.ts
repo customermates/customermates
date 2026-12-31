@@ -114,6 +114,7 @@ export type AgentToolDeps = {
   pageRoute?: string | null;
   latestUserMessage?: string | null;
   conversationId?: string;
+  confirmOutbound?: boolean;
 };
 
 function withCallerContext(tools: ToolSet, deps: AgentToolDeps): ToolSet {
@@ -660,7 +661,11 @@ function crmTool(
         if (mismatch) return { ok: false, result: mismatch };
         const approvalContext = await deps.resolveApprovalContext(mcp.name, input);
         if (!approvalContext.ok) return { ok: false, result: approvalContext.result };
-        if (!requiresApprovalOnSurface(internalToolIdentity(mcp.name), mcp, approvalContext.input, surface))
+        if (
+          !requiresApprovalOnSurface(internalToolIdentity(mcp.name), mcp, approvalContext.input, surface, {
+            confirmOutbound: deps.confirmOutbound,
+          })
+        )
           return complete();
         return runGated(deps, surface, toolCallId, mcp.name, approvalContext.input, complete);
       }, resultMaxChars);

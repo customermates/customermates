@@ -99,6 +99,11 @@ import { isAgentToolCancellation } from "@/ee/agent-chat/agent-tool-cancellation
 import { createAgentToolInputResolver, type AgentToolInputResult } from "@/ee/agent-chat/agent-tool-input";
 import { resolveAgentApprovalContext } from "@/ee/agent-chat/agent-external-approval-context";
 import {
+  agentModelConfirmsOutboundMessages,
+  agentModelRejectsEditedThinkingHistory,
+} from "@/ee/agent-chat/agent-model";
+import { createAgentThinkingReplay } from "@/ee/agent-chat/agent-thinking-replay";
+import {
   agentFundedRetryCount,
   agentNextRoundContextBytes,
   agentRoundReserveMicrocents,
@@ -336,6 +341,7 @@ function backgroundToolDeps(payload: AgentTurnWorkflowPayload, grant: ToolApprov
     pageRoute: payload.pageRoute,
     conversationId: payload.conversationId,
     latestUserMessage: payload.messages.findLast((message) => message.role === "user")?.text ?? null,
+    confirmOutbound: agentModelConfirmsOutboundMessages(payload.turnBudget.modelSpec),
     runInCallerContext: (run) =>
       runAsBackgroundTenant(payload.userId, () => {
         if (getTenantUser().companyId !== payload.companyId)
@@ -1144,6 +1150,10 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
     let stepContextBytes = payload.turnBudget.maxContextBytes;
     let roundReserveMicrocents = payload.turnBudget.roundReserveMicrocents;
     let streamSegment = 0;
+    const thinkingReplay = createAgentThinkingReplay(
+      agentModelRejectsEditedThinkingHistory(payload.turnBudget.modelSpec),
+    );
+    const confirmOutbound = agentModelConfirmsOutboundMessages(payload.turnBudget.modelSpec);
     let measuredContext = null as (AgentMeasuredContext & { segment: number }) | null;
     const measuredInSegment = () => (measuredContext?.segment === streamSegment ? measuredContext : null);
     let roundFailure: WorkflowFailure | null = null;
@@ -1719,6 +1729,7 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
         );
       }
       streamSegment += 1;
+      thinkingReplay.startSegment();
       const agent = new WorkflowAgent({
         id: WORKFLOW_NAME,
         model: payload.turnBudget.modelSpec,
@@ -1749,6 +1760,7 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
                         { annotations: shell.annotations },
                         prepared.input,
                         surface,
+                        { confirmOutbound },
                       )
                     );
                   },
@@ -1821,10 +1833,12 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
           if (!(await ensureReservation(accruedCostMicrocents() + roundReserveMicrocents)))
             throw AGENT_LOCAL_TERMINATION_REQUIRED;
           if (webSearchOvershoot) {
+            const closingTools = activeTools.filter((toolName) => !isAgentWebTool(toolName));
             return {
-              activeTools: activeTools.filter((toolName) => !isAgentWebTool(toolName)),
+              activeTools: closingTools,
               toolChoice: "none" as const,
               maxRetries: fundedRetryCount(),
+              ...thinkingReplay.stepOverride(stepMessages, closingTools, "none"),
             };
           }
           const webSearchPermitted =
@@ -1832,9 +1846,13 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
             !(isUnattendedSurface(surface) && performedWrite) &&
             (await webSearchAffordable());
           const maxRetries = webSearchPermitted ? 0 : fundedRetryCount();
+          const stepTools = webSearchPermitted
+            ? activeTools
+            : activeTools.filter((toolName) => !isAgentWebTool(toolName));
           return {
-            activeTools: webSearchPermitted ? activeTools : activeTools.filter((toolName) => !isAgentWebTool(toolName)),
+            activeTools: stepTools,
             ...(payload.webSearchEnabled || maxRetries < AGENT_MODEL_DEFAULT_MAX_RETRIES ? { maxRetries } : {}),
+            ...thinkingReplay.stepOverride(stepMessages, stepTools),
           };
         },
         telemetry: {

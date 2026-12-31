@@ -167,12 +167,22 @@ export function requiresApproval(
   return !isApprovalFreeActionCall(identity, input);
 }
 
+const OUTBOUND_MESSAGE_TOOL_KEYS: ReadonlySet<string> = new Set(
+  ["send_chat_message", "send_email"].map((name) => agentToolIdentityKey(internalToolIdentity(name))),
+);
+
+export function isOutboundMessageTool(identity: AgentToolIdentity) {
+  return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
+}
+
 export function requiresApprovalOnSurface(
   identity: AgentToolIdentity,
   tool: { annotations?: Record<string, boolean> },
   input: unknown,
   surface: AgentSurface | undefined,
+  options: { confirmOutbound?: boolean } = {},
 ) {
+  if (options.confirmOutbound && surface === "chat" && isOutboundMessageTool(identity)) return true;
   if (isWikiProposalWrite(identity, input, surface)) return false;
   return requiresApproval(identity, tool, input);
 }

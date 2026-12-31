@@ -16,6 +16,7 @@ import {
   AGENT_APPROVAL_POLICY_TOOL_NAMES,
   approvalFreeActionsForTool,
   readOnlyActionsForTool,
+  isOutboundMessageTool,
   isReadOnlyAgentToolCall,
   isReadOnlyTool,
   requiresApproval,
@@ -576,5 +577,34 @@ describe("Knowledge Base proposals on the routine surface", () => {
     expect(
       requiresApprovalOnSurface(internalToolIdentity("manage_routines"), wiki, { action: "delete" }, "routine"),
     ).toBe(true);
+  });
+
+  it("asks the user before an outbound message leaves when the model confirms outbound messages, in chat only", () => {
+    const send = { to: ["ada@example.com"], subject: "Offer", body: "Hello Ada" };
+    for (const name of ["send_email", "send_chat_message"]) {
+      const tool = ALL_MCP_TOOLS.find((candidate) => candidate.name === name);
+      if (!tool) throw new Error(`${name} is not registered`);
+      const identity = internalToolIdentity(name);
+
+      expect(isOutboundMessageTool(identity), name).toBe(true);
+      expect(requiresApprovalOnSurface(identity, tool, send, "chat"), name).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: false }), name).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: true }), name).toBe(true);
+      expect(requiresApprovalOnSurface(identity, tool, send, "routine", { confirmOutbound: true }), name).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, send, undefined, { confirmOutbound: true }), name).toBe(false);
+    }
+  });
+
+  it("leaves every other tool's approval rule as it is when outbound messages are confirmed", () => {
+    for (const tool of ALL_MCP_TOOLS) {
+      const identity = internalToolIdentity(tool.name);
+      if (isOutboundMessageTool(identity)) continue;
+      for (const input of [{ action: "list" }, { action: "delete" }, {}]) {
+        expect(requiresApprovalOnSurface(identity, tool, input, "chat", { confirmOutbound: true }), tool.name).toBe(
+          requiresApprovalOnSurface(identity, tool, input, "chat"),
+        );
+      }
+    }
+    expect(isOutboundMessageTool(internalToolIdentity("save_message_draft"))).toBe(false);
   });
 });
