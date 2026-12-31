@@ -122,7 +122,25 @@ describe("agent message admission route", () => {
     expect(response.headers.get("x-conversation-id")).toBe(conversationId);
     expect(response.headers.get("x-user-message-id")).toBe(userMessageId);
     expect(response.headers.get("x-client-request-id")).toBe(clientRequestId);
+    expect(response.headers.get("x-answer-mode")).toBeNull();
     expect(agentTurnSseStream).toHaveBeenCalledWith("wrun_test");
+  });
+
+  it("tells the client when usage kept an admitted turn on the standard model, and says nothing otherwise", async () => {
+    const admitted = {
+      disposition: "run",
+      externalRunId: "wrun_test",
+      userMessageId,
+      clientRequestId,
+      conversationId,
+    };
+    agentTurnSseStream.mockImplementation(() => new ReadableStream({ start: (controller) => controller.close() }));
+
+    invoke.mockResolvedValue({ ok: true, data: { ...admitted, standardByUsage: true } });
+    expect((await POST(request())).headers.get("x-answer-mode")).toBe("standard-by-usage");
+
+    invoke.mockResolvedValue({ ok: true, data: { ...admitted, standardByUsage: false } });
+    expect((await POST(request())).headers.get("x-answer-mode")).toBeNull();
   });
 
   it("replays the exact canonical assistant message without invoking the provider", async () => {

@@ -36,6 +36,8 @@ const MODELS_CHECKED_FOR_ZERO_DATA_RETENTION: ReadonlySet<string> = new Set([
 ]);
 
 const MODELS_THAT_ALWAYS_THINK: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
+const MODELS_THAT_REJECT_EDITED_THINKING_HISTORY: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
+const MODELS_THAT_CONFIRM_OUTBOUND_MESSAGES: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
 const THINKING_EFFORTS: ReadonlySet<string> = new Set(["low", "medium", "high", "xhigh"]);
 
 function assertZeroDataRetention(label: string, modelId: string) {
@@ -50,12 +52,38 @@ export function agentModelAlwaysThinks(modelId: string) {
   return MODELS_THAT_ALWAYS_THINK.has(modelId);
 }
 
+export function agentModelRejectsEditedThinkingHistory(modelId: string) {
+  return MODELS_THAT_REJECT_EDITED_THINKING_HISTORY.has(modelId);
+}
+
+export function agentModelConfirmsOutboundMessages(modelId: string) {
+  return MODELS_THAT_CONFIRM_OUTBOUND_MESSAGES.has(modelId);
+}
+
 function assertThinkingEffort(label: string, entry: AgentModelEntry) {
   if (!agentModelAlwaysThinks(entry.modelId)) return;
   if (entry.reasoningEffort && THINKING_EFFORTS.has(entry.reasoningEffort)) return;
 
   throw new Error(
     `Agent model "${label}" uses "${entry.modelId}", which rejects a request that turns thinking off. Give the entry a reasoning effort of low or higher.`,
+  );
+}
+
+function admissionEnvelope(entry: AgentModelEntry) {
+  return [
+    entry.modelId.split("/")[0],
+    entry.servingProvider,
+    entry.inferenceRegion,
+    entry.maxContextTokens,
+    entry.maxToolResultChars,
+  ].join("|");
+}
+
+export function assertSameAdmissionEnvelope(label: string, entry: AgentModelEntry, base: AgentModelEntry) {
+  if (admissionEnvelope(entry) === admissionEnvelope(base)) return;
+
+  throw new Error(
+    `Agent model "${label}" must share its provider, region, context size and tool result size with the model it falls back to, because one request is measured once and may run on either.`,
   );
 }
 

@@ -55,7 +55,12 @@ import { agentAdmissionContextBytes, conservativeAgentInitialContextBytes } from
 import { renderAgentSchemaDigest } from "./agent-schema-digest";
 import { agentPageContextPrefix } from "./agent-page-context";
 import { AGENT_REPLAY_COUNT, budgetAgentReplayHistory } from "./agent-replay-budget";
-import { isAgentModelKey, resolveAgentModel, SHIPPED_AGENT_MODEL_KEY } from "./model-catalog";
+import {
+  isAgentModelKey,
+  resolveAdvancedAgentModel,
+  resolveAgentModel,
+  SHIPPED_AGENT_MODEL_KEY,
+} from "./model-catalog";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { DiscoverRecordTypesInteractor } from "@/features/records/discover-record-types.interactor";
 import {
@@ -76,7 +81,10 @@ import { agentWebSearchCallLimit } from "./agent-web-search";
 import { serializeAgentWikiCatalog } from "./agent-wiki-context";
 import { userWebsiteHomepages } from "./user-website-homepages";
 
-type AdmittedAgentRun = { disposition: "run"; externalRunId: string } & Omit<AgentRunContext, "appBaseUrl">;
+type AdmittedAgentRun = { disposition: "run"; externalRunId: string; standardByUsage: boolean } & Omit<
+  AgentRunContext,
+  "appBaseUrl"
+>;
 type AgentInvocationMode = "interactive" | "routine";
 type AgentTurnAttachments = { plan: AgentAttachmentPlan; contextBytes: number };
 
@@ -422,6 +430,9 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
     if (requestedModelKey !== null && !isAgentModelKey(requestedModelKey))
       return fail(CustomErrorCode.agentModelUnavailable, ["modelKey"]);
     const turnModel = resolveAgentModel(requestedModelKey, surface);
+    const advancedTurnModel = env.AGENT_ADVANCED_CHAT_ENABLED
+      ? resolveAdvancedAgentModel(requestedModelKey, surface)
+      : null;
     const locale = data.locale ?? resolveUserLocale(user);
     const [wikiContext, schemaDigest, templateRules] = await Promise.all([
       this.wikiTurnContext(mode, conversation?.wikiCatalogSnapshot ?? null),
@@ -494,6 +505,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
         const phaseOneAt = new Date();
         const creditAdmission = await this.usageService.prepareTurn(user.id, phaseOneAt, {
           model: turnModel,
+          ...(advancedTurnModel ? { advancedModel: advancedTurnModel } : {}),
           requiredContextBytes: requiredContextBytes + turnAttachments.contextBytes,
           creditCeilingMicrocents,
           webSearchReserveMicrocents: agentWebSearchReserveMicrocents(agentWebSearchCallLimit(surface)),
@@ -687,6 +699,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
           locale,
           messages,
           turnBudget: reservation.budget,
+          standardByUsage: reservation.standardByUsage === true,
         },
       };
     } catch (error) {

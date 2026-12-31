@@ -163,6 +163,7 @@ export function resolveAgentTurnBudget(args: {
   availableMicrocents: number;
   requiredContextBytes?: number;
   webSearchReserveMicrocents?: number;
+  requireFullReservation?: boolean;
 }): AgentTurnBudget | null {
   const entry = args.model;
   if (!Number.isSafeInteger(args.availableMicrocents) || args.availableMicrocents < 1) return null;
@@ -180,18 +181,17 @@ export function resolveAgentTurnBudget(args: {
       : Math.min(roundReserveMicrocents, agentRoundWorstCaseMicrocentsForContextBytes(entry, requiredContextBytes));
   if (!Number.isSafeInteger(firstRoundReserveMicrocents) || firstRoundReserveMicrocents < 1) return null;
   if (args.availableMicrocents < firstRoundReserveMicrocents) return null;
+  const fullReservationMicrocents = Math.max(
+    firstRoundReserveMicrocents * AGENT_RESERVATION_ROUNDS_AHEAD,
+    firstRoundReserveMicrocents + (args.webSearchReserveMicrocents ?? 0),
+  );
+  if (args.requireFullReservation && args.availableMicrocents < fullReservationMicrocents) return null;
 
   return {
     modelSpec: entry.modelId,
     servingProvider: entry.servingProvider,
     inferenceRegion: entry.inferenceRegion,
-    reservedMicrocents: Math.min(
-      args.availableMicrocents,
-      Math.max(
-        firstRoundReserveMicrocents * AGENT_RESERVATION_ROUNDS_AHEAD,
-        firstRoundReserveMicrocents + (args.webSearchReserveMicrocents ?? 0),
-      ),
-    ),
+    reservedMicrocents: Math.min(args.availableMicrocents, fullReservationMicrocents),
     roundReserveMicrocents,
     maxOutputTokens: entry.maxOutputTokens,
     maxContextTokens: entry.maxContextTokens,

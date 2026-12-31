@@ -29,6 +29,7 @@ import { computeCostMicrocents, promptTokensOf } from "../model-pricing";
 import { AGENT_MODELS } from "../model-catalog";
 
 const MODEL = AGENT_MODELS.chat;
+const ADVANCED = AGENT_MODELS.chatAdvanced;
 const CREDIT = 1_000_000;
 const HAIKU = MODEL.modelId;
 
@@ -411,6 +412,89 @@ describe("AgentUsageService admission and ledger", () => {
     expect(unbounded.reservation?.reservedMicrocents).toBeGreaterThan(0);
     expect(admission.summary).toEqual(unbounded.summary);
     expect(admission.reservation).toEqual(unbounded.reservation);
+  });
+
+  it("runs a Pro seat on the advanced model while its whole opening reservation fits the allowance", async () => {
+    const whole = agentRoundWorstCaseMicrocents(ADVANCED) * 2;
+    const service = new AgentUsageService(makeRepo({ usedMicrocents: 300 * CREDIT - whole }));
+
+    const admission = await service.prepareTurn("user-1", NOW, { model: MODEL, advancedModel: ADVANCED });
+
+    expect(admission.reservation).toMatchObject({ reservedMicrocents: whole, standardByUsage: false });
+    expect(admission.reservation?.budget).toMatchObject({
+      modelSpec: ADVANCED.modelId,
+      reasoningEffort: "low",
+      roundReserveMicrocents: agentRoundWorstCaseMicrocents(ADVANCED),
+    });
+  });
+
+  it("falls back to the standard model, priced as the standard model, one microcent below that reservation", async () => {
+    const whole = agentRoundWorstCaseMicrocents(ADVANCED) * 2;
+    const service = new AgentUsageService(makeRepo({ usedMicrocents: 300 * CREDIT - whole + 1 }));
+
+    const admission = await service.prepareTurn("user-1", NOW, { model: MODEL, advancedModel: ADVANCED });
+
+    expect(admission.summary.blockedReason).toBeNull();
+    expect(admission.reservation).toMatchObject({
+      reservedMicrocents: agentRoundWorstCaseMicrocents(MODEL) * 2,
+      standardByUsage: true,
+    });
+    expect(admission.reservation?.budget).toMatchObject({
+      modelSpec: MODEL.modelId,
+      reasoningEffort: "medium",
+      roundReserveMicrocents: agentRoundWorstCaseMicrocents(MODEL),
+    });
+  });
+
+  it("keeps a Starter seat on the standard model without calling that a fallback", async () => {
+    const service = new AgentUsageService(makeRepo({ subscription: { plan: SubscriptionPlan.starter } }));
+
+    const admission = await service.prepareTurn("user-1", NOW, { model: MODEL, advancedModel: ADVANCED });
+
+    expect(admission.reservation?.budget.modelSpec).toBe(MODEL.modelId);
+    expect(admission.reservation?.standardByUsage).toBe(false);
+  });
+
+  it("gives a live trial the advanced model whatever plan its row names, and takes it away when the trial has ended", async () => {
+    const trial = (trialEndDate: Date) =>
+      new AgentUsageService(
+        makeRepo({
+          user: { agentCreditActivatedAt: new Date("2026-08-06T11:00:00.000Z") },
+          subscription: { status: SubscriptionStatus.trial, plan: SubscriptionPlan.starter, trialEndDate },
+        }),
+      ).prepareTurn("user-1", NOW, { model: MODEL, advancedModel: ADVANCED });
+
+    const live = await trial(new Date("2026-08-13T12:00:00.000Z"));
+    const ended = await trial(new Date("2026-08-05T12:00:00.000Z"));
+
+    expect(live.reservation?.budget.modelSpec).toBe(ADVANCED.modelId);
+    expect(ended.reservation).toBeNull();
+    expect(ended.summary.blockedReason).toBe("subscription_unavailable");
+  });
+
+  it("stays on the standard model when no advanced model is offered, as for a routine or with the switch off", async () => {
+    const service = new AgentUsageService(makeRepo());
+
+    for (const advancedModel of [undefined, null]) {
+      const admission = await service.prepareTurn("user-1", NOW, { model: MODEL, advancedModel });
+
+      expect(admission.reservation?.budget.modelSpec).toBe(MODEL.modelId);
+      expect(admission.reservation?.standardByUsage).toBe(false);
+    }
+  });
+
+  it("holds the advanced model to a routine-style credit ceiling as well as to the allowance", async () => {
+    const whole = agentRoundWorstCaseMicrocents(ADVANCED) * 2;
+    const service = new AgentUsageService(makeRepo());
+
+    const capped = await service.prepareTurn("user-1", NOW, {
+      model: MODEL,
+      advancedModel: ADVANCED,
+      creditCeilingMicrocents: whole - 1,
+    });
+
+    expect(capped.reservation?.budget.modelSpec).toBe(MODEL.modelId);
+    expect(capped.reservation?.standardByUsage).toBe(true);
   });
 
   it("hands a job the ledger's own answer to its reservation and lists the reservations jobs left behind", async () => {

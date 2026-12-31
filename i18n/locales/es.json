@@ -544,6 +544,7 @@
       "plan": "Plan {plan}",
       "planWithMultiplier": "Plan {plan} · {multiplier}x uso de Mate",
       "recentTurn": "Última consulta: {used}",
+      "standardMode": "Modo estándar: el uso de Mate que queda este mes no alcanza para una respuesta avanzada. Las respuestas avanzadas vuelven el {resetAt}.",
       "usage": "{used} del uso mensual de Mate consumido",
       "usedOfMonthly": "{used} del uso mensual de Mate consumido · se restablece {resetAt}",
       "viewPlans": "Ver planes"

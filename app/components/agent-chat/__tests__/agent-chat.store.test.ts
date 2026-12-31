@@ -256,6 +256,27 @@ describe("AgentChatStore", () => {
     );
   });
 
+  it("remembers that usage kept the last answer on the standard model and forgets it with the next advanced answer", async () => {
+    stubBrowser("/en/records/10000000-0000-4000-8000-000000000101");
+    const store = new AgentChatStore(root() as never);
+    let answerMode: string | null = "standard-by-usage";
+    vi.spyOn(globalThis, "fetch").mockImplementation(() =>
+      Promise.resolve(
+        new Response('data: {"type":"turn_done","isError":false,"affectedResources":[]}\n\n', {
+          headers: { "content-type": "text/event-stream", ...(answerMode ? { "x-answer-mode": answerMode } : {}) },
+        }),
+      ),
+    );
+
+    expect(store.standardModeByUsage).toBe(false);
+    await store.sendMessage("Summarise the pipeline");
+    expect(store.standardModeByUsage).toBe(true);
+
+    answerMode = null;
+    await store.sendMessage("And the next step?");
+    expect(store.standardModeByUsage).toBe(false);
+  });
+
   it.each(["rejected", "stalled"])("does not admit a turn after a %s view save", async (failure) => {
     vi.useFakeTimers();
     stubBrowser("/en/records/10000000-0000-4000-8000-000000000101");

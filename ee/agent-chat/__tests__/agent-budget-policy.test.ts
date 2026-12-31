@@ -34,6 +34,7 @@ import { JEV_MODEL_ID, JEV_PRICING_PROVIDER } from "../classifier/jev-runner";
 
 const CREDIT = 1_000_000;
 const BALANCED = AGENT_MODELS.chat;
+const ADVANCED = AGENT_MODELS.chatAdvanced;
 const CHEAPER: AgentModelEntry = {
   modelId: JEV_MODEL_ID,
   servingProvider: JEV_PRICING_PROVIDER,
@@ -203,6 +204,48 @@ describe("agent turn credit budget", () => {
 
     expect(resolveAgentTurnBudget({ model: BALANCED, availableMicrocents: perRound - 1 })).toBeNull();
     expect(resolveAgentTurnBudget({ model: BALANCED, availableMicrocents: perRound })).not.toBeNull();
+  });
+
+  it("admits a model that needs its whole opening reservation only when all of it fits, to the microcent", () => {
+    const perRound = agentRoundWorstCaseMicrocents(ADVANCED);
+    const whole = perRound * AGENT_RESERVATION_ROUNDS_AHEAD;
+
+    expect(
+      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole - 1, requireFullReservation: true }),
+    ).toBeNull();
+    expect(resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole - 1 })).toMatchObject({
+      reservedMicrocents: whole - 1,
+    });
+    expect(
+      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole, requireFullReservation: true }),
+    ).toMatchObject({
+      modelSpec: "anthropic/claude-sonnet-5.6",
+      reservedMicrocents: whole,
+      roundReserveMicrocents: perRound,
+      reasoningEffort: "low",
+    });
+  });
+
+  it("counts the request's own context and every search it may run into the whole opening reservation", () => {
+    const requiredContextBytes = agentContextTokensToBytes(20_000);
+    const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, requiredContextBytes);
+    const webSearchReserveMicrocents = agentWebSearchReserveMicrocents(agentWebSearchCallLimit("chat"));
+    const whole = Math.max(firstRound * AGENT_RESERVATION_ROUNDS_AHEAD, firstRound + webSearchReserveMicrocents);
+    const request = { model: ADVANCED, requiredContextBytes, webSearchReserveMicrocents, requireFullReservation: true };
+
+    expect(firstRound).toBeLessThan(agentRoundWorstCaseMicrocents(ADVANCED));
+    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: whole - 1 })).toBeNull();
+    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: whole })?.reservedMicrocents).toBe(whole);
+    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: 500 * CREDIT })?.reservedMicrocents).toBe(whole);
+  });
+
+  it("reserves a round of the advanced model at its own price, twenty times a standard round", () => {
+    const advanced = agentRoundWorstCaseMicrocents(ADVANCED);
+    const standard = agentRoundWorstCaseMicrocents(BALANCED);
+
+    expect(advanced / standard).toBeCloseTo(20, 3);
+    expect(advanced / CREDIT).toBeGreaterThan(50);
+    expect(advanced / CREDIT).toBeLessThan(56);
   });
 
   it("refuses a user with no credits at all", () => {

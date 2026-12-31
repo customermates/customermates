@@ -7,6 +7,7 @@ import type { RootStore } from "@/core/stores/root.store";
 import type { AgentUsageView } from "@/ee/agent-chat/agent-usage.service";
 import type { AgentMessageTurn } from "@/ee/agent-chat/agent-history";
 import type { AgentSurface } from "@/ee/agent-chat/agent-surface-policy";
+import { AGENT_ANSWER_MODE_HEADER, AGENT_ANSWER_MODE_STANDARD_BY_USAGE } from "@/ee/agent-chat/agent-answer-mode";
 import {
   clientSafeAgentMessageParts,
   hasRenderableAgentMessageParts,
@@ -282,6 +283,7 @@ export class AgentChatStore extends BaseStore {
   enabled: boolean | null = null;
   upgradePlan: PurchasablePlanId | null = null;
   usage: AgentUsageView | null = null;
+  standardModeByUsage = false;
   counts: AgentDataCounts | null = null;
   conversationId: string | null = null;
   private readonly persistOpenState: boolean;
@@ -373,6 +375,7 @@ export class AgentChatStore extends BaseStore {
       enabled: observable,
       upgradePlan: observable,
       usage: observable.ref,
+      standardModeByUsage: observable,
       counts: observable.ref,
       conversationId: observable,
       conversations: observable,
@@ -1629,6 +1632,9 @@ export class AgentChatStore extends BaseStore {
         AGENT_ADMISSION_TIMEOUT_MS,
       );
 
+      const answeredInStandardMode =
+        response.headers.get(AGENT_ANSWER_MODE_HEADER) === AGENT_ANSWER_MODE_STANDARD_BY_USAGE;
+      if (response.ok) runInAction(() => (this.standardModeByUsage = answeredInStandardMode));
       const responseConversationId = response.headers.get("x-conversation-id");
       if (responseConversationId) {
         runInAction(() => {

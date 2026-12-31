@@ -14,6 +14,7 @@ export type OfferId = `${PurchasablePlanId}:${AvailableBillingCadence}`;
 
 export type PlanEntitlements = {
   agentChat: boolean;
+  agentChatAdvanced: boolean;
   agentOwnKey: boolean;
   messaging: boolean;
   includedAccountsPerUser: number | "unlimited";
@@ -109,6 +110,7 @@ export const PLAN_CATALOG = {
     availability: "free",
     entitlements: {
       agentChat: false,
+      agentChatAdvanced: false,
       agentOwnKey: false,
       messaging: false,
       includedAccountsPerUser: 0,
@@ -136,6 +138,7 @@ export const PLAN_CATALOG = {
     availability: "self-serve",
     entitlements: {
       agentChat: true,
+      agentChatAdvanced: false,
       agentOwnKey: true,
       messaging: false,
       includedAccountsPerUser: 0,
@@ -167,6 +170,7 @@ export const PLAN_CATALOG = {
     availability: "self-serve",
     entitlements: {
       agentChat: true,
+      agentChatAdvanced: true,
       agentOwnKey: true,
       messaging: true,
       includedAccountsPerUser: 1,
@@ -198,6 +202,7 @@ export const PLAN_CATALOG = {
     availability: "self-serve",
     entitlements: {
       agentChat: true,
+      agentChatAdvanced: true,
       agentOwnKey: true,
       messaging: true,
       includedAccountsPerUser: 3,
@@ -229,6 +234,7 @@ export const PLAN_CATALOG = {
     availability: "self-serve",
     entitlements: {
       agentChat: true,
+      agentChatAdvanced: true,
       agentOwnKey: true,
       messaging: true,
       includedAccountsPerUser: 10,
@@ -260,6 +266,7 @@ export const PLAN_CATALOG = {
     availability: "sales-led",
     entitlements: {
       agentChat: true,
+      agentChatAdvanced: true,
       agentOwnKey: true,
       messaging: true,
       includedAccountsPerUser: "unlimited",

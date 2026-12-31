@@ -544,6 +544,7 @@
       "plan": "Plan {plan}",
       "planWithMultiplier": "Plan {plan} · {multiplier}x użycia Mate",
       "recentTurn": "Ostatnia prośba zużyła {used}",
+      "standardMode": "Tryb standardowy: pozostałe w tym miesiącu użycie Mate nie wystarcza na odpowiedź zaawansowaną. Odpowiedzi zaawansowane wrócą {resetAt}.",
       "usage": "Wykorzystano {used} miesięcznego użycia Mate",
       "usedOfMonthly": "Wykorzystano {used} miesięcznego użycia Mate · reset: {resetAt}",
       "viewPlans": "Zobacz plany"

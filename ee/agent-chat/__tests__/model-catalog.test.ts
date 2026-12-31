@@ -6,9 +6,15 @@ import {
   agentModelWorstCasePromptTokens,
   isAgentModelKey,
   isAgentModelWithinBudgetEnvelope,
+  resolveAdvancedAgentModel,
   resolveAgentModel,
 } from "../model-catalog";
-import { assertServableEntry } from "../agent-model";
+import {
+  agentModelConfirmsOutboundMessages,
+  agentModelRejectsEditedThinkingHistory,
+  assertSameAdmissionEnvelope,
+  assertServableEntry,
+} from "../agent-model";
 import { lowestModelPromptTierBoundary } from "../model-pricing";
 
 describe("shipped agent models", () => {
@@ -28,8 +34,9 @@ describe("shipped agent models", () => {
     expect(resolveAgentModel("balanced", "routine")).toBe(AGENT_MODELS.routine);
   });
 
-  it("uses low effort for chat and setup planning, medium for routines and no thinking for every Haiku structured purpose", () => {
-    expect(AGENT_MODELS.chat.reasoningEffort).toBe("low");
+  it("uses medium effort for standard chat and routines, low for advanced chat and setup planning and no thinking for every Haiku structured purpose", () => {
+    expect(AGENT_MODELS.chat.reasoningEffort).toBe("medium");
+    expect(AGENT_MODELS.chatAdvanced.reasoningEffort).toBe("low");
     expect(AGENT_MODELS.routine.reasoningEffort).toBe("medium");
     expect(AGENT_MODELS.setupPlanning.reasoningEffort).toBe("low");
     for (const purpose of ["wikiSynthesis", "wikiSummary", "setupDrafting"] as const)
@@ -37,13 +44,52 @@ describe("shipped agent models", () => {
     expect(AGENT_MODELS.wikiSummary).toMatchObject({ maxOutputTokens: 512 });
   });
 
-  it("pins every entry to Claude on Vertex Anthropic in the EU, Sonnet only for workspace-setup planning", () => {
+  it("pins every entry to Claude on Vertex Anthropic in the EU, Sonnet only for advanced chat and workspace-setup planning", () => {
     for (const [purpose, model] of Object.entries(AGENT_MODELS)) {
       expect(model).toMatchObject({
-        modelId: purpose === "setupPlanning" ? "anthropic/claude-sonnet-5.6" : "anthropic/claude-haiku-5.5",
+        modelId: ["chatAdvanced", "setupPlanning"].includes(purpose)
+          ? "anthropic/claude-sonnet-5.6"
+          : "anthropic/claude-haiku-5.5",
         servingProvider: "vertexAnthropic",
         inferenceRegion: "eu",
       });
+    }
+  });
+
+  it("offers the advanced model for chat only, and never changes what the shipped key resolves to", () => {
+    expect(resolveAdvancedAgentModel()).toBe(AGENT_MODELS.chatAdvanced);
+    expect(resolveAdvancedAgentModel("balanced", "chat")).toBe(AGENT_MODELS.chatAdvanced);
+    expect(resolveAdvancedAgentModel(null, "routine")).toBeNull();
+    expect(() => resolveAdvancedAgentModel("fast")).toThrow(/Unknown agent model/);
+    expect(resolveAgentModel()).toBe(AGENT_MODELS.chat);
+    expect(resolveAgentModel().modelId).toBe("anthropic/claude-haiku-5.5");
+  });
+
+  it("measures a request once for both chat models, so they must share one admission envelope", () => {
+    for (const key of ["servingProvider", "inferenceRegion", "maxContextTokens", "maxToolResultChars"] as const)
+      expect(AGENT_MODELS.chatAdvanced[key]).toBe(AGENT_MODELS.chat[key]);
+    expect(() =>
+      assertSameAdmissionEnvelope("chatAdvanced", AGENT_MODELS.chatAdvanced, AGENT_MODELS.chat),
+    ).not.toThrow();
+    for (const change of [
+      { maxContextTokens: 64_000 },
+      { maxToolResultChars: 5000 },
+      { inferenceRegion: "us" as const },
+      { servingProvider: "anthropic" },
+      { modelId: "openai/gpt-5" },
+    ]) {
+      expect(() =>
+        assertSameAdmissionEnvelope("chatAdvanced", { ...AGENT_MODELS.chatAdvanced, ...change }, AGENT_MODELS.chat),
+      ).toThrow(/measured once and may run on either/);
+    }
+  });
+
+  it("marks only the advanced model as one that rejects edited thinking history and confirms outbound messages", () => {
+    expect(agentModelRejectsEditedThinkingHistory(AGENT_MODELS.chatAdvanced.modelId)).toBe(true);
+    expect(agentModelConfirmsOutboundMessages(AGENT_MODELS.chatAdvanced.modelId)).toBe(true);
+    for (const purpose of ["chat", "routine"] as const) {
+      expect(agentModelRejectsEditedThinkingHistory(AGENT_MODELS[purpose].modelId), purpose).toBe(false);
+      expect(agentModelConfirmsOutboundMessages(AGENT_MODELS[purpose].modelId), purpose).toBe(false);
     }
   });
 
