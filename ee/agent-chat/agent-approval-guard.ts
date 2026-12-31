@@ -12,6 +12,10 @@ function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean
   return ["delete", "deleteMany"].includes(String(jsonObjectOrEmpty(input.mutation).action));
 }
 
+function repliesIntoConversation(request: ApprovalTargetRequest): boolean {
+  return request.toolName === "send_chat_message" && typeof jsonObjectOrEmpty(request.input).threadId === "string";
+}
+
 function destructiveApprovalTargetKey(request: ApprovalTargetRequest): string | null {
   if (!requiresResolvedApprovalTarget(request)) return null;
   const input = jsonObjectOrEmpty(request.input);
@@ -41,6 +45,11 @@ export function approvalTargetRefusal(
   seen: Set<string>,
   latestUserText: string | null,
 ): string | null {
+  if (repliesIntoConversation(request)) {
+    return activity?.context
+      ? null
+      : "The conversation this message would go into could not be read, so it cannot be shown for confirmation. Nothing was sent. Read the conversation again and use its current thread ID.";
+  }
   if (!requiresResolvedApprovalTarget(request)) return null;
   if (!activity?.context || resolvedNames.length === 0)
     return "The exact deletion target could not be found in the current records or Trash. Nothing was changed. Read the target again and use its exact name and ID.";

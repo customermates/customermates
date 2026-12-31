@@ -16,7 +16,7 @@ function websiteLabel(value: unknown) {
   }
 }
 
-function label(value: unknown) {
+export function agentActivityContextLabel(value: unknown) {
   if (typeof value !== "string") return undefined;
   const text = sanitizeAgentPlainText(value.replace(/https?:\/\/[^\s<>]+/gi, (url) => websiteLabel(url) ?? ""))
     .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ")
@@ -28,7 +28,7 @@ function label(value: unknown) {
 export const AgentActivityContextSchema = z
   .object({
     labels: z
-      .array(z.string().max(80).transform(label).pipe(z.string().min(1)))
+      .array(z.string().max(80).transform(agentActivityContextLabel).pipe(z.string().min(1)))
       .min(1)
       .max(3),
     additionalCount: z.number().int().min(1).max(500).optional(),
@@ -38,7 +38,7 @@ export const AgentActivityContextSchema = z
 export type AgentActivityContext = z.infer<typeof AgentActivityContextSchema>;
 
 function context(values: unknown[]): AgentActivityContext | undefined {
-  const labels = [...new Set(values.map(label).filter((value): value is string => Boolean(value)))];
+  const labels = [...new Set(values.map(agentActivityContextLabel).filter((value): value is string => Boolean(value)))];
   return labels.length
     ? {
         labels: labels.slice(0, 3),

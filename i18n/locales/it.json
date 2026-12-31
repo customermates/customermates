@@ -183,6 +183,7 @@
         "attachments": "{count, plural, one {# allegato} other {# allegati}}",
         "bcc": "Ccn",
         "cc": "Cc",
+        "draftFiles": "Vengono inviati anche i file salvati nella bozza",
         "preview": "Anteprima",
         "subject": "Oggetto",
         "to": "A"

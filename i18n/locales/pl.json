@@ -183,6 +183,7 @@
         "attachments": "{count, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}",
         "bcc": "UDW",
         "cc": "DW",
+        "draftFiles": "Pliki zapisane w szkicu również zostaną wysłane",
         "preview": "Podgląd",
         "subject": "Temat",
         "to": "Do"

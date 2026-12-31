@@ -183,6 +183,7 @@
         "attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}",
         "bcc": "Cci",
         "cc": "Cc",
+        "draftFiles": "Les fichiers enregistrés dans le brouillon sont aussi envoyés",
         "preview": "Aperçu",
         "subject": "Objet",
         "to": "À"

@@ -57,6 +57,19 @@ describe("system prompt", () => {
     expect(paragraph).not.toContain("raise no approval");
   });
 
+  it("treats a connection request like a send instead of promising that it runs at once", () => {
+    const lines = buildAgentSystemPrompt({ ...base }).split("\n");
+    const outbound = lines.find((line) => line.startsWith("Outbound messages:"));
+    const approvals = lines.find((line) => line.startsWith("Approvals:"));
+
+    expect(outbound).toContain(
+      "A connection request (manage_social_relations with action invite) reaches a real person",
+    );
+    expect(outbound).toContain("that this conversation has already named");
+    expect(approvals).toContain("Sales Navigator list changes on a connected account");
+    expect(approvals).not.toContain("social invitations");
+  });
+
   it("answers a can-I or is-it-possible question from the docs instead of attempting the change (DH14)", () => {
     const paragraph = buildAgentSystemPrompt({ ...base })
       .split("\n")
