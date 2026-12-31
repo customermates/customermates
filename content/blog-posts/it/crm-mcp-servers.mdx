@@ -20,7 +20,7 @@ blogPost:
   author: Benjamin Wagner
   by: di Benjamin Wagner
   date: 2026-12-23
-  updated: 2026-12-25
+  updated: 2026-12-31
   tags:
     - Server MCP CRM
     - Claude
@@ -168,7 +168,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Un server che richiede prima l’accesso risponde `401` e di solito indica il suo documento di accesso nella riga `WWW-Authenticate`. Un server che risponde `200` si presenta con nome e versione. La versione MCP del 28 luglio 2026 sostituisce questo saluto con `server/discover`; dei tre server che ci hanno risposto senza accesso, solo Dex lo supportava già.
+Un server che richiede prima l’accesso risponde `401` e di solito indica il suo documento di accesso nella riga `WWW-Authenticate`. Un server che risponde `200` si presenta con nome e versione. La versione MCP del 28 luglio 2026 sostituisce questo saluto con `server/discover`; dei tre server che ci hanno risposto senza accesso, il 23 dicembre 2026 solo Dex lo supportava. Il 31 dicembre 2026 li abbiamo interrogati di nuovo tutti e tre: ora anche Customermates risponde sia al vecchio sia al nuovo saluto.
 
 Poi prova il server con il tuo account, in quest’ordine:
 

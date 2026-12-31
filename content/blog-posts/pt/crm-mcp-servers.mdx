@@ -20,7 +20,7 @@ blogPost:
   author: Benjamin Wagner
   by: por Benjamin Wagner
   date: 2026-12-23
-  updated: 2026-12-25
+  updated: 2026-12-31
   tags:
     - Servidor MCP de CRM
     - Claude
@@ -168,7 +168,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Um servidor que exige login primeiro responde `401` e geralmente informa o documento de login na linha `WWW-Authenticate`. Um servidor que responde `200` se apresenta com nome e versão. A versão do MCP de 28 de julho de 2026 substitui essa saudação por `server/discover`; dos três servidores que responderam sem login, só o Dex já respondia a essa chamada.
+Um servidor que exige login primeiro responde `401` e geralmente informa o documento de login na linha `WWW-Authenticate`. Um servidor que responde `200` se apresenta com nome e versão. A versão do MCP de 28 de julho de 2026 substitui essa saudação por `server/discover`; dos três servidores que responderam sem login, só o Dex respondia a essa chamada em 23 de dezembro de 2026. Em 31 de dezembro de 2026, consultamos os três de novo: agora o Customermates também responde à saudação antiga e à nova.
 
 Depois teste o servidor com a sua própria conta, nesta ordem:
 
