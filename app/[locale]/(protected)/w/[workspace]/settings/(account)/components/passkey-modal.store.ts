@@ -80,7 +80,7 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
     }
   };
 
-  private refuse({ code, error }: { code?: string; error: Parameters<typeof this.setError>[0] }) {
+  private refuse({ code, error }: { code?: string; error: PasskeyModalStore["error"] }) {
     if (code === CustomErrorCode.passkeyFreshSignInRequired) this.onSignInExpired();
     this.setError(error);
   }

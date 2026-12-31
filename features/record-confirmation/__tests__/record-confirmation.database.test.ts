@@ -767,7 +767,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
       [owner.authUserId],
     );
     const browsers = [await signIn(owner), await signIn(owner)];
-    const started = [];
+    const started: { browser: Browser; response: ReturnType<SoftwarePasskey["register"]> }[] = [];
     for (const browser of browsers) {
       const options = await inBrowser(browser, () =>
         di.getStartPasskeyRegistrationInteractor().invoke({ name: "Phone" }),
@@ -784,18 +784,16 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
   async function addPasskeyWhile(browser: Browser, passkey: SoftwarePasskey, meanwhile: () => Promise<unknown>) {
     const { PasskeyCeremonyService } = await import("@/features/passkey/passkey-ceremony.service");
-    const registered = PasskeyCeremonyService.prototype.registered;
-    const checking = vi.spyOn(PasskeyCeremonyService.prototype, "registered").mockImplementationOnce(async function (
-      this: InstanceType<typeof PasskeyCeremonyService>,
-      ...answer
-    ) {
-      await meanwhile();
-      return registered.apply(this, answer);
-    });
+    const checking = vi
+      .spyOn(PasskeyCeremonyService.prototype, "registered")
+      .mockImplementationOnce(async (...answer) => {
+        await meanwhile();
+        return new PasskeyCeremonyService(ORIGIN).registered(...answer);
+      });
 
     try {
       const added = await addPasskey(browser, passkey);
-      expect(checking).toHaveBeenCalledOnce();
+      expect(checking).toHaveBeenCalledTimes(2);
       return added;
     } finally {
       checking.mockRestore();

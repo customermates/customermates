@@ -64,7 +64,7 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
     const missing = CHOICES.find((id) => !this.form[id]);
     if (missing) {
       const blank = { code: "custom" as const, path: [missing], message: this.t("Common.errors.mustNotBeBlank") };
-      this.setError(z.treeifyError(new z.ZodError<AddRecordConfirmationRuleData>([blank])));
+      this.setError(z.treeifyError(new z.ZodError([blank])) as RecordConfirmationModalStore["error"]);
       return;
     }
 
