@@ -2129,7 +2129,7 @@
       "recordConfirmationExists": "Dieser Wert verlangt bereits einen Passkey.",
       "recordConfirmationLimitReached": "Ein Workspace kann höchstens {limit} Werte mit einem Passkey schützen.",
       "recordConfirmationProtectsChoice": "Nicht geändert: Ein Passkey schützt den Wert „{value}“ im Feld „{field}“. Entferne zuerst diesen Schutz in den Einstellungen unter Allgemein.",
-      "recordConfirmationProtectsTrash": "Bleibt im Papierkorb: Ein Passkey schützt den Wert „{value}“ im Feld „{field}“. Stelle das Element zuerst wieder her und entferne dann diesen Schutz in den Einstellungen unter Allgemein.",
+      "recordConfirmationProtectsTrash": "Bleibt im Papierkorb: Ein Passkey schützt den Wert „{value}“ im Feld „{field}“. Entferne zuerst diesen Schutz in den Einstellungen unter Allgemein.",
       "recordConfirmationRequired": "Nicht gespeichert: Bestätige das zuerst mit einem Passkey.",
       "recordConfirmationTwoPasskeys": "Füge zuerst in deinem Profil zwei Passkeys hinzu, am besten auf zwei Geräten. So kannst du Änderungen auch bestätigen, wenn du eines verlierst.",
       "recordDateInvalid": "Gib ein gültiges Datum ein.",

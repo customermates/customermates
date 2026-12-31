@@ -659,9 +659,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     revision = await readRevision(browser);
   }
 
-  async function deleteForGood(browser: Browser, target: { kind: "field" | "type"; id: string }) {
-    const { trashBatchId } = await configure(browser, [{ operation: "delete", target }]);
-    const itemIds = await trashItemIds(trashBatchId);
+  async function deleteItemsForGood(browser: Browser, itemIds: string[]) {
     const deleted = await inBrowser(browser, async () => {
       const preview = await di.getPreviewTrashDeletionInteractor().invoke({ itemIds });
       if (!preview.ok) throw new Error(JSON.stringify(preview));
@@ -683,17 +681,23 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     const { trashBatchId } = await configure(browser, [
       { operation: "delete", target: { kind: "field", id: fieldId } },
     ]);
+    const otherId = randomUUID();
+    await configure(browser, [approvalField(otherId, randomUUID())]);
+    const other = await configure(browser, [{ operation: "delete", target: { kind: "field", id: otherId } }]);
+    const bothItems = [...(await trashItemIds(other.trashBatchId)), ...(await trashItemIds(trashBatchId))];
+    expect(
+      await inBrowser(browser, () => di.getPreviewTrashDeletionInteractor().invoke({ itemIds: bothItems })),
+    ).toMatchObject(refusedWith("recordConfirmationProtectsTrash"));
 
     await expectKeptInTrash(browser, trashBatchId, fieldId);
     await configure(browser, [field]);
     expect(await trashItemIds(trashBatchId)).toHaveLength(1);
 
-    await restore(browser, trashBatchId);
-    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
-
+    expect(await protectedValues(browser)).toContain(rule.data.id);
+    expect(await removeRule(browser, rule.data.id)).toMatchObject(refusedWith("recordConfirmationRequired"));
     await confirm(browser, passkey);
     expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
-    await deleteForGood(browser, { kind: "field", id: fieldId });
+    await deleteItemsForGood(browser, await trashItemIds(trashBatchId));
     await configure(browser, [field]);
     expect(await protectedValues(browser)).not.toContain(rule.data.id);
     const secondBrowser = await signIn(owner);
@@ -721,14 +725,16 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
       di.getAddRecordConfirmationRuleInteractor().invoke({ typeId, fieldId, optionId }),
     );
     if (!rule.ok) throw new Error(JSON.stringify(rule));
-    const { trashBatchId } = await configure(browser, [{ operation: "delete", target: { kind: "type", id: typeId } }]);
+    const deleteList = { operation: "delete" as const, target: { kind: "type" as const, id: typeId } };
+    const { trashBatchId } = await configure(browser, [deleteList]);
 
     await expectKeptInTrash(browser, trashBatchId, fieldId);
 
     await restore(browser, trashBatchId);
     await confirm(browser, passkey);
     expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
-    await deleteForGood(browser, { kind: "type", id: typeId });
+    const again = await configure(browser, [deleteList]);
+    await deleteItemsForGood(browser, await trashItemIds(again.trashBatchId));
   });
 
   it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {

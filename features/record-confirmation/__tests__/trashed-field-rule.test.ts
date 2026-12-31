@@ -7,6 +7,7 @@ import { runWithTenant } from "@/core/decorators/tenant-context";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
+import { confirmableChoice, confirmableLists, offeredLists } from "../confirmable-lists";
 import { RecordConfirmationService } from "../record-confirmation.service";
 
 const user = createMockUser();
@@ -48,4 +49,18 @@ it("asks for a new record that starts with the protected value", async () => {
 
 it("asks for nothing while the field is in the trash, whose value a new record does not take", async () => {
   await expect(confirm(modelWith({ archived: true }), create([]))).resolves.toBeUndefined();
+});
+
+it("keeps showing the protected value while its field or list is in the trash, so it can be removed, but offers no new one", () => {
+  const model = modelWith({});
+  const trashedList = {
+    ...model,
+    types: model.types.map((type) => (type.id === rule.typeId ? { ...type, archived: true } : type)),
+  };
+  for (const trashed of [modelWith({ archived: true }), trashedList]) {
+    const lists = confirmableLists(trashed, { canReadType: () => true }, [rule]);
+    expect(confirmableChoice(lists, rule)?.field.id).toBe(rule.fieldId);
+    expect(offeredLists(lists).flatMap((list) => list.fields.map((field) => field.id))).not.toContain(rule.fieldId);
+    expect(confirmableChoice(confirmableLists(trashed, { canReadType: () => true }, []), rule)).toBeNull();
+  }
 });

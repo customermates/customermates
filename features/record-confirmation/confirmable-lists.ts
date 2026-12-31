@@ -2,9 +2,8 @@ import type { RecordAccess } from "@/features/records/record-access";
 import type { RecordField, RecordModel } from "@/features/records/record-model.schema";
 import type { ConfirmableList, RecordConfirmationRule } from "./record-confirmation.schema";
 
-function isConfirmable(field: RecordField, rules: Pick<RecordConfirmationRule, "fieldId">[]): boolean {
-  if (field.valueType !== "select" || field.archived || field.behavior.kind !== "input") return false;
-  return !field.multiple || rules.some((rule) => rule.fieldId === field.id);
+function isOffered(field: Pick<RecordField, "multiple" | "archived">): boolean {
+  return !field.multiple && !field.archived;
 }
 
 export function confirmableLists(
@@ -13,27 +12,31 @@ export function confirmableLists(
   rules: Pick<RecordConfirmationRule, "fieldId">[],
 ): ConfirmableList[] {
   return model.types
-    .filter((type) => !type.archived && policy.canReadType(type.id))
+    .filter((type) => policy.canReadType(type.id))
     .toSorted((left, right) => left.position - right.position)
     .map((type) => ({
       id: type.id,
       label: type.pluralLabel,
       fields: model.fields
-        .filter((field) => field.typeId === type.id && field.options.length > 0 && isConfirmable(field, rules))
+        .filter((field) => field.typeId === type.id && field.valueType === "select" && field.behavior.kind === "input")
         .toSorted((left, right) => left.position - right.position)
-        .map(({ id, label, multiple, options }) => ({
+        .map(({ id, label, multiple, archived, options }) => ({
           id,
           label,
           multiple,
+          archived: archived || type.archived,
           options: options.map((option) => ({ id: option.id, label: option.label, color: option.color })),
-        })),
+        }))
+        .filter(
+          (field) => field.options.length > 0 && (isOffered(field) || rules.some((rule) => rule.fieldId === field.id)),
+        ),
     }))
     .filter((list) => list.fields.length > 0);
 }
 
 export function offeredLists(lists: ConfirmableList[]): ConfirmableList[] {
   return lists
-    .map((list) => ({ ...list, fields: list.fields.filter((field) => !field.multiple) }))
+    .map((list) => ({ ...list, fields: list.fields.filter(isOffered) }))
     .filter((list) => list.fields.length > 0);
 }
 

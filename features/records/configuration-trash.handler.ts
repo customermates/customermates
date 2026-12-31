@@ -190,11 +190,13 @@ export class ConfigurationTrashHandler implements TrashKindHandler {
   }
 
   async refusal(items: TrashItem[]): Promise<InteractorFailure | null> {
-    const preview = await this.preview.run(await this.change(items, "deletePermanently"));
-    if (preview.ok) return null;
-    return interactorFailureCodes(preview.error).includes(CustomErrorCode.recordConfirmationProtectsTrash)
-      ? preview
-      : null;
+    for (const item of items) {
+      const preview = await this.preview.run(await this.change([item], "deletePermanently"));
+      if (preview.ok) continue;
+      if (interactorFailureCodes(preview.error).includes(CustomErrorCode.recordConfirmationProtectsTrash))
+        return preview;
+    }
+    return null;
   }
 
   async purge(items: TrashItem[], actorId: string | null, companyId: string): Promise<void> {

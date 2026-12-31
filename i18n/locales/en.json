@@ -2129,7 +2129,7 @@
       "recordConfirmationExists": "This value already needs a passkey.",
       "recordConfirmationLimitReached": "A workspace can protect at most {limit} values with a passkey.",
       "recordConfirmationProtectsChoice": "Not changed: a passkey protects the value “{value}” of the field “{field}”. First remove this protection in the settings under General.",
-      "recordConfirmationProtectsTrash": "Stays in Trash: a passkey protects the value “{value}” of the field “{field}”. First restore the item, then remove this protection in the settings under General.",
+      "recordConfirmationProtectsTrash": "Stays in Trash: a passkey protects the value “{value}” of the field “{field}”. First remove this protection in the settings under General.",
       "recordConfirmationRequired": "Not saved: confirm this with a passkey first.",
       "recordConfirmationTwoPasskeys": "Add two passkeys to your profile first, ideally on two devices. Then you can still confirm changes if you lose one.",
       "recordDateInvalid": "Enter a valid date.",
