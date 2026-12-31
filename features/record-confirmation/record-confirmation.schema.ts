@@ -17,7 +17,7 @@ export const RecordConfirmationRuleSchema = z
   .strict();
 export type RecordConfirmationRule = Data<typeof RecordConfirmationRuleSchema>;
 
-const ConfirmableFieldSchema = RecordFieldSchema.pick({ id: true, label: true })
+const ConfirmableFieldSchema = RecordFieldSchema.pick({ id: true, label: true, multiple: true })
   .extend({ options: z.array(RecordFieldSchema.shape.options.element.pick({ id: true, label: true, color: true })) })
   .strict();
 

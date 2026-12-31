@@ -344,22 +344,65 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     });
   });
 
+  const readRevision = (browser: Browser) =>
+    inBrowser(browser, async () => (await di.getRecordRepo().getModel()).revision);
+
+  async function configure(browser: Browser, operations: ConfigurationChange["operations"]) {
+    const result = await inBrowser(browser, () =>
+      di
+        .getApplyRecordConfigurationInteractor()
+        .invoke({ operations, expectedRevision: revision, idempotencyKey: randomUUID() }),
+    );
+    if (!result.ok || result.data.status !== "completed") throw new Error(JSON.stringify(result));
+    revision = await readRevision(browser);
+    return result.data;
+  }
+
+  it("protects no further value of a field that takes several choices by now, and lets the first one go", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const [fieldId, first, second] = [randomUUID(), randomUUID(), randomUUID()];
+    const putField = (multiple: boolean) =>
+      configure(browser, [
+        {
+          operation: "putField",
+          field: {
+            id: fieldId,
+            typeId: id("deal"),
+            label: "Checks",
+            valueType: "select",
+            behavior: { kind: "input" },
+            required: false,
+            multiple,
+            options: [
+              { id: first, label: "Contract", color: "success", attributes: [] },
+              { id: second, label: "Credit", color: "success", attributes: [] },
+            ],
+            position: 21,
+          },
+        },
+      ]);
+    const protect = (optionId: string) =>
+      inBrowser(browser, () =>
+        di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
+      );
+    await putField(false);
+    const rule = await protect(first);
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+
+    await putField(true);
+
+    expect(await protect(second)).toMatchObject(refusedWith("recordConfirmationChoiceNotFound"));
+    await confirm(browser, passkey);
+    expect(
+      await inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: rule.data.id })),
+    ).toMatchObject({ ok: true });
+  });
+
   it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {
     const { browser } = await protectedBrowser();
-    const readModel = () => inBrowser(browser, () => di.getRecordRepo().getModel());
-    const configure = async (operations: ConfigurationChange["operations"]) => {
-      const result = await inBrowser(browser, () =>
-        di
-          .getApplyRecordConfigurationInteractor()
-          .invoke({ operations, expectedRevision: revision, idempotencyKey: randomUUID() }),
-      );
-      if (!result.ok || result.data.status !== "completed") throw new Error(JSON.stringify(result));
-      revision = (await readModel()).revision;
-      return result.data;
-    };
     const fieldId = randomUUID();
     const optionId = randomUUID();
-    await configure([
+    await configure(browser, [
       {
         operation: "putField",
         field: {
@@ -383,14 +426,14 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     });
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
 
-    const { trashBatchId } = await configure([{ operation: "delete", target: { kind: "field", id: fieldId } }]);
+    const { trashBatchId } = await configure(browser, [{ operation: "delete", target: { kind: "field", id: fieldId } }]);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
 
     const restored = await inBrowser(browser, () =>
       di.getRestoreTrashInteractor().invoke({ batchId: trashBatchId ?? "" }),
     );
     expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
-    revision = (await readModel()).revision;
+    revision = await readRevision(browser);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
   });
 
@@ -554,6 +597,49 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     expect(
       await inBrowser(colleagueBrowser, () => di.getRemovePasskeyInteractor().invoke({ id: passkeyId })),
     ).toMatchObject(refusedWith("passkeyNotFound"));
+  });
+
+  it("keeps the higher count when an earlier confirmation arrives late, and takes a device that never counts", async () => {
+    const { browser, passkeyId } = await protectedBrowser();
+    const save = (counter: number) =>
+      inBrowser(browser, () =>
+        di.getPasskeyRepo().saveConfirmation(browser.sessionId, { passkeyId, confirmedAt: new Date() }, counter),
+      );
+    const stored = async () => {
+      const { rows } = await client.query<{ counter: string; lastUsedAt: Date | null }>(
+        'SELECT "counter", "lastUsedAt" FROM "Passkey" WHERE "id" = $1',
+        [passkeyId],
+      );
+      return rows[0];
+    };
+
+    await save(0);
+    expect((await stored()).lastUsedAt).not.toBeNull();
+    await save(7);
+    await save(6);
+    expect((await stored()).counter).toBe("7");
+  });
+
+  it("keeps the limit when two browsers have both begun to add the last passkey", async () => {
+    await client.query(
+      `INSERT INTO "Passkey" ("id", "authUserId", "credentialId", "publicKey", "name")
+       SELECT gen_random_uuid(), $1, gen_random_uuid(), '\\x00', 'Key' FROM generate_series(1, 19)`,
+      [owner.authUserId],
+    );
+    const browsers = [await signIn(owner), await signIn(owner)];
+    const started = [];
+    for (const browser of browsers) {
+      const options = await inBrowser(browser, () =>
+        di.getStartPasskeyRegistrationInteractor().invoke({ name: "Phone" }),
+      );
+      if (!options.ok) throw new Error(JSON.stringify(options));
+      started.push({ browser, response: createSoftwarePasskey({ origin: ORIGIN }).register(options.data) });
+    }
+    const finish = ({ browser, response }: (typeof started)[number]) =>
+      inBrowser(browser, () => di.getFinishPasskeyRegistrationInteractor().invoke({ name: "Phone", response }));
+
+    expect(await finish(started[0])).toMatchObject({ ok: true });
+    expect(await finish(started[1])).toMatchObject(refusedWith("passkeyLimitReached"));
   });
 
   it("forgets a confirmation when its passkey is removed", async () => {

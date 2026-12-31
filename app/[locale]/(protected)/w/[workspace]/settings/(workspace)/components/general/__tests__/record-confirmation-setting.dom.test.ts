@@ -51,7 +51,14 @@ const SETTINGS: RecordConfirmationSettings = {
     {
       id: RULE.typeId,
       label: "Deals",
-      fields: [{ id: RULE.fieldId, label: "Stage", options: [{ id: RULE.optionId, label: "Won", color: "success" }] }],
+      fields: [
+        {
+          id: RULE.fieldId,
+          label: "Stage",
+          multiple: false,
+          options: [{ id: RULE.optionId, label: "Won", color: "success" }],
+        },
+      ],
     },
   ],
 };

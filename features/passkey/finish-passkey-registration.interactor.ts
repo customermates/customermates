@@ -14,7 +14,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DomainEvent } from "@/features/event/domain-events";
 
 import { passkeyLogin } from "./passkey-login";
-import { FinishPasskeyRegistrationSchema, PasskeySchema } from "./passkey.schema";
+import { FinishPasskeyRegistrationSchema, PASSKEY_LIMIT, PasskeySchema } from "./passkey.schema";
 
 @TenantInteractor()
 export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor<
@@ -22,7 +22,7 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
   PasskeyDto
 > {
   constructor(
-    private readonly repo: Pick<PasskeyRepo, "takeChallenge" | "createPasskey">,
+    private readonly repo: Pick<PasskeyRepo, "findPasskeysOfLogin" | "takeChallenge" | "createPasskey">,
     private readonly authService: Pick<AuthService, "getInteractiveSession">,
     private readonly ceremony: Pick<PasskeyCeremonyService, "registered" | "refusal">,
     private readonly events: EventService,
@@ -43,6 +43,10 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
     if (!registered) return failConflict(this.ceremony.refusal(response));
 
     return runInTransaction(async (): Validated<PasskeyDto> => {
+      const passkeys = await this.repo.findPasskeysOfLogin(login.authUserId);
+      if (passkeys.length >= PASSKEY_LIMIT)
+        return failConflict(CustomErrorCode.passkeyLimitReached, [], { limit: PASSKEY_LIMIT });
+
       const passkey = await this.repo.createPasskey(login.authUserId, { ...registered, name });
       if (!passkey) return failConflict(CustomErrorCode.passkeyNotAccepted);
 

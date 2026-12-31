@@ -51,11 +51,12 @@ export class AddRecordConfirmationRuleInteractor extends AuthenticatedInteractor
     if (passkeys.length < PASSKEYS_BEFORE_A_RULE) return failConflict(CustomErrorCode.recordConfirmationTwoPasskeys);
 
     const rules = await this.repo.findConfirmationRules();
-    const lists = confirmableLists(await this.records.getModel(), await this.policy.load(), rules);
-    const choice = confirmableChoice(lists, data);
+    const model = await this.records.getModel();
+    const choice = confirmableChoice(confirmableLists(model, await this.policy.load(), []), data);
     if (!choice) return failNotFound(CustomErrorCode.recordConfirmationChoiceNotFound, ["optionId"]);
 
-    if (rules.filter((rule) => confirmableChoice(lists, rule)).length >= RECORD_CONFIRMATION_RULE_LIMIT) {
+    const protectedLists = confirmableLists(model, { canReadType: () => true }, rules);
+    if (rules.filter((rule) => confirmableChoice(protectedLists, rule)).length >= RECORD_CONFIRMATION_RULE_LIMIT) {
       return failConflict(CustomErrorCode.recordConfirmationLimitReached, [], {
         limit: RECORD_CONFIRMATION_RULE_LIMIT,
       });

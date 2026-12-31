@@ -21,12 +21,19 @@ export function confirmableLists(
       fields: model.fields
         .filter((field) => field.typeId === type.id && field.options.length > 0 && isConfirmable(field, rules))
         .toSorted((left, right) => left.position - right.position)
-        .map(({ id, label, options }) => ({
+        .map(({ id, label, multiple, options }) => ({
           id,
           label,
+          multiple,
           options: options.map((option) => ({ id: option.id, label: option.label, color: option.color })),
         })),
     }))
+    .filter((list) => list.fields.length > 0);
+}
+
+export function offeredLists(lists: ConfirmableList[]): ConfirmableList[] {
+  return lists
+    .map((list) => ({ ...list, fields: list.fields.filter((field) => !field.multiple) }))
     .filter((list) => list.fields.length > 0);
 }
 

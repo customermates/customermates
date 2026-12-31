@@ -24,7 +24,9 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 import { forgetSessionHint } from "@/features/auth/session-hint";
+import { useRouter } from "@/i18n/navigation";
 
 import { PasskeyModal } from "./passkey-modal";
 import { PasskeyModalStore } from "./passkey-modal.store";
@@ -34,12 +36,18 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
   const rootStore = useRootStore();
+  const router = useRouter();
   const clientReady = useClientReady();
   const { showConfirmation } = useDeleteConfirmation();
   const [passkeys, setPasskeys] = useState(initial.passkeys);
   const [signingOut, startSigningOut] = useTransition();
   const [modalStore] = useState(
-    () => new PasskeyModalStore(rootStore, (passkey) => setPasskeys((current) => [...current, passkey])),
+    () =>
+      new PasskeyModalStore(
+        rootStore,
+        (passkey) => setPasskeys((current) => [...current, passkey]),
+        () => router.refresh(),
+      ),
   );
   useModalRegistration(modalStore);
   const obstacle = clientReady ? passkeyObstacle() : null;
@@ -53,6 +61,7 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
       onConfirm: async () => {
         const result = await removePasskeyAction({ id });
         if (!result.ok) {
+          if (result.code === CustomErrorCode.passkeyFreshSignInRequired) router.refresh();
           toastZodErrorTree(result.error);
           return false;
         }

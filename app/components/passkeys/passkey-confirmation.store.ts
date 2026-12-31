@@ -58,7 +58,10 @@ export class PasskeyConfirmationStore extends BaseModalStore {
         return;
       }
 
-      const result = await finishPasskeyConfirmationAction({ response });
+      const result = await finishPasskeyConfirmationAction({ response }).catch(async (error: unknown) => {
+        if (isCurrent()) await this.prepare();
+        throw error;
+      });
       if (!isCurrent()) return;
       if (!result.ok) {
         this.setError(result.error);
@@ -90,8 +93,12 @@ export class PasskeyConfirmationStore extends BaseModalStore {
     }
 
     const { waiting } = this;
-    const result = await startPasskeyConfirmationAction();
-    if (!this.isOpen || waiting !== this.waiting) return;
+    const isCurrent = () => this.isOpen && waiting === this.waiting;
+    const result = await startPasskeyConfirmationAction().catch((error: unknown) => {
+      if (isCurrent()) this.close();
+      throw error;
+    });
+    if (!isCurrent()) return;
     if (!result.ok) {
       this.setError(result.error);
       this.close();

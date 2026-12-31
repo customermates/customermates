@@ -10,7 +10,7 @@ import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { recordEventChanges } from "@/features/records/record-journal";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
-import { confirmableChoice, confirmableLists } from "../confirmable-lists";
+import { confirmableChoice, confirmableLists, offeredLists } from "../confirmable-lists";
 import { RecordConfirmationService } from "../record-confirmation.service";
 
 const user = createMockUser();
@@ -89,6 +89,8 @@ it("marks the change that added the protected value, and none that already had i
 });
 
 it("keeps showing the protected value of such a field, so it can be removed, but offers no new one", () => {
-  expect(confirmableChoice(confirmableLists(model, policy, [rule]), rule)?.field.id).toBe(rule.fieldId);
+  const lists = confirmableLists(model, policy, [rule]);
+  expect(confirmableChoice(lists, rule)?.field.id).toBe(rule.fieldId);
+  expect(offeredLists(lists).flatMap((list) => list.fields.map((field) => field.id))).not.toContain(rule.fieldId);
   expect(confirmableChoice(confirmableLists(model, policy, []), rule)).toBeNull();
 });

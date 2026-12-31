@@ -23,7 +23,7 @@ import { toChipColor } from "@/constants/chip-colors";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { confirmableChoice, confirmableChoiceName } from "@/features/record-confirmation/confirmable-lists";
+import { confirmableChoice, confirmableChoiceName, offeredLists } from "@/features/record-confirmation/confirmable-lists";
 
 import { removeRecordConfirmationRuleAction } from "../../actions";
 import { RecordConfirmationModal } from "./record-confirmation-modal";
@@ -36,9 +36,10 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
   const rootStore = useRootStore();
   const { showConfirmation } = useDeleteConfirmation();
   const { lists } = initial;
+  const offered = offeredLists(lists);
   const [rules, setRules] = useState(initial.rules);
   const [modalStore] = useState(
-    () => new RecordConfirmationModalStore(rootStore, lists, (rule) => setRules((current) => [...current, rule])),
+    () => new RecordConfirmationModalStore(rootStore, offered, (rule) => setRules((current) => [...current, rule])),
   );
   useModalRegistration(modalStore);
 
@@ -105,7 +106,7 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
         <SettingsPanelMessage>{t("RecordConfirmation.empty")}</SettingsPanelMessage>
       )}
 
-      {editable && lists.length ? (
+      {editable && offered.length ? (
         <SettingsPanelAddRow>
           <SettingsPanelAddButton
             hint={t("RecordConfirmation.addHint")}
@@ -116,7 +117,7 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
         </SettingsPanelAddRow>
       ) : null}
 
-      <RecordConfirmationModal lists={lists} needsPasskeys={needsPasskeys} store={modalStore} />
+      <RecordConfirmationModal lists={offered} needsPasskeys={needsPasskeys} store={modalStore} />
     </SettingsPanel>
   );
 }

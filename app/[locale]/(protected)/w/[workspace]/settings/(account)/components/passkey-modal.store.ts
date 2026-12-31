@@ -7,15 +7,19 @@ import { action, makeObservable, observable } from "mobx";
 
 import { passkeyRefusal } from "@/app/components/passkeys/passkey-obstacle";
 import { BaseModalStore } from "@/core/base/base-modal.store";
+import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { finishPasskeyRegistrationAction, startPasskeyRegistrationAction } from "../actions";
 
 export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
   refusal: ReturnType<typeof passkeyRefusal> | null = null;
+  private sessionGeneration = 0;
 
   constructor(
     rootStore: RootStore,
     private readonly onAdded: (passkey: PasskeyDto) => void,
+    private readonly onSignInExpired: () => void,
   ) {
     super(rootStore, { name: "" }, undefined, { register: false });
     makeObservable(this, { refusal: observable, setRefusal: action });
@@ -31,6 +35,7 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
   };
 
   protected override prepareToClose(): boolean {
+    this.sessionGeneration += 1;
     WebAuthnAbortService.cancelCeremony();
     return true;
   }
@@ -42,16 +47,19 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
     this.setRefusal(null);
     this.setError(undefined);
     this.setIsLoading(true);
+    const session = this.sessionGeneration;
+    const isCurrent = () => session === this.sessionGeneration && this.isOpen;
     try {
       const { name } = this.form;
       const started = await startPasskeyRegistrationAction({ name });
+      if (!isCurrent()) return;
       if (!started.ok) {
-        this.setError(started.error);
+        this.refuse(started);
         return;
       }
 
       const response = await startRegistration({ optionsJSON: started.data }).catch(passkeyRefusal);
-      if (!this.isOpen) return;
+      if (!isCurrent()) return;
       if (typeof response === "string") {
         this.setRefusal(response);
         return;
@@ -59,15 +67,21 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
 
       const finished = await finishPasskeyRegistrationAction({ name, response });
       if (!finished.ok) {
-        this.setError(finished.error);
+        if (isCurrent()) this.refuse(finished);
+        else toastZodErrorTree(finished.error);
         return;
       }
 
       this.onAdded(finished.data);
       this.toastSuccess("Passkeys.added");
-      this.close();
+      if (isCurrent()) this.close();
     } finally {
-      this.setIsLoading(false);
+      if (isCurrent()) this.setIsLoading(false);
     }
   };
+
+  private refuse({ code, error }: { code?: string; error: Parameters<typeof this.setError>[0] }) {
+    if (code === CustomErrorCode.passkeyFreshSignInRequired) this.onSignInExpired();
+    this.setError(error);
+  }
 }

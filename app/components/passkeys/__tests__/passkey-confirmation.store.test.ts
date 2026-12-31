@@ -114,6 +114,41 @@ describe("PasskeyConfirmationStore", () => {
     expect(actions.startPasskeyConfirmationAction).toHaveBeenCalledTimes(2);
   });
 
+  it("gets a new challenge when the server's answer is lost, and takes the next confirmation", async () => {
+    const { store } = newStore();
+    const answer = store.request();
+    await status(store, "ready");
+    actions.finishPasskeyConfirmationAction.mockRejectedValueOnce(new Error("lost"));
+    actions.startPasskeyConfirmationAction.mockResolvedValueOnce({ ok: true, data: { challenge: "second" } });
+
+    await expect(store.confirm()).rejects.toThrow("lost");
+    expect(store.isOpen).toBe(true);
+    expect(store.status).toBe("ready");
+    expect(store.isLoading).toBe(false);
+    expect(browser.startAuthentication).toHaveBeenCalledOnce();
+
+    await store.confirm();
+    expect(browser.startAuthentication).toHaveBeenLastCalledWith({ optionsJSON: { challenge: "second" } });
+    await expect(answer).resolves.toBe(true);
+  });
+
+  it("closes and answers no when the question cannot be fetched, the first time or after a refusal", async () => {
+    actions.startPasskeyConfirmationAction.mockRejectedValueOnce(new Error("offline"));
+    const { store } = newStore();
+    await expect(store.request()).resolves.toBe(false);
+    expect(store.isOpen).toBe(false);
+
+    const answer = store.request();
+    await status(store, "ready");
+    actions.finishPasskeyConfirmationAction.mockResolvedValueOnce({ ok: false, error: { errors: ["refused"] } });
+    actions.startPasskeyConfirmationAction.mockRejectedValueOnce(new Error("offline"));
+
+    await expect(store.confirm()).rejects.toThrow("offline");
+    await expect(answer).resolves.toBe(false);
+    expect(store.isOpen).toBe(false);
+    expect(store.isLoading).toBe(false);
+  });
+
   it("says so when the person has no passkey or the browser knows none", async () => {
     actions.startPasskeyConfirmationAction.mockResolvedValue({ ok: true, data: null });
     const withoutPasskey = newStore().store;
