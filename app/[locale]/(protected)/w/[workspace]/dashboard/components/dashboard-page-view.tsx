@@ -164,27 +164,6 @@ const DashboardPageViewContent = observer(function DashboardPageView({
     layoutEdited.current = layoutEditStart.current !== null && layoutEditStart.current !== layoutGeometry(layout);
     layoutEditStart.current = null;
   }, []);
-  useEffect(() => {
-    const host = gridHost.current;
-    if (!host || typeof ResizeObserver === "undefined") return;
-    let width = host.clientWidth;
-    const observer = new ResizeObserver(() => {
-      if (host.clientWidth === width) return;
-      width = host.clientWidth;
-      window.dispatchEvent(new Event("resize"));
-    });
-    observer.observe(host);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || items.length === 0) return;
-    const first = requestAnimationFrame(() => {
-      window.dispatchEvent(new Event("resize"));
-      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
-    });
-    return () => cancelAnimationFrame(first);
-  }, [items.length]);
 
   useEffect(() => {
     function onPointerUp(event: PointerEvent) {
