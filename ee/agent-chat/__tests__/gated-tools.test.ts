@@ -16,12 +16,15 @@ import {
   AGENT_APPROVAL_POLICY_TOOL_NAMES,
   approvalFreeActionsForTool,
   readOnlyActionsForTool,
-  isOutboundMessageCall,
+  holdsOutboundSend,
+  isConnectionRequest,
+  isOutboundSend,
   isReadOnlyAgentToolCall,
   isReadOnlyTool,
   requiresApproval,
   requiresApprovalOnSurface,
   AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES,
+  OUTBOUND_SEND_HELD,
 } from "../gated-tools";
 import { agentToolIdentityKey, internalToolIdentity, parseAgentToolIdentityKey } from "../tool-identity";
 
@@ -579,51 +582,60 @@ describe("Knowledge Base proposals on the routine surface", () => {
     ).toBe(true);
   });
 
-  it("asks the user before an outbound message leaves when the model confirms outbound messages, in chat only", () => {
+  it("holds an email and a chat message back in a chat whose model holds outbound messages, and nowhere else", () => {
     const send = { to: ["ada@example.com"], subject: "Offer", body: "Hello Ada" };
     for (const name of ["send_email", "send_chat_message"]) {
       const tool = ALL_MCP_TOOLS.find((candidate) => candidate.name === name);
       if (!tool) throw new Error(`${name} is not registered`);
       const identity = internalToolIdentity(name);
 
-      expect(isOutboundMessageCall(identity, send), name).toBe(true);
-      expect(requiresApprovalOnSurface(identity, tool, send, "chat"), name).toBe(false);
-      expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: false }), name).toBe(false);
-      expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: true }), name).toBe(true);
-      expect(requiresApprovalOnSurface(identity, tool, send, "routine", { confirmOutbound: true }), name).toBe(false);
-      expect(requiresApprovalOnSurface(identity, tool, send, undefined, { confirmOutbound: true }), name).toBe(false);
+      expect(isOutboundSend(identity), name).toBe(true);
+      expect(holdsOutboundSend(identity, "chat", { holdOutbound: true }), name).toBe(true);
+      expect(holdsOutboundSend(identity, "chat"), name).toBe(false);
+      expect(holdsOutboundSend(identity, "chat", { holdOutbound: false }), name).toBe(false);
+      expect(holdsOutboundSend(identity, "routine", { holdOutbound: true }), name).toBe(false);
+      expect(holdsOutboundSend(identity, undefined, { holdOutbound: true }), name).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, send, "chat", { holdOutbound: true }), name).toBe(false);
     }
+    for (const name of ["save_message_draft", "discard_message_draft", "manage_social_relations"])
+      expect(holdsOutboundSend(internalToolIdentity(name), "chat", { holdOutbound: true }), name).toBe(false);
+    expect(
+      holdsOutboundSend({ source: "external-mcp", serverId: "acme", name: "send_email" }, "chat", {
+        holdOutbound: true,
+      }),
+    ).toBe(false);
+    expect(OUTBOUND_SEND_HELD).toMatch(/Nothing was sent/);
+    expect(OUTBOUND_SEND_HELD).toMatch(/save_message_draft/);
   });
 
-  it("leaves every other tool's approval rule as it is when outbound messages are confirmed", () => {
+  it("leaves every other tool's approval rule as it is when outbound messages are held", () => {
     for (const tool of ALL_MCP_TOOLS) {
       const identity = internalToolIdentity(tool.name);
       for (const input of [{ action: "list" }, { action: "delete" }, { action: "accept" }, {}]) {
-        if (isOutboundMessageCall(identity, input)) continue;
-        expect(requiresApprovalOnSurface(identity, tool, input, "chat", { confirmOutbound: true }), tool.name).toBe(
+        if (isConnectionRequest(identity, input)) continue;
+        expect(requiresApprovalOnSurface(identity, tool, input, "chat", { holdOutbound: true }), tool.name).toBe(
           requiresApprovalOnSurface(identity, tool, input, "chat"),
         );
       }
     }
-    expect(isOutboundMessageCall(internalToolIdentity("save_message_draft"), {})).toBe(false);
   });
 
-  it("asks before a connection request leaves in a chat that confirms outbound messages", () => {
+  it("asks before a connection request leaves in a chat whose model holds outbound messages", () => {
     const tool = ALL_MCP_TOOLS.find((candidate) => candidate.name === "manage_social_relations");
     if (!tool) throw new Error("manage_social_relations is not registered");
     const identity = internalToolIdentity("manage_social_relations");
-    const invite = { action: "invite", profileUrl: "https://www.linkedin.com/in/ines-haller", message: "Hello Ines" };
+    const invite = { action: "invite", identifier: "provider-ines", message: "Hello Ines" };
 
-    expect(isOutboundMessageCall(identity, invite)).toBe(true);
+    expect(isConnectionRequest(identity, invite)).toBe(true);
     expect(requiresApprovalOnSurface(identity, tool, invite, "chat")).toBe(false);
-    expect(requiresApprovalOnSurface(identity, tool, invite, "chat", { confirmOutbound: true })).toBe(true);
-    expect(requiresApprovalOnSurface(identity, tool, invite, "routine", { confirmOutbound: true })).toBe(false);
+    expect(requiresApprovalOnSurface(identity, tool, invite, "chat", { holdOutbound: true })).toBe(true);
+    expect(requiresApprovalOnSurface(identity, tool, invite, "routine", { holdOutbound: true })).toBe(false);
     for (const action of ["list", "accept", "cancel"]) {
-      expect(isOutboundMessageCall(identity, { action }), action).toBe(false);
-      expect(requiresApprovalOnSurface(identity, tool, { action }, "chat", { confirmOutbound: true }), action).toBe(
-        false,
-      );
+      expect(isConnectionRequest(identity, { action }), action).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, { action }, "chat", { holdOutbound: true }), action).toBe(false);
     }
-    expect(isOutboundMessageCall({ source: "external-mcp", serverId: "acme", name: "send_email" }, {})).toBe(false);
+    expect(
+      isConnectionRequest({ source: "external-mcp", serverId: "acme", name: "manage_social_relations" }, invite),
+    ).toBe(false);
   });
 });

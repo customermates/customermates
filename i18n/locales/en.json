@@ -180,10 +180,6 @@
       },
       "defaultRecords": "records",
       "label": {
-        "attachments": "{count, plural, one {# attachment} other {# attachments}}",
-        "bcc": "Bcc",
-        "cc": "Cc",
-        "draftFiles": "Files saved with the draft are sent too",
         "preview": "Preview",
         "subject": "Subject",
         "to": "To"

@@ -93,6 +93,7 @@ import { buildAgentProviderContext, conservativeAgentInitialContextBytes } from 
 import { AGENT_ON_DEMAND_TOOLSETS, toolsetsForRequest } from "../agent-toolset-routing";
 import { ANALYZE_RECORDS_TOOL_NAME } from "../agent-toolset-routing";
 import { WIKI_REFERENCE_MAX_BYTES, agentWikiReferenceBytes, serializeAgentWikiCatalog } from "../agent-wiki-context";
+import { OUTBOUND_SEND_HELD } from "../gated-tools";
 import { AGENT_MODELS } from "../model-catalog";
 import { buildAgentSystemPrompt } from "../system-prompt";
 import { AGENT_UI_TARGETS, unopenedUiPrerequisite } from "../ui-targets";
@@ -1945,31 +1946,74 @@ describe("agent tools", () => {
       { connectedAccountId: "account-1", to: [{ identifier: "ada@example.com" }], subject: "Offer", body: "Hello Ada" },
     ],
     ["send_chat_message", { threadId: "thread-1", text: "Hello Ada" }],
-    ["manage_social_relations", { action: "invite", connectedAccountId: "account-1", identifier: "provider-ada" }],
   ] as [string, Record<string, unknown>][])(
-    "asks before %s leaves a chat that confirms outbound messages, and sends nothing when declined",
+    "sends nothing with %s in a chat whose model holds outbound messages, and points to a draft",
     async (toolName, input) => {
-      const requestApproval = vi.fn().mockResolvedValue("reject");
-      const confirmed = getAgentAiTools(deps({ requestApproval, confirmOutbound: true }), { surface: "chat" });
+      const mcp = ALL_MCP_TOOLS.find(({ name }) => name === toolName);
+      if (!mcp) throw new Error(`${toolName} is missing`);
+      const executeMcp = vi.spyOn(mcp, "execute").mockResolvedValue({ text: "sent" });
+      try {
+        const requestApproval = vi.fn().mockResolvedValue("approve");
+        const resolveApprovalContext = vi.fn().mockResolvedValue({ ok: true, input });
+        const held = getAgentAiTools(deps({ requestApproval, resolveApprovalContext, holdOutbound: true }), {
+          surface: "chat",
+        });
 
-      await expect(execute(confirmed[toolName], input, `outbound-${toolName}`)).resolves.toMatchObject({
+        await expect(execute(held[toolName], input, `held-${toolName}`)).resolves.toEqual({
+          ok: false,
+          result: OUTBOUND_SEND_HELD,
+        });
+        expect(executeMcp).not.toHaveBeenCalled();
+        expect(requestApproval).not.toHaveBeenCalled();
+        expect(resolveApprovalContext).not.toHaveBeenCalled();
+
+        for (const [holdOutbound, surface] of [
+          [false, "chat"],
+          [true, "routine"],
+        ] as const) {
+          executeMcp.mockClear();
+          const tools = getAgentAiTools(deps({ requestApproval, holdOutbound }), { surface });
+          await execute(tools[toolName], input, `free-${toolName}`);
+          expect(executeMcp, `${String(holdOutbound)} ${surface}`).toHaveBeenCalledTimes(1);
+          expect(requestApproval, `${String(holdOutbound)} ${surface}`).not.toHaveBeenCalled();
+        }
+      } finally {
+        executeMcp.mockRestore();
+      }
+    },
+  );
+
+  it("asks before a connection request leaves a chat whose model holds outbound messages, and sends nothing when declined", async () => {
+    const mcp = ALL_MCP_TOOLS.find(({ name }) => name === "manage_social_relations");
+    if (!mcp) throw new Error("manage_social_relations is missing");
+    const executeMcp = vi.spyOn(mcp, "execute").mockResolvedValue({ text: "sent" });
+    try {
+      const input = { action: "invite", connectedAccountId: "account-1", identifier: "provider-ada" };
+      const requestApproval = vi.fn().mockResolvedValue("reject");
+      const held = getAgentAiTools(deps({ requestApproval, holdOutbound: true }), { surface: "chat" });
+
+      await expect(execute(held.manage_social_relations, input, "invite-held")).resolves.toMatchObject({
         agentToolStatus: "cancelled",
         reason: "rejected",
       });
       expect(requestApproval).toHaveBeenCalledTimes(1);
-      expect(requestApproval).toHaveBeenCalledWith(`outbound-${toolName}`, toolName, input);
+      expect(requestApproval).toHaveBeenCalledWith("invite-held", "manage_social_relations", input);
+      expect(executeMcp).not.toHaveBeenCalled();
 
-      for (const [confirmOutbound, surface] of [
+      for (const [holdOutbound, surface] of [
         [false, "chat"],
         [true, "routine"],
       ] as const) {
         const unasked = vi.fn().mockResolvedValue("reject");
-        const tools = getAgentAiTools(deps({ requestApproval: unasked, confirmOutbound }), { surface });
-        await Promise.resolve(execute(tools[toolName], input, `unasked-${toolName}`)).catch(() => undefined);
-        expect(unasked, `${String(confirmOutbound)} ${surface}`).not.toHaveBeenCalled();
+        const tools = getAgentAiTools(deps({ requestApproval: unasked, holdOutbound }), { surface });
+        await execute(tools.manage_social_relations, input, "invite-free");
+        expect(unasked, `${String(holdOutbound)} ${surface}`).not.toHaveBeenCalled();
       }
-    },
-  );
+      expect(executeMcp).toHaveBeenCalledTimes(2);
+    } finally {
+      executeMcp.mockRestore();
+    }
+  });
 
   it("verifies an external target against the provider even though the call no longer asks", async () => {
     const input = {

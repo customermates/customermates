@@ -48,7 +48,7 @@ import { orderAgentToolsForCache } from "./agent-prompt-cache";
 
 import { AgentTourSchema } from "./agent-tours";
 import { AGENT_UI_TOOL_NAMES, toAgentUiCommandInput } from "./agent-ui-command";
-import { isReadOnlyTool, requiresApprovalOnSurface } from "./gated-tools";
+import { holdsOutboundSend, isReadOnlyTool, OUTBOUND_SEND_HELD, requiresApprovalOnSurface } from "./gated-tools";
 import { importWebsiteTool } from "@/ee/wiki-crawl/wiki-import-tool";
 import { recordToolRisk } from "./record-tool-risk";
 import { shareRepeatedSubschemas } from "./shared-subschemas";
@@ -114,7 +114,7 @@ export type AgentToolDeps = {
   pageRoute?: string | null;
   latestUserMessage?: string | null;
   conversationId?: string;
-  confirmOutbound?: boolean;
+  holdOutbound?: boolean;
 };
 
 function withCallerContext(tools: ToolSet, deps: AgentToolDeps): ToolSet {
@@ -659,11 +659,13 @@ function crmTool(
       return runSafely(async () => {
         const mismatch = agentViewToolMismatch(deps.pageRoute, mcp.name, input);
         if (mismatch) return { ok: false, result: mismatch };
+        if (holdsOutboundSend(internalToolIdentity(mcp.name), surface, { holdOutbound: deps.holdOutbound }))
+          return { ok: false, result: OUTBOUND_SEND_HELD };
         const approvalContext = await deps.resolveApprovalContext(mcp.name, input);
         if (!approvalContext.ok) return { ok: false, result: approvalContext.result };
         if (
           !requiresApprovalOnSurface(internalToolIdentity(mcp.name), mcp, approvalContext.input, surface, {
-            confirmOutbound: deps.confirmOutbound,
+            holdOutbound: deps.holdOutbound,
           })
         )
           return complete();

@@ -413,8 +413,6 @@ const AGENT_ACTIVITY_RESOURCE_KEYS = [
   "AgentChat.activity.resource.wiki",
 ];
 const AGENT_ACTIVITY_LABEL_KEYS = [
-  "AgentChat.activity.label.bcc",
-  "AgentChat.activity.label.cc",
   "AgentChat.activity.label.preview",
   "AgentChat.activity.label.subject",
   "AgentChat.activity.label.to",

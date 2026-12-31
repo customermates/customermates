@@ -9,7 +9,7 @@ import {
   resolveAdvancedAgentModel,
   resolveAgentModel,
 } from "../model-catalog";
-import { agentModelConfirmsOutboundMessages, assertSameAdmissionEnvelope, assertServableEntry } from "../agent-model";
+import { agentModelHoldsOutboundMessages, assertSameAdmissionEnvelope, assertServableEntry } from "../agent-model";
 import { lowestModelPromptTierBoundary } from "../model-pricing";
 
 describe("shipped agent models", () => {
@@ -79,10 +79,10 @@ describe("shipped agent models", () => {
     }
   });
 
-  it("marks only the advanced model as one that confirms outbound messages", () => {
-    expect(agentModelConfirmsOutboundMessages(AGENT_MODELS.chatAdvanced.modelId)).toBe(true);
+  it("marks only the advanced model as one that holds outbound messages", () => {
+    expect(agentModelHoldsOutboundMessages(AGENT_MODELS.chatAdvanced.modelId)).toBe(true);
     for (const purpose of ["chat", "routine"] as const)
-      expect(agentModelConfirmsOutboundMessages(AGENT_MODELS[purpose].modelId), purpose).toBe(false);
+      expect(agentModelHoldsOutboundMessages(AGENT_MODELS[purpose].modelId), purpose).toBe(false);
   });
 
   it("drafts workspace setup with Haiku without thinking and plans it with Sonnet at low effort, since Sonnet 5.6 cannot turn thinking off", () => {

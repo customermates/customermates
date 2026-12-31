@@ -12,8 +12,8 @@ function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean
   return ["delete", "deleteMany"].includes(String(jsonObjectOrEmpty(input.mutation).action));
 }
 
-function repliesIntoConversation(request: ApprovalTargetRequest): boolean {
-  return request.toolName === "send_chat_message" && typeof jsonObjectOrEmpty(request.input).threadId === "string";
+function isConnectionRequest(request: ApprovalTargetRequest): boolean {
+  return request.toolName === "manage_social_relations" && jsonObjectOrEmpty(request.input).action === "invite";
 }
 
 function destructiveApprovalTargetKey(request: ApprovalTargetRequest): string | null {
@@ -45,10 +45,10 @@ export function approvalTargetRefusal(
   seen: Set<string>,
   latestUserText: string | null,
 ): string | null {
-  if (repliesIntoConversation(request)) {
-    return activity?.context
+  if (isConnectionRequest(request)) {
+    return activity?.consequence?.target && jsonObjectOrEmpty(request.input).targetLabel === undefined
       ? null
-      : "The conversation this message would go into could not be read, so it cannot be shown for confirmation. Nothing was sent. Read the conversation again and use its current thread ID.";
+      : "The person this connection request would go to could not be read from the provider, so the request cannot be shown for confirmation. Nothing was sent. Look the person up again and use the provider person ID from that result.";
   }
   if (!requiresResolvedApprovalTarget(request)) return null;
   if (!activity?.context || resolvedNames.length === 0)

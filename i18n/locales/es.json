@@ -180,10 +180,6 @@
       },
       "defaultRecords": "registros",
       "label": {
-        "attachments": "{count, plural, one {# archivo adjunto} other {# archivos adjuntos}}",
-        "bcc": "Cco",
-        "cc": "Cc",
-        "draftFiles": "Los archivos guardados en el borrador también se envían",
         "preview": "Vista previa",
         "subject": "Asunto",
         "to": "Para"

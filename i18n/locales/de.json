@@ -180,10 +180,6 @@
       },
       "defaultRecords": "Datensätze",
       "label": {
-        "attachments": "{count, plural, one {# Anhang} other {# Anhänge}}",
-        "bcc": "Bcc",
-        "cc": "Cc",
-        "draftFiles": "Die im Entwurf gespeicherten Dateien werden mitgesendet",
         "preview": "Vorschau",
         "subject": "Betreff",
         "to": "An"

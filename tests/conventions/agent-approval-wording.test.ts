@@ -50,15 +50,17 @@ describe("agent approval wording matches runtime behaviour", () => {
     expect(gatedAtRuntime("send_chat_message")).toBe(false);
   });
 
-  it("gives a turn's send confirmation both to the approval offer and to the tool that executes", () => {
+  it("gives a turn's hold on outbound messages both to the approval offer and to the tool that executes", () => {
     const workflow = read("workflows/agent-turn.ts");
-    const fromTurnModel = "agentModelConfirmsOutboundMessages(payload.turnBudget.modelSpec)";
+    const tools = read("ee/agent-chat/agent-tools.ts");
+    const fromTurnModel = "agentModelHoldsOutboundMessages(payload.turnBudget.modelSpec)";
 
     expect(workflow.split(fromTurnModel)).toHaveLength(3);
-    expect(workflow).toContain(`confirmOutbound: ${fromTurnModel},`);
-    expect(workflow).toMatch(/requiresApprovalOnSurface\([^;]*?surface,\s*\{ confirmOutbound \},\s*\)/);
-    expect(read("ee/agent-chat/agent-tools.ts")).toMatch(
-      /requiresApprovalOnSurface\([^;]*?surface, \{\s*confirmOutbound: deps\.confirmOutbound,\s*\}\)/,
+    expect(workflow).toContain(`holdOutbound: ${fromTurnModel},`);
+    expect(workflow).toMatch(/requiresApprovalOnSurface\([^;]*?surface,\s*\{ holdOutbound \},\s*\)/);
+    expect(tools).toMatch(/requiresApprovalOnSurface\([^;]*?surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\)/);
+    expect(tools).toMatch(
+      /holdsOutboundSend\([^;]*?surface, \{ holdOutbound: deps\.holdOutbound \}\)\)\s*return \{ ok: false, result: OUTBOUND_SEND_HELD \};\s*const approvalContext/,
     );
   });
 

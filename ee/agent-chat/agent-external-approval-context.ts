@@ -19,17 +19,17 @@ function nonNegativeInteger(value: unknown): number | undefined {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 }
 
-function personLabel(
-  value:
-    | {
-        display_name?: string | null;
-        first_name?: string | null;
-        last_name?: string | null;
-        public_identifier?: string | null;
-      }
-    | null
-    | undefined,
-): string | null {
+type PersonFields = {
+  display_name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  public_identifier?: string | null;
+};
+
+const PERSON_LABEL_MAX = 120;
+const PERSON_HANDLE_MAX = 100;
+
+function personLabel(value: PersonFields | null | undefined): string | null {
   if (!value) return null;
   const displayName = requiredString(value.display_name);
   if (displayName) return displayName;
@@ -38,6 +38,31 @@ function personLabel(
     .join(" ")
     .trim();
   return fullName || requiredString(value.public_identifier);
+}
+
+function personWithHandle(value: PersonFields): string | null {
+  const handle = requiredString(value.public_identifier)?.trim();
+  if (!handle || handle.length > PERSON_HANDLE_MAX || /\s/.test(handle)) return null;
+  const name = (personLabel({ ...value, public_identifier: null }) ?? "")
+    .replace(/[()[\]{}]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!name || name === handle) return handle;
+  const room = PERSON_LABEL_MAX - handle.length - 3;
+  return `${name.length > room ? `${name.slice(0, room - 1)}…` : name} (${handle})`;
+}
+
+export async function resolveConnectionRequestPerson(input: unknown): Promise<string | null> {
+  const details = jsonObjectOrEmpty(input);
+  const connectedAccountId = requiredString(details.connectedAccountId);
+  const identifier = requiredString(details.identifier);
+  if (!connectedAccountId || !identifier) return null;
+  const result = await getGetSocialProfileInteractor().invoke({
+    connectedAccountId,
+    identifier,
+    profileType: "person",
+  });
+  return result.ok ? personWithHandle(result.data) : null;
 }
 
 async function resolveProfileLabel(connectedAccountId: string, identifier: string, profileType: "person" | "company") {

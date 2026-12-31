@@ -180,10 +180,6 @@
       },
       "defaultRecords": "records",
       "label": {
-        "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
-        "bcc": "Bcc",
-        "cc": "Cc",
-        "draftFiles": "De bestanden die bij het concept zijn opgeslagen worden meegestuurd",
         "preview": "Voorbeeld",
         "subject": "Onderwerp",
         "to": "Aan"

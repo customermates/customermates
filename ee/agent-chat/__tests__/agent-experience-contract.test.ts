@@ -489,7 +489,7 @@ describe("agent experience contract", () => {
     expect(email.kind).toBe("messages.send");
     expect(draft.kind).toBe("messages.draft");
     expect(discard.kind).toBe("messages.discard");
-    expect(agentActivityCopy(email, enT).detail).toContain("ada@example.com");
+    expect(agentActivityCopy(email, enT).detail).toContain("Ada");
     expect(agentActivityCopy(draft, enT).running).not.toBe(agentActivityCopy(email, enT).running);
     expect(agentActivityCopy(discard, enT).running).not.toBe(agentActivityCopy(draft, enT).running);
     expect(agentActivityCopy(support, enT).detail).toContain("Import issue");

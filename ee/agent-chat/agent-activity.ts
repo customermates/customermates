@@ -166,10 +166,6 @@ export const AgentActivityConsequenceSchema = z
     preview: z.string().max(240).transform(sanitizeAgentPlainText).optional(),
     count: z.number().int().min(0).max(100).optional(),
     state: z.string().max(80).transform(sanitizeAgentPlainText).optional(),
-    cc: z.string().max(240).transform(sanitizeAgentPlainText).optional(),
-    bcc: z.string().max(240).transform(sanitizeAgentPlainText).optional(),
-    attachments: z.number().int().min(0).max(100).optional(),
-    draftFiles: z.boolean().optional(),
     rule: AgentActivityRuleSchema.optional(),
   })
   .strict();
@@ -234,6 +230,11 @@ function safeText(value: unknown, max: number) {
   return sanitized ? sanitized.slice(0, max) : undefined;
 }
 
+function cutText(value: unknown, max: number) {
+  const text = safeText(value, max + 1);
+  return text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
 function safeStringList(value: unknown, maxItems = 3) {
   if (!Array.isArray(value)) return undefined;
   const values = value
@@ -251,40 +252,6 @@ function safeStringList(value: unknown, maxItems = 3) {
 
 function boundedCount(value: unknown) {
   return Array.isArray(value) ? Math.min(value.length, 500) : undefined;
-}
-
-function cardCount(...values: unknown[]) {
-  const lists = values.filter(Array.isArray);
-  const total = lists.reduce((sum, list) => sum + list.length, 0);
-  return lists.length ? Math.min(100, total) : undefined;
-}
-
-function cutText(value: unknown, max: number) {
-  const text = safeText(value, max + 1);
-  return text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
-}
-
-export function cutAddress(value: unknown, max = 100) {
-  const address = safeText(value, 2_000);
-  if (!address || address.length <= max) return address;
-  const head = Math.floor(max / 3);
-  return `${address.slice(0, head)}…${address.slice(head + 1 - max)}`;
-}
-
-function recipientList(value: unknown) {
-  if (!Array.isArray(value)) return undefined;
-  const addresses = value
-    .map((item) => cutAddress(typeof item === "string" ? item : jsonObjectOrEmpty(item).identifier))
-    .filter((item): item is string => Boolean(item));
-  let shown = "";
-  for (const [index, address] of addresses.entries()) {
-    const remaining = addresses.length - index - 1;
-    const next = shown ? `${shown}, ${address}` : address;
-    const reserve = remaining > 0 ? ` +${remaining}`.length : 0;
-    if (next.length + reserve > 240) return `${shown} +${remaining + 1}`.trim();
-    shown = next;
-  }
-  return shown || undefined;
 }
 
 type AgentActivityRule = z.infer<typeof AgentActivityRuleSchema>;
@@ -655,25 +622,19 @@ function describeAgentToolAction(
   if (toolName === "send_email") {
     return descriptor("messages.send", "messages", "write", ["messages"], {
       action: "email.send",
-      target: recipientList(details.to),
-      cc: recipientList(details.cc),
-      bcc: recipientList(details.bcc),
-      subject: cutText(details.subject, 200),
-      preview: cutText(details.body, 240),
-      count: cardCount(details.to),
-      attachments: cardCount(details.fileIds, details.attachments) || undefined,
-      draftFiles: (typeof details.draftMessageId === "string" && !Array.isArray(details.fileIds)) || undefined,
+      target: safeStringList(details.to),
+      subject: safeText(details.subject, 200),
+      preview: safeText(details.body, 240),
+      count: boundedCount(details.to),
     });
   }
   if (toolName === "send_chat_message") {
-    const reply = typeof details.threadId === "string";
-    const text = [details.text, details.inmailSignature].filter((part) => typeof part === "string").join("\n");
     return descriptor("messages.send", "messages", "write", ["messages"], {
       action: "chat.send",
-      target: reply ? undefined : recipientList(details.attendeeIdentifiers),
-      subject: cutText(details.inmailSubject, 200),
-      preview: cutText(text, 240),
-      count: reply ? undefined : cardCount(details.attendeeIdentifiers),
+      target: safeText(details.chatName, 120) ?? safeStringList(details.attendeeIdentifiers),
+      subject: safeText(details.inmailSubject, 200),
+      preview: safeText(details.text, 240),
+      count: boundedCount(details.attendeeIdentifiers),
     });
   }
   if (toolName === "save_message_draft") {
@@ -809,17 +770,7 @@ function agentConsequenceDetail(activity: AgentActivityDescriptor, t: AgentTrans
 
   switch (consequence.action) {
     case "email.send":
-      return compact([
-        recipient ?? (consequence.cc || consequence.bcc ? undefined : t("AgentChat.activity.consequence.emailSend")),
-        labelled("cc", consequence.cc),
-        labelled("bcc", consequence.bcc),
-        subject,
-        consequence.attachments
-          ? t("AgentChat.activity.label.attachments", { count: consequence.attachments })
-          : undefined,
-        consequence.draftFiles ? t("AgentChat.activity.label.draftFiles") : undefined,
-        preview,
-      ]);
+      return compact([recipient ?? t("AgentChat.activity.consequence.emailSend"), subject, preview]);
     case "chat.send":
       return compact([recipient ?? t("AgentChat.activity.consequence.chatSend"), subject, preview]);
     case "draft.save":

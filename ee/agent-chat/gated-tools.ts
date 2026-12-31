@@ -173,11 +173,24 @@ const OUTBOUND_MESSAGE_TOOL_KEYS: ReadonlySet<string> = new Set(
 
 const SOCIAL_RELATIONS_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_social_relations"));
 
-export function isOutboundMessageCall(identity: AgentToolIdentity, input: unknown) {
+export const OUTBOUND_SEND_HELD =
+  "Sending is not available in this answer. Nothing was sent. Save the message with save_message_draft instead and tell the user that the draft waits in their inbox, where they send it themselves.";
+
+export function isOutboundSend(identity: AgentToolIdentity) {
+  return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
+}
+
+export function isConnectionRequest(identity: AgentToolIdentity, input: unknown) {
   if (!isInternalToolIdentity(identity)) return false;
-  const key = agentToolIdentityKey(identity);
-  if (OUTBOUND_MESSAGE_TOOL_KEYS.has(key)) return true;
-  return key === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
+  return agentToolIdentityKey(identity) === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
+}
+
+export function holdsOutboundSend(
+  identity: AgentToolIdentity,
+  surface: AgentSurface | undefined,
+  options: { holdOutbound?: boolean } = {},
+) {
+  return Boolean(options.holdOutbound) && surface === "chat" && isOutboundSend(identity);
 }
 
 export function requiresApprovalOnSurface(
@@ -185,9 +198,9 @@ export function requiresApprovalOnSurface(
   tool: { annotations?: Record<string, boolean> },
   input: unknown,
   surface: AgentSurface | undefined,
-  options: { confirmOutbound?: boolean } = {},
+  options: { holdOutbound?: boolean } = {},
 ) {
-  if (options.confirmOutbound && surface === "chat" && isOutboundMessageCall(identity, input)) return true;
+  if (options.holdOutbound && surface === "chat" && isConnectionRequest(identity, input)) return true;
   if (isWikiProposalWrite(identity, input, surface)) return false;
   return requiresApproval(identity, tool, input);
 }
