@@ -413,7 +413,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     },
   });
 
-  it("creates a meeting in the app without its follow-up record until the protected value it starts with is confirmed", async () => {
+  it("creates neither the meeting nor its follow-up record in the app before the confirmation, and each once after it", async () => {
     const { scheduleMeetingAction } = await import(
       "@/app/[locale]/(protected)/w/[workspace]/calendar/schedule-actions"
     );
@@ -447,7 +447,9 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     ).toMatchObject({ ok: true });
 
     const startsAt = new Date("2027-01-12T09:00:00.000Z");
+    const createEvent = vi.spyOn(CalendarEventWriter.prototype, "create");
     const spies = [
+      createEvent,
       vi.spyOn(EntitlementService.prototype, "require").mockResolvedValue(null),
       vi.spyOn(PrismaCalendarEventLinkRepo.prototype, "linkRecords").mockResolvedValue(undefined),
       vi.spyOn(PrismaCalendarWriteAccessRepo.prototype, "listOwnCalendars").mockResolvedValue({
@@ -466,28 +468,36 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
         ],
         accountsNeedingReconnect: 0,
       }),
-      vi.spyOn(CalendarEventWriter.prototype, "create").mockResolvedValue({
-        ok: true,
-        eventId,
-        event: {
-          unipileEventId: "event",
-          title: "Renewal",
-          description: null,
-          location: null,
-          conferenceUrl: null,
-          startsAt,
-          endsAt: new Date(startsAt.getTime() + 30 * MINUTE_MS),
-          allDay: false,
-          timezone: "Europe/Berlin",
-          recurrenceRule: null,
-          status: "confirmed",
-          visibility: null,
-          transparency: null,
-          attendees: [],
-          organizer: null,
-        },
-      }),
     ];
+    createEvent.mockResolvedValue({
+      ok: true,
+      eventId,
+      event: {
+        unipileEventId: "event",
+        title: "Renewal",
+        description: null,
+        location: null,
+        conferenceUrl: null,
+        startsAt,
+        endsAt: new Date(startsAt.getTime() + 30 * MINUTE_MS),
+        allDay: false,
+        timezone: "Europe/Berlin",
+        recurrenceRule: null,
+        status: "confirmed",
+        visibility: null,
+        transparency: null,
+        attendees: [],
+        organizer: null,
+      },
+    });
+    const deals = async () =>
+      (
+        await client.query('SELECT 1 FROM "CrmRecord" WHERE "companyId" = $1 AND "typeId" = $2', [
+          tenant.companyId,
+          id("deal"),
+        ])
+      ).rowCount ?? 0;
+    const before = await deals();
     const schedule = () =>
       inBrowser(browser, () =>
         scheduleMeetingAction({
@@ -501,15 +511,17 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
       );
 
     try {
-      expect(await schedule()).toMatchObject({
-        ok: true,
-        data: { id: eventId, followUp: null, warnings: ["actionNotCreated"] },
-      });
+      expect(await schedule()).toMatchObject({ ok: false, code: "recordConfirmationRequired" });
+      expect(createEvent).not.toHaveBeenCalled();
+      expect(await deals()).toBe(before);
+
       await confirm(browser, passkey);
       expect(await schedule()).toMatchObject({
         ok: true,
         data: { id: eventId, followUp: { typeId: id("deal") }, warnings: [] },
       });
+      expect(createEvent).toHaveBeenCalledOnce();
+      expect(await deals()).toBe(before + 1);
     } finally {
       for (const spy of spies) spy.mockRestore();
     }

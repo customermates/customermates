@@ -92,6 +92,7 @@ function build(overrides: { access?: object; writer?: object; records?: object; 
   };
   const records = {
     canRead: vi.fn().mockResolvedValue(true),
+    actionAsksForConfirmation: vi.fn().mockResolvedValue(false),
     createAction: vi.fn().mockResolvedValue(ACTION),
     ...overrides.records,
   };

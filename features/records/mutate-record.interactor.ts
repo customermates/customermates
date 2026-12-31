@@ -4,7 +4,7 @@ import type { RecordRepo } from "./record.repo";
 import type { RecordAccess, RecordAccessPolicy } from "./record-access";
 import type { RecordOperationCause } from "./record-event.schema";
 import type { RecordModel } from "./record-model.schema";
-import type { MutateRecordInput, RecordOperationResult } from "./record-query.schema";
+import type { MutateRecordInput, RecordMutation, RecordOperationResult } from "./record-query.schema";
 import type { RecordConfirmationService } from "@/features/record-confirmation/record-confirmation.service";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
@@ -14,6 +14,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { INTERACTIVE_COMPANY_LOCK_WAIT_MS, runInTransaction } from "@/core/decorators/transaction-runner";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
+import { failureUnwindCause } from "@/core/validation/failure-unwind";
 import { unwoundFailure } from "@/core/validation/unwound-failure";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { MutateRecordSchema, RecordOperationResultSchema } from "./record-query.schema";
@@ -34,9 +35,25 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
     private background: Pick<BackgroundTaskService, "dispatch">,
     private trash: RecordTrashService,
     private identitiesSaved?: (companyId: string, identities: RecordIdentityInput[]) => Promise<void>,
-    private confirmations?: Pick<RecordConfirmationService, "confirm">,
+    private confirmations?: Pick<RecordConfirmationService, "confirm" | "asksFor">,
   ) {
     super();
+  }
+
+  async asksForConfirmation(mutation: RecordMutation): Promise<boolean> {
+    const { confirmations } = this;
+    if (!confirmations) return false;
+    try {
+      return await runInTransaction(async () => {
+        const policy = await this.policy.load();
+        return confirmations.asksFor(mutation, await this.records.getModel(), () =>
+          this.writer.validateAccess(mutation, policy),
+        );
+      });
+    } catch (error) {
+      if (!failureUnwindCause(error)) throw error;
+      return false;
+    }
   }
 
   @Validate(MutateRecordSchema)

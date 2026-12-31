@@ -34,9 +34,7 @@ export class RecordConfirmationService extends UserAccessor {
     const choices = await this.takenChoices(mutation, model, validateAccess);
     if (!choices.length) return undefined;
 
-    const now = this.clock();
-    const login = await passkeyLogin(this.authService, this.user, now);
-    const confirmation = login && (await recentPasskeyConfirmation(this.passkeys, login, now));
+    const confirmation = await this.recentConfirmation();
     if (!confirmation) throw unwindFailure(CustomErrorCode.recordConfirmationRequired, "conflict");
 
     return {
@@ -45,6 +43,17 @@ export class RecordConfirmationService extends UserAccessor {
       passkeyId: confirmation.passkeyId,
       choices,
     };
+  }
+
+  async asksFor(mutation: RecordMutation, model: RecordModel, validateAccess: () => Promise<void>): Promise<boolean> {
+    const choices = await this.takenChoices(mutation, model, validateAccess);
+    return choices.length > 0 && !(await this.recentConfirmation());
+  }
+
+  private async recentConfirmation() {
+    const now = this.clock();
+    const login = await passkeyLogin(this.authService, this.user, now);
+    return login && recentPasskeyConfirmation(this.passkeys, login, now);
   }
 
   private async takenChoices(

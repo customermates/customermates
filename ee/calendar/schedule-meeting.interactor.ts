@@ -9,7 +9,7 @@ import { ConnectedAccountStatus, Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
-import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
+import { fail, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import type { CalendarEventLinkRepo } from "./calendar-event-link.repo";
@@ -46,6 +46,12 @@ export class ScheduleMeetingInteractor extends AuthenticatedInteractor<ScheduleM
       return failNotFound(CustomErrorCode.recordNotFound, ["records"]);
 
     const startsAt = new Date(data.startsAt);
+    const action = data.followUp
+      ? { target: data.followUp, title: data.title, startsAt, timeZone: data.timeZone, links: data.records }
+      : null;
+    if (action && (await this.records.actionAsksForConfirmation(action)))
+      return failConflict(CustomErrorCode.recordConfirmationRequired);
+
     const written = await this.writer.create(this.companyId, calendar.row, {
       title: data.title,
       description: data.description,
@@ -60,21 +66,13 @@ export class ScheduleMeetingInteractor extends AuthenticatedInteractor<ScheduleM
     if (!written.ok) return eventWriteFailure(written);
 
     const warnings: Meeting["warnings"] = [];
-    const followUp = data.followUp
-      ? await this.records
-          .createAction({
-            target: data.followUp,
-            title: data.title,
-            startsAt,
-            timeZone: data.timeZone,
-            links: data.records,
-          })
-          .catch((error: unknown) => {
-            ErrorReporter.captureException(error, { tags: { kind: "meeting-action" } });
-            return null;
-          })
+    const followUp = action
+      ? await this.records.createAction(action).catch((error: unknown) => {
+          ErrorReporter.captureException(error, { tags: { kind: "meeting-action" } });
+          return null;
+        })
       : null;
-    if (data.followUp && !followUp) warnings.push("actionNotCreated");
+    if (action && !followUp) warnings.push("actionNotCreated");
 
     const linked: RecordRef[] = [...data.records, ...(followUp ? [followUp] : [])];
     await this.links.linkRecords(written.eventId, linked).catch((error: unknown) => {
