@@ -2,19 +2,27 @@ import type { Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 import type { PasskeyCeremonyService } from "./passkey-ceremony.service";
 import type { PasskeyRepo } from "./passkey.repo";
-import type { PasskeyRegistrationOptions } from "./passkey.schema";
+import type { PasskeyRegistrationOptions, StartPasskeyRegistrationData } from "./passkey.schema";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
-import { Transaction } from "@/core/decorators/transaction.decorator";
+import { Write } from "@/core/decorators/write.decorator";
 import { failAuthorization, failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { passkeyLogin } from "./passkey-login";
-import { PASSKEY_CHALLENGE_MS, PASSKEY_LIMIT } from "./passkey.schema";
+import {
+  PASSKEY_CHALLENGE_MS,
+  PASSKEY_LIMIT,
+  PasskeyCeremonyOptionsSchema,
+  StartPasskeyRegistrationSchema,
+} from "./passkey.schema";
 
 @TenantInteractor()
-export class StartPasskeyRegistrationInteractor extends AuthenticatedInteractor<void, PasskeyRegistrationOptions> {
+export class StartPasskeyRegistrationInteractor extends AuthenticatedInteractor<
+  StartPasskeyRegistrationData,
+  PasskeyRegistrationOptions
+> {
   constructor(
     private readonly repo: Pick<PasskeyRepo, "findPasskeysOfLogin" | "saveChallenge">,
     private readonly authService: Pick<AuthService, "getInteractiveSession">,
@@ -24,8 +32,8 @@ export class StartPasskeyRegistrationInteractor extends AuthenticatedInteractor<
     super();
   }
 
-  @Transaction
-  async invoke(): Validated<PasskeyRegistrationOptions> {
+  @Write({ input: StartPasskeyRegistrationSchema, output: PasskeyCeremonyOptionsSchema })
+  async invoke(_data: StartPasskeyRegistrationData): Validated<PasskeyRegistrationOptions> {
     const now = this.clock();
     const login = await passkeyLogin(this.authService, this.user, now);
     if (!login) return failAuthorization(CustomErrorCode.permissionDenied);

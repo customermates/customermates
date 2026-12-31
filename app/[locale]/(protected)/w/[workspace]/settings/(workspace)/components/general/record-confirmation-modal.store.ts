@@ -14,6 +14,7 @@ import { Resource } from "@/generated/prisma";
 import { addRecordConfirmationRuleAction } from "../../actions";
 
 const EMPTY_RULE: AddRecordConfirmationRuleData = { typeId: "", fieldId: "", optionId: "" };
+const CHOICES = ["typeId", "fieldId", "optionId"] as const;
 
 export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfirmationRuleData> {
   constructor(
@@ -22,7 +23,7 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
     private readonly onAdded: (rule: RecordConfirmationRule) => void,
   ) {
     super(rootStore, EMPTY_RULE, Resource.company, { register: false });
-    makeObservable(this, { fields: computed, options: computed, isComplete: computed });
+    makeObservable(this, { fields: computed, options: computed });
   }
 
   protected override get manageAction() {
@@ -35,10 +36,6 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
 
   get options() {
     return this.fields.find((field) => field.id === this.form.fieldId)?.options ?? [];
-  }
-
-  get isComplete() {
-    return this.options.some((option) => option.id === this.form.optionId);
   }
 
   add = () => {
@@ -57,7 +54,14 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
 
   onSubmit = async (event?: FormEvent<HTMLFormElement>): Promise<void> => {
     event?.preventDefault();
-    if (this.isDisabled || !this.isComplete) return;
+    if (this.isDisabled) return;
+
+    const missing = CHOICES.find((id) => !this.form[id]);
+    if (missing) {
+      const blank = { errors: [this.t("Common.errors.mustNotBeBlank")] };
+      this.setError({ errors: [], properties: { [missing]: blank } });
+      return;
+    }
 
     this.setIsLoading(true);
     try {

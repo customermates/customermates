@@ -43,7 +43,8 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
     this.setError(undefined);
     this.setIsLoading(true);
     try {
-      const started = await startPasskeyRegistrationAction();
+      const { name } = this.form;
+      const started = await startPasskeyRegistrationAction({ name });
       if (!started.ok) {
         this.setError(started.error);
         return;
@@ -56,7 +57,7 @@ export class PasskeyModalStore extends BaseModalStore<{ name: string }> {
         return;
       }
 
-      const finished = await finishPasskeyRegistrationAction({ name: this.form.name, response });
+      const finished = await finishPasskeyRegistrationAction({ name, response });
       if (!finished.ok) {
         this.setError(finished.error);
         return;

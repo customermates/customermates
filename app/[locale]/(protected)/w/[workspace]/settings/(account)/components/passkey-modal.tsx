@@ -20,7 +20,7 @@ export const PasskeyModal = observer(function PasskeyModal({ store }: { store: P
   const title = t("Passkeys.add");
 
   return (
-    <AppModal titleInContent size="sm" store={store} title={title}>
+    <AppModal titleInContent initialFocus="#passkey-name" size="sm" store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative">
           <AppModalHeading title={title} />

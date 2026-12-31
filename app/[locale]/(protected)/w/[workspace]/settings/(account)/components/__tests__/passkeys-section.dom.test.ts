@@ -56,14 +56,18 @@ function show(isSecureContext = true) {
   act(() => root.render(createElement(PasskeysSection, { initial: { passkeys: [], freshSignIn: true } })));
 }
 
-async function addAfter(refusal: string) {
-  browser.startRegistration.mockRejectedValue(Object.assign(new Error("refused"), { name: refusal }));
+async function add() {
   show();
   act(() => document.querySelector<HTMLButtonElement>("#settings-passkeys-add")?.click());
   await act(async () => {
     document.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
+}
+
+async function addAfter(refusal: string) {
+  browser.startRegistration.mockRejectedValue(Object.assign(new Error("refused"), { name: refusal }));
+  await add();
   return document.querySelector('[role="dialog"] [data-slot="alert"]')?.textContent;
 }
 
@@ -88,4 +92,15 @@ it("names the address when the browser refuses it, and asks for another try only
   expect(await addAfter("SecurityError")).toBe("Common.errors.passkeyWrongAddress");
   act(() => root.render(null));
   expect(await addAfter("NotAllowedError")).toBe("Passkeys.notUsed");
+});
+
+it("asks for a missing name before the device makes a passkey", async () => {
+  const error = { errors: [], properties: { name: { errors: ["blank"] } } };
+  actions.startPasskeyRegistrationAction.mockResolvedValue({ ok: false, error });
+
+  await add();
+
+  expect(actions.startPasskeyRegistrationAction).toHaveBeenCalledWith({ name: "" });
+  expect(browser.startRegistration).not.toHaveBeenCalled();
+  expect(document.querySelector("#passkey-name")?.getAttribute("aria-invalid")).toBe("true");
 });

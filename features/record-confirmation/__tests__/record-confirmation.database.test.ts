@@ -140,7 +140,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
   }
 
   async function addPasskey(browser: Browser, passkey: SoftwarePasskey, name = "Phone") {
-    const options = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
+    const options = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke({ name }));
     if (!options.ok) return options;
     return inBrowser(browser, () =>
       di.getFinishPasskeyRegistrationInteractor().invoke({ name, response: passkey.register(options.data) }),
@@ -502,7 +502,10 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
     const passkey = createSoftwarePasskey({ origin: ORIGIN });
     await addPasskey(browser, passkey);
-    const registration = await inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke());
+    const register = (name: string) =>
+      inBrowser(browser, () => di.getStartPasskeyRegistrationInteractor().invoke({ name }));
+    expect(await register(" ")).toMatchObject({ ok: false, error: { properties: { name: {} } } });
+    const registration = await register("Tablet");
     if (!registration.ok) throw new Error(JSON.stringify(registration));
     const { challenge } = registration.data;
     expect(

@@ -6,14 +6,15 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({ rootStore: null as unknown, push: vi.fn() }));
+const settingActions = vi.hoisted(() => ({
+  addRecordConfirmationRuleAction: vi.fn(),
+  removeRecordConfirmationRuleAction: vi.fn(),
+}));
 
 vi.mock("@/core/observability/browser", () => ({ captureException: vi.fn() }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: harness.push }) }));
-vi.mock("../../../actions", () => ({
-  addRecordConfirmationRuleAction: vi.fn(),
-  removeRecordConfirmationRuleAction: vi.fn(),
-}));
+vi.mock("../../../actions", () => settingActions);
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 
 import { RecordConfirmationSetting } from "../record-confirmation-setting";
@@ -84,4 +85,17 @@ it("asks for the value at once when both passkeys are there", () => {
 
   expect(dialog?.querySelector("#record-confirmation-list")).not.toBeNull();
   expect(dialog?.textContent).not.toContain("Common.errors.recordConfirmationTwoPasskeys");
+});
+
+it("names the first missing choice instead of doing nothing", async () => {
+  const dialog = open(false);
+
+  await act(async () => {
+    dialog?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await Promise.resolve();
+  });
+
+  expect(dialog?.querySelector("#record-confirmation-list")?.getAttribute("aria-invalid")).toBe("true");
+  expect(dialog?.textContent).toContain("Common.errors.mustNotBeBlank");
+  expect(settingActions.addRecordConfirmationRuleAction).not.toHaveBeenCalled();
 });

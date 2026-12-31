@@ -57,9 +57,14 @@ const ConfirmationResponseSchema = CredentialSchema.extend({
 });
 export type PasskeyConfirmationResponse = Data<typeof ConfirmationResponseSchema>;
 
-export const FinishPasskeyRegistrationSchema = z
-  .object({ name: z.string().trim().min(1).max(PASSKEY_NAME_MAX_LENGTH), response: RegistrationResponseSchema })
+export const StartPasskeyRegistrationSchema = z
+  .object({ name: z.string().trim().min(1).max(PASSKEY_NAME_MAX_LENGTH) })
   .strict();
+export type StartPasskeyRegistrationData = Data<typeof StartPasskeyRegistrationSchema>;
+
+export const FinishPasskeyRegistrationSchema = StartPasskeyRegistrationSchema.extend({
+  response: RegistrationResponseSchema,
+}).strict();
 export type FinishPasskeyRegistrationData = Data<typeof FinishPasskeyRegistrationSchema>;
 
 export const RemovePasskeySchema = z.object({ id: z.uuid() }).strict();
@@ -68,5 +73,6 @@ export type RemovePasskeyData = Data<typeof RemovePasskeySchema>;
 export const FinishPasskeyConfirmationSchema = z.object({ response: ConfirmationResponseSchema }).strict();
 export type FinishPasskeyConfirmationData = Data<typeof FinishPasskeyConfirmationSchema>;
 
+export const PasskeyCeremonyOptionsSchema = z.looseObject({ challenge: Base64UrlSchema });
 export type PasskeyRegistrationOptions = PublicKeyCredentialCreationOptionsJSON;
 export type PasskeyConfirmationOptions = PublicKeyCredentialRequestOptionsJSON;

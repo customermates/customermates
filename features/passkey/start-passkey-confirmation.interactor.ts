@@ -7,11 +7,12 @@ import type { PasskeyConfirmationOptions } from "./passkey.schema";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
+import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { failAuthorization } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { passkeyLogin } from "./passkey-login";
-import { PASSKEY_CHALLENGE_MS } from "./passkey.schema";
+import { PASSKEY_CHALLENGE_MS, PasskeyCeremonyOptionsSchema } from "./passkey.schema";
 
 @TenantInteractor()
 export class StartPasskeyConfirmationInteractor extends AuthenticatedInteractor<
@@ -28,6 +29,7 @@ export class StartPasskeyConfirmationInteractor extends AuthenticatedInteractor<
   }
 
   @Transaction
+  @ValidateOutput(PasskeyCeremonyOptionsSchema)
   async invoke(): Validated<PasskeyConfirmationOptions | null> {
     const now = this.clock();
     const login = await passkeyLogin(this.authService, this.user, now);

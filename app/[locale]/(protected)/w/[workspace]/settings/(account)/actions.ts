@@ -13,6 +13,7 @@ import type {
   FinishPasskeyConfirmationData,
   FinishPasskeyRegistrationData,
   RemovePasskeyData,
+  StartPasskeyRegistrationData,
 } from "@/features/passkey/passkey.schema";
 
 import {
@@ -66,8 +67,8 @@ export async function setNotificationPauseAction(data: SetNotificationPauseData)
   return serializeResult(getSetNotificationPauseInteractor().invoke(data));
 }
 
-export async function startPasskeyRegistrationAction() {
-  return serializeResult(getStartPasskeyRegistrationInteractor().invoke());
+export async function startPasskeyRegistrationAction(data: StartPasskeyRegistrationData) {
+  return serializeResult(getStartPasskeyRegistrationInteractor().invoke(data));
 }
 
 export async function finishPasskeyRegistrationAction(data: FinishPasskeyRegistrationData) {

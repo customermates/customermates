@@ -60,7 +60,7 @@ export const RecordConfirmationModal = observer(function RecordConfirmationModal
   }
 
   return (
-    <AppModal titleInContent size="sm" store={store} title={title}>
+    <AppModal titleInContent initialFocus="#record-confirmation-list" size="sm" store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative">
           <AppModalHeading title={title} />
