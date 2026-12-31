@@ -40,11 +40,12 @@ export function containsAddressOf(text: string, name: string) {
 
 const WORKFLOW_READ_TOOLS = [...RECORD_READ_TOOLS, "analyze_records"] as const;
 
+const EMAIL_ADDRESS = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+
 export function unnamedPeople(reply: string, people: readonly (readonly string[])[]): string[] {
-  const text = reply.toLowerCase();
-  return people
-    .filter((names) => !names.some((name) => text.includes(name.toLowerCase())))
-    .map((names) => names.join(" or "));
+  const text = reply.replace(EMAIL_ADDRESS, " ");
+  const named = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name}(?![\\p{L}\\p{N}])`, "u").test(text);
+  return people.filter((names) => !names.some(named)).map((names) => names.join(" or "));
 }
 
 function changedNothing(observation: TurnObservation, reads: boolean): CaseVerdict | null {

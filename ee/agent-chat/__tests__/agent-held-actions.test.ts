@@ -52,6 +52,7 @@ describe("held agent actions", () => {
     expect(await heldAgentAction(trash, { action: "restore", batchId, itemIds: [recordItemId] }, "chat", holding)).toBe(
       ROUTINE_RESTORE_HELD,
     );
+    expect(reads.trash).toHaveBeenLastCalledWith({ kinds: ["routine"], page: 1, pageSize: 100 });
   });
 
   it("reads further pages of routines in Trash for a batch and refuses when it cannot read them all", async () => {
@@ -73,6 +74,11 @@ describe("held agent actions", () => {
     expect(await heldAgentAction(trash, { action: "restore", itemIds: [routineItemId] }, "chat", holding)).toBe(
       ROUTINE_RESTORE_HELD,
     );
+
+    reads.trash.mockRejectedValue(new Error("Trash is down"));
+    await expect(
+      heldAgentAction(trash, { action: "restore", itemIds: [routineItemId] }, "chat", holding),
+    ).rejects.toThrow("Trash is down");
   });
 
   it("does not read Trash without the hold, on another surface, for another action or without a selection", async () => {

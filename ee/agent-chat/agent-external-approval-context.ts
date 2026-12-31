@@ -54,7 +54,8 @@ function personWithHandle(value: PersonFields): string | null {
   if (!handle || handle.length > PERSON_HANDLE_MAX) return null;
   if (!/^[\p{L}\p{N}._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
   const name = (personLabel({ ...value, public_identifier: null }) ?? "")
-    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/gu, " ")
+    .toWellFormed()
+    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800\uFFFD]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!name || name === handle) return handle;

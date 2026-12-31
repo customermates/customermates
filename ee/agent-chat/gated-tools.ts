@@ -195,7 +195,7 @@ export const OUTBOUND_SEND_HELD =
   "Sending is not available in this answer. Nothing was sent. Save the message with save_message_draft instead and tell the user that the draft waits in their inbox, where they send it themselves.";
 
 export const ROUTINE_START_HELD =
-  "Running a routine, switching one on and changing the work or the schedule of a routine that is switched on are not available in this answer. Nothing was started or changed. Save a new routine, or one that is already off, with enabled false. Leave a routine that is on as it is, and tell the user what to change or run on the Routines page.";
+  "Running a routine, switching one on and changing the work or the schedule of a routine that is switched on are not available in this answer. Nothing was started or changed. Save a new routine, or one that is already off, with enabled false. Leave a routine that is on as it is, and tell the user what to change or run on the Automations page.";
 
 export const ROUTINE_RESTORE_HELD =
   "Restoring a routine from Trash is not available in this answer, because a routine that was on comes back on. Nothing was restored. Restore the other items without the routine, and tell the user that they restore the routine themselves in Trash.";

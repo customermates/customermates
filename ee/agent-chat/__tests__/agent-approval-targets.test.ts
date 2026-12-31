@@ -84,6 +84,8 @@ describe("resolved agent approval targets", () => {
     ["Ines Haller （ines-haller）", "Ines Haller ines-haller (mallory-77)"],
     ["Ines\u202e Haller\u200b [ines]", "Ines Haller ines (mallory-77)"],
     ["Ines\u3164Haller\u115f", "Ines Haller (mallory-77)"],
+    ["Ines\u2800Haller\ud83d", "Ines Haller (mallory-77)"],
+    ["\u2800\u2800", "mallory-77"],
   ])(
     "keeps a handle that the name %j pretends to carry out of the brackets that hold the real one",
     async (name, shown) => {

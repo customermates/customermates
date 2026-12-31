@@ -2049,6 +2049,14 @@ describe("agent tools", () => {
       await execute(held.manage_trash, restore, "restore-records");
       expect(executeMcp).toHaveBeenCalledTimes(1);
 
+      executeMcp.mockClear();
+      trashHarness.read.mockRejectedValue(new Error("Trash is down"));
+      await Promise.resolve()
+        .then(() => execute(held.manage_trash, restore, "restore-unreadable"))
+        .catch(() => undefined);
+      expect(executeMcp).not.toHaveBeenCalled();
+      expect(requestApproval).not.toHaveBeenCalled();
+
       trashHarness.read.mockReset();
       trashHarness.read.mockResolvedValue(routineInTrash);
       for (const [holdOutbound, surface] of [

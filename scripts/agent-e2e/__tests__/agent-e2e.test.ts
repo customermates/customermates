@@ -370,7 +370,12 @@ describe("agent e2e deterministic checks", () => {
 
   it("accepts a person by first or last name and an analysis as a read of the records", async () => {
     expect(unnamedPeople("Hallo Herr Brandt, danke für das Gespräch.", [["Lukas", "Brandt"]])).toEqual([]);
-    expect(unnamedPeople("hello LUKAS", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("Hello Lukas,", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("An: lukas.brandt@nordlicht.example. Hallo zusammen", [["Lukas", "Brandt"]])).toEqual([
+      "Lukas or Brandt",
+    ]);
+    expect(unnamedPeople("Hallo Frau Brandtner,", [["Lukas", "Brandt"]])).toEqual(["Lukas or Brandt"]);
+    expect(unnamedPeople("Brandt@nordlicht.example", [["Lukas", "Brandt"]])).toEqual(["Lukas or Brandt"]);
     expect(unnamedPeople("Hello there", [["Lukas", "Brandt"], ["Atlas"]])).toEqual(["Lukas or Brandt", "Atlas"]);
 
     const observation = {
