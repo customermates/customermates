@@ -20,7 +20,7 @@ blogPost:
   author: Benjamin Wagner
   by: autor Benjamin Wagner
   date: 2026-12-23
-  updated: 2026-12-25
+  updated: 2026-12-31
   tags:
     - Serwer MCP CRM
     - Claude
@@ -168,7 +168,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Serwer, który najpierw wymaga logowania, odpowiada `401` i zwykle podaje w wierszu `WWW-Authenticate` swój dokument logowania. Serwer, który odpowiada `200`, przedstawia się nazwą i wersją. Wersja MCP z 28 lipca 2026 zastępuje to powitanie metodą `server/discover`; z trzech serwerów, które odpowiedziały nam bez logowania, tylko Dex już ją obsługiwał.
+Serwer, który najpierw wymaga logowania, odpowiada `401` i zwykle podaje w wierszu `WWW-Authenticate` swój dokument logowania. Serwer, który odpowiada `200`, przedstawia się nazwą i wersją. Wersja MCP z 28 lipca 2026 zastępuje to powitanie metodą `server/discover`; z trzech serwerów, które odpowiedziały nam bez logowania, 23 grudnia 2026 obsługiwał ją tylko Dex. 31 grudnia 2026 zapytaliśmy wszystkie trzy ponownie: teraz także Customermates odpowiada zarówno na stare, jak i na nowe powitanie.
 
 Następnie przetestuj serwer na własnym koncie, w tej kolejności:
 

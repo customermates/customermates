@@ -20,7 +20,7 @@ blogPost:
   author: Benjamin Wagner
   by: by Benjamin Wagner
   date: 2026-12-23
-  updated: 2026-12-25
+  updated: 2026-12-31
   tags:
     - CRM MCP server
     - Claude
@@ -168,7 +168,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-A server that wants a sign-in first answers `401` and usually names its sign-in document in the `WWW-Authenticate` line. A server that answers `200` introduces itself with its name and version. The MCP version of 28 July 2026 replaces this greeting with `server/discover`; of the three servers that talked to us without a sign-in, only Dex already answered it.
+A server that wants a sign-in first answers `401` and usually names its sign-in document in the `WWW-Authenticate` line. A server that answers `200` introduces itself with its name and version. The MCP version of 28 July 2026 replaces this greeting with `server/discover`; of the three servers that talked to us without a sign-in, only Dex answered it on 23 December 2026. When we asked the three again on 31 December 2026, Customermates answered both the old and the new greeting too.
 
 Then test the server with your own account, in this order:
 
