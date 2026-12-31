@@ -637,13 +637,19 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
       asksForPasskey,
     );
 
-    await client.query('UPDATE "PasskeySession" SET "confirmedAt" = $1 WHERE "sessionId" = $2', [
-      new Date(Date.now() - EXPIRED_MS),
-      browser.sessionId,
-    ]);
+    const confirmedBefore = (ms: number) =>
+      client.query('UPDATE "PasskeySession" SET "confirmedAt" = $1 WHERE "sessionId" = $2', [
+        new Date(Date.now() - ms),
+        browser.sessionId,
+      ]);
+    await confirmedBefore(EXPIRED_MS);
     expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject(
       asksForPasskey,
     );
+    await confirmedBefore(14.5 * MINUTE_MS);
+    expect(await inBrowser(browser, () => mutateRecordAction(moveDeal(recordId, 1, "won")))).toMatchObject({
+      ok: true,
+    });
   });
 
   it("never marks a change over the API, even next to a confirmed browser session", async () => {

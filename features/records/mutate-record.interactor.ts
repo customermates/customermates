@@ -51,7 +51,7 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
             this.writer.validateAccess(mutation, policy),
           );
         },
-        { lockCompany: false },
+        { readOnly: true },
       );
     } catch (error) {
       if (!failureUnwindCause(error)) throw error;

@@ -48,7 +48,7 @@ export class RecordConfirmationService extends UserAccessor {
 
   async asksFor(mutation: RecordMutation, model: RecordModel, validateAccess: () => Promise<void>): Promise<boolean> {
     const choices = await this.takenChoices(mutation, model, validateAccess);
-    return choices.length > 0 && !(await this.recentConfirmation(MINUTE_MS));
+    return choices.length > 0 && !(await this.recentConfirmation(2 * MINUTE_MS));
   }
 
   private async recentConfirmation(stillValidForMs = 0) {
