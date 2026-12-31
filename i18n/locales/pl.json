@@ -180,6 +180,9 @@
       },
       "defaultRecords": "rekordy",
       "label": {
+        "attachments": "{count, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}",
+        "bcc": "UDW",
+        "cc": "DW",
         "preview": "Podgląd",
         "subject": "Temat",
         "to": "Do"
@@ -544,7 +547,7 @@
       "plan": "Plan {plan}",
       "planWithMultiplier": "Plan {plan} · {multiplier}x użycia Mate",
       "recentTurn": "Ostatnia prośba zużyła {used}",
-      "standardMode": "Tryb standardowy: pozostałe w tym miesiącu użycie Mate nie wystarcza na odpowiedź zaawansowaną. Odpowiedzi zaawansowane wrócą {resetAt}.",
+      "standardMode": "Tryb standardowy: pozostałe w tym miesiącu użycie Mate nie wystarcza na odpowiedź zaawansowaną na tę prośbę. Reset użycia: {resetAt}.",
       "usage": "Wykorzystano {used} miesięcznego użycia Mate",
       "usedOfMonthly": "Wykorzystano {used} miesięcznego użycia Mate · reset: {resetAt}",
       "viewPlans": "Zobacz plany"

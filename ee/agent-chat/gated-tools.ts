@@ -171,8 +171,13 @@ const OUTBOUND_MESSAGE_TOOL_KEYS: ReadonlySet<string> = new Set(
   ["send_chat_message", "send_email"].map((name) => agentToolIdentityKey(internalToolIdentity(name))),
 );
 
-export function isOutboundMessageTool(identity: AgentToolIdentity) {
-  return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
+const SOCIAL_RELATIONS_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_social_relations"));
+
+export function isOutboundMessageCall(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity)) return false;
+  const key = agentToolIdentityKey(identity);
+  if (OUTBOUND_MESSAGE_TOOL_KEYS.has(key)) return true;
+  return key === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
 }
 
 export function requiresApprovalOnSurface(
@@ -182,7 +187,7 @@ export function requiresApprovalOnSurface(
   surface: AgentSurface | undefined,
   options: { confirmOutbound?: boolean } = {},
 ) {
-  if (options.confirmOutbound && surface === "chat" && isOutboundMessageTool(identity)) return true;
+  if (options.confirmOutbound && surface === "chat" && isOutboundMessageCall(identity, input)) return true;
   if (isWikiProposalWrite(identity, input, surface)) return false;
   return requiresApproval(identity, tool, input);
 }

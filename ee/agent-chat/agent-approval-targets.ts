@@ -1,4 +1,5 @@
 import {
+  getGetMessagingThreadInteractor,
   getGetRecordInteractor,
   getGetRecordModelInteractor,
   getManageDataViewsInteractor,
@@ -29,6 +30,17 @@ export async function resolvedAgentApprovalActivity(
 ): Promise<ResolvedAgentApprovalTarget> {
   const activity = describeAgentTool(internalToolIdentity(toolName), input);
   const data = jsonObjectOrEmpty(input);
+  if ((toolName === "send_chat_message" || toolName === "send_email") && typeof data.threadId === "string") {
+    const read = await getGetMessagingThreadInteractor().invoke({ threadId: data.threadId, pageSize: 1 });
+    if (!read.ok) return { activity, names: [] };
+    const { thread } = read.data;
+    const others = thread.participants
+      .filter((participant) => !participant.isSelf)
+      .map((participant) => participant.displayName ?? participant.identifier);
+    const labels = thread.name ? [thread.name] : others.length ? others : [thread.subject ?? ""];
+    const target = context(labels, labels.length);
+    return { activity: target ? { ...activity, context: target } : activity, names: [] };
+  }
   if (toolName === "manage_data_views" && data.action === "delete") {
     if (typeof data.name !== "string" || typeof data.viewKey !== "string" || typeof data.surfaceKey !== "string")
       return { activity: { ...activity, context: undefined }, names: [] };

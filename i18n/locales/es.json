@@ -180,6 +180,9 @@
       },
       "defaultRecords": "registros",
       "label": {
+        "attachments": "{count, plural, one {# archivo adjunto} other {# archivos adjuntos}}",
+        "bcc": "Cco",
+        "cc": "Cc",
         "preview": "Vista previa",
         "subject": "Asunto",
         "to": "Para"
@@ -544,7 +547,7 @@
       "plan": "Plan {plan}",
       "planWithMultiplier": "Plan {plan} · {multiplier}x uso de Mate",
       "recentTurn": "Última consulta: {used}",
-      "standardMode": "Modo estándar: el uso de Mate que queda este mes no alcanza para una respuesta avanzada. Las respuestas avanzadas vuelven el {resetAt}.",
+      "standardMode": "Modo estándar: el uso de Mate que queda este mes no alcanza para una respuesta avanzada a esta solicitud. El uso se restablece el {resetAt}.",
       "usage": "{used} del uso mensual de Mate consumido",
       "usedOfMonthly": "{used} del uso mensual de Mate consumido · se restablece {resetAt}",
       "viewPlans": "Ver planes"

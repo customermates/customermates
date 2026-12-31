@@ -16,7 +16,7 @@ import {
   AGENT_APPROVAL_POLICY_TOOL_NAMES,
   approvalFreeActionsForTool,
   readOnlyActionsForTool,
-  isOutboundMessageTool,
+  isOutboundMessageCall,
   isReadOnlyAgentToolCall,
   isReadOnlyTool,
   requiresApproval,
@@ -586,7 +586,7 @@ describe("Knowledge Base proposals on the routine surface", () => {
       if (!tool) throw new Error(`${name} is not registered`);
       const identity = internalToolIdentity(name);
 
-      expect(isOutboundMessageTool(identity), name).toBe(true);
+      expect(isOutboundMessageCall(identity, send), name).toBe(true);
       expect(requiresApprovalOnSurface(identity, tool, send, "chat"), name).toBe(false);
       expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: false }), name).toBe(false);
       expect(requiresApprovalOnSurface(identity, tool, send, "chat", { confirmOutbound: true }), name).toBe(true);
@@ -598,13 +598,32 @@ describe("Knowledge Base proposals on the routine surface", () => {
   it("leaves every other tool's approval rule as it is when outbound messages are confirmed", () => {
     for (const tool of ALL_MCP_TOOLS) {
       const identity = internalToolIdentity(tool.name);
-      if (isOutboundMessageTool(identity)) continue;
-      for (const input of [{ action: "list" }, { action: "delete" }, {}]) {
+      for (const input of [{ action: "list" }, { action: "delete" }, { action: "accept" }, {}]) {
+        if (isOutboundMessageCall(identity, input)) continue;
         expect(requiresApprovalOnSurface(identity, tool, input, "chat", { confirmOutbound: true }), tool.name).toBe(
           requiresApprovalOnSurface(identity, tool, input, "chat"),
         );
       }
     }
-    expect(isOutboundMessageTool(internalToolIdentity("save_message_draft"))).toBe(false);
+    expect(isOutboundMessageCall(internalToolIdentity("save_message_draft"), {})).toBe(false);
+  });
+
+  it("asks before a connection request leaves in a chat that confirms outbound messages", () => {
+    const tool = ALL_MCP_TOOLS.find((candidate) => candidate.name === "manage_social_relations");
+    if (!tool) throw new Error("manage_social_relations is not registered");
+    const identity = internalToolIdentity("manage_social_relations");
+    const invite = { action: "invite", profileUrl: "https://www.linkedin.com/in/ines-haller", message: "Hello Ines" };
+
+    expect(isOutboundMessageCall(identity, invite)).toBe(true);
+    expect(requiresApprovalOnSurface(identity, tool, invite, "chat")).toBe(false);
+    expect(requiresApprovalOnSurface(identity, tool, invite, "chat", { confirmOutbound: true })).toBe(true);
+    expect(requiresApprovalOnSurface(identity, tool, invite, "routine", { confirmOutbound: true })).toBe(false);
+    for (const action of ["list", "accept", "cancel"]) {
+      expect(isOutboundMessageCall(identity, { action }), action).toBe(false);
+      expect(requiresApprovalOnSurface(identity, tool, { action }, "chat", { confirmOutbound: true }), action).toBe(
+        false,
+      );
+    }
+    expect(isOutboundMessageCall({ source: "external-mcp", serverId: "acme", name: "send_email" }, {})).toBe(false);
   });
 });

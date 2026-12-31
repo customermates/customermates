@@ -144,6 +144,7 @@ describe("model catalog + pricing coverage", () => {
   it("addresses every catalog model by its gateway-namespaced id", () => {
     expect(Object.values(AGENT_MODELS).map((entry) => entry.modelId)).toEqual([
       "anthropic/claude-haiku-5.5",
+      "anthropic/claude-sonnet-5.6",
       "anthropic/claude-haiku-5.5",
       "anthropic/claude-haiku-5.5",
       "anthropic/claude-haiku-5.5",

@@ -1939,6 +1939,38 @@ describe("agent tools", () => {
     },
   );
 
+  it.each([
+    [
+      "send_email",
+      { connectedAccountId: "account-1", to: [{ identifier: "ada@example.com" }], subject: "Offer", body: "Hello Ada" },
+    ],
+    ["send_chat_message", { threadId: "thread-1", text: "Hello Ada" }],
+    ["manage_social_relations", { action: "invite", connectedAccountId: "account-1", identifier: "provider-ada" }],
+  ] as [string, Record<string, unknown>][])(
+    "asks before %s leaves a chat that confirms outbound messages, and sends nothing when declined",
+    async (toolName, input) => {
+      const requestApproval = vi.fn().mockResolvedValue("reject");
+      const confirmed = getAgentAiTools(deps({ requestApproval, confirmOutbound: true }), { surface: "chat" });
+
+      await expect(execute(confirmed[toolName], input, `outbound-${toolName}`)).resolves.toMatchObject({
+        agentToolStatus: "cancelled",
+        reason: "rejected",
+      });
+      expect(requestApproval).toHaveBeenCalledTimes(1);
+      expect(requestApproval).toHaveBeenCalledWith(`outbound-${toolName}`, toolName, input);
+
+      for (const [confirmOutbound, surface] of [
+        [false, "chat"],
+        [true, "routine"],
+      ] as const) {
+        const unasked = vi.fn().mockResolvedValue("reject");
+        const tools = getAgentAiTools(deps({ requestApproval: unasked, confirmOutbound }), { surface });
+        await Promise.resolve(execute(tools[toolName], input, `unasked-${toolName}`)).catch(() => undefined);
+        expect(unasked, `${String(confirmOutbound)} ${surface}`).not.toHaveBeenCalled();
+      }
+    },
+  );
+
   it("verifies an external target against the provider even though the call no longer asks", async () => {
     const input = {
       action: "invite",

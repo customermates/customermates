@@ -5,9 +5,11 @@ const reads = vi.hoisted(() => ({
   trash: vi.fn(),
   model: vi.fn(),
   record: vi.fn(),
+  thread: vi.fn(),
 }));
 
 vi.mock("@/core/di", () => ({
+  getGetMessagingThreadInteractor: () => ({ invoke: reads.thread }),
   getManageDataViewsInteractor: () => ({ invoke: reads.view }),
   getQueryTrashInteractor: () => ({ invoke: reads.trash }),
   getGetRecordModelInteractor: () => ({ invoke: reads.model }),
@@ -25,6 +27,49 @@ const primaryFieldId = "00000000-0000-4000-8000-000000000004";
 describe("resolved agent approval targets", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+  });
+
+  it("names the conversation a reply goes into from the stored thread, not from the request", async () => {
+    reads.thread.mockResolvedValue({
+      ok: true,
+      data: {
+        thread: {
+          name: null,
+          subject: null,
+          participants: [
+            { displayName: "Me", identifier: "me", isSelf: true },
+            { displayName: "Ines Haller", identifier: "ines-haller" },
+            { displayName: null, identifier: "jonas-becker" },
+          ],
+        },
+      },
+    });
+
+    const reply = await resolvedAgentApprovalActivity("send_chat_message", { threadId: itemId, text: "Hello" });
+
+    expect(reads.thread).toHaveBeenCalledWith({ threadId: itemId, pageSize: 1 });
+    expect(reply.activity.context?.labels).toEqual(["Ines Haller", "jonas-becker"]);
+    expect(reply.activity.consequence?.preview).toBe("Hello");
+    expect(reply.names).toEqual([]);
+
+    reads.thread.mockResolvedValue({
+      ok: true,
+      data: { thread: { name: "Brightwave rollout", subject: "ignored", participants: [] } },
+    });
+    const named = await resolvedAgentApprovalActivity("send_email", {
+      threadId: itemId,
+      to: [{ identifier: "ines.haller@brightwave.example" }],
+      subject: "Re: rollout",
+      body: "Hello",
+    });
+    expect(named.activity.context?.labels).toEqual(["Brightwave rollout"]);
+
+    reads.thread.mockResolvedValue({ ok: false, error: { code: "threadNotFound" } });
+    const missing = await resolvedAgentApprovalActivity("send_chat_message", { threadId: itemId, text: "Hello" });
+    expect(missing.activity.context).toBeUndefined();
+
+    await resolvedAgentApprovalActivity("send_email", { connectedAccountId: itemId, to: [], subject: "s", body: "b" });
+    expect(reads.thread).toHaveBeenCalledTimes(3);
   });
 
   it("uses the current saved-view name and refuses a different requested name", async () => {
