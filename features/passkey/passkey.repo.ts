@@ -27,6 +27,6 @@ export abstract class PasskeyRepo {
     login: PasskeySessionOfLogin,
     confirmation: PasskeyConfirmation,
     counter: number,
-  ): Promise<void>;
+  ): Promise<boolean>;
   abstract findConfirmation(sessionId: string, since: Date): Promise<PasskeyConfirmation | null>;
 }

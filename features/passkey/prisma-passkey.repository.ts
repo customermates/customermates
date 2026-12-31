@@ -85,12 +85,13 @@ export class PrismaPasskeyRepo extends TenantRepository implements PasskeyRepo {
     { authUserId, sessionId }: PasskeySessionOfLogin,
     confirmation: PasskeyConfirmation,
     counter: number,
-  ): Promise<void> {
-    await this.prisma.passkeySession.update({ where: { sessionId }, data: confirmation });
+  ): Promise<boolean> {
     await this.prisma.passkey.updateMany({
       where: { id: confirmation.passkeyId, authUserId, counter: { lte: counter } },
       data: { counter, lastUsedAt: confirmation.confirmedAt },
     });
+    const { count } = await this.prisma.passkeySession.updateMany({ where: { sessionId }, data: confirmation });
+    return count > 0;
   }
 
   async findConfirmation(sessionId: string, since: Date): Promise<PasskeyConfirmation | null> {

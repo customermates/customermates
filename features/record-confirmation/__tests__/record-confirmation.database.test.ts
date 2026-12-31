@@ -413,7 +413,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     },
   });
 
-  it("asks in the app before the follow-up record of a meeting starts with the protected value", async () => {
+  it("creates a meeting in the app without its follow-up record until the protected value it starts with is confirmed", async () => {
     const { scheduleMeetingAction } = await import(
       "@/app/[locale]/(protected)/w/[workspace]/calendar/schedule-actions"
     );
@@ -435,6 +435,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
           behavior: { kind: "input" },
           required: false,
           multiple: false,
+          options: [],
           position: 22,
         },
       },
@@ -525,13 +526,22 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     const stored = async () =>
       (await client.query('SELECT 1 FROM "RecordConfirmationRule" WHERE "fieldId" = $1', [fieldId])).rowCount;
 
-    await configure(browser, [{ operation: "delete", target: { kind: "field", id: fieldId } }]);
+    const { trashBatchId } = await configure(browser, [
+      { operation: "delete", target: { kind: "field", id: fieldId } },
+    ]);
     expect(await stored()).toBe(1);
 
-    await client.query('DELETE FROM "RecordFieldDefinition" WHERE "companyId" = $1 AND "id" = $2', [
-      tenant.companyId,
-      fieldId,
+    const { rows } = await client.query<{ id: string }>('SELECT "id" FROM "TrashItem" WHERE "batchId" = $1', [
+      trashBatchId,
     ]);
+    const itemIds = rows.map((item) => item.id);
+    const deleted = await inBrowser(browser, async () => {
+      const preview = await di.getPreviewTrashDeletionInteractor().invoke({ itemIds });
+      if (!preview.ok) throw new Error(JSON.stringify(preview));
+      return di.getDeleteTrashPermanentlyInteractor().invoke({ itemIds, expectedImpactHash: preview.data.impactHash });
+    });
+    expect(deleted).toMatchObject({ ok: true, data: { deletedItemIds: itemIds } });
+    revision = await readRevision(browser);
     expect(await stored()).toBe(0);
   });
 
@@ -818,6 +828,22 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
     const { rowCount } = await client.query('SELECT 1 FROM "Passkey" WHERE "authUserId" = $1', [owner.authUserId]);
     expect(rowCount).toBe(0);
+  });
+
+  it("accepts a confirmation only while the session that gives it exists", async () => {
+    const { PasskeyCeremonyService } = await import("@/features/passkey/passkey-ceremony.service");
+    const { browser, passkey } = await protectedBrowser();
+    const checking = vi.spyOn(PasskeyCeremonyService.prototype, "confirmedCounter").mockImplementationOnce(async () => {
+      await client.query('DELETE FROM "AuthSession" WHERE "id" = $1', [browser.sessionId]);
+      return 1;
+    });
+
+    try {
+      expect(await confirm(browser, passkey)).toMatchObject(refusedWith("permissionDenied"));
+      expect(checking).toHaveBeenCalledOnce();
+    } finally {
+      checking.mockRestore();
+    }
   });
 
   it("forgets a confirmation when its passkey is removed", async () => {

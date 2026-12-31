@@ -41,9 +41,10 @@ export class FinishPasskeyConfirmationInteractor extends AuthenticatedInteractor
     const counter = await this.ceremony.confirmedCounter(response, challenge, passkey);
     if (counter === null) return failConflict(this.ceremony.refusal(response));
 
-    await runInTransaction(() =>
+    const saved = await runInTransaction(() =>
       this.repo.saveConfirmation(login, { passkeyId: passkey.id, confirmedAt: now }, counter),
     );
+    if (!saved) return failAuthorization(CustomErrorCode.permissionDenied);
     return { ok: true as const, data: true };
   }
 }
