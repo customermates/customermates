@@ -189,7 +189,7 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
   const openingReserve = openingReserveMicrocents(flags);
   if (openingReserve > capMicrocents)
     throw new Error(
-      `--advanced needs a cap of at least US$${(Math.ceil(microcentsToUsd(openingReserve) * 100) / 100).toFixed(2)}: an advanced turn starts only when its whole opening reservation is covered, so a smaller cap makes every case fall back to the standard model.`,
+      `--advanced needs a cap of at least US$${(Math.ceil(microcentsToUsd(openingReserve) * 100) / 100).toFixed(2)}: an advanced turn starts only when its first round and a second round are covered, so a smaller cap makes every case fall back to the standard model.`,
     );
   const prisma = await createClient(environment.databaseUrl);
   const budgetRunId = randomUUID();

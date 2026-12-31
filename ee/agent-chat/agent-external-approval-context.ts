@@ -28,6 +28,9 @@ type PersonFields = {
 
 const PERSON_LABEL_MAX = 120;
 const PERSON_HANDLE_MAX = 100;
+const LOOKALIKE_SCRIPTS = /[\p{Script=Cyrillic}\p{Script=Greek}]/u;
+const PERSON_NAME_BRACKETS_AND_BLANKS =
+  /[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}<>\u00AB\u00BB\u2039\u203A\u239B-\u23AD\u2474-\u2487\u249C-\u24B5\u2800\uFFFC\uFFFD\u{1F110}-\u{1F129}]/gu;
 
 function personLabel(value: PersonFields | null | undefined): string | null {
   if (!value) return null;
@@ -53,12 +56,13 @@ function personWithHandle(value: PersonFields): string | null {
   const handle = requiredString(value.public_identifier);
   if (!handle || handle.length > PERSON_HANDLE_MAX) return null;
   if (!/^[\p{L}\p{N}._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
+  if (/\p{Script=Latin}/u.test(handle) && LOOKALIKE_SCRIPTS.test(handle)) return null;
   const name = (personLabel({ ...value, public_identifier: null }) ?? "")
     .toWellFormed()
-    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800\uFFFD]/gu, " ")
+    .replace(PERSON_NAME_BRACKETS_AND_BLANKS, " ")
     .replace(/\s+/g, " ")
     .trim();
-  if (!name || name === handle) return handle;
+  if (!/[\p{L}\p{N}]/u.test(name) || name === handle) return handle;
   const room = PERSON_LABEL_MAX - handle.length - 3;
   return `${name.length > room ? `${cutWithinLength(name, room - 1)}…` : name} (${handle})`;
 }

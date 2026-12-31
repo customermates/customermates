@@ -857,12 +857,13 @@ describe("agent-turn hosted-AI provider gates", () => {
 
   it.each([
     ["chat", 1, 0],
+    ["chat", 1.75, 0],
     ["chat", 2, 1],
     ["chat", 3, undefined],
     ["routine", 1, 0],
     ["routine", 2, 1],
     ["routine", 3, undefined],
-  ] as const)("funds %s retries from %i held round envelopes", async (surface, envelopes, maxRetries) => {
+  ] as const)("funds %s retries from %d held round envelopes", async (surface, envelopes, maxRetries) => {
     state.runTools = ({ prepared, messages }) => {
       if (maxRetries === undefined) expect(prepared).not.toHaveProperty("maxRetries");
       else expect(prepared).toHaveProperty("maxRetries", maxRetries);

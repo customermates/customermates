@@ -2051,9 +2051,9 @@ describe("agent tools", () => {
 
       executeMcp.mockClear();
       trashHarness.read.mockRejectedValue(new Error("Trash is down"));
-      await Promise.resolve()
-        .then(() => execute(held.manage_trash, restore, "restore-unreadable"))
-        .catch(() => undefined);
+      await expect(
+        Promise.resolve().then(() => execute(held.manage_trash, restore, "restore-unreadable")),
+      ).rejects.toThrow("The assistant tool could not be completed.");
       expect(executeMcp).not.toHaveBeenCalled();
       expect(requestApproval).not.toHaveBeenCalled();
 

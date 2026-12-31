@@ -1,6 +1,6 @@
 import { AGENT_MICROCENTS_PER_USD } from "@/core/commercial/agent-credits";
 import { AGENT_ANSWER_MODE_STANDARD_BY_USAGE } from "@/ee/agent-chat/agent-answer-mode";
-import { AGENT_RESERVATION_ROUNDS_AHEAD, agentRoundWorstCaseMicrocents } from "@/ee/agent-chat/agent-budget-policy";
+import { agentSecondRoundAdmissionMicrocents } from "@/ee/agent-chat/agent-budget-policy";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 
 export type CaseRow = {
@@ -35,7 +35,7 @@ export function nextCaseReserveMicrocents(rows: readonly CaseRow[]) {
 }
 
 export function advancedOpeningReserveMicrocents() {
-  return agentRoundWorstCaseMicrocents(AGENT_MODELS.chatAdvanced) * AGENT_RESERVATION_ROUNDS_AHEAD;
+  return agentSecondRoundAdmissionMicrocents({ model: AGENT_MODELS.chatAdvanced });
 }
 
 export function openingReserveMicrocents(flags: { advanced: boolean; expectFallback: boolean }) {

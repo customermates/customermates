@@ -86,6 +86,14 @@ describe("resolved agent approval targets", () => {
     ["Ines\u3164Haller\u115f", "Ines Haller (mallory-77)"],
     ["Ines\u2800Haller\ud83d", "Ines Haller (mallory-77)"],
     ["\u2800\u2800", "mallory-77"],
+    ["\u{1D159}\u{1D159}", "mallory-77"],
+    ["\uFFFC", "mallory-77"],
+    ["\u0301", "mallory-77"],
+    ["Ines Haller \u239Bines-haller\u239E", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller <ines-haller>", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller \u2039ines-haller\u203A", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller \u24A4\u24A9\u24A0\u24AE", "Ines Haller (mallory-77)"],
+    ["Aoife O\u2019Brien", "Aoife O\u2019Brien (mallory-77)"],
   ])(
     "keeps a handle that the name %j pretends to carry out of the brackets that hold the real one",
     async (name, shown) => {
@@ -100,6 +108,24 @@ describe("resolved agent approval targets", () => {
       expect(reason).toBeNull();
     },
   );
+
+  it("names a person whose handle is written in one script other than Latin", async () => {
+    reads.profile.mockResolvedValue({
+      ok: true,
+      data: {
+        id: "provider-ines",
+        display_name: "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430",
+        public_identifier: "\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-77",
+      },
+    });
+
+    const { resolved, reason } = await refusal();
+
+    expect(resolved.activity.consequence?.target).toBe(
+      "\u041c\u0430\u0440\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u0430 (\u043c\u0430\u0440\u0438\u044f-\u0438\u0432\u0430\u043d\u043e\u0432\u0430-77)",
+    );
+    expect(reason).toBeNull();
+  });
 
   it("keeps the whole handle when the name is too long for the card", async () => {
     const handle = `ines-${"a".repeat(80)}`;
@@ -145,6 +171,10 @@ describe("resolved agent approval targets", () => {
     [
       "the handle carries a letter that shows as a blank",
       { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines\u3164haller" } },
+    ],
+    [
+      "the handle mixes Latin letters with a look-alike from another script",
+      { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines-h\u0430ller" } },
     ],
     [
       "the handle would not be shown as the provider gave it",

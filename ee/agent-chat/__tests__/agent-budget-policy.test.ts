@@ -10,7 +10,9 @@ import {
   agentContextTokensToBytes,
   agentNextRoundContextBytes,
   agentPendingToolResultBytes,
+  agentRoundExpectedSizeMicrocentsForContextBytes,
   agentRoundReserveMicrocents,
+  agentSecondRoundAdmissionMicrocents,
   agentToolResultText,
   agentFundedRetryCount,
   agentWebSearchReserveMicrocents,
@@ -206,37 +208,120 @@ describe("agent turn credit budget", () => {
     expect(resolveAgentTurnBudget({ model: BALANCED, availableMicrocents: perRound })).not.toBeNull();
   });
 
-  it("admits a model that needs its whole opening reservation only when all of it fits, to the microcent", () => {
+  it("admits a model that needs a second round only when a round at the context's expected size fits on top of the first, to the microcent", () => {
     const perRound = agentRoundWorstCaseMicrocents(ADVANCED);
-    const whole = perRound * AGENT_RESERVATION_ROUNDS_AHEAD;
+    const secondRound = agentRoundExpectedSizeMicrocentsForContextBytes(
+      ADVANCED,
+      agentContextTokensToBytes(ADVANCED.maxContextTokens),
+    );
+    const floor = perRound + secondRound;
 
+    expect(secondRound).toBe(Math.ceil((67_500 * 4.4 + ADVANCED.maxOutputTokens * 11) * 100));
+    expect(secondRound).toBeLessThan(perRound);
+    expect(agentSecondRoundAdmissionMicrocents({ model: ADVANCED })).toBe(floor);
     expect(
-      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole - 1, requireFullReservation: true }),
+      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: floor - 1, requireSecondRound: true }),
     ).toBeNull();
-    expect(resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole - 1 })).toMatchObject({
-      reservedMicrocents: whole - 1,
+    expect(resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: floor - 1 })).toMatchObject({
+      reservedMicrocents: floor - 1,
     });
     expect(
-      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: whole, requireFullReservation: true }),
+      resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents: floor, requireSecondRound: true }),
     ).toMatchObject({
       modelSpec: "anthropic/claude-sonnet-5.6",
-      reservedMicrocents: whole,
+      reservedMicrocents: floor,
       roundReserveMicrocents: perRound,
       reasoningEffort: "low",
     });
   });
 
-  it("counts the request's own context and every search it may run into the whole opening reservation", () => {
+  it("still reserves two worst-case rounds for a model that needs a second round whenever the allowance has them", () => {
+    const perRound = agentRoundWorstCaseMicrocents(ADVANCED);
+    const whole = perRound * AGENT_RESERVATION_ROUNDS_AHEAD;
+    const floor = agentSecondRoundAdmissionMicrocents({ model: ADVANCED });
+
+    expect(floor).toBeLessThan(whole);
+    for (const availableMicrocents of [floor, whole - 1, whole, 500 * CREDIT]) {
+      expect(
+        resolveAgentTurnBudget({ model: ADVANCED, availableMicrocents, requireSecondRound: true })?.reservedMicrocents,
+      ).toBe(Math.min(availableMicrocents, whole));
+    }
+  });
+
+  it("counts the request's own context and every search it may run into the second-round floor", () => {
     const requiredContextBytes = agentContextTokensToBytes(20_000);
     const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, requiredContextBytes);
+    const secondRound = agentRoundExpectedSizeMicrocentsForContextBytes(ADVANCED, requiredContextBytes);
     const webSearchReserveMicrocents = agentWebSearchReserveMicrocents(agentWebSearchCallLimit("chat"));
     const whole = Math.max(firstRound * AGENT_RESERVATION_ROUNDS_AHEAD, firstRound + webSearchReserveMicrocents);
-    const request = { model: ADVANCED, requiredContextBytes, webSearchReserveMicrocents, requireFullReservation: true };
+    const floor = firstRound + secondRound;
+    const request = { model: ADVANCED, requiredContextBytes, webSearchReserveMicrocents, requireSecondRound: true };
 
     expect(firstRound).toBeLessThan(agentRoundWorstCaseMicrocents(ADVANCED));
-    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: whole - 1 })).toBeNull();
-    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: whole })?.reservedMicrocents).toBe(whole);
+    expect(secondRound).toBeGreaterThan(webSearchReserveMicrocents);
+    expect(agentSecondRoundAdmissionMicrocents(request)).toBe(floor);
+    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: floor - 1 })).toBeNull();
+    expect(resolveAgentTurnBudget({ ...request, availableMicrocents: floor })?.reservedMicrocents).toBe(floor);
     expect(resolveAgentTurnBudget({ ...request, availableMicrocents: 500 * CREDIT })?.reservedMicrocents).toBe(whole);
+  });
+
+  it("keeps every search a turn may run inside the second-round floor when searches cost more than the round", () => {
+    const requiredContextBytes = agentContextTokensToBytes(20_000);
+    const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, requiredContextBytes);
+    const webSearchReserveMicrocents = firstRound * 3;
+    const request = { model: ADVANCED, requiredContextBytes, webSearchReserveMicrocents, requireSecondRound: true };
+
+    expect(agentSecondRoundAdmissionMicrocents(request)).toBe(firstRound + webSearchReserveMicrocents);
+    expect(
+      resolveAgentTurnBudget({ ...request, availableMicrocents: firstRound + webSearchReserveMicrocents - 1 }),
+    ).toBeNull();
+    expect(
+      resolveAgentTurnBudget({ ...request, availableMicrocents: firstRound + webSearchReserveMicrocents })
+        ?.reservedMicrocents,
+    ).toBe(firstRound + webSearchReserveMicrocents);
+  });
+
+  it("prices the second round of the measured chat contexts below the worst case and never above it", () => {
+    const measured = [
+      { contextBytes: 124_722, floorCredits: 65.95, wholeCredits: 75.1 },
+      { contextBytes: 170_177, floorCredits: 82.62, wholeCredits: 95.1 },
+    ];
+
+    for (const { contextBytes, floorCredits, wholeCredits } of measured) {
+      const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, contextBytes);
+      const floor = agentSecondRoundAdmissionMicrocents({ model: ADVANCED, requiredContextBytes: contextBytes });
+
+      expect(floor / CREDIT).toBeCloseTo(floorCredits, 1);
+      expect((firstRound * AGENT_RESERVATION_ROUNDS_AHEAD) / CREDIT).toBeCloseTo(wholeCredits, 1);
+    }
+    expect(agentRoundExpectedSizeMicrocentsForContextBytes(ADVANCED, 1)).toBe(
+      agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, 1),
+    );
+  });
+
+  it("never reserves more than the allowance has and always covers the first round at its worst case", () => {
+    const contexts = [1, 24_000, 124_722, 170_177, agentContextTokensToBytes(ADVANCED.maxContextTokens)];
+
+    for (const requiredContextBytes of contexts) {
+      const firstRound = agentRoundWorstCaseMicrocentsForContextBytes(ADVANCED, requiredContextBytes);
+      const floor = agentSecondRoundAdmissionMicrocents({ model: ADVANCED, requiredContextBytes });
+
+      expect(floor).toBeGreaterThanOrEqual(firstRound);
+      expect(floor).toBeLessThanOrEqual(firstRound * AGENT_RESERVATION_ROUNDS_AHEAD);
+      for (const availableMicrocents of [floor, floor + 1, firstRound * 2, firstRound * 3]) {
+        const budget = resolveAgentTurnBudget({
+          model: ADVANCED,
+          availableMicrocents,
+          requiredContextBytes,
+          requireSecondRound: true,
+        });
+        if (!budget) throw new Error("Expected an admitted turn.");
+
+        expect(budget.reservedMicrocents).toBeLessThanOrEqual(availableMicrocents);
+        expect(agentRoundReserveMicrocents(budget, requiredContextBytes)).toBe(firstRound);
+        expect(budget.reservedMicrocents).toBeGreaterThanOrEqual(firstRound);
+      }
+    }
   });
 
   it("reserves a round of the advanced model at its own price, twenty times a standard round", () => {

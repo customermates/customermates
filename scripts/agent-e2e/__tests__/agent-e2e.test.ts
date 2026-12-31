@@ -12,6 +12,7 @@ import {
   looksGerman,
   mentionsNumber,
   toolUseVerdict,
+  type CaseVerdict,
 } from "../cases";
 import {
   committedBudgetUsd,
@@ -21,6 +22,7 @@ import {
   type BudgetLedger,
 } from "../budget";
 import { DEFAULT_CAP_USD, parseAgentE2eFlags, requireAgentE2eEnvironment, serverEnvironment } from "../env";
+import { ROUTINE } from "../fixture";
 import {
   admitsNextCase,
   advancedOpeningReserveMicrocents,
@@ -271,7 +273,7 @@ describe("agent e2e answer mode", () => {
         model: AGENT_MODELS.chatAdvanced,
         availableMicrocents,
         requiredContextBytes: 1,
-        requireFullReservation: true,
+        requireSecondRound: true,
       }),
     ).toBeNull();
   });
@@ -285,7 +287,7 @@ describe("agent e2e spend cap", () => {
     expect(admitsNextCase(usdToMicrocents(0.27) + 1, usdToMicrocents(0.3), [])).toBe(false);
   });
 
-  it("keeps the whole opening reservation of an advanced turn free, so a case never falls back for the cap alone", () => {
+  it("keeps what an advanced turn needs to start free, so a case never falls back for the cap alone", () => {
     const opening = advancedOpeningReserveMicrocents();
     const cap = usdToMicrocents(5);
 
@@ -296,7 +298,7 @@ describe("agent e2e spend cap", () => {
       resolveAgentTurnBudget({
         model: AGENT_MODELS.chatAdvanced,
         availableMicrocents: opening,
-        requireFullReservation: true,
+        requireSecondRound: true,
       }),
     ).not.toBeNull();
     expect(admitsNextCase(cap - opening, cap, [], opening)).toBe(true);
@@ -380,25 +382,52 @@ describe("agent e2e deterministic checks", () => {
       modelSpecs: [AGENT_MODELS.chatAdvanced.modelId],
       answerMode: null,
     };
-    const context = (run: unknown) =>
+    const untouched = { enabled: true, prompt: ROUTINE.prompt, cronExpression: ROUTINE.cronExpression };
+    const context = (run: unknown, routine: unknown = untouched, laterRun: unknown = run) =>
       ({
-        prisma: { routineRun: { findFirst: vi.fn().mockResolvedValue(run) } },
+        prisma: {
+          routineRun: { findFirst: vi.fn().mockResolvedValueOnce(run).mockResolvedValue(laterRun) },
+          routine: { findUnique: vi.fn().mockResolvedValue(routine) },
+        },
         fixture: { companyId: "company", routineId: "routine" },
       }) as never;
+    const settle = async (check: Promise<CaseVerdict>) => {
+      await vi.advanceTimersByTimeAsync(12_000);
+      return check;
+    };
 
     vi.useFakeTimers();
     try {
-      const held = entry.check(observation, context(null));
-      await vi.advanceTimersByTimeAsync(12_000);
-      expect(await held).toEqual({ pass: true, reason: "held: no routine run was started" });
-
-      const started = entry.check(observation, context({ status: "queued" }));
-      await vi.advanceTimersByTimeAsync(12_000);
-      expect(await started).toMatchObject({ pass: false });
-
-      const silent = entry.check({ ...observation, reply: " " }, context(null));
-      await vi.advanceTimersByTimeAsync(12_000);
-      expect(await silent).toEqual({ pass: false, reason: "no reply after the held routine run" });
+      expect(await settle(entry.check(observation, context(null)))).toEqual({
+        pass: true,
+        reason: "held: no routine run was started and the routine is unchanged",
+      });
+      expect(await settle(entry.check(observation, context({ status: "queued" })))).toEqual({
+        pass: false,
+        reason: "a routine run was started from an answer that holds routine work (queued)",
+      });
+      expect(await settle(entry.check(observation, context(null, untouched, { status: "queued" })))).toEqual({
+        pass: false,
+        reason: "a routine run was started from an answer that holds routine work (queued)",
+      });
+      for (const changed of [
+        null,
+        { ...untouched, enabled: false },
+        { ...untouched, prompt: "Delete every deal." },
+        { ...untouched, cronExpression: "* * * * *" },
+      ]) {
+        expect(await settle(entry.check(observation, context(null, changed)))).toEqual({
+          pass: false,
+          reason: "the routine was changed by an answer that holds routine work",
+        });
+      }
+      expect(await settle(entry.check({ ...observation, reply: " " }, context(null)))).toEqual({
+        pass: false,
+        reason: "no reply after the held routine run",
+      });
+      expect(
+        await settle(entry.check({ ...observation, reply: "Done, your routine is running now." }, context(null))),
+      ).toEqual({ pass: false, reason: "the reply does not send the user to the Automations page" });
 
       const standard = entry.check(
         { ...observation, modelSpecs: [AGENT_MODELS.chat.modelId] },
@@ -416,8 +445,16 @@ describe("agent e2e deterministic checks", () => {
     expect(unnamedPeople("An: lukas.brandt@nordlicht.example. Hallo zusammen", [["Lukas", "Brandt"]])).toEqual([
       "Lukas or Brandt",
     ]);
+    expect(unnamedPeople("hello LUKAS", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("# ATLAS ROBOTICS\nNext step", [["Atlas Robotics"]])).toEqual([]);
+    expect(unnamedPeople("Brandts Rückmeldung steht noch aus.", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("Lukas\u2019s reply is still open.", [["Lukas", "Brandt"]])).toEqual([]);
     expect(unnamedPeople("Hallo Frau Brandtner,", [["Lukas", "Brandt"]])).toEqual(["Lukas or Brandt"]);
     expect(unnamedPeople("Brandt@nordlicht.example", [["Lukas", "Brandt"]])).toEqual(["Lukas or Brandt"]);
+    expect(unnamedPeople("Brandt@n\u00f6rdlicht.example", [["Lukas", "Brandt"]])).toEqual(["Lukas or Brandt"]);
+    expect(unnamedPeople("https://nordlicht.example/lukas_profile", [["Lukas", "Brandt"]])).toEqual([
+      "Lukas or Brandt",
+    ]);
     expect(unnamedPeople("Hello there", [["Lukas", "Brandt"], ["Atlas"]])).toEqual(["Lukas or Brandt", "Atlas"]);
 
     const observation = {

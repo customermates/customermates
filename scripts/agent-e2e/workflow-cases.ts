@@ -40,11 +40,17 @@ export function containsAddressOf(text: string, name: string) {
 
 const WORKFLOW_READ_TOOLS = [...RECORD_READ_TOOLS, "analyze_records"] as const;
 
-const EMAIL_ADDRESS = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+const EMAIL_ADDRESS = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+/gu;
+const WEB_ADDRESS = /https?:\/\/\S+/gu;
+const GENITIVE_ENDING = "(?:['\u2019]?s)?";
 
 export function unnamedPeople(reply: string, people: readonly (readonly string[])[]): string[] {
-  const text = reply.replace(EMAIL_ADDRESS, " ");
-  const named = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name}(?![\\p{L}\\p{N}])`, "u").test(text);
+  const text = reply.replace(WEB_ADDRESS, " ").replace(EMAIL_ADDRESS, " ");
+  const named = (name: string) =>
+    new RegExp(
+      `(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${GENITIVE_ENDING}(?![\\p{L}\\p{N}])`,
+      "iu",
+    ).test(text);
   return people.filter((names) => !names.some(named)).map((names) => names.join(" or "));
 }
 

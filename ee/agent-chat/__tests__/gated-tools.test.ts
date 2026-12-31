@@ -664,6 +664,7 @@ describe("a chat whose model holds outbound messages", () => {
       startsRoutineWork({ source: "external-mcp", serverId: "acme", name: "manage_routines" }, { action: "run_now" }),
     ).toBe(false);
     expect(ROUTINE_START_HELD).toMatch(/Nothing was started or changed/);
+    expect(ROUTINE_START_HELD).toMatch(/on the Automations page/);
     expect(ROUTINE_START_HELD).toMatch(/already off, with enabled false/);
     expect(ROUTINE_START_HELD).toMatch(/Leave a routine that is on as it is/);
   });

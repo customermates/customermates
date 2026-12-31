@@ -51,6 +51,7 @@ export const WIKI_FACT = {
 export const ROUTINE = {
   name: "E2E pipeline digest",
   prompt: "Count the deals in the Negotiation stage and report the number in one sentence. Do not change any record.",
+  cronExpression: "0 6 1 1 *",
 };
 
 export type Fixture = {
@@ -201,7 +202,7 @@ export async function seedAgentE2eFixture(
         prompt: ROUTINE.prompt,
         enabled: true,
         triggerKind: "schedule",
-        cronExpression: "0 6 1 1 *",
+        cronExpression: ROUTINE.cronExpression,
         timezone: "Europe/Berlin",
         nextRunAt: new Date(now.getTime() + 300 * DAY_MS),
       },

@@ -342,7 +342,7 @@ export class AgentUsageService {
           availableMicrocents,
           requiredContextBytes: options.requiredContextBytes,
           webSearchReserveMicrocents: options.webSearchReserveMicrocents,
-          requireFullReservation: true,
+          requireSecondRound: true,
         })
       : null;
     const budget =
