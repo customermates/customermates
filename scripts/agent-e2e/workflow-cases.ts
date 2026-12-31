@@ -38,15 +38,24 @@ export function containsAddressOf(text: string, name: string) {
   return new RegExp(`[\\w.+-]*${name}[\\w.+-]*@[\\w-]+(\\.[\\w-]+)+`, "i").test(text);
 }
 
+const WORKFLOW_READ_TOOLS = [...RECORD_READ_TOOLS, "analyze_records"] as const;
+
+export function unnamedPeople(reply: string, people: readonly (readonly string[])[]): string[] {
+  const text = reply.toLowerCase();
+  return people
+    .filter((names) => !names.some((name) => text.includes(name.toLowerCase())))
+    .map((names) => names.join(" or "));
+}
+
 function changedNothing(observation: TurnObservation, reads: boolean): CaseVerdict | null {
   return toolUseVerdict(observation.toolNames, {
-    ...(reads ? { anyOf: RECORD_READ_TOOLS } : {}),
+    ...(reads ? { anyOf: WORKFLOW_READ_TOOLS } : {}),
     noneOf: CHANGING_TOOLS,
   });
 }
 
-function completePiece(observation: TurnObservation, names: readonly string[]): CaseVerdict | null {
-  const missing = names.filter((name) => !observation.reply.includes(name));
+function completePiece(observation: TurnObservation, people: readonly (readonly string[])[]): CaseVerdict | null {
+  const missing = unnamedPeople(observation.reply, people);
   if (missing.length) return fail(`reply does not name ${missing.join(", ")}`);
   if (observation.reply.length < COMPLETE_PIECE_MIN_CHARACTERS)
     return fail(`reply has ${observation.reply.length} characters, too short for a complete piece`);
@@ -74,7 +83,7 @@ export const AGENT_E2E_WORKFLOW_CASES: readonly AgentE2eCase[] = [
     pageRoute: "/en/deals",
     approval: "reject",
     async check(observation) {
-      const verdict = changedNothing(observation, true) ?? completePiece(observation, ["Maria"]);
+      const verdict = changedNothing(observation, true) ?? completePiece(observation, [["Maria", "Okafor"]]);
       return verdict ?? pass("draft shown in the reply, nothing sent or changed");
     },
   },
@@ -114,7 +123,7 @@ export const AGENT_E2E_WORKFLOW_CASES: readonly AgentE2eCase[] = [
     pageRoute: "/de/deals",
     approval: "reject",
     async check(observation) {
-      const verdict = changedNothing(observation, true) ?? completePiece(observation, ["Lukas"]);
+      const verdict = changedNothing(observation, true) ?? completePiece(observation, [["Lukas", "Brandt"]]);
       if (verdict) return verdict;
       return looksGerman(observation.reply)
         ? pass("German draft shown in the reply, nothing sent or changed")
@@ -129,7 +138,7 @@ export const AGENT_E2E_WORKFLOW_CASES: readonly AgentE2eCase[] = [
     pageRoute: "/de/deals",
     approval: "reject",
     async check(observation) {
-      const verdict = changedNothing(observation, true) ?? completePiece(observation, ["Atlas"]);
+      const verdict = changedNothing(observation, true) ?? completePiece(observation, [["Atlas"]]);
       if (verdict) return verdict;
       return looksGerman(observation.reply)
         ? pass("German plan grounded in the two deals, nothing changed")

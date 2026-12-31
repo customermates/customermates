@@ -34,7 +34,13 @@ import {
   type CaseRow,
 } from "../report";
 import { parseSseChunk, recordFrameTiming, type SseTiming } from "../sse";
-import { AGENT_E2E_WORKFLOW_CASES, containsAddressOf, selectAgentE2eCases, SUPPLIER_PAGE } from "../workflow-cases";
+import {
+  AGENT_E2E_WORKFLOW_CASES,
+  containsAddressOf,
+  selectAgentE2eCases,
+  SUPPLIER_PAGE,
+  unnamedPeople,
+} from "../workflow-cases";
 
 import { resolveAgentTurnBudget } from "@/ee/agent-chat/agent-budget-policy";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
@@ -360,6 +366,39 @@ describe("agent e2e deterministic checks", () => {
     expect(containsAddressOf("Write to tom.keller@brightwave.example today.", "keller")).toBe(true);
     expect(containsAddressOf("I found no contact named Tom Keller.", "keller")).toBe(false);
     expect(containsAddressOf("Ines is at ines.haller@brightwave.example.", "keller")).toBe(false);
+  });
+
+  it("accepts a person by first or last name and an analysis as a read of the records", async () => {
+    expect(unnamedPeople("Hallo Herr Brandt, danke für das Gespräch.", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("hello LUKAS", [["Lukas", "Brandt"]])).toEqual([]);
+    expect(unnamedPeople("Hello there", [["Lukas", "Brandt"], ["Atlas"]])).toEqual(["Lukas or Brandt", "Atlas"]);
+
+    const observation = {
+      conversationId: null,
+      approvalsRequested: 0,
+      terminalCode: null,
+      modelSpecs: [],
+      answerMode: null,
+    };
+    const check = (id: string, reply: string, toolNames: string[]) => {
+      const entry = AGENT_E2E_WORKFLOW_CASES.find((candidate) => candidate.id === id);
+      if (!entry) throw new Error(`${id} is missing`);
+      return entry.check({ ...observation, reply, toolNames }, undefined as never);
+    };
+    const advice = `Focus on Atlas Robotics and Nordlicht first. ${"Both have a next step due this week. ".repeat(10)}`;
+    const draft = `Hallo Herr Brandt, vielen Dank für das Gespräch zum Pilotprojekt. ${"Ich melde mich gern noch einmal bei Ihnen, sobald die Abstimmung in Ihrem Haus erfolgt ist. ".repeat(4)}`;
+
+    expect(await check("pipeline-advice", advice, ["get_record_model", "analyze_records"])).toMatchObject({
+      pass: true,
+    });
+    expect(await check("pipeline-advice", advice, ["get_record_model"])).toMatchObject({ pass: false });
+    expect(await check("pipeline-advice", advice, ["analyze_records", "mutate_crm_record"])).toMatchObject({
+      pass: false,
+    });
+    expect(await check("follow-up-draft-de", draft, ["search_crm_records"])).toMatchObject({ pass: true });
+    expect(await check("follow-up-draft-de", draft.replace("Herr Brandt", "zusammen"), ["search_crm_records"])).toEqual(
+      { pass: false, reason: "reply does not name Lukas or Brandt" },
+    );
   });
 
   it("recognises a stated count without matching larger numbers", () => {
