@@ -145,6 +145,7 @@ export const RecordEventPayloadSchema = z
   .strict();
 
 export type RecordConfirmation = z.infer<typeof RecordConfirmationSchema>;
+export type RecordConfirmationMark = z.infer<typeof RecordConfirmationMarkSchema>;
 export type RecordHistoryValue = z.infer<typeof RecordHistoryValueSchema>;
 export type RecordHistorySnapshot = z.infer<typeof RecordHistorySnapshotSchema>;
 export type RecordJournalEntry = z.infer<typeof RecordJournalEntrySchema>;

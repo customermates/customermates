@@ -4474,6 +4474,60 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     },
   );
 
+  it("finishes a staged change that carries a confirmation with the mark, only where the confirmed value is new", async () => {
+    const f = await fixture();
+    const stage = (key: string): RecordScalar => ({ kind: "select", value: f.id(`deal.stage.${key}`) });
+    const open = await f.create("deal", "Open deal", [["deal.stage", stage("new")]]);
+    const won = await f.create("deal", "Won deal", [["deal.stage", stage("won")]]);
+    const targets = await Promise.all(
+      [open, won].map(async (ref) => ({ ref, expectedVersion: (await f.readRecord(ref)).version })),
+    );
+    const operationId = randomUUID();
+    const idempotencyKey = randomUUID();
+    const by = { at: new Date().toISOString(), userId: f.admin.id, passkeyId: randomUUID() };
+    await f.run(() =>
+      runInTransaction(async () => {
+        await f.repo.createOperation({
+          id: operationId,
+          userId: f.admin.id,
+          kind: "mutation",
+          expectedRevision: 1,
+          request: {
+            expectedRevision: 1,
+            idempotencyKey,
+            mutation: {
+              action: "updateMany",
+              targets,
+              fields: [
+                { fieldId: f.id("deal.name"), value: textValue("Renewal") },
+                { fieldId: f.id("deal.stage"), value: stage("won") },
+              ],
+            },
+          },
+        });
+        await f.repo.stageRow(operationId, "context", "cause", {
+          kind: "mutation",
+          operationId,
+          confirmation: { ...by, choices: [{ fieldId: f.id("deal.stage"), optionId: f.id("deal.stage.won") }] },
+        });
+      }),
+    );
+
+    let done = false;
+    for (let step = 0; step < 40 && !done; step++) done = (await f.run(() => f.worker().advance(operationId))).done;
+
+    expect(await f.run(() => f.repo.getOperation(operationId))).toMatchObject({ state: "completed" });
+    const events = await f.run(() =>
+      prisma.eventLog.findMany({
+        where: { companyId: f.company.id, causeId: idempotencyKey, kind: "record.updated" },
+      }),
+    );
+    const payloads = new Map(events.map((event) => [event.subjectId, event.payload]));
+    expect([...payloads.keys()].sort()).toEqual([open.recordId, won.recordId].sort());
+    expect(payloads.get(open.recordId)).toMatchObject({ confirmation: { ...by, fieldIds: [f.id("deal.stage")] } });
+    expect(payloads.get(won.recordId)).not.toHaveProperty("confirmation");
+  });
+
   it("delivers removal events to the assigned owner without making deleted history public", async () => {
     const f = await fixture();
     const subscription = await subscribeRecordEvents(f, {
