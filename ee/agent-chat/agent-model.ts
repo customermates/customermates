@@ -36,7 +36,6 @@ const MODELS_CHECKED_FOR_ZERO_DATA_RETENTION: ReadonlySet<string> = new Set([
 ]);
 
 const MODELS_THAT_ALWAYS_THINK: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
-const MODELS_THAT_REJECT_EDITED_THINKING_HISTORY: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
 const MODELS_THAT_CONFIRM_OUTBOUND_MESSAGES: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
 const THINKING_EFFORTS: ReadonlySet<string> = new Set(["low", "medium", "high", "xhigh"]);
 
@@ -50,10 +49,6 @@ function assertZeroDataRetention(label: string, modelId: string) {
 
 export function agentModelAlwaysThinks(modelId: string) {
   return MODELS_THAT_ALWAYS_THINK.has(modelId);
-}
-
-export function agentModelRejectsEditedThinkingHistory(modelId: string) {
-  return MODELS_THAT_REJECT_EDITED_THINKING_HISTORY.has(modelId);
 }
 
 export function agentModelConfirmsOutboundMessages(modelId: string) {
