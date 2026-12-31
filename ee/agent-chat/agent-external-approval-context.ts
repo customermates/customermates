@@ -38,17 +38,21 @@ const PERSON_NAME_BRACKETS_AND_BLANKS =
   /[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}<>\u00AB\u00BB\u2039\u203A\u239B-\u23B1\u2800\uFFFC\uFFFD]/gu;
 
 const HANDLE_SUFFIX = /-[0-9a-f]*\d[0-9a-f]*$/u;
-const COMPATIBILITY_LETTERS_KEPT = /[\u0587\u0E33]/u;
+const COMPATIBILITY_LETTERS_KEPT = /[\u0587\u0E33]/gu;
+const APOSTROPHE_LETTERS = /[\u02BB\u02BC]/u;
 
 function mixesLookalikeScripts(handle: string): boolean {
-  const letters = [...handle.replace(HANDLE_SUFFIX, "")].filter((symbol) => /\p{L}/u.test(symbol));
+  const letters = [...handle.replace(HANDLE_SUFFIX, "")].filter(
+    (symbol) => /\p{L}/u.test(symbol) && !APOSTROPHE_LETTERS.test(symbol),
+  );
   return LOOKALIKE_SCRIPTS.some(
     (script) => letters.some((letter) => script.test(letter)) && !letters.every((letter) => script.test(letter)),
   );
 }
 
 function hasCompatibilityForm(handle: string): boolean {
-  return [...handle].some((symbol) => symbol.normalize("NFKC") !== symbol && !COMPATIBILITY_LETTERS_KEPT.test(symbol));
+  const checked = handle.replace(COMPATIBILITY_LETTERS_KEPT, "");
+  return checked.normalize("NFKC") !== checked;
 }
 
 function personLabel(value: PersonFields | null | undefined): string | null {
@@ -74,7 +78,7 @@ function cutWithinLength(value: string, max: number): string {
 function personWithHandle(value: PersonFields): string | null {
   const handle = requiredString(value.public_identifier);
   if (!handle || handle.length > PERSON_HANDLE_MAX) return null;
-  if (!/^[\p{L}\p{N}._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
+  if (!/^[\p{L}0-9._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
   if (hasCompatibilityForm(handle) || mixesLookalikeScripts(handle)) return null;
   const name = (personLabel({ ...value, public_identifier: null }) ?? "")
     .toWellFormed()

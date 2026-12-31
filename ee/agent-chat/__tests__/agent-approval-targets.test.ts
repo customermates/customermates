@@ -130,6 +130,9 @@ describe("resolved agent approval targets", () => {
     ["Gevorg Sargsyan", "\u0563\u0587\u0578\u0580\u0563-5a1b"],
     ["\u7530\u4E2D \u592A\u90CE", "\u7530\u4E2D\u30FC\u592A\u90CE"],
     ["Ay\u015Fe Y\u0131ld\u0131z", "ay\u015Fe-y\u0131ld\u0131z"],
+    ["Kham", "\u0E04\u0E33"],
+    ["Ka\u02BBiulani Kealoha", "ka\u02BBiulani-kealoha"],
+    ["\uAC01", "\uAC01-77"],
   ])("names %s, whose handle is written in one script before its suffix", async (name, handle) => {
     reads.profile.mockResolvedValue({
       ok: true,
@@ -220,6 +223,10 @@ describe("resolved agent approval targets", () => {
     ["a suffix that is not at the end", "\u043c\u0430\u0440\u0438\u044f-5a1b-ines"],
     ["a Coptic letter in a Latin word", "ines-h\u2C9Fller"],
     ["a letter that looks like a hyphen", "ines\u30FChaller"],
+    ["a digit of another script", "t\u1040m-br\u1040wn"],
+    ["an ideographic zero", "t\u3007m-brown"],
+    ["Hangul letters that only compose together", "\u1100\u1161\u11A8"],
+    ["an Armenian ligature next to a Latin letter", "ines-h\u0587ller"],
     [
       "mathematical letters",
       "\u{1D422}\u{1D427}\u{1D41E}\u{1D42C}-\u{1D421}\u{1D41A}\u{1D425}\u{1D425}\u{1D41E}\u{1D42B}",
