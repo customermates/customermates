@@ -47,13 +47,7 @@ export const PasskeyModal = observer(function PasskeyModal({ store }: { store: P
             />
           </AppCardBody>
 
-          <UnsavedChangesBar
-            compact
-            creating
-            anchorScope="passkey"
-            saveLabel={t("Passkeys.addConfirm")}
-            store={store}
-          />
+          <UnsavedChangesBar creating anchorScope="passkey" saveLabel={t("Passkeys.addConfirm")} store={store} />
         </AppCard>
       </AppForm>
     </AppModal>

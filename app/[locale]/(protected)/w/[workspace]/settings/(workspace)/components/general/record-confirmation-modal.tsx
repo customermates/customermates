@@ -101,7 +101,6 @@ export const RecordConfirmationModal = observer(function RecordConfirmationModal
           </AppCardBody>
 
           <UnsavedChangesBar
-            compact
             creating
             anchorScope="record-confirmation"
             saveLabel={t("RecordConfirmation.addConfirm")}
