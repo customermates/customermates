@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Conferma con passkey",
       "description": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore. La tua conferma vale 15 minuti in questo browser.",
+      "followUpDescription": "Questo spazio di lavoro chiede una passkey prima che venga creato un follow-up in questa lista. La tua conferma vale 15 minuti in questo browser.",
+      "followUpNoPasskey": "Questo spazio di lavoro chiede una passkey prima che venga creato un follow-up in questa lista, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi pianifica di nuovo la riunione.",
       "noPasskey": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi scegli di nuovo il valore.",
       "openProfile": "Apri Profilo e preferenze",
       "removeDescription": "Questo spazio di lavoro chiede una passkey prima che una protezione venga rimossa. La tua conferma vale 15 minuti in questo browser.",

@@ -381,7 +381,7 @@ export class ScheduleMeetingModalStore extends BaseModalStore<ScheduleMeetingFor
       if (
         !result.ok &&
         result.code === CustomErrorCode.recordConfirmationRequired &&
-        (await this.rootStore.passkeyConfirmationStore.request())
+        (await this.rootStore.passkeyConfirmationStore.request("createFollowUp"))
       )
         result = await scheduleMeetingAction(input);
       if (!result.ok) {

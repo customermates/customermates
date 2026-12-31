@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Bevestigen met passkey",
       "description": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt. Je bevestiging geldt 15 minuten in deze browser.",
+      "followUpDescription": "Deze werkruimte vraagt om een passkey voordat er een vervolgtaak in deze lijst wordt aangemaakt. Je bevestiging geldt 15 minuten in deze browser.",
+      "followUpNoPasskey": "Deze werkruimte vraagt om een passkey voordat er een vervolgtaak in deze lijst wordt aangemaakt, en je hebt er nog geen. Voeg er een toe in je profiel en plan de afspraak daarna opnieuw.",
       "noPasskey": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt, en je hebt er nog geen. Voeg er een toe in je profiel en kies de waarde daarna opnieuw.",
       "openProfile": "Profiel & voorkeuren openen",
       "removeDescription": "Deze werkruimte vraagt om een passkey voordat een beveiliging wordt verwijderd. Je bevestiging geldt 15 minuten in deze browser.",

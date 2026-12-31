@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Confirmer avec la clé d’accès",
       "description": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "followUpDescription": "Cet espace de travail demande une clé d’accès avant qu’un suivi soit créé dans cette liste. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "followUpNoPasskey": "Cet espace de travail demande une clé d’accès avant qu’un suivi soit créé dans cette liste, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis planifiez de nouveau la réunion.",
       "noPasskey": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis choisissez de nouveau la valeur.",
       "openProfile": "Ouvrir Profil et préférences",
       "removeDescription": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée. Votre confirmation vaut 15 minutes dans ce navigateur.",

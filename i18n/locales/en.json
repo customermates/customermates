@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Confirm with passkey",
       "description": "This workspace asks for a passkey before a record takes this value. Your confirmation counts for 15 minutes in this browser.",
+      "followUpDescription": "This workspace asks for a passkey before a follow-up is created in this list. Your confirmation counts for 15 minutes in this browser.",
+      "followUpNoPasskey": "This workspace asks for a passkey before a follow-up is created in this list, and you have none yet. Add one in your profile, then schedule the meeting again.",
       "noPasskey": "This workspace asks for a passkey before a record takes this value, and you have none yet. Add one in your profile, then choose the value again.",
       "openProfile": "Open Profile & preferences",
       "removeDescription": "This workspace asks for a passkey before a protection is removed. Your confirmation counts for 15 minutes in this browser.",

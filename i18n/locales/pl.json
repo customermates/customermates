@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Potwierdź kluczem dostępu",
       "description": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",
+      "followUpDescription": "Ta przestrzeń robocza wymaga klucza dostępu przed utworzeniem follow-upu na tej liście. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",
+      "followUpNoPasskey": "Ta przestrzeń robocza wymaga klucza dostępu przed utworzeniem follow-upu na tej liście, a Ty nie masz jeszcze żadnego. Dodaj go w swoim profilu, a potem zaplanuj spotkanie ponownie.",
       "noPasskey": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość, a Ty nie masz jeszcze żadnego. Dodaj go w swoim profilu, a potem wybierz wartość ponownie.",
       "openProfile": "Otwórz Profil i preferencje",
       "removeDescription": "Ta przestrzeń robocza wymaga klucza dostępu przed usunięciem ochrony. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",

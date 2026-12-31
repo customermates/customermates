@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Confirmar con llave de acceso",
       "description": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor. Tu confirmación vale 15 minutos en este navegador.",
+      "followUpDescription": "Este espacio de trabajo pide una llave de acceso antes de crear un seguimiento en esta lista. Tu confirmación vale 15 minutos en este navegador.",
+      "followUpNoPasskey": "Este espacio de trabajo pide una llave de acceso antes de crear un seguimiento en esta lista, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a programar la reunión.",
       "noPasskey": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a elegir el valor.",
       "openProfile": "Abrir Perfil y preferencias",
       "removeDescription": "Este espacio de trabajo pide una llave de acceso antes de quitar una protección. Tu confirmación vale 15 minutos en este navegador.",

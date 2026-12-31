@@ -14,7 +14,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { passkeyObstacle, passkeyRefusal, type PasskeyObstacle } from "./passkey-obstacle";
 
 type PasskeyConfirmationStatus = "loading" | "ready" | "notUsed" | "noPasskey" | PasskeyObstacle;
-type PasskeyConfirmationPurpose = "takeValue" | "removeProtection";
+export type PasskeyConfirmationPurpose = "takeValue" | "removeProtection" | "createFollowUp";
 
 export class PasskeyConfirmationStore extends BaseModalStore {
   status: PasskeyConfirmationStatus = "loading";

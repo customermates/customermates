@@ -1,5 +1,7 @@
 "use client";
 
+import type { PasskeyConfirmationPurpose } from "./passkey-confirmation.store";
+
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -16,7 +18,21 @@ export const PasskeyConfirmationDialog = observer(() => {
   const router = useRouter();
   const { navigationGuard, passkeyConfirmationStore: store } = useRootStore();
   const { status } = store;
-  const removesProtection = store.purpose === "removeProtection";
+  const purposeTexts: Record<PasskeyConfirmationPurpose, { description: string; noPasskey: string }> = {
+    takeValue: {
+      description: t("Passkeys.confirmation.description"),
+      noPasskey: t("Passkeys.confirmation.noPasskey"),
+    },
+    removeProtection: {
+      description: t("Passkeys.confirmation.removeDescription"),
+      noPasskey: t("Passkeys.confirmation.removeNoPasskey"),
+    },
+    createFollowUp: {
+      description: t("Passkeys.confirmation.followUpDescription"),
+      noPasskey: t("Passkeys.confirmation.followUpNoPasskey"),
+    },
+  };
+  const texts = purposeTexts[store.purpose];
 
   function openProfile() {
     store.close();
@@ -27,9 +43,7 @@ export const PasskeyConfirmationDialog = observer(() => {
     status === "noPasskey"
       ? {
           confirmLabel: t("Passkeys.confirmation.openProfile"),
-          description: removesProtection
-            ? t("Passkeys.confirmation.removeNoPasskey")
-            : t("Passkeys.confirmation.noPasskey"),
+          description: texts.noPasskey,
           onConfirm: openProfile,
         }
       : status === "unsupported"
@@ -38,9 +52,7 @@ export const PasskeyConfirmationDialog = observer(() => {
           ? { description: t("Common.errors.passkeyWrongAddress") }
           : {
               confirmLabel: t("Passkeys.confirmation.confirm"),
-              description: removesProtection
-                ? t("Passkeys.confirmation.removeDescription")
-                : t("Passkeys.confirmation.description"),
+              description: texts.description,
               onConfirm: store.confirm,
             };
 

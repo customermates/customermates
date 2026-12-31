@@ -4993,6 +4993,8 @@
     "confirmation": {
       "confirm": "Mit Passkey bestätigen",
       "description": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",
+      "followUpDescription": "Dieser Workspace verlangt einen Passkey, bevor in dieser Liste eine Folgeaufgabe angelegt wird. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",
+      "followUpNoPasskey": "Dieser Workspace verlangt einen Passkey, bevor in dieser Liste eine Folgeaufgabe angelegt wird, und du hast noch keinen. Füge einen in deinem Profil hinzu und plane den Termin dann noch einmal.",
       "noPasskey": "Dieser Workspace verlangt einen Passkey, bevor ein Datensatz diesen Wert annimmt, und du hast noch keinen. Füge einen in deinem Profil hinzu und wähle den Wert dann noch einmal.",
       "openProfile": "Profil öffnen",
       "removeDescription": "Dieser Workspace verlangt einen Passkey, bevor ein Schutz entfernt wird. Deine Bestätigung gilt 15 Minuten lang in diesem Browser.",

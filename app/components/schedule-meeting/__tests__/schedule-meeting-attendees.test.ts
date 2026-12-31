@@ -95,6 +95,7 @@ describe("a meeting started from a record", () => {
     request.mockResolvedValue(false);
     await store.onSubmit();
     expect(actions.scheduleMeetingAction).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledExactlyOnceWith("createFollowUp");
     expect(store.isOpen).toBe(true);
 
     actions.scheduleMeetingAction.mockClear();
