@@ -55,8 +55,8 @@ for (const viewport of VIEWPORTS) {
       await expect(early).toContainText("Add two passkeys to your profile first");
       await expect(early.locator("#record-confirmation-list")).toHaveCount(0);
       await picture("0-passkeys-first");
-      await early.getByRole("button", { name: "Open profile", exact: true }).click();
-      await expect(page).toHaveURL(/\/settings\/profile$/);
+      await early.getByRole("button", { name: "Open Profile & preferences", exact: true }).click();
+      await expect(page).toHaveURL(/\/settings\/profile#settings-passkeys$/);
       const section = page.locator("#settings-passkeys");
       await expect(section).toContainText("You have no passkey yet.");
       await section.scrollIntoViewIfNeeded();
@@ -108,7 +108,7 @@ for (const viewport of VIEWPORTS) {
       passkeys.decline();
       await question.getByRole("button", { name: "Confirm with passkey", exact: true }).click();
       await expect(question).toContainText("The passkey was not used. Try again.");
-      await expect(question.getByRole("button", { name: "Open profile", exact: true })).toBeEnabled();
+      await expect(question.getByRole("button", { name: "Open Profile & preferences", exact: true })).toBeEnabled();
       await question.getByRole("button", { name: "Confirm with passkey", exact: true }).click();
       await expect(question).not.toBeVisible();
       await expect(rowOpener(page, "Yearly contract").first()).toBeVisible();

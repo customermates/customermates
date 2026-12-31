@@ -7,6 +7,7 @@ import type {
 } from "@/features/record-confirmation/record-confirmation.schema";
 
 import { computed, makeObservable, toJS } from "mobx";
+import { z } from "zod";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { Resource } from "@/generated/prisma";
@@ -62,8 +63,8 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
 
     const missing = CHOICES.find((id) => !this.form[id]);
     if (missing) {
-      const blank = { errors: [this.t("Common.errors.mustNotBeBlank")] };
-      this.setError({ errors: [], properties: { [missing]: blank } });
+      const blank = { code: "custom" as const, path: [missing], message: this.t("Common.errors.mustNotBeBlank") };
+      this.setError(z.treeifyError(new z.ZodError<AddRecordConfirmationRuleData>([blank])));
       return;
     }
 

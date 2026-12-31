@@ -4992,7 +4992,7 @@
       "confirm": "Conferma con passkey",
       "description": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore. La tua conferma vale 15 minuti in questo browser.",
       "noPasskey": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi scegli di nuovo il valore.",
-      "openProfile": "Apri il profilo",
+      "openProfile": "Apri Profilo e preferenze",
       "removeDescription": "Questo spazio di lavoro chiede una passkey prima che una protezione venga rimossa. La tua conferma vale 15 minuti in questo browser.",
       "removeNoPasskey": "Questo spazio di lavoro chiede una passkey prima che una protezione venga rimossa, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi rimuovi di nuovo la protezione.",
       "title": "Conferma questa modifica"
@@ -5003,7 +5003,6 @@
     "empty": "Non hai ancora una passkey. Aggiungine due, così puoi confermare le modifiche anche se perdi un dispositivo.",
     "freshSignIn": "Accedi di nuovo per aggiungere o rimuovere una passkey. Così il tuo account è protetto se qualcun altro usa il tuo browser.",
     "nameHint": "Per esempio il dispositivo che la conserva",
-    "nameLabel": "Nome",
     "notUsed": "La passkey non è stata usata. Riprova.",
     "removed": "Passkey rimossa",
     "removeDescription": "Non potrai più confermare modifiche con {name}.",

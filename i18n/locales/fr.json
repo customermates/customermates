@@ -4992,7 +4992,7 @@
       "confirm": "Confirmer avec la clé d’accès",
       "description": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur. Votre confirmation vaut 15 minutes dans ce navigateur.",
       "noPasskey": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis choisissez de nouveau la valeur.",
-      "openProfile": "Ouvrir le profil",
+      "openProfile": "Ouvrir Profil et préférences",
       "removeDescription": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée. Votre confirmation vaut 15 minutes dans ce navigateur.",
       "removeNoPasskey": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis retirez de nouveau la protection.",
       "title": "Confirmez cette modification"
@@ -5003,7 +5003,6 @@
     "empty": "Vous n’avez pas encore de clé d’accès. Ajoutez-en deux pour pouvoir confirmer des modifications même si vous perdez un appareil.",
     "freshSignIn": "Reconnectez-vous pour ajouter ou retirer une clé d’accès. Cela protège votre compte si quelqu’un d’autre utilise votre navigateur.",
     "nameHint": "Par exemple l’appareil qui la conserve",
-    "nameLabel": "Nom",
     "notUsed": "La clé d’accès n’a pas été utilisée. Réessayez.",
     "removed": "Clé d’accès retirée",
     "removeDescription": "Vous ne pourrez plus confirmer de modifications avec {name}.",

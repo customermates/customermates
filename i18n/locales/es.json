@@ -4992,7 +4992,7 @@
       "confirm": "Confirmar con llave de acceso",
       "description": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor. Tu confirmación vale 15 minutos en este navegador.",
       "noPasskey": "Este espacio de trabajo pide una llave de acceso antes de que un registro tome este valor, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a elegir el valor.",
-      "openProfile": "Abrir el perfil",
+      "openProfile": "Abrir Perfil y preferencias",
       "removeDescription": "Este espacio de trabajo pide una llave de acceso antes de quitar una protección. Tu confirmación vale 15 minutos en este navegador.",
       "removeNoPasskey": "Este espacio de trabajo pide una llave de acceso antes de quitar una protección, y todavía no tienes ninguna. Añade una en tu perfil y vuelve a quitar la protección.",
       "title": "Confirma este cambio"
@@ -5003,7 +5003,6 @@
     "empty": "Todavía no tienes ninguna llave de acceso. Añade dos para poder confirmar cambios aunque pierdas un dispositivo.",
     "freshSignIn": "Vuelve a iniciar sesión para añadir o quitar una llave de acceso. Así tu cuenta está protegida si otra persona usa tu navegador.",
     "nameHint": "Por ejemplo, el dispositivo que la guarda",
-    "nameLabel": "Nombre",
     "notUsed": "No se ha usado la llave de acceso. Inténtalo de nuevo.",
     "removed": "Llave de acceso quitada",
     "removeDescription": "Ya no podrás confirmar cambios con {name}.",

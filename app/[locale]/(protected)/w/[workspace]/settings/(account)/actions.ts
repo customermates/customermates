@@ -32,6 +32,7 @@ import {
   getFinishPasskeyConfirmationInteractor,
   getSignOutInteractor,
 } from "@/core/di";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
 
@@ -88,6 +89,6 @@ export async function finishPasskeyConfirmationAction(data: FinishPasskeyConfirm
 }
 
 export async function signInAgainForPasskeysAction() {
-  const wayBack = await appRedirectHref("/settings/profile");
+  const wayBack = await appRedirectHref(settingsHref("profile"));
   return serializeResult(getSignOutInteractor().invoke({ wayBack }));
 }

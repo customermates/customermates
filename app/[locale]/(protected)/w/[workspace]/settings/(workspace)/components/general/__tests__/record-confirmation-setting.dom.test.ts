@@ -65,6 +65,15 @@ const SETTINGS: RecordConfirmationSettings = {
 const ASKS = { ok: false, error: { errors: ["asks for a passkey"] }, code: "recordConfirmationRequired" };
 const REMOVED = { ok: true, data: RULE.id };
 
+const settingWith = (initial: RecordConfirmationSettings) =>
+  createElement(
+    "div",
+    null,
+    createElement(RecordConfirmationSetting, { editable: true, initial }),
+    createElement(DeleteConfirmationModal),
+    createElement(PasskeyConfirmationDialog),
+  );
+
 let root: Root;
 let container: HTMLDivElement;
 
@@ -91,17 +100,7 @@ beforeEach(() => {
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  act(() =>
-    root.render(
-      createElement(
-        "div",
-        null,
-        createElement(RecordConfirmationSetting, { editable: true, initial: SETTINGS }),
-        createElement(DeleteConfirmationModal),
-        createElement(PasskeyConfirmationDialog),
-      ),
-    ),
-  );
+  act(() => root.render(settingWith(SETTINGS)));
 });
 
 afterEach(() => {
@@ -152,6 +151,28 @@ describe("removing a protected value", () => {
     expect(rows()).toHaveLength(0);
   });
 
+  it("moves on to the next value, then to the add button", async () => {
+    const second = { ...RULE, id: "00000000-0000-4000-8000-000000000004", optionId: "lost" };
+    const [list] = SETTINGS.lists;
+    const [field] = list.fields;
+    const options = [...field.options, { id: second.optionId, label: "Lost", color: "destructive" as const }];
+    const initial = { rules: [RULE, second], lists: [{ ...list, fields: [{ ...field, options }] }] };
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() => root.render(settingWith(initial)));
+    settingActions.removeRecordConfirmationRuleAction.mockResolvedValue(REMOVED);
+
+    await remove();
+    await vi.waitFor(() =>
+      expect(
+        document.activeElement?.closest("[data-record-confirmation]")?.getAttribute("data-record-confirmation"),
+      ).toBe(second.id),
+    );
+
+    await remove();
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe("settings-general-confirmation-add"));
+  });
+
   it("keeps the value and closes both questions when the person cancels", async () => {
     settingActions.removeRecordConfirmationRuleAction.mockResolvedValue(ASKS);
 
@@ -171,7 +192,7 @@ describe("removing a protected value", () => {
     expect(document.body.textContent).toContain("Passkeys.confirmation.removeNoPasskey");
     await press("#passkey-confirmation");
 
-    expect(harness.push).toHaveBeenCalledWith("/settings/profile");
+    expect(harness.push).toHaveBeenCalledWith("/settings/profile#settings-passkeys");
     expect(rows()).toHaveLength(1);
     expect(document.querySelector('[role="alertdialog"]')).toBeNull();
   });

@@ -4992,7 +4992,7 @@
       "confirm": "Bevestigen met passkey",
       "description": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt. Je bevestiging geldt 15 minuten in deze browser.",
       "noPasskey": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt, en je hebt er nog geen. Voeg er een toe in je profiel en kies de waarde daarna opnieuw.",
-      "openProfile": "Profiel openen",
+      "openProfile": "Profiel & voorkeuren openen",
       "removeDescription": "Deze werkruimte vraagt om een passkey voordat een beveiliging wordt verwijderd. Je bevestiging geldt 15 minuten in deze browser.",
       "removeNoPasskey": "Deze werkruimte vraagt om een passkey voordat een beveiliging wordt verwijderd, en je hebt er nog geen. Voeg er een toe in je profiel en verwijder de beveiliging daarna opnieuw.",
       "title": "Bevestig deze wijziging"
@@ -5003,7 +5003,6 @@
     "empty": "Je hebt nog geen passkey. Voeg er twee toe, zodat je wijzigingen ook kunt bevestigen als je een apparaat verliest.",
     "freshSignIn": "Log opnieuw in om een passkey toe te voegen of te verwijderen. Zo is je account beschermd als iemand anders je browser gebruikt.",
     "nameHint": "Bijvoorbeeld het apparaat waarop de passkey staat",
-    "nameLabel": "Naam",
     "notUsed": "De passkey is niet gebruikt. Probeer het opnieuw.",
     "removed": "Passkey verwijderd",
     "removeDescription": "Je kunt dan geen wijzigingen meer bevestigen met {name}.",

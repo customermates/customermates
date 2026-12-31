@@ -6,6 +6,7 @@ import type { RecordConfirmationModalStore } from "./record-confirmation-modal.s
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
+import { PASSKEYS_HREF } from "@/app/components/passkeys/passkey-links";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppForm } from "@/components/forms/form-context";
@@ -33,7 +34,7 @@ export const RecordConfirmationModal = observer(function RecordConfirmationModal
 
   function openProfile() {
     store.close();
-    navigationGuard.tryNavigate(() => router.push("/settings/profile"));
+    navigationGuard.tryNavigate(() => router.push(PASSKEYS_HREF));
   }
 
   if (needsPasskeys) {
@@ -100,6 +101,7 @@ export const RecordConfirmationModal = observer(function RecordConfirmationModal
           </AppCardBody>
 
           <UnsavedChangesBar
+            compact
             creating
             anchorScope="record-confirmation"
             saveLabel={t("RecordConfirmation.addConfirm")}

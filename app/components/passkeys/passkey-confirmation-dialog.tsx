@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useRouter } from "@/i18n/navigation";
 
+import { PASSKEYS_HREF } from "./passkey-links";
+
 export const PasskeyConfirmationDialog = observer(() => {
   const t = useTranslations();
   const router = useRouter();
@@ -18,7 +20,7 @@ export const PasskeyConfirmationDialog = observer(() => {
 
   function openProfile() {
     store.close();
-    navigationGuard.tryNavigate(() => router.push("/settings/profile"));
+    navigationGuard.tryNavigate(() => router.push(PASSKEYS_HREF));
   }
 
   const dialog =

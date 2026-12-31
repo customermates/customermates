@@ -78,7 +78,7 @@ it("says at the start that two passkeys are missing, and leads to the profile", 
   expect(dialog?.querySelector("#record-confirmation-list")).toBeNull();
   act(() => dialog?.querySelector<HTMLButtonElement>("#record-confirmation-profile")?.click());
 
-  expect(harness.push).toHaveBeenCalledWith("/settings/profile");
+  expect(harness.push).toHaveBeenCalledWith("/settings/profile#settings-passkeys");
   expect(document.querySelector('[role="dialog"]')).toBeNull();
 });
 

@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { AppChip } from "@/components/chip/app-chip";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useModalRegistration } from "@/components/modal/use-modal-registration";
+import { focusSettingsPanelRow } from "@/components/shared/focus-settings-panel-row";
 import {
   SettingsPanel,
   SettingsPanelAddButton,
@@ -23,11 +24,17 @@ import { toChipColor } from "@/constants/chip-colors";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { confirmableChoice, confirmableChoiceName, offeredLists } from "@/features/record-confirmation/confirmable-lists";
+import {
+  confirmableChoice,
+  confirmableChoiceName,
+  offeredLists,
+} from "@/features/record-confirmation/confirmable-lists";
 
 import { removeRecordConfirmationRuleAction } from "../../actions";
 import { RecordConfirmationModal } from "./record-confirmation-modal";
 import { RecordConfirmationModalStore } from "./record-confirmation-modal.store";
+
+const PANEL_ID = "settings-general-confirmation";
 
 type Props = { editable: boolean; initial: RecordConfirmationSettings; needsPasskeys?: boolean };
 
@@ -43,12 +50,13 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
   );
   useModalRegistration(modalStore);
 
-  function remove({ id }: RecordConfirmationRule, name: string) {
+  function remove({ id }: RecordConfirmationRule, name: string, index: number) {
     showConfirmation({
       title: t("RecordConfirmation.removeTitle"),
       message: t("RecordConfirmation.removeDescription", { name }),
       confirmLabel: t("Common.actions.remove"),
       successKey: "RecordConfirmation.removed",
+      focusAfterConfirm: () => focusSettingsPanelRow(PANEL_ID, "[data-record-confirmation]", index),
       onConfirm: async () => {
         let result = await removeRecordConfirmationRuleAction({ id });
         if (!result.ok && result.code === CustomErrorCode.recordConfirmationRequired) {
@@ -76,11 +84,11 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
   return (
     <SettingsPanel
       description={t("RecordConfirmation.description")}
-      id="settings-general-confirmation"
+      id={PANEL_ID}
       title={t("RecordConfirmation.title")}
     >
       {rows.length ? (
-        rows.map(({ rule, choice, name }) => (
+        rows.map(({ rule, choice, name }, index) => (
           <SettingsPanelRow key={rule.id} data-record-confirmation={rule.id}>
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
               <span className="font-medium">{choice.list.label}</span>
@@ -95,7 +103,7 @@ export function RecordConfirmationSetting({ editable, initial, needsPasskeys = f
                 aria-label={t("RecordConfirmation.removeNamed", { name })}
                 size="sm"
                 variant="secondary"
-                onClick={() => remove(rule, name)}
+                onClick={() => remove(rule, name, index)}
               >
                 {t("Common.actions.remove")}
               </Button>

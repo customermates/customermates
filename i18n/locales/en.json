@@ -4992,7 +4992,7 @@
       "confirm": "Confirm with passkey",
       "description": "This workspace asks for a passkey before a record takes this value. Your confirmation counts for 15 minutes in this browser.",
       "noPasskey": "This workspace asks for a passkey before a record takes this value, and you have none yet. Add one in your profile, then choose the value again.",
-      "openProfile": "Open profile",
+      "openProfile": "Open Profile & preferences",
       "removeDescription": "This workspace asks for a passkey before a protection is removed. Your confirmation counts for 15 minutes in this browser.",
       "removeNoPasskey": "This workspace asks for a passkey before a protection is removed, and you have none yet. Add one in your profile, then remove the protection again.",
       "title": "Confirm this change"
@@ -5003,7 +5003,6 @@
     "empty": "You have no passkey yet. Add two, so you can still confirm changes if you lose a device.",
     "freshSignIn": "Sign in again to add or remove a passkey. This protects your account if somebody else uses your browser.",
     "nameHint": "For example the device that stores it",
-    "nameLabel": "Name",
     "notUsed": "The passkey was not used. Try again.",
     "removed": "Passkey removed",
     "removeDescription": "You can no longer confirm changes with {name}.",

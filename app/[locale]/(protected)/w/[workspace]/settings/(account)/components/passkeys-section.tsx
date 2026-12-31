@@ -6,9 +6,11 @@ import { KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
+import { PASSKEYS_ANCHOR } from "@/app/components/passkeys/passkey-links";
 import { passkeyObstacle } from "@/app/components/passkeys/passkey-obstacle";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { useModalRegistration } from "@/components/modal/use-modal-registration";
+import { focusSettingsPanelRow } from "@/components/shared/focus-settings-panel-row";
 import {
   SettingsPanel,
   SettingsPanelAddButton,
@@ -52,12 +54,13 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
   useModalRegistration(modalStore);
   const obstacle = clientReady ? passkeyObstacle() : null;
 
-  function remove({ id, name }: PasskeyDto) {
+  function remove({ id, name }: PasskeyDto, index: number) {
     showConfirmation({
       title: t("Passkeys.removeTitle"),
       message: t("Passkeys.removeDescription", { name }),
       confirmLabel: t("Common.actions.remove"),
       successKey: "Passkeys.removed",
+      focusAfterConfirm: () => focusSettingsPanelRow(PASSKEYS_ANCHOR, "[data-passkey]", index),
       onConfirm: async () => {
         const result = await removePasskeyAction({ id });
         if (!result.ok) {
@@ -84,9 +87,9 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
   }
 
   return (
-    <SettingsPanel description={t("Passkeys.description")} id="settings-passkeys" title={t("Passkeys.title")}>
+    <SettingsPanel description={t("Passkeys.description")} id={PASSKEYS_ANCHOR} title={t("Passkeys.title")}>
       {passkeys.length ? (
-        passkeys.map((passkey) => (
+        passkeys.map((passkey, index) => (
           <SettingsPanelRow key={passkey.id} data-passkey={passkey.id}>
             <SettingsPanelLogo>
               <KeyRound aria-hidden className="size-5 text-muted-foreground" />
@@ -110,7 +113,7 @@ export function PasskeysSection({ initial }: { initial: Passkeys }) {
                 aria-label={t("Passkeys.removeNamed", { name: passkey.name })}
                 size="sm"
                 variant="secondary"
-                onClick={() => remove(passkey)}
+                onClick={() => remove(passkey, index)}
               >
                 {t("Common.actions.remove")}
               </Button>

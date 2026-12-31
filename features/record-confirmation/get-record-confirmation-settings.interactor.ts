@@ -7,6 +7,7 @@ import type { RecordConfirmationSettings } from "./record-confirmation.schema";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
+import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
 import { confirmableChoice, confirmableLists } from "./confirmable-lists";
@@ -25,12 +26,17 @@ export class GetRecordConfirmationSettingsInteractor extends AuthenticatedIntera
 
   @ValidateOutput(RecordConfirmationSettingsSchema)
   async invoke(): Validated<RecordConfirmationSettings> {
-    const [rules, model, policy] = await Promise.all([
-      this.repo.findConfirmationRules(),
-      this.records.getModel(),
-      this.policy.load(),
-    ]);
-    const lists = confirmableLists(model, policy, rules);
-    return { ok: true as const, data: { rules: rules.filter((rule) => confirmableChoice(lists, rule)), lists } };
+    return runInTransaction(
+      async () => {
+        const [rules, model, policy] = await Promise.all([
+          this.repo.findConfirmationRules(),
+          this.records.getModel(),
+          this.policy.load(),
+        ]);
+        const lists = confirmableLists(model, policy, rules);
+        return { ok: true as const, data: { rules: rules.filter((rule) => confirmableChoice(lists, rule)), lists } };
+      },
+      { readOnly: true },
+    );
   }
 }
