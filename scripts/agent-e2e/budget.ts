@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { open, readFile, rename, rm, writeFile } from "node:fs/promises";
 
 import { z } from "zod";
 
@@ -19,6 +19,8 @@ export type BudgetLedger = z.infer<typeof BudgetLedgerSchema>;
 type BudgetRun = z.infer<typeof BudgetRunSchema>;
 
 const CENT_FRACTION = 1e6;
+const LOCK_WAIT_MS = 10_000;
+const LOCK_RETRY_MS = 100;
 
 const exact = (usd: number) => Math.round(usd * CENT_FRACTION) / CENT_FRACTION;
 
@@ -44,10 +46,41 @@ export function settleBudgetRun(ledger: BudgetLedger, id: string, spentUsd: numb
   };
 }
 
-export async function readBudgetLedger(path: string): Promise<BudgetLedger> {
+async function readBudgetLedger(path: string): Promise<BudgetLedger> {
   return BudgetLedgerSchema.parse(JSON.parse(await readFile(path, "utf8")));
 }
 
-export async function writeBudgetLedger(path: string, ledger: BudgetLedger) {
-  await writeFile(path, `${JSON.stringify(BudgetLedgerSchema.parse(ledger), null, 2)}\n`, "utf8");
+async function holdBudgetLock(lockPath: string, waitMs: number) {
+  const deadline = Date.now() + waitMs;
+  for (;;) {
+    try {
+      await (await open(lockPath, "wx")).close();
+      return;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      if (Date.now() >= deadline)
+        throw new Error(
+          `The budget file is locked by another run. If no run is writing it, remove ${lockPath} and start again.`,
+        );
+      await new Promise((retry) => setTimeout(retry, LOCK_RETRY_MS));
+    }
+  }
+}
+
+export async function updateBudgetLedger(
+  path: string,
+  update: (ledger: BudgetLedger) => BudgetLedger,
+  waitMs = LOCK_WAIT_MS,
+): Promise<BudgetLedger> {
+  const lockPath = `${path}.lock`;
+  await holdBudgetLock(lockPath, waitMs);
+  try {
+    const next = BudgetLedgerSchema.parse(update(await readBudgetLedger(path)));
+    const written = `${path}.${process.pid}.tmp`;
+    await writeFile(written, `${JSON.stringify(next, null, 2)}\n`, "utf8");
+    await rename(written, path);
+    return next;
+  } finally {
+    await rm(lockPath, { force: true });
+  }
 }

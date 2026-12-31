@@ -1,3 +1,7 @@
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -9,14 +13,22 @@ import {
   mentionsNumber,
   toolUseVerdict,
 } from "../cases";
-import { committedBudgetUsd, reserveBudgetRun, settleBudgetRun, type BudgetLedger } from "../budget";
+import {
+  committedBudgetUsd,
+  reserveBudgetRun,
+  settleBudgetRun,
+  updateBudgetLedger,
+  type BudgetLedger,
+} from "../budget";
 import { DEFAULT_CAP_USD, parseAgentE2eFlags, requireAgentE2eEnvironment, serverEnvironment } from "../env";
 import {
   admitsNextCase,
+  advancedOpeningReserveMicrocents,
   answerModeFailure,
   expectedAnswerMode,
   FALLBACK_FIXTURE_CREDITS,
   nextCaseReserveMicrocents,
+  openingReserveMicrocents,
   renderTable,
   usdToMicrocents,
   type CaseRow,
@@ -185,6 +197,41 @@ describe("agent e2e budget across runs", () => {
     expect(() => reserveBudgetRun(second, run("b", 0.1))).toThrow(/already holds run b/);
     expect(() => settleBudgetRun(second, "missing", 1)).toThrow(/holds no run missing/);
   });
+
+  it("lets two runs that start together both land in the file, and never more than the budget", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "agent-e2e-budget-"));
+    const path = join(directory, "budget.json");
+    try {
+      await writeFile(path, JSON.stringify({ budgetUsd: 10, runs: [] }), "utf8");
+      const started = await Promise.allSettled(
+        ["a", "b", "c"].map((id) => updateBudgetLedger(path, (current) => reserveBudgetRun(current, run(id, 4)))),
+      );
+
+      expect(started.filter((result) => result.status === "fulfilled")).toHaveLength(2);
+      expect(started.find((result) => result.status === "rejected")).toMatchObject({
+        reason: expect.objectContaining({ message: expect.stringMatching(/does not cover this run/) }),
+      });
+      const written = JSON.parse(await readFile(path, "utf8")) as BudgetLedger;
+      expect(written.runs.map((entry) => entry.capUsd)).toEqual([4, 4]);
+      expect(await readdir(directory)).toEqual(["budget.json"]);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("waits for a lock another run holds and names the lock file when it stays", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "agent-e2e-budget-"));
+    const path = join(directory, "budget.json");
+    try {
+      await writeFile(path, JSON.stringify({ budgetUsd: 10, runs: [] }), "utf8");
+      await writeFile(`${path}.lock`, "", "utf8");
+
+      await expect(updateBudgetLedger(path, (current) => current, 150)).rejects.toThrow(`${path}.lock`);
+      expect(JSON.parse(await readFile(path, "utf8"))).toEqual({ budgetUsd: 10, runs: [] });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("agent e2e answer mode", () => {
@@ -230,6 +277,25 @@ describe("agent e2e spend cap", () => {
     expect(nextCaseReserveMicrocents([row(4_000_000), row(1_000_000)])).toBe(6_000_000);
     expect(admitsNextCase(usdToMicrocents(0.27), usdToMicrocents(0.3), [])).toBe(true);
     expect(admitsNextCase(usdToMicrocents(0.27) + 1, usdToMicrocents(0.3), [])).toBe(false);
+  });
+
+  it("keeps the whole opening reservation of an advanced turn free, so a case never falls back for the cap alone", () => {
+    const opening = advancedOpeningReserveMicrocents();
+    const cap = usdToMicrocents(5);
+
+    expect(openingReserveMicrocents({ advanced: true, expectFallback: false })).toBe(opening);
+    expect(openingReserveMicrocents({ advanced: true, expectFallback: true })).toBe(0);
+    expect(openingReserveMicrocents({ advanced: false, expectFallback: false })).toBe(0);
+    expect(
+      resolveAgentTurnBudget({
+        model: AGENT_MODELS.chatAdvanced,
+        availableMicrocents: opening,
+        requireFullReservation: true,
+      }),
+    ).not.toBeNull();
+    expect(admitsNextCase(cap - opening, cap, [], opening)).toBe(true);
+    expect(admitsNextCase(cap - opening + 1, cap, [], opening)).toBe(false);
+    expect(admitsNextCase(cap - opening + 1, cap, [])).toBe(true);
   });
 
   it("renders one row per case with cost, rounds and timings", () => {

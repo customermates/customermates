@@ -1,5 +1,6 @@
 import { AGENT_MICROCENTS_PER_USD } from "@/core/commercial/agent-credits";
 import { AGENT_ANSWER_MODE_STANDARD_BY_USAGE } from "@/ee/agent-chat/agent-answer-mode";
+import { AGENT_RESERVATION_ROUNDS_AHEAD, agentRoundWorstCaseMicrocents } from "@/ee/agent-chat/agent-budget-policy";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 
 export type CaseRow = {
@@ -33,8 +34,21 @@ export function nextCaseReserveMicrocents(rows: readonly CaseRow[]) {
   return Math.max(usdToMicrocents(MIN_CASE_RESERVE_USD), Math.ceil(largest * 1.5));
 }
 
-export function admitsNextCase(spentMicrocents: number, capMicrocents: number, rows: readonly CaseRow[]) {
-  return spentMicrocents + nextCaseReserveMicrocents(rows) <= capMicrocents;
+export function advancedOpeningReserveMicrocents() {
+  return agentRoundWorstCaseMicrocents(AGENT_MODELS.chatAdvanced) * AGENT_RESERVATION_ROUNDS_AHEAD;
+}
+
+export function openingReserveMicrocents(flags: { advanced: boolean; expectFallback: boolean }) {
+  return flags.advanced && !flags.expectFallback ? advancedOpeningReserveMicrocents() : 0;
+}
+
+export function admitsNextCase(
+  spentMicrocents: number,
+  capMicrocents: number,
+  rows: readonly CaseRow[],
+  openingReserve = 0,
+) {
+  return spentMicrocents + Math.max(nextCaseReserveMicrocents(rows), openingReserve) <= capMicrocents;
 }
 
 export function expectedAnswerMode(flags: { advanced: boolean; expectFallback: boolean }): AnswerModeExpectation {

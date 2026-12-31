@@ -11,7 +11,7 @@ import type { ApprovalResponder } from "./turn";
 
 import { MINUTE_MS } from "@/core/utils/date";
 
-import { readBudgetLedger, reserveBudgetRun, settleBudgetRun, writeBudgetLedger } from "./budget";
+import { reserveBudgetRun, settleBudgetRun, updateBudgetLedger } from "./budget";
 import { requireAgentE2eEnvironment, serverEnvironment } from "./env";
 import { seedAgentE2eFixture } from "./fixture";
 import {
@@ -20,6 +20,7 @@ import {
   expectedAnswerMode,
   FALLBACK_FIXTURE_CREDITS,
   microcentsToUsd,
+  openingReserveMicrocents,
   renderSummary,
   renderTable,
   usdToMicrocents,
@@ -104,8 +105,19 @@ async function waitForSettlement(prisma: PrismaClient, companyId: string) {
   return false;
 }
 
-function approvalResponder(fixture: Fixture): ApprovalResponder {
+async function signQueueDeliveries(authSecret: string | undefined) {
+  const [{ getWorld, setWorld }, { guardWorkflowQueue, workflowQueueKey }] = await Promise.all([
+    import("workflow/runtime"),
+    import("@/core/security/workflow-queue-guard"),
+  ]);
+  setWorld(guardWorkflowQueue(await getWorld(), workflowQueueKey(authSecret)));
+}
+
+function approvalResponder(fixture: Fixture, authSecret: string | undefined): ApprovalResponder {
+  let signed: Promise<void> | null = null;
   return async (conversationId, requestId, decision) => {
+    signed ??= signQueueDeliveries(authSecret);
+    await signed;
     const { respondToApprovalAs } = await import("@/tests/helpers/agent-e2e-responder");
     for (const wait of RESPOND_RETRY_DELAYS_MS) {
       if (wait) await delay(wait);
@@ -126,11 +138,12 @@ async function runCase(args: {
   fixture: Fixture;
   testCase: AgentE2eCase;
   expected: ReturnType<typeof expectedAnswerMode>;
+  respond: ApprovalResponder;
 }): Promise<CaseReply> {
   const context = { prisma: args.prisma, fixture: args.fixture };
   await args.testCase.prepare?.(context);
   const before = await companySpendMicrocents(args.prisma, args.fixture.companyId);
-  const turn = await runCaseTurn({ ...args, respond: approvalResponder(args.fixture) });
+  const turn = await runCaseTurn(args);
   const accepted = args.testCase.acceptedTerminalCodes ?? ["completed"];
   const modeFailure = answerModeFailure(turn.observation, args.expected);
   let verdict: CaseVerdict;
@@ -173,11 +186,15 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
   const environment = requireAgentE2eEnvironment(flags, launchEnvironment);
   const cases = selectAgentE2eCases(flags);
   const capMicrocents = usdToMicrocents(flags.capUsd);
+  const openingReserve = openingReserveMicrocents(flags);
+  if (openingReserve > capMicrocents)
+    throw new Error(
+      `--advanced needs a cap of at least US$${microcentsToUsd(openingReserve).toFixed(2)}: an advanced turn starts only when its whole opening reservation is covered, so a smaller cap makes every case fall back to the standard model.`,
+    );
   const budgetRunId = randomUUID();
   if (flags.budgetFile) {
-    const ledger = await readBudgetLedger(flags.budgetFile);
     const run = { id: budgetRunId, label: runLabel(flags, cases), startedAt: new Date().toISOString() };
-    await writeBudgetLedger(flags.budgetFile, reserveBudgetRun(ledger, { ...run, capUsd: flags.capUsd }));
+    await updateBudgetLedger(flags.budgetFile, (ledger) => reserveBudgetRun(ledger, { ...run, capUsd: flags.capUsd }));
   }
   const prisma = await createClient(environment.databaseUrl);
   let server: ChildProcess | null = null;
@@ -218,15 +235,16 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
     });
 
     const expected = expectedAnswerMode(flags);
+    const respond = approvalResponder(seeded, launchEnvironment.BETTER_AUTH_SECRET);
     const rows: CaseReply[] = [];
     const skipped: string[] = [];
     for (const testCase of cases) {
       const spent = await companySpendMicrocents(prisma, seeded.companyId);
-      if (!admitsNextCase(spent, capMicrocents, rows)) {
+      if (!admitsNextCase(spent, capMicrocents, rows, openingReserve)) {
         skipped.push(testCase.id);
         continue;
       }
-      const row = await runCase({ appUrl: environment.appUrl, prisma, fixture: seeded, testCase, expected });
+      const row = await runCase({ appUrl: environment.appUrl, prisma, fixture: seeded, testCase, expected, respond });
       rows.push(row);
       console.log(
         `${row.pass ? "pass" : "FAIL"} ${row.id}: ${row.reason} (US$${microcentsToUsd(row.costMicrocents).toFixed(4)})`,
@@ -246,8 +264,9 @@ export async function runAgentE2e(flags: AgentE2eFlags, launchEnvironment: Envir
       const platformSpent = fixture ? (await platformSpendCommitmentMicrocents(prisma, new Date())) - platformBefore : 0n;
       const spent =
         (fixture ? await companySpendMicrocents(prisma, fixture.companyId) : 0) + Math.max(0, Number(platformSpent));
-      const ledger = await readBudgetLedger(flags.budgetFile);
-      await writeBudgetLedger(flags.budgetFile, settleBudgetRun(ledger, budgetRunId, microcentsToUsd(spent)));
+      await updateBudgetLedger(flags.budgetFile, (ledger) =>
+        settleBudgetRun(ledger, budgetRunId, microcentsToUsd(spent)),
+      );
       console.log(`budget file: this run spent or holds US$${microcentsToUsd(spent).toFixed(4)}`);
     }
     await prisma.$disconnect();
