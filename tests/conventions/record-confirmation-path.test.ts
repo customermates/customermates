@@ -23,7 +23,7 @@ describe("the passkey confirmation of a record change", () => {
     (name) => {
       const callers = callersOf(name);
       expect(callers).toContain("core/di.ts");
-      expect(callers.filter((path) => path.startsWith("app/[locale]/"))).toEqual([]);
+      expect(callers.filter((path) => path.startsWith("app/") && !path.startsWith("app/api/"))).toEqual([]);
     },
   );
 

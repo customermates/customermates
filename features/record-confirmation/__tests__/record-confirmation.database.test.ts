@@ -403,7 +403,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     field: {
       id: fieldId,
       typeId: id("deal"),
-      label: "Approval",
+      label: `Approval ${fieldId}`,
       valueType: "select" as const,
       behavior: { kind: "input" as const, defaultValue: { kind: "select" as const, value: optionId } },
       required: false,
@@ -832,7 +832,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
   it("accepts a confirmation only while the session that gives it exists", async () => {
     const { PasskeyCeremonyService } = await import("@/features/passkey/passkey-ceremony.service");
-    const { browser, passkey } = await protectedBrowser();
+    const { browser, passkey, passkeyId } = await protectedBrowser();
     const checking = vi.spyOn(PasskeyCeremonyService.prototype, "confirmedCounter").mockImplementationOnce(async () => {
       await client.query('DELETE FROM "AuthSession" WHERE "id" = $1', [browser.sessionId]);
       return 1;
@@ -844,6 +844,8 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     } finally {
       checking.mockRestore();
     }
+    const { rows } = await client.query('SELECT "lastUsedAt" FROM "Passkey" WHERE "id" = $1', [passkeyId]);
+    expect(rows).toEqual([{ lastUsedAt: null }]);
   });
 
   it("forgets a confirmation when its passkey is removed", async () => {
