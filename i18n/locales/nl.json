@@ -5422,7 +5422,7 @@
     "added": "Waarde beveiligd",
     "addHint": "Hiervoor heb je twee passkeys in je profiel nodig",
     "choose": "Kiezen",
-    "description": "In de app krijgt een record deze waarden pas nadat de persoon met een passkey heeft bevestigd, hooguit één keer per 15 minuten. De geschiedenis van het record toont de bevestiging. De API, AI-apps, imports en automatiseringen kunnen de waarden nog steeds instellen, maar zonder bevestiging in de geschiedenis.",
+    "description": "In de app krijgt een record deze waarden pas nadat de persoon met een passkey heeft bevestigd, hooguit één keer per 15 minuten. De geschiedenis van het record toont de bevestiging. De API, AI-apps, imports, formulieren, inkomende webhooks en automatiseringen kunnen de waarden nog steeds instellen, maar zonder bevestiging in de geschiedenis.",
     "empty": "Nog geen enkele waarde vraagt om bevestiging.",
     "field": "Veld",
     "list": "Lijst",

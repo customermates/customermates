@@ -210,7 +210,7 @@ Aby znów wyłączyć ochronę, kliknij **Usuń** obok wartości. Potrzebujesz d
 
 Gdy wartość została potwierdzona, historia rekordu pokazuje **potwierdzono kluczem dostępu** wraz z osobą i godziną. W REST API i MCP ten sam wpis zawiera `changes.confirmation` z polami `at`, `userId`, `passkeyId` i `fieldIds`.
 
-API, połączone aplikacje AI, importy i automatyzacje nadal mogą ustawić tę wartość, ale nie mogą jej potwierdzić ani dodać tego oznaczenia. Jeśli więc jakiś program reaguje na tę wartość, niech najpierw sprawdzi `changes.confirmation`. Dodanie i usunięcie chronionej wartości zapisuje [Dziennik audytu](app:settings/activity).
+API, połączone aplikacje AI, importy, formularze, przychodzące webhooki i automatyzacje nadal mogą ustawić tę wartość, ale nie mogą jej potwierdzić ani dodać tego oznaczenia. Jeśli więc jakiś program reaguje na tę wartość, niech najpierw sprawdzi `changes.confirmation`. Dodanie i usunięcie chronionej wartości zapisuje [Dziennik audytu](app:settings/activity).
 
 ## Gdzie ustawia się walutę? [#where-is-the-currency-set]
 

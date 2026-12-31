@@ -5422,7 +5422,7 @@
     "added": "Valore protetto",
     "addHint": "Per questo ti servono due passkey nel tuo profilo",
     "choose": "Scegli",
-    "description": "Nell’app, un record assume questi valori solo dopo che la persona ha confermato con una passkey, al massimo una volta ogni 15 minuti. La cronologia del record mostra la conferma. L’API, le app di IA, le importazioni e le automazioni possono ancora impostare i valori, ma senza una conferma nella cronologia.",
+    "description": "Nell’app, un record assume questi valori solo dopo che la persona ha confermato con una passkey, al massimo una volta ogni 15 minuti. La cronologia del record mostra la conferma. L’API, le app di IA, le importazioni, i moduli, i webhook in entrata e le automazioni possono ancora impostare i valori, ma senza una conferma nella cronologia.",
     "empty": "Nessun valore richiede ancora una conferma.",
     "field": "Campo",
     "list": "Elenco",

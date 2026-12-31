@@ -210,7 +210,7 @@ Pour enlever de nouveau la protection, cliquez sur **Retirer** à côté de la v
 
 Lorsqu’une valeur a été confirmée, l’historique de l’enregistrement affiche **confirmé avec une clé d’accès** avec la personne et l’heure. Avec l’API REST et MCP, la même entrée contient `changes.confirmation` avec `at`, `userId`, `passkeyId` et `fieldIds`.
 
-L’API, les applications d’IA connectées, les importations et les automatisations peuvent toujours définir la valeur, mais elles ne peuvent ni confirmer ni ajouter cette marque. Si un programme réagit à la valeur, faites-lui donc vérifier `changes.confirmation` d’abord. L’ajout et le retrait d’une valeur protégée figurent dans le [Journal d’audit](app:settings/activity).
+L’API, les applications d’IA connectées, les importations, les formulaires, les webhooks entrants et les automatisations peuvent toujours définir la valeur, mais ils ne peuvent ni confirmer ni ajouter cette marque. Si un programme réagit à la valeur, faites-lui donc vérifier `changes.confirmation` d’abord. L’ajout et le retrait d’une valeur protégée figurent dans le [Journal d’audit](app:settings/activity).
 
 ## Où se définit la devise ? [#where-is-the-currency-set]
 

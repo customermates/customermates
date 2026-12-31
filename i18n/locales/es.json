@@ -5422,7 +5422,7 @@
     "added": "Valor protegido",
     "addHint": "Para ello necesitas dos llaves de acceso en tu perfil",
     "choose": "Elegir",
-    "description": "En la app, un registro toma estos valores solo después de que la persona lo confirme con una llave de acceso, como máximo una vez cada 15 minutos. El historial del registro muestra la confirmación. La API, las apps de IA, las importaciones y las automatizaciones pueden seguir asignando los valores, pero sin confirmación en el historial.",
+    "description": "En la app, un registro toma estos valores solo después de que la persona lo confirme con una llave de acceso, como máximo una vez cada 15 minutos. El historial del registro muestra la confirmación. La API, las apps de IA, las importaciones, los formularios, los webhooks entrantes y las automatizaciones pueden seguir asignando los valores, pero sin confirmación en el historial.",
     "empty": "Ningún valor requiere confirmación todavía.",
     "field": "Campo",
     "list": "Lista",

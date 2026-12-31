@@ -210,7 +210,7 @@ Para volver a quitar la protección, haz clic en **Quitar** junto al valor. Nece
 
 Cuando se ha confirmado un valor, el historial del registro muestra **confirmado con llave de acceso** con la persona y la hora. En la API REST y MCP, la misma entrada lleva `changes.confirmation` con `at`, `userId`, `passkeyId` y `fieldIds`.
 
-La API, las apps de IA conectadas, las importaciones y las automatizaciones pueden seguir asignando el valor, pero no pueden confirmarlo ni añadir esta marca. Por eso, si un programa actúa según el valor, haz que compruebe antes `changes.confirmation`. Añadir y quitar un valor protegido queda en el [Registro de auditoría](app:settings/activity).
+La API, las apps de IA conectadas, las importaciones, los formularios, los webhooks entrantes y las automatizaciones pueden seguir asignando el valor, pero no pueden confirmarlo ni añadir esta marca. Por eso, si un programa actúa según el valor, haz que compruebe antes `changes.confirmation`. Añadir y quitar un valor protegido queda en el [Registro de auditoría](app:settings/activity).
 
 ## ¿Dónde se define la moneda? [#where-is-the-currency-set]
 

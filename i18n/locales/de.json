@@ -5422,7 +5422,7 @@
     "added": "Wert geschützt",
     "addHint": "Dafür brauchst du zwei Passkeys in deinem Profil",
     "choose": "Auswählen",
-    "description": "In der App nimmt ein Datensatz diese Werte erst an, wenn die Person mit einem Passkey bestätigt hat, höchstens einmal in 15 Minuten. Der Verlauf des Datensatzes zeigt die Bestätigung. Die API, KI-Apps, Importe und Automationen können die Werte weiterhin setzen, aber ohne Bestätigung im Verlauf.",
+    "description": "In der App nimmt ein Datensatz diese Werte erst an, wenn die Person mit einem Passkey bestätigt hat, höchstens einmal in 15 Minuten. Der Verlauf des Datensatzes zeigt die Bestätigung. Die API, KI-Apps, Importe, Formulare, eingehende Webhooks und Automationen können die Werte weiterhin setzen, aber ohne Bestätigung im Verlauf.",
     "empty": "Noch kein Wert verlangt eine Bestätigung.",
     "field": "Feld",
     "list": "Liste",

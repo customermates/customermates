@@ -210,7 +210,7 @@ Um den Schutz wieder aufzuheben, klicken Sie neben dem Wert auf **Entfernen**. D
 
 Wurde ein Wert bestätigt, zeigt der Verlauf des Datensatzes **mit Passkey bestätigt** mit Person und Zeitpunkt. Über die REST API und MCP enthält derselbe Eintrag `changes.confirmation` mit `at`, `userId`, `passkeyId` und `fieldIds`.
 
-Die API, verbundene KI-Apps, Importe und Automationen können den Wert weiterhin setzen, aber weder bestätigen noch diese Kennzeichnung setzen. Wenn also ein Programm auf den Wert reagiert, lassen Sie es zuerst `changes.confirmation` prüfen. Das Hinzufügen und Entfernen eines geschützten Werts steht im [Audit-Log](app:settings/activity).
+Die API, verbundene KI-Apps, Importe, Formulare, eingehende Webhooks und Automationen können den Wert weiterhin setzen, aber weder bestätigen noch diese Kennzeichnung setzen. Wenn also ein Programm auf den Wert reagiert, lassen Sie es zuerst `changes.confirmation` prüfen. Das Hinzufügen und Entfernen eines geschützten Werts steht im [Audit-Log](app:settings/activity).
 
 ## Wo wird die Währung festgelegt? [#where-is-the-currency-set]
 

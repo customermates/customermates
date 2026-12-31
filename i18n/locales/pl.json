@@ -5422,7 +5422,7 @@
     "added": "Wartość jest chroniona",
     "addHint": "Potrzebujesz do tego dwóch kluczy dostępu w swoim profilu",
     "choose": "Wybierz",
-    "description": "W aplikacji rekord przyjmuje te wartości dopiero po potwierdzeniu kluczem dostępu, najwyżej raz na 15 minut. Historia rekordu pokazuje potwierdzenie. API, aplikacje AI, importy i automatyzacje nadal mogą ustawiać te wartości, ale bez potwierdzenia w historii.",
+    "description": "W aplikacji rekord przyjmuje te wartości dopiero po potwierdzeniu kluczem dostępu, najwyżej raz na 15 minut. Historia rekordu pokazuje potwierdzenie. API, aplikacje AI, importy, formularze, przychodzące webhooki i automatyzacje nadal mogą ustawiać te wartości, ale bez potwierdzenia w historii.",
     "empty": "Żadna wartość nie wymaga jeszcze potwierdzenia.",
     "field": "Pole",
     "list": "Lista",

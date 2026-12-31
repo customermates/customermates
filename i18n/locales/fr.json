@@ -5422,7 +5422,7 @@
     "added": "Valeur protégée",
     "addHint": "Il vous faut pour cela deux clés d’accès dans votre profil",
     "choose": "Choisir",
-    "description": "Dans l’application, un enregistrement prend ces valeurs seulement après une confirmation par clé d’accès, au plus une fois toutes les 15 minutes. L’historique de l’enregistrement montre la confirmation. L’API, les applications d’IA, les importations et les automatisations peuvent toujours définir ces valeurs, mais sans confirmation dans l’historique.",
+    "description": "Dans l’application, un enregistrement prend ces valeurs seulement après une confirmation par clé d’accès, au plus une fois toutes les 15 minutes. L’historique de l’enregistrement montre la confirmation. L’API, les applications d’IA, les importations, les formulaires, les webhooks entrants et les automatisations peuvent toujours définir ces valeurs, mais sans confirmation dans l’historique.",
     "empty": "Aucune valeur ne demande encore de confirmation.",
     "field": "Champ",
     "list": "Liste",

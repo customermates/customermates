@@ -5422,7 +5422,7 @@
     "added": "Valor protegido",
     "addHint": "Para isso, você precisa de duas chaves de acesso no seu perfil",
     "choose": "Escolher",
-    "description": "No app, um registro só recebe estes valores depois que a pessoa confirma com uma chave de acesso, no máximo uma vez a cada 15 minutos. O histórico do registro mostra a confirmação. A API, os apps de IA, as importações e as automações ainda podem definir os valores, mas sem uma confirmação no histórico.",
+    "description": "No app, um registro só recebe estes valores depois que a pessoa confirma com uma chave de acesso, no máximo uma vez a cada 15 minutos. O histórico do registro mostra a confirmação. A API, os apps de IA, as importações, os formulários, os webhooks de entrada e as automações ainda podem definir os valores, mas sem uma confirmação no histórico.",
     "empty": "Nenhum valor exige confirmação ainda.",
     "field": "Campo",
     "list": "Lista",

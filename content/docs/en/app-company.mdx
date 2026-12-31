@@ -210,7 +210,7 @@ To take the protection away again, click **Remove** next to the value. This need
 
 Once a value has been confirmed, the history of the record shows **confirmed with a passkey** with the person and the time. Over the REST API and MCP, the same history entry carries `changes.confirmation` with `at`, `userId`, `passkeyId` and `fieldIds`.
 
-The API, connected AI apps, imports and automations can still set the value, but they can neither confirm nor add this mark. So if a program acts on the value, let it check `changes.confirmation` first. Adding and removing a protected value is recorded in [Audit log](app:settings/activity).
+The API, connected AI apps, imports, forms, incoming webhooks and automations can still set the value, but they can neither confirm nor add this mark. So if a program acts on the value, let it check `changes.confirmation` first. Adding and removing a protected value is recorded in [Audit log](app:settings/activity).
 
 ## Where is the currency set? [#where-is-the-currency-set]
 

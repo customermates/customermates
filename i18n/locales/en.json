@@ -5422,7 +5422,7 @@
     "added": "Value protected",
     "addHint": "For this you need two passkeys in your profile",
     "choose": "Choose",
-    "description": "In the app, a record takes these values only after the person has confirmed with a passkey, at most once every 15 minutes. The record's history shows the confirmation. The API, AI apps, imports and automations can still set the values, but without a confirmation in the history.",
+    "description": "In the app, a record takes these values only after the person has confirmed with a passkey, at most once every 15 minutes. The record's history shows the confirmation. The API, AI apps, imports, forms, incoming webhooks and automations can still set the values, but without a confirmation in the history.",
     "empty": "No value needs a confirmation yet.",
     "field": "Field",
     "list": "List",
