@@ -20,7 +20,7 @@ blogPost:
   author: Benjamin Wagner
   by: von Benjamin Wagner
   date: 2026-12-23
-  updated: 2026-12-25
+  updated: 2026-12-31
   tags:
     - CRM MCP-Server
     - Claude
@@ -168,7 +168,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Ein Server, der zuerst eine Anmeldung will, antwortet mit `401` und nennt meist in der Zeile `WWW-Authenticate` sein Dokument zur Anmeldung. Ein Server, der mit `200` antwortet, stellt sich mit Name und Version vor. Die MCP-Version vom 28. Juli 2026 ersetzt diese Begrüßung durch `server/discover`; von den drei Servern, die uns ohne Anmeldung geantwortet haben, kannte das nur Dex.
+Ein Server, der zuerst eine Anmeldung will, antwortet mit `401` und nennt meist in der Zeile `WWW-Authenticate` sein Dokument zur Anmeldung. Ein Server, der mit `200` antwortet, stellt sich mit Name und Version vor. Die MCP-Version vom 28. Juli 2026 ersetzt diese Begrüßung durch `server/discover`; von den drei Servern, die uns ohne Anmeldung geantwortet haben, kannte das am 23. Dezember 2026 nur Dex. Am 31. Dezember 2026 haben wir die drei noch einmal gefragt: Jetzt antwortet auch Customermates auf die alte und die neue Begrüßung.
 
 Testen Sie den Server danach mit Ihrem eigenen Konto, in dieser Reihenfolge:
 
