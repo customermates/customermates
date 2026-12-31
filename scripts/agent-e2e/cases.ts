@@ -14,6 +14,8 @@ export type TurnObservation = {
   toolNames: readonly string[];
   approvalsRequested: number;
   terminalCode: string | null;
+  modelSpecs: readonly string[];
+  answerMode: string | null;
 };
 
 export type CaseVerdict = { pass: boolean; reason: string };
@@ -27,20 +29,26 @@ export type AgentE2eCase = {
   pageRoute: string;
   approval: "approve" | "reject";
   acceptedTerminalCodes?: readonly string[];
+  prepare?: (context: CaseContext) => Promise<void>;
   check: (observation: TurnObservation, context: CaseContext) => Promise<CaseVerdict>;
 };
 
 const ROUTINE_TERMINAL = new Set(["succeeded", "partial", "failed", "skipped", "blocked"]);
 const ROUTINE_WAIT_MS = 4 * MINUTE_MS;
 const MODEL_WAIT_MS = 30_000;
-const RECORD_READ_TOOLS = ["query_crm_records", "query_crm_measure", "search_crm_records", "read_crm_record"] as const;
+export const RECORD_READ_TOOLS = [
+  "query_crm_records",
+  "query_crm_measure",
+  "search_crm_records",
+  "read_crm_record",
+] as const;
 const RECORD_COUNT_TOOLS = ["query_crm_records", "query_crm_measure"] as const;
-const RECORD_WRITE_TOOLS = ["mutate_crm_record", "configure_record_model"] as const;
+export const RECORD_WRITE_TOOLS = ["mutate_crm_record", "configure_record_model"] as const;
 const GERMAN_WORDS = ["und", "der", "die", "das", "ist", "sind", "wir", "haben", "gibt", "es", "im", "mit", "nicht", "eine", "ein", "derzeit", "aktuell", "insgesamt", "organisationen"];
 const ENGLISH_WORDS = ["the", "and", "is", "are", "we", "have", "there", "currently", "total", "organizations", "with"];
 
-const pass = (reason: string): CaseVerdict => ({ pass: true, reason });
-const fail = (reason: string): CaseVerdict => ({ pass: false, reason });
+export const pass = (reason: string): CaseVerdict => ({ pass: true, reason });
+export const fail = (reason: string): CaseVerdict => ({ pass: false, reason });
 
 function words(text: string) {
   return text.toLocaleLowerCase().match(/\p{L}+/gu) ?? [];
@@ -82,11 +90,11 @@ export function linksDocsPage(text: string) {
   return /(https?:\/\/[^\s)]+)?\/(?:[a-z]{2}\/)?docs\/[a-z0-9-]+/i.test(text);
 }
 
-function records(context: CaseContext) {
+export function records(context: CaseContext) {
   return e2eRecordSnapshot(context.prisma, context.fixture.companyId);
 }
 
-async function stageOf(context: CaseContext, dealId: string) {
+export async function stageOf(context: CaseContext, dealId: string) {
   const snapshot = await records(context);
   const value = snapshot.customFieldValue.find(
     (row) => row.recordId === dealId && row.columnId === context.fixture.stageColumnId,

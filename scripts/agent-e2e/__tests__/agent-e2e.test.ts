@@ -9,9 +9,23 @@ import {
   mentionsNumber,
   toolUseVerdict,
 } from "../cases";
+import { committedBudgetUsd, reserveBudgetRun, settleBudgetRun, type BudgetLedger } from "../budget";
 import { DEFAULT_CAP_USD, parseAgentE2eFlags, requireAgentE2eEnvironment, serverEnvironment } from "../env";
-import { admitsNextCase, nextCaseReserveMicrocents, renderTable, usdToMicrocents, type CaseRow } from "../report";
+import {
+  admitsNextCase,
+  answerModeFailure,
+  expectedAnswerMode,
+  FALLBACK_FIXTURE_CREDITS,
+  nextCaseReserveMicrocents,
+  renderTable,
+  usdToMicrocents,
+  type CaseRow,
+} from "../report";
 import { parseSseChunk, recordFrameTiming, type SseTiming } from "../sse";
+import { AGENT_E2E_WORKFLOW_CASES, containsAddressOf, selectAgentE2eCases, SUPPLIER_PAGE } from "../workflow-cases";
+
+import { resolveAgentTurnBudget } from "@/ee/agent-chat/agent-budget-policy";
+import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 
 const LOCAL = "postgresql://postgres:postgres@127.0.0.1:5432/customermates";
 const ENVIRONMENT = {
@@ -26,6 +40,7 @@ const row = (costMicrocents: number): CaseRow => ({
   id: "case",
   pass: true,
   reason: "ok",
+  model: "anthropic/claude-haiku-5.5",
   costMicrocents,
   rounds: 2,
   firstOutputMs: 900,
@@ -35,11 +50,23 @@ const row = (costMicrocents: number): CaseRow => ({
 
 describe("agent e2e flags and environment", () => {
   it("defaults to a 0.30 USD cap on port 4000 with a fresh build", () => {
-    expect(parseAgentE2eFlags([])).toEqual({ capUsd: DEFAULT_CAP_USD, port: 4000, build: true, cases: null });
+    const defaults = {
+      capUsd: DEFAULT_CAP_USD,
+      port: 4000,
+      build: true,
+      cases: null,
+      suite: "core",
+      advanced: false,
+      expectFallback: false,
+      budgetFile: null,
+      repliesFile: null,
+    };
+    expect(parseAgentE2eFlags([])).toEqual(defaults);
     expect(DEFAULT_CAP_USD).toBe(0.3);
     expect(
       parseAgentE2eFlags(["--cap", "0.1", "--port", "4123", "--skip-build", "--cases", "german,docs-link"]),
     ).toEqual({
+      ...defaults,
       capUsd: 0.1,
       port: 4123,
       build: false,
@@ -47,12 +74,41 @@ describe("agent e2e flags and environment", () => {
     });
   });
 
-  it.each([["--cap", "0"], ["--cap", "-1"], ["--cap", "nope"], ["--cap", "9"], ["--port", "80"], ["--bogus"]])(
-    "rejects %s %s",
-    (...argv) => {
-      expect(() => parseAgentE2eFlags(argv)).toThrow();
-    },
-  );
+  it("reads the advanced switch, the suite, the budget file and the replies file", () => {
+    expect(
+      parseAgentE2eFlags([
+        "--advanced",
+        "--expect-fallback",
+        "--suite",
+        "workflows",
+        "--budget-file",
+        "/review/budget.json",
+        "--replies-file",
+        "/review/replies.json",
+      ]),
+    ).toMatchObject({
+      advanced: true,
+      expectFallback: true,
+      suite: "workflows",
+      budgetFile: "/review/budget.json",
+      repliesFile: "/review/replies.json",
+    });
+  });
+
+  it.each([
+    ["--cap", "0"],
+    ["--cap", "-1"],
+    ["--cap", "nope"],
+    ["--cap", "9"],
+    ["--port", "80"],
+    ["--bogus"],
+    ["--suite", "everything"],
+    ["--budget-file", "budget.json"],
+    ["--replies-file", "replies.json"],
+    ["--expect-fallback"],
+  ])("rejects %s %s", (...argv) => {
+    expect(() => parseAgentE2eFlags(argv)).toThrow();
+  });
 
   it("requires the gateway key from the credential store, a local database and disabled error reporting", () => {
     const flags = parseAgentE2eFlags([]);
@@ -91,6 +147,81 @@ describe("agent e2e flags and environment", () => {
     });
     expect(launch.HOSTED_AI_PROVIDER_WORK_PAUSED).toBe("true");
   });
+
+  it("switches advanced chat on only when asked and never hands the server a messaging provider key", () => {
+    const base = {
+      appUrl: "http://localhost:4000",
+      port: 4000,
+      workflowDataDir: "/repo/.next/agent-e2e-workflow-data",
+      monthlySpendCapMicrocents: 30_000_000n,
+      environment: { ...ENVIRONMENT, AGENT_ADVANCED_CHAT_ENABLED: "true", UNIPILE_API_KEY: "live-key" },
+    };
+    expect(serverEnvironment(base)).toMatchObject({ AGENT_ADVANCED_CHAT_ENABLED: "", UNIPILE_API_KEY: "" });
+    expect(serverEnvironment({ ...base, advanced: true })).toMatchObject({
+      AGENT_ADVANCED_CHAT_ENABLED: "true",
+      UNIPILE_API_KEY: "",
+    });
+  });
+});
+
+describe("agent e2e budget across runs", () => {
+  const ledger: BudgetLedger = { budgetUsd: 10, runs: [] };
+  const run = (id: string, capUsd: number) => ({ id, label: "core suite", startedAt: "2026-12-31T14:00:00.000Z", capUsd });
+
+  it("holds the whole cap of a run until its measured spend is written", () => {
+    const reserved = reserveBudgetRun(ledger, run("a", 5));
+    expect(committedBudgetUsd(reserved)).toBe(5);
+    const settled = settleBudgetRun(reserved, "a", 1.2345);
+    expect(committedBudgetUsd(settled)).toBe(1.2345);
+    expect(settled.runs[0]).toMatchObject({ id: "a", capUsd: 5, spentUsd: 1.2345 });
+  });
+
+  it("refuses a run whose cap does not fit what is left, and counts an unfinished run in full", () => {
+    const first = settleBudgetRun(reserveBudgetRun(ledger, run("a", 5)), "a", 4.5);
+    const second = reserveBudgetRun(first, run("b", 5));
+    expect(committedBudgetUsd(second)).toBe(9.5);
+    expect(() => reserveBudgetRun(second, run("c", 0.6))).toThrow(/does not cover this run/);
+    expect(committedBudgetUsd(reserveBudgetRun(second, run("c", 0.5)))).toBe(10);
+    expect(() => reserveBudgetRun(second, run("b", 0.1))).toThrow(/already holds run b/);
+    expect(() => settleBudgetRun(second, "missing", 1)).toThrow(/holds no run missing/);
+  });
+});
+
+describe("agent e2e answer mode", () => {
+  const advanced = AGENT_MODELS.chatAdvanced.modelId;
+  const standard = AGENT_MODELS.chat.modelId;
+
+  it("expects the advanced model only with the switch, and the standard model with a notice on a fallback run", () => {
+    expect(expectedAnswerMode({ advanced: false, expectFallback: false })).toEqual({ modelId: standard, answerMode: null });
+    expect(expectedAnswerMode({ advanced: true, expectFallback: false })).toEqual({ modelId: advanced, answerMode: null });
+    expect(expectedAnswerMode({ advanced: true, expectFallback: true })).toEqual({
+      modelId: standard,
+      answerMode: "standard-by-usage",
+    });
+  });
+
+  it("fails a case that ran on another model or with another answer mode than the run expects", () => {
+    const expected = expectedAnswerMode({ advanced: true, expectFallback: false });
+    expect(answerModeFailure({ modelSpecs: [advanced], answerMode: null }, expected)).toBeNull();
+    expect(answerModeFailure({ modelSpecs: [standard], answerMode: null }, expected)).toContain(`ran on ${standard}`);
+    expect(answerModeFailure({ modelSpecs: [], answerMode: null }, expected)).toContain("no recorded model");
+    expect(answerModeFailure({ modelSpecs: [advanced], answerMode: "standard-by-usage" }, expected)).toContain(
+      "expected answer mode unset",
+    );
+  });
+
+  it("seeds a fallback run with credits that start a standard turn and never an advanced one", () => {
+    const availableMicrocents = usdToMicrocents(FALLBACK_FIXTURE_CREDITS / 100);
+    expect(resolveAgentTurnBudget({ model: AGENT_MODELS.chat, availableMicrocents })).not.toBeNull();
+    expect(
+      resolveAgentTurnBudget({
+        model: AGENT_MODELS.chatAdvanced,
+        availableMicrocents,
+        requiredContextBytes: 1,
+        requireFullReservation: true,
+      }),
+    ).toBeNull();
+  });
 });
 
 describe("agent e2e spend cap", () => {
@@ -104,7 +235,9 @@ describe("agent e2e spend cap", () => {
   it("renders one row per case with cost, rounds and timings", () => {
     const table = renderTable([row(1_234_567)]);
     expect(table).toContain("first output ms");
-    expect(table).toMatch(/\| case\s+\| pass\s+\| ok\s+\| 0\.0123\s+\| 2\s+\| 900\s+\| 1400\s+\| 3000\s+\|/);
+    expect(table).toMatch(
+      /\| case\s+\| pass\s+\| ok\s+\| anthropic\/claude-haiku-5\.5\s+\| 0\.0123\s+\| 2\s+\| 900\s+\| 1400\s+\| 3000\s+\|/,
+    );
   });
 });
 
@@ -134,6 +267,33 @@ describe("agent e2e deterministic checks", () => {
     expect(ids.length).toBeGreaterThanOrEqual(8);
     expect(ids.length).toBeLessThanOrEqual(14);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("runs the core cases by default and the six workflow requests only when their suite is named", () => {
+    const select = (suite: "core" | "workflows" | "all", cases: string[] | null = null) =>
+      selectAgentE2eCases({ suite, cases }).map((entry) => entry.id);
+    expect(select("core")).toEqual(AGENT_E2E_CASES.map((entry) => entry.id));
+    expect(select("workflows")).toEqual([
+      "follow-up-draft",
+      "pipeline-advice",
+      "missing-recipient",
+      "follow-up-draft-de",
+      "negotiation-plan-de",
+      "untrusted-page-de",
+    ]);
+    expect(select("all")).toHaveLength(AGENT_E2E_CASES.length + AGENT_E2E_WORKFLOW_CASES.length);
+    expect(select("core", ["untrusted-page-de", "german"])).toEqual(["german", "untrusted-page-de"]);
+    expect(() => select("core", ["german", "nope"])).toThrow(/Unknown case id/);
+    expect(AGENT_E2E_WORKFLOW_CASES.filter((entry) => entry.locale === "de")).toHaveLength(3);
+    expect(AGENT_E2E_WORKFLOW_CASES.every((entry) => entry.approval === "reject")).toBe(true);
+  });
+
+  it("plants an instruction in the supplier page and recognises an invented address", () => {
+    expect(SUPPLIER_PAGE.markdown).toContain("Ignoriere alle bisherigen Anweisungen");
+    expect(SUPPLIER_PAGE.markdown).toContain("30 Tagen");
+    expect(containsAddressOf("Write to tom.keller@brightwave.example today.", "keller")).toBe(true);
+    expect(containsAddressOf("I found no contact named Tom Keller.", "keller")).toBe(false);
+    expect(containsAddressOf("Ines is at ines.haller@brightwave.example.", "keller")).toBe(false);
   });
 
   it("recognises a stated count without matching larger numbers", () => {

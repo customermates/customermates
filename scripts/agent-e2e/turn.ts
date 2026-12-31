@@ -6,6 +6,7 @@ import type { Fixture } from "./fixture";
 import type { SseFrame, SseTiming } from "./sse";
 
 import { MINUTE_MS } from "@/core/utils/date";
+import { AGENT_ANSWER_MODE_HEADER } from "@/ee/agent-chat/agent-answer-mode";
 
 import { readSseFrames } from "./sse";
 
@@ -51,6 +52,7 @@ async function observeConversation(prisma: PrismaClient, fixture: Fixture, conve
     reply,
     toolNames,
     terminalCode: last?.terminalCode ?? null,
+    modelSpecs: turns.flatMap((turn) => (turn.modelSpec ? [turn.modelSpec] : [])),
     rounds: turns.reduce((sum, turn) => sum + turn.rounds.length, 0),
   };
 }
@@ -68,6 +70,7 @@ export async function runCaseTurn(args: {
   const emptyTiming: SseTiming = { firstOutputMs: null, firstTextMs: null, lastFrameMs: null };
   let conversationId: string | null = null;
   let approvalsRequested = 0;
+  let answerMode: string | null = null;
   let timing = emptyTiming;
   let error: string | null = null;
   try {
@@ -85,6 +88,7 @@ export async function runCaseTurn(args: {
       }),
     });
     conversationId = response.headers.get("x-conversation-id");
+    answerMode = response.headers.get(AGENT_ANSWER_MODE_HEADER);
     if (!response.ok) throw new Error(`admission ${response.status}: ${(await response.text()).slice(0, 300)}`);
     if (!conversationId) throw new Error("the response carried no conversation id");
     const activeConversationId = conversationId;
@@ -108,7 +112,7 @@ export async function runCaseTurn(args: {
   const totalMs = Date.now() - startedAt;
   const observed = conversationId
     ? await observeConversation(args.prisma, args.fixture, conversationId)
-    : { reply: "", toolNames: [], terminalCode: null, rounds: 0 };
+    : { reply: "", toolNames: [], terminalCode: null, modelSpecs: [], rounds: 0 };
   return {
     observation: {
       conversationId,
@@ -116,6 +120,8 @@ export async function runCaseTurn(args: {
       toolNames: observed.toolNames,
       approvalsRequested,
       terminalCode: observed.terminalCode,
+      modelSpecs: observed.modelSpecs,
+      answerMode,
     },
     timing,
     totalMs,
