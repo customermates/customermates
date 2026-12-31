@@ -2033,24 +2033,26 @@ export const getRescheduleHostedBookingInteractor = () =>
     runAsBookingHost,
     getEntitlementService(),
   );
-const getMeetingRecordService = () =>
+const getMeetingRecordService = (mutate = getMutateRecordInteractor()) =>
   new MeetingRecordService({
     model: getGetRecordModelInteractor(),
     read: getGetRecordInteractor(),
-    mutate: getMutateRecordInteractor(),
+    mutate,
     people: getRecordRepo(),
   });
 export const getGetMeetingOptionsInteractor = () =>
   new GetMeetingOptionsInteractor(getCalendarWriteAccessRepo(), getMeetingRecordService(), getEntitlementService());
 export const getGetFreeSlotsInteractor = () => new GetFreeSlotsInteractor(getBusyTimeReader(), getEntitlementService());
-export const getScheduleMeetingInteractor = () =>
+export const getScheduleMeetingInteractor = (records = getMeetingRecordService()) =>
   new ScheduleMeetingInteractor(
     getCalendarWriteAccessRepo(),
     getCalendarEventWriter(),
     getCalendarEventLinkRepo(),
-    getMeetingRecordService(),
+    records,
     getEntitlementService(),
   );
+export const getScheduleMeetingInAppInteractor = () =>
+  getScheduleMeetingInteractor(getMeetingRecordService(getMutateRecordInAppInteractor()));
 export const getUpdateMeetingInteractor = () =>
   new UpdateMeetingInteractor(
     getCalendarWriteAccessRepo(),

@@ -22,7 +22,7 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
   PasskeyDto
 > {
   constructor(
-    private readonly repo: Pick<PasskeyRepo, "findPasskeysOfLogin" | "takeChallenge" | "createPasskey">,
+    private readonly repo: Pick<PasskeyRepo, "findPasskeysOfLogin" | "takeChallenge" | "holdSession" | "createPasskey">,
     private readonly authService: Pick<AuthService, "getInteractiveSession">,
     private readonly ceremony: Pick<PasskeyCeremonyService, "registered" | "refusal">,
     private readonly events: EventService,
@@ -43,6 +43,8 @@ export class FinishPasskeyRegistrationInteractor extends AuthenticatedInteractor
     if (!registered) return failConflict(this.ceremony.refusal(response));
 
     return runInTransaction(async (): Validated<PasskeyDto> => {
+      if (!(await this.repo.holdSession(login.sessionId))) return failAuthorization(CustomErrorCode.permissionDenied);
+
       const passkeys = await this.repo.findPasskeysOfLogin(login.authUserId);
       if (passkeys.length >= PASSKEY_LIMIT)
         return failConflict(CustomErrorCode.passkeyLimitReached, [], { limit: PASSKEY_LIMIT });

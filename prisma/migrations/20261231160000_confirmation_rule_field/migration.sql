@@ -1,0 +1,1 @@
+ALTER TABLE "RecordConfirmationRule" ADD CONSTRAINT "RecordConfirmationRule_companyId_typeId_fieldId_fkey" FOREIGN KEY ("companyId", "typeId", "fieldId") REFERENCES "RecordFieldDefinition"("companyId", "typeId", "id") ON DELETE CASCADE ON UPDATE CASCADE;

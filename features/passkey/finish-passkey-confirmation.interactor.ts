@@ -42,7 +42,7 @@ export class FinishPasskeyConfirmationInteractor extends AuthenticatedInteractor
     if (counter === null) return failConflict(this.ceremony.refusal(response));
 
     await runInTransaction(() =>
-      this.repo.saveConfirmation(login.sessionId, { passkeyId: passkey.id, confirmedAt: now }, counter),
+      this.repo.saveConfirmation(login, { passkeyId: passkey.id, confirmedAt: now }, counter),
     );
     return { ok: true as const, data: true };
   }

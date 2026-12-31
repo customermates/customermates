@@ -1,7 +1,16 @@
 import type { Passkey } from "@/generated/prisma";
-import type { NewPasskey, PasskeyConfirmation, PasskeyPurpose, PasskeyRepo, StoredPasskey } from "./passkey.repo";
+import type {
+  NewPasskey,
+  PasskeyConfirmation,
+  PasskeyPurpose,
+  PasskeyRepo,
+  PasskeySessionOfLogin,
+  StoredPasskey,
+} from "./passkey.repo";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
+
+const NO_CHALLENGE = { challenge: null, challengePurpose: null, challengeExpiresAt: null };
 
 function storedPasskey(row: Passkey): StoredPasskey {
   return {
@@ -62,15 +71,24 @@ export class PrismaPasskeyRepo extends TenantRepository implements PasskeyRepo {
     if (!open?.challenge) return null;
     const { count } = await this.prisma.passkeySession.updateMany({
       where: { sessionId, challenge: open.challenge },
-      data: { challenge: null, challengePurpose: null, challengeExpiresAt: null },
+      data: NO_CHALLENGE,
     });
     return count ? open.challenge : null;
   }
 
-  async saveConfirmation(sessionId: string, confirmation: PasskeyConfirmation, counter: number): Promise<void> {
+  async holdSession(sessionId: string): Promise<boolean> {
+    const { count } = await this.prisma.passkeySession.updateMany({ where: { sessionId }, data: NO_CHALLENGE });
+    return count > 0;
+  }
+
+  async saveConfirmation(
+    { authUserId, sessionId }: PasskeySessionOfLogin,
+    confirmation: PasskeyConfirmation,
+    counter: number,
+  ): Promise<void> {
     await this.prisma.passkeySession.update({ where: { sessionId }, data: confirmation });
     await this.prisma.passkey.updateMany({
-      where: { id: confirmation.passkeyId, counter: { lte: counter } },
+      where: { id: confirmation.passkeyId, authUserId, counter: { lte: counter } },
       data: { counter, lastUsedAt: confirmation.confirmedAt },
     });
   }

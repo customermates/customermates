@@ -398,26 +398,148 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     ).toMatchObject({ ok: true });
   });
 
+  const approvalField = (fieldId: string, optionId: string) => ({
+    operation: "putField" as const,
+    field: {
+      id: fieldId,
+      typeId: id("deal"),
+      label: "Approval",
+      valueType: "select" as const,
+      behavior: { kind: "input" as const, defaultValue: { kind: "select" as const, value: optionId } },
+      required: false,
+      multiple: false,
+      options: [{ id: optionId, label: "Approved", color: "success" as const, attributes: [] }],
+      position: 20,
+    },
+  });
+
+  it("asks in the app before the follow-up record of a meeting starts with the protected value", async () => {
+    const { scheduleMeetingAction } = await import(
+      "@/app/[locale]/(protected)/w/[workspace]/calendar/schedule-actions"
+    );
+    const { CalendarEventWriter } = await import("@/ee/calendar/calendar-event-writer");
+    const { PrismaCalendarEventLinkRepo } = await import("@/ee/calendar/prisma-calendar-event-link.repository");
+    const { PrismaCalendarWriteAccessRepo } = await import("@/ee/calendar/prisma-calendar-write-access.repository");
+    const { EntitlementService } = await import("@/ee/subscription/entitlement.service");
+    const { browser, passkey } = await protectedBrowser();
+    const [fieldId, optionId, dateFieldId, calendarId, eventId] = Array.from({ length: 5 }, () => randomUUID());
+    await configure(browser, [
+      approvalField(fieldId, optionId),
+      {
+        operation: "putField",
+        field: {
+          id: dateFieldId,
+          typeId: id("deal"),
+          label: "Follow up on",
+          valueType: "date",
+          behavior: { kind: "input" },
+          required: false,
+          multiple: false,
+          position: 22,
+        },
+      },
+    ]);
+    expect(
+      await inBrowser(browser, () =>
+        di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
+      ),
+    ).toMatchObject({ ok: true });
+
+    const startsAt = new Date("2027-01-12T09:00:00.000Z");
+    const spies = [
+      vi.spyOn(EntitlementService.prototype, "require").mockResolvedValue(null),
+      vi.spyOn(PrismaCalendarEventLinkRepo.prototype, "linkRecords").mockResolvedValue(undefined),
+      vi.spyOn(PrismaCalendarWriteAccessRepo.prototype, "listOwnCalendars").mockResolvedValue({
+        calendars: [
+          {
+            id: calendarId,
+            name: "Work",
+            unipileCalendarId: "calendar",
+            timezone: null,
+            provider: "google",
+            connectedAccountId: randomUUID(),
+            unipileAccountId: "account",
+            accountStatus: "ok",
+            accountLabel: null,
+          },
+        ],
+        accountsNeedingReconnect: 0,
+      }),
+      vi.spyOn(CalendarEventWriter.prototype, "create").mockResolvedValue({
+        ok: true,
+        eventId,
+        event: {
+          unipileEventId: "event",
+          title: "Renewal",
+          description: null,
+          location: null,
+          conferenceUrl: null,
+          startsAt,
+          endsAt: new Date(startsAt.getTime() + 30 * MINUTE_MS),
+          allDay: false,
+          timezone: "Europe/Berlin",
+          recurrenceRule: null,
+          status: "confirmed",
+          visibility: null,
+          transparency: null,
+          attendees: [],
+          organizer: null,
+        },
+      }),
+    ];
+    const schedule = () =>
+      inBrowser(browser, () =>
+        scheduleMeetingAction({
+          title: "Renewal",
+          startsAt: startsAt.toISOString(),
+          durationMinutes: 30,
+          timeZone: "Europe/Berlin",
+          attendees: [],
+          followUp: { typeId: id("deal"), dateFieldId },
+        }),
+      );
+
+    try {
+      expect(await schedule()).toMatchObject({
+        ok: true,
+        data: { id: eventId, followUp: null, warnings: ["actionNotCreated"] },
+      });
+      await confirm(browser, passkey);
+      expect(await schedule()).toMatchObject({
+        ok: true,
+        data: { id: eventId, followUp: { typeId: id("deal") }, warnings: [] },
+      });
+    } finally {
+      for (const spy of spies) spy.mockRestore();
+    }
+  });
+
+  it("removes a protection together with its field, and keeps it while the field is in the trash", async () => {
+    const { browser } = await protectedBrowser();
+    const [fieldId, optionId] = [randomUUID(), randomUUID()];
+    await configure(browser, [approvalField(fieldId, optionId)]);
+    const rule = await inBrowser(browser, () =>
+      di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
+    );
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    const stored = async () =>
+      (await client.query('SELECT 1 FROM "RecordConfirmationRule" WHERE "fieldId" = $1', [fieldId])).rowCount;
+
+    await configure(browser, [{ operation: "delete", target: { kind: "field", id: fieldId } }]);
+    expect(await stored()).toBe(1);
+
+    await client.query('DELETE FROM "RecordFieldDefinition" WHERE "companyId" = $1 AND "id" = $2', [
+      tenant.companyId,
+      fieldId,
+    ]);
+    expect(await stored()).toBe(0);
+  });
+
   it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {
     const { browser } = await protectedBrowser();
     const fieldId = randomUUID();
     const optionId = randomUUID();
-    await configure(browser, [
-      {
-        operation: "putField",
-        field: {
-          id: fieldId,
-          typeId: id("deal"),
-          label: "Approval",
-          valueType: "select",
-          behavior: { kind: "input", defaultValue: { kind: "select", value: optionId } },
-          required: false,
-          multiple: false,
-          options: [{ id: optionId, label: "Approved", color: "success", attributes: [] }],
-          position: 20,
-        },
-      },
-    ]);
+    await configure(browser, [approvalField(fieldId, optionId)]);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
 
     const rule = { typeId: id("deal"), fieldId, optionId };
@@ -426,7 +548,9 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     });
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
 
-    const { trashBatchId } = await configure(browser, [{ operation: "delete", target: { kind: "field", id: fieldId } }]);
+    const { trashBatchId } = await configure(browser, [
+      { operation: "delete", target: { kind: "field", id: fieldId } },
+    ]);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
 
     const restored = await inBrowser(browser, () =>
@@ -603,7 +727,13 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     const { browser, passkeyId } = await protectedBrowser();
     const save = (counter: number) =>
       inBrowser(browser, () =>
-        di.getPasskeyRepo().saveConfirmation(browser.sessionId, { passkeyId, confirmedAt: new Date() }, counter),
+        di
+          .getPasskeyRepo()
+          .saveConfirmation(
+            { authUserId: owner.authUserId, sessionId: browser.sessionId },
+            { passkeyId, confirmedAt: new Date() },
+            counter,
+          ),
       );
     const stored = async () => {
       const { rows } = await client.query<{ counter: string; lastUsedAt: Date | null }>(
@@ -640,6 +770,31 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
     expect(await finish(started[0])).toMatchObject({ ok: true });
     expect(await finish(started[1])).toMatchObject(refusedWith("passkeyLimitReached"));
+  });
+
+  it("saves a passkey only while the session that adds it exists", async () => {
+    const { PasskeyCeremonyService } = await import("@/features/passkey/passkey-ceremony.service");
+    const browser = await signIn(owner);
+    const registered = PasskeyCeremonyService.prototype.registered;
+    const checking = vi.spyOn(PasskeyCeremonyService.prototype, "registered").mockImplementationOnce(async function (
+      this: InstanceType<typeof PasskeyCeremonyService>,
+      ...answer
+    ) {
+      await client.query('DELETE FROM "AuthSession" WHERE "id" = $1', [browser.sessionId]);
+      return registered.apply(this, answer);
+    });
+
+    try {
+      expect(await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }))).toMatchObject(
+        refusedWith("permissionDenied"),
+      );
+      expect(checking).toHaveBeenCalledOnce();
+    } finally {
+      checking.mockRestore();
+    }
+
+    const { rowCount } = await client.query('SELECT 1 FROM "Passkey" WHERE "authUserId" = $1', [owner.authUserId]);
+    expect(rowCount).toBe(0);
   });
 
   it("forgets a confirmation when its passkey is removed", async () => {

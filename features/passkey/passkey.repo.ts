@@ -13,6 +13,8 @@ export type PasskeyPurpose = "registration" | "confirmation";
 
 export type PasskeyConfirmation = { passkeyId: string; confirmedAt: Date };
 
+export type PasskeySessionOfLogin = { authUserId: string; sessionId: string };
+
 export abstract class PasskeyRepo {
   abstract findPasskeysOfLogin(authUserId: string): Promise<StoredPasskey[]>;
   abstract createPasskey(authUserId: string, passkey: NewPasskey): Promise<StoredPasskey | null>;
@@ -20,6 +22,11 @@ export abstract class PasskeyRepo {
   abstract deletePasskeysOfLogin(authUserId: string): Promise<number>;
   abstract saveChallenge(sessionId: string, purpose: PasskeyPurpose, challenge: string, expiresAt: Date): Promise<void>;
   abstract takeChallenge(sessionId: string, purpose: PasskeyPurpose, now: Date): Promise<string | null>;
-  abstract saveConfirmation(sessionId: string, confirmation: PasskeyConfirmation, counter: number): Promise<void>;
+  abstract holdSession(sessionId: string): Promise<boolean>;
+  abstract saveConfirmation(
+    login: PasskeySessionOfLogin,
+    confirmation: PasskeyConfirmation,
+    counter: number,
+  ): Promise<void>;
   abstract findConfirmation(sessionId: string, since: Date): Promise<PasskeyConfirmation | null>;
 }

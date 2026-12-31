@@ -2787,18 +2787,19 @@ model RecordTypeDefinition {
 
 /// Database-only, defined in migrations: check RecordFieldDefinition_valueType_not_retired.
 model RecordFieldDefinition {
-  companyId  String
-  typeId     String
-  id         String               @default(uuid())
-  valueType  String
-  behavior   String
-  archived   Boolean              @default(false)
-  definition Json
-  createdAt  DateTime             @default(now())
-  updatedAt  DateTime             @updatedAt
-  company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  type       RecordTypeDefinition @relation(fields: [companyId, typeId], references: [companyId, id], onDelete: Cascade)
-  values     RecordValue[]
+  companyId         String
+  typeId            String
+  id                String                   @default(uuid())
+  valueType         String
+  behavior          String
+  archived          Boolean                  @default(false)
+  definition        Json
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  company           Company                  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  type              RecordTypeDefinition     @relation(fields: [companyId, typeId], references: [companyId, id], onDelete: Cascade)
+  values            RecordValue[]
+  confirmationRules RecordConfirmationRule[]
 
   @@id([companyId, id])
   @@unique([companyId, typeId, id])
@@ -3099,12 +3100,13 @@ model RecordTypeGrant {
 /// A choice that a record takes in the app only after its person confirmed the change with a passkey.
 model RecordConfirmationRule {
   companyId String
-  id        String   @default(uuid())
+  id        String                @default(uuid())
   typeId    String
   fieldId   String
   optionId  String
-  createdAt DateTime @default(now())
-  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt DateTime              @default(now())
+  company   Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  field     RecordFieldDefinition @relation(fields: [companyId, typeId, fieldId], references: [companyId, typeId, id], onDelete: Cascade)
 
   @@id([companyId, id])
   @@unique([companyId, fieldId, optionId])

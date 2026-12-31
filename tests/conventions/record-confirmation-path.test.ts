@@ -4,18 +4,19 @@ import { describe, expect, it } from "vitest";
 
 import { MutateRecordSchema } from "@/features/records/record-query.schema";
 
-const APP_ONLY = "getMutateRecordInAppInteractor";
-
 describe("the passkey confirmation of a record change", () => {
-  it("can be reached only from the server action of the app, never from the API, a tool or an automation", () => {
-    const callers = execFileSync("git", ["grep", "--untracked", "-l", APP_ONLY, "--", "*.ts", "*.tsx"], {
+  it.each([
+    ["getMutateRecordInAppInteractor", "app/[locale]/(protected)/w/[workspace]/records/actions.ts"],
+    ["getScheduleMeetingInAppInteractor", "app/[locale]/(protected)/w/[workspace]/calendar/schedule-actions.ts"],
+  ])("reaches %s only from a server action of the app, never from the API, a tool or an automation", (name, action) => {
+    const callers = execFileSync("git", ["grep", "--untracked", "-l", name, "--", "*.ts", "*.tsx"], {
       encoding: "utf8",
     })
       .trim()
       .split("\n")
       .filter((path) => !path.includes("__tests__") && !path.startsWith("tests/"));
 
-    expect(callers.sort()).toEqual(["app/[locale]/(protected)/w/[workspace]/records/actions.ts", "core/di.ts"]);
+    expect(callers.sort()).toEqual([action, "core/di.ts"]);
   });
 
   it("is not part of what a caller can send with a record change", () => {
