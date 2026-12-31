@@ -10,8 +10,6 @@ import type {
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 
-const NO_CHALLENGE = { challenge: null, challengePurpose: null, challengeExpiresAt: null };
-
 function storedPasskey(row: Passkey): StoredPasskey {
   return {
     id: row.id,
@@ -71,14 +69,16 @@ export class PrismaPasskeyRepo extends TenantRepository implements PasskeyRepo {
     if (!open?.challenge) return null;
     const { count } = await this.prisma.passkeySession.updateMany({
       where: { sessionId, challenge: open.challenge },
-      data: NO_CHALLENGE,
+      data: { challenge: null, challengePurpose: null, challengeExpiresAt: null },
     });
     return count ? open.challenge : null;
   }
 
   async holdSession(sessionId: string): Promise<boolean> {
-    const { count } = await this.prisma.passkeySession.updateMany({ where: { sessionId }, data: NO_CHALLENGE });
-    return count > 0;
+    const held = await this.prisma.$queryRaw<
+      unknown[]
+    >`SELECT 1 FROM "PasskeySession" WHERE "sessionId" = ${sessionId} FOR UPDATE`;
+    return held.length > 0;
   }
 
   async saveConfirmation(

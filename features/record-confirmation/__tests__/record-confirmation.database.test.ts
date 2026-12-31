@@ -772,26 +772,49 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     expect(await finish(started[1])).toMatchObject(refusedWith("passkeyLimitReached"));
   });
 
-  it("saves a passkey only while the session that adds it exists", async () => {
+  async function addPasskeyWhile(browser: Browser, passkey: SoftwarePasskey, meanwhile: () => Promise<unknown>) {
     const { PasskeyCeremonyService } = await import("@/features/passkey/passkey-ceremony.service");
-    const browser = await signIn(owner);
     const registered = PasskeyCeremonyService.prototype.registered;
     const checking = vi.spyOn(PasskeyCeremonyService.prototype, "registered").mockImplementationOnce(async function (
       this: InstanceType<typeof PasskeyCeremonyService>,
       ...answer
     ) {
-      await client.query('DELETE FROM "AuthSession" WHERE "id" = $1', [browser.sessionId]);
+      await meanwhile();
       return registered.apply(this, answer);
     });
 
     try {
-      expect(await addPasskey(browser, createSoftwarePasskey({ origin: ORIGIN }))).toMatchObject(
-        refusedWith("permissionDenied"),
-      );
+      const added = await addPasskey(browser, passkey);
       expect(checking).toHaveBeenCalledOnce();
+      return added;
     } finally {
       checking.mockRestore();
     }
+  }
+
+  it("leaves a question of another tab open while a passkey is added", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    let question: Awaited<ReturnType<typeof confirmationOptions>> | undefined;
+
+    const added = await addPasskeyWhile(browser, createSoftwarePasskey({ origin: ORIGIN }), async () => {
+      question = await confirmationOptions(browser);
+    });
+    expect(added).toMatchObject({ ok: true });
+
+    if (!question) throw new Error("The other tab was not asked");
+    const response = passkey.confirm(question);
+    const answer = () => inBrowser(browser, () => di.getFinishPasskeyConfirmationInteractor().invoke({ response }));
+    expect(await answer()).toEqual({ ok: true, data: true });
+    expect(await answer()).toMatchObject(refusedWith("passkeyNotAccepted"));
+  });
+
+  it("saves a passkey only while the session that adds it exists", async () => {
+    const browser = await signIn(owner);
+
+    const added = await addPasskeyWhile(browser, createSoftwarePasskey({ origin: ORIGIN }), () =>
+      client.query('DELETE FROM "AuthSession" WHERE "id" = $1', [browser.sessionId]),
+    );
+    expect(added).toMatchObject(refusedWith("permissionDenied"));
 
     const { rowCount } = await client.query('SELECT 1 FROM "Passkey" WHERE "authUserId" = $1', [owner.authUserId]);
     expect(rowCount).toBe(0);
