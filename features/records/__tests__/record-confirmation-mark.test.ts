@@ -77,7 +77,7 @@ it("reads a delivery with the mark, as a waiting routine run holds it", async ()
     timestamp: by.at,
     companyId: crypto.randomUUID(),
     actorId: by.userId,
-    data: { causeId: "cause", cause: stored.cause, record: { ...record, confirmation: mark } },
+    data: { causeId: "cause", cause: stored.cause, record },
   };
 
   expect(RecordDeliveryEnvelopeSchema.safeParse(delivery).error).toBeUndefined();
@@ -91,7 +91,7 @@ it("adds no mark to an event that has none", async () => {
   expect(changes).not.toHaveProperty("confirmation");
 });
 
-it("finishes a waiting operation whose cause carries a confirmation, and keeps it out of the cause of its events", () => {
+it("reads the cause of a waiting operation with a confirmation, and keeps it out of the cause of its events", () => {
   const cause = RecordOperationCauseSchema.parse({
     kind: "mutation",
     confirmation: { ...by, choices: [{ fieldId, optionId: "won" }] },
