@@ -89,6 +89,7 @@ it("asks for the value at once when both passkeys are there", () => {
 
 it("names the first missing choice instead of doing nothing", async () => {
   const dialog = open(false);
+  expect(document.activeElement?.id).toBe("record-confirmation-list");
 
   await act(async () => {
     dialog?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
@@ -96,6 +97,7 @@ it("names the first missing choice instead of doing nothing", async () => {
   });
 
   expect(dialog?.querySelector("#record-confirmation-list")?.getAttribute("aria-invalid")).toBe("true");
+  expect(dialog?.querySelectorAll('[aria-invalid="true"]')).toHaveLength(1);
   expect(dialog?.textContent).toContain("Common.errors.mustNotBeBlank");
   expect(settingActions.addRecordConfirmationRuleAction).not.toHaveBeenCalled();
 });

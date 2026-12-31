@@ -30,6 +30,10 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
     return "update" as const;
   }
 
+  protected override afterChange(): void {
+    if (this.error) this.setError(undefined);
+  }
+
   get fields() {
     return this.lists.find((list) => list.id === this.form.typeId)?.fields ?? [];
   }
@@ -63,6 +67,7 @@ export class RecordConfirmationModalStore extends BaseModalStore<AddRecordConfir
       return;
     }
 
+    this.setError(undefined);
     this.setIsLoading(true);
     try {
       const result = await addRecordConfirmationRuleAction(toJS(this.form));
