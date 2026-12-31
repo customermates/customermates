@@ -512,6 +512,12 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
 
     try {
       expect(await schedule()).toMatchObject({ ok: false, code: "recordConfirmationRequired" });
+      await confirm(browser, passkey);
+      await client.query('UPDATE "PasskeySession" SET "confirmedAt" = $1 WHERE "sessionId" = $2', [
+        new Date(Date.now() - 14.5 * MINUTE_MS),
+        browser.sessionId,
+      ]);
+      expect(await schedule()).toMatchObject({ ok: false, code: "recordConfirmationRequired" });
       expect(createEvent).not.toHaveBeenCalled();
       expect(await deals()).toBe(before);
 

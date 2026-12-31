@@ -2128,7 +2128,7 @@
       "recordConfirmationChoiceNotFound": "Cette valeur n’est pas disponible. Actualisez la page et choisissez-la de nouveau.",
       "recordConfirmationExists": "Cette valeur demande déjà une clé d’accès.",
       "recordConfirmationLimitReached": "Un espace de travail peut protéger au maximum {limit} valeurs par une clé d’accès.",
-      "recordConfirmationProtectsChoice": "Aucune modification : une clé d’accès protège la valeur {value} du champ {field}. Retirez d’abord cette protection dans les paramètres, sous Général.",
+      "recordConfirmationProtectsChoice": "Modification refusée. Une clé d’accès protège une valeur du champ {field} ({value}). Retirez d’abord cette protection dans les paramètres, sous Général.",
       "recordConfirmationRequired": "Cette valeur n’est pas enregistrée. Confirmez-la avec une clé d’accès.",
       "recordConfirmationTwoPasskeys": "Ajoutez d’abord deux clés d’accès dans votre profil, de préférence sur deux appareils. Vous pourrez ainsi confirmer des modifications même si vous en perdez un.",
       "recordDateInvalid": "Saisissez une date valide.",

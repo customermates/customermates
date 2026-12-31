@@ -44,12 +44,15 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
     const { confirmations } = this;
     if (!confirmations) return false;
     try {
-      return await runInTransaction(async () => {
-        const policy = await this.policy.load();
-        return confirmations.asksFor(mutation, await this.records.getModel(), () =>
-          this.writer.validateAccess(mutation, policy),
-        );
-      });
+      return await runInTransaction(
+        async () => {
+          const policy = await this.policy.load();
+          return confirmations.asksFor(mutation, await this.records.getModel(), () =>
+            this.writer.validateAccess(mutation, policy),
+          );
+        },
+        { lockCompany: false },
+      );
     } catch (error) {
       if (!failureUnwindCause(error)) throw error;
       return false;

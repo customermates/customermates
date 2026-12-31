@@ -171,6 +171,23 @@ describe("ScheduleMeetingInteractor", () => {
     });
   });
 
+  it("creates nothing while the follow-up Action asks for a confirmation", async () => {
+    const { schedule, writer, records } = build({
+      records: { actionAsksForConfirmation: vi.fn().mockResolvedValue(true) },
+    });
+
+    const result = await run(() =>
+      schedule.invoke({
+        ...INPUT,
+        followUp: { typeId: ACTION.typeId, dateFieldId: "50000000-0000-4000-8000-000000000001" },
+      } as never),
+    );
+
+    expect(code(result)).toBe(CustomErrorCode.recordConfirmationRequired);
+    expect(writer.create).not.toHaveBeenCalled();
+    expect(records.createAction).not.toHaveBeenCalled();
+  });
+
   it("keeps the meeting and reports a warning when the follow-up Action cannot be created", async () => {
     const { schedule, links } = build({ records: { createAction: vi.fn().mockResolvedValue(null) } });
 

@@ -7,6 +7,7 @@ import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordConfirmationRepo } from "./record-confirmation.repo";
 
 import { UserAccessor } from "@/core/base/user-accessor";
+import { MINUTE_MS } from "@/core/utils/date";
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { passkeyLogin, recentPasskeyConfirmation } from "@/features/passkey/passkey-login";
@@ -47,11 +48,11 @@ export class RecordConfirmationService extends UserAccessor {
 
   async asksFor(mutation: RecordMutation, model: RecordModel, validateAccess: () => Promise<void>): Promise<boolean> {
     const choices = await this.takenChoices(mutation, model, validateAccess);
-    return choices.length > 0 && !(await this.recentConfirmation());
+    return choices.length > 0 && !(await this.recentConfirmation(MINUTE_MS));
   }
 
-  private async recentConfirmation() {
-    const now = this.clock();
+  private async recentConfirmation(stillValidForMs = 0) {
+    const now = new Date(this.clock().getTime() + stillValidForMs);
     const login = await passkeyLogin(this.authService, this.user, now);
     return login && recentPasskeyConfirmation(this.passkeys, login, now);
   }

@@ -2128,7 +2128,7 @@
       "recordConfirmationChoiceNotFound": "Deze waarde is niet beschikbaar. Laad de pagina opnieuw en kies de waarde nog een keer.",
       "recordConfirmationExists": "Voor deze waarde is al een passkey nodig.",
       "recordConfirmationLimitReached": "Een werkruimte kan maximaal {limit} waarden met een passkey beveiligen.",
-      "recordConfirmationProtectsChoice": "Niet gewijzigd: een passkey beveiligt de waarde {value} van het veld {field}. Verwijder eerst deze beveiliging in de instellingen onder Algemeen.",
+      "recordConfirmationProtectsChoice": "Niet gewijzigd: een passkey beveiligt de waarde “{value}” van het veld “{field}”. Verwijder eerst deze beveiliging in de instellingen onder Algemeen.",
       "recordConfirmationRequired": "Niet opgeslagen: deze waarde moet je met een passkey bevestigen.",
       "recordConfirmationTwoPasskeys": "Voeg eerst twee passkeys toe in je profiel, het liefst op twee apparaten. Dan kun je wijzigingen nog bevestigen als je er een verliest.",
       "recordDateInvalid": "Voer een geldige datum in.",

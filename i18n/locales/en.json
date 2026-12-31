@@ -2128,7 +2128,7 @@
       "recordConfirmationChoiceNotFound": "This value is not available. Reload the page and choose it again.",
       "recordConfirmationExists": "This value already needs a passkey.",
       "recordConfirmationLimitReached": "A workspace can protect at most {limit} values with a passkey.",
-      "recordConfirmationProtectsChoice": "Not changed: a passkey protects the value {value} of the field {field}. First remove this protection in the settings under General.",
+      "recordConfirmationProtectsChoice": "Not changed: a passkey protects the value “{value}” of the field “{field}”. First remove this protection in the settings under General.",
       "recordConfirmationRequired": "Not saved: this value needs your confirmation with a passkey.",
       "recordConfirmationTwoPasskeys": "Add two passkeys to your profile first, ideally on two devices. Then you can still confirm changes if you lose one.",
       "recordDateInvalid": "Enter a valid date.",

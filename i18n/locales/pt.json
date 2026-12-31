@@ -2128,7 +2128,7 @@
       "recordConfirmationChoiceNotFound": "Este valor não está disponível. Recarregue a página e escolha-o novamente.",
       "recordConfirmationExists": "Este valor já exige uma chave de acesso.",
       "recordConfirmationLimitReached": "Um espaço de trabalho pode proteger no máximo {limit} valores com uma chave de acesso.",
-      "recordConfirmationProtectsChoice": "Não foi alterado: uma chave de acesso protege o valor {value} do campo {field}. Primeiro remova esta proteção nas configurações, em Geral.",
+      "recordConfirmationProtectsChoice": "Não foi alterado: uma chave de acesso protege o valor “{value}” do campo “{field}”. Primeiro remova esta proteção nas configurações, em Geral.",
       "recordConfirmationRequired": "Não foi salvo: você precisa confirmar este valor com uma chave de acesso.",
       "recordConfirmationTwoPasskeys": "Primeiro adicione duas chaves de acesso no seu perfil, de preferência em dois dispositivos. Assim você ainda pode confirmar alterações se perder um deles.",
       "recordDateInvalid": "Digite uma data válida.",

@@ -2128,7 +2128,7 @@
       "recordConfirmationChoiceNotFound": "Questo valore non è disponibile. Ricarica la pagina e sceglilo di nuovo.",
       "recordConfirmationExists": "Questo valore richiede già una passkey.",
       "recordConfirmationLimitReached": "Uno spazio di lavoro può proteggere al massimo {limit} valori con una passkey.",
-      "recordConfirmationProtectsChoice": "Non modificato: una passkey protegge il valore {value} del campo {field}. Rimuovi prima questa protezione nelle impostazioni, in Generale.",
+      "recordConfirmationProtectsChoice": "Non modificato: una passkey protegge il valore «{value}» del campo «{field}». Rimuovi prima questa protezione nelle impostazioni, in Generale.",
       "recordConfirmationRequired": "Non salvato: devi confermare questo valore con una passkey.",
       "recordConfirmationTwoPasskeys": "Prima aggiungi due passkey nel tuo profilo, meglio se su due dispositivi. Così puoi confermare le modifiche anche se ne perdi uno.",
       "recordDateInvalid": "Inserisci una data valida.",
