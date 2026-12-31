@@ -174169,6 +174169,7 @@
                         "recordConfirmationExists",
                         "recordConfirmationLimitReached",
                         "recordConfirmationProtectsChoice",
+                        "recordConfirmationProtectsTrash",
                         "passkeyFreshSignInRequired",
                         "passkeyLimitReached",
                         "passkeyNotAccepted",

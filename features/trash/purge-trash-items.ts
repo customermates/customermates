@@ -6,6 +6,8 @@ import type { TrashDeletionResult } from "./trash.schema";
 
 import { Prisma } from "@/generated/prisma";
 import { runInSavepoint, runInTransaction } from "@/core/decorators/transaction-runner";
+import { failureUnwindCause } from "@/core/validation/failure-unwind";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 import { itemsByHandler } from "./trash-handlers";
 import { purgeBlockOf } from "./trash-purge-marker";
 
@@ -56,6 +58,7 @@ export async function purgeTrashItems(
   }
   for (const { item, error } of failures.values()) {
     if (error === null) continue;
+    if (failureUnwindCause(error)?.code === CustomErrorCode.recordConfirmationProtectsTrash) continue;
     const blocked = purgeBlockOf(error);
     ErrorReporter.captureException(error, {
       ...(blocked?.waitsForTrash ? { level: "warning" as const } : {}),

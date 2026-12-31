@@ -26,6 +26,7 @@ export enum CustomErrorCode {
   recordConfirmationExists = "recordConfirmationExists",
   recordConfirmationLimitReached = "recordConfirmationLimitReached",
   recordConfirmationProtectsChoice = "recordConfirmationProtectsChoice",
+  recordConfirmationProtectsTrash = "recordConfirmationProtectsTrash",
   passkeyFreshSignInRequired = "passkeyFreshSignInRequired",
   passkeyLimitReached = "passkeyLimitReached",
   passkeyNotAccepted = "passkeyNotAccepted",

@@ -6,6 +6,14 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 const RULE_SELECT = { id: true, typeId: true, fieldId: true, optionId: true } as const;
 
 export class PrismaRecordConfirmationRepo extends TenantRepository implements RecordConfirmationRepo {
+  constructor(private readonly scopedCompanyId?: string) {
+    super();
+  }
+
+  override get companyId(): string {
+    return this.scopedCompanyId ?? super.companyId;
+  }
+
   findConfirmationRules(): Promise<RecordConfirmationRule[]> {
     return this.prisma.recordConfirmationRule.findMany({
       where: { companyId: this.companyId },

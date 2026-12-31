@@ -10,7 +10,7 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { PreviewTrashDeletionSchema, type PreviewTrashDeletionData, type TrashDeletionPreview } from "./trash.schema";
-import { trashDeletionPreview, trashVisibility } from "./trash-handlers";
+import { trashDeletionPreview, trashDeletionRefusal, trashVisibility } from "./trash-handlers";
 
 @AllowInDemoMode
 @TenantInteractor()
@@ -33,8 +33,11 @@ export class PreviewTrashDeletionInteractor extends AuthenticatedInteractor<
           "all" in input ? { all: true } : { ids: input.itemIds },
           await trashVisibility(this.handlers),
         );
-        if ("itemIds" in input && items.length !== new Set(input.itemIds).size)
-          return failNotFound(CustomErrorCode.trashItemNotFound);
+        if ("itemIds" in input) {
+          if (items.length !== new Set(input.itemIds).size) return failNotFound(CustomErrorCode.trashItemNotFound);
+          const refusal = await trashDeletionRefusal(this.handlers, items);
+          if (refusal) return refusal;
+        }
         return { ok: true as const, data: await trashDeletionPreview(this.handlers, items) };
       },
       { readOnly: true, timeout: 20000 },

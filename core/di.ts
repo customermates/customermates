@@ -812,8 +812,8 @@ export const getPurgeCompanyFileObjectsInteractor = () =>
   new PurgeCompanyFileObjectsInteractor(() =>
     env.FILE_STORAGE_DRIVER === "database" ? [] : [getFileStorageDriver(env.FILE_STORAGE_DRIVER)],
   );
-export const getRecordConfigurationService = (records: RecordRepo = getRecordRepo()) =>
-  new RecordConfigurationService(records, getRecordConfirmationRepo());
+export const getRecordConfigurationService = (records: RecordRepo = getRecordRepo(), companyId?: string) =>
+  new RecordConfigurationService(records, getRecordConfirmationRepo(companyId));
 export const getRecordConfigurationWriter = (records: RecordRepo = getRecordRepo(), companyId?: string) =>
   new RecordConfigurationWriter(records, getRecordCalculationService(records), getWebhookPauseNotifier(companyId));
 export const getGetRecordModelInteractor = () => new GetRecordModelInteractor(getRecordRepo(), getRecordAccessPolicy());
@@ -884,7 +884,7 @@ const getConfigurationSystemPurge = (companyId?: string) => {
   const records = createPrismaRecordRepo(companyId, getBackgroundTaskService());
   return new ConfigurationSystemPurge(
     records,
-    getRecordConfigurationService(records),
+    getRecordConfigurationService(records, companyId),
     getRecordConfigurationWriter(records, companyId),
     getTrashRepo(companyId),
     getBackgroundTaskService(),
@@ -1015,7 +1015,7 @@ export const getSystemRecordOperationService = (companyId: string) => {
   return new RecordOperationService(
     records,
     getRecordAccessPolicy(),
-    getRecordConfigurationService(records),
+    getRecordConfigurationService(records, companyId),
     getWebhookPauseNotifier(companyId),
     getRecordCalculationService(records),
     getRecordWriteService(records),
@@ -3426,7 +3426,7 @@ import { RemoveRecordConfirmationRuleInteractor } from "@/features/record-confir
 
 export const getPasskeyRepo = () => new PrismaPasskeyRepo();
 const getPasskeyCeremonyService = () => new PasskeyCeremonyService(env.BASE_URL);
-const getRecordConfirmationRepo = () => new PrismaRecordConfirmationRepo();
+const getRecordConfirmationRepo = (companyId?: string) => new PrismaRecordConfirmationRepo(companyId);
 
 export const getGetPasskeysInteractor = () => new GetPasskeysInteractor(getPasskeyRepo(), getAuthService());
 export const getStartPasskeyRegistrationInteractor = () =>

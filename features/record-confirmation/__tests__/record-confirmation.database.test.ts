@@ -12,7 +12,8 @@ import { NextRequest } from "next/server";
 import { Client } from "pg";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
-import { MINUTE_MS } from "@/core/utils/date";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 import { createApiKeyTenant } from "@/tests/helpers/api-key-tenant-fixture";
 import { bindFixtureCredentials } from "@/tests/helpers/bind-fixture-credentials";
 import { describeDatabase, getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
@@ -560,37 +561,107 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
         await inBrowser(browser, () => di.getApplyRecordConfigurationInteractor().invoke(change(changed))),
       ).toMatchObject(refusedWith("recordConfirmationProtectsChoice"));
     }
-    await configure(browser, [
-      { operation, field: { ...choice, options: [{ ...option, label: "Approved to send" }] } },
-    ]);
 
     await confirm(browser, passkey);
-    expect(
-      await inBrowser(browser, () => di.getRemoveRecordConfirmationRuleInteractor().invoke({ id: rule.data.id })),
-    ).toMatchObject({ ok: true });
+    expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
     await configure(browser, [{ operation, field: { ...choice, ...asText } }]);
   });
 
-  it("removes a protection together with its field, and keeps it while the field is in the trash", async () => {
-    const { browser } = await protectedBrowser();
-    const [fieldId, optionId] = [randomUUID(), randomUUID()];
-    await configure(browser, [approvalField(fieldId, optionId)]);
+  it("keeps the name of a protected choice, and gives it to no other choice of the field", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const [fieldId, optionId, otherId] = [randomUUID(), randomUUID(), randomUUID()];
+    const { operation, field } = approvalField(fieldId, optionId);
+    const [option] = field.options;
+    const other = { ...option, id: otherId, label: "Draft" };
+    const named = (label: string, otherLabel: string) => ({
+      operation,
+      field: {
+        ...field,
+        options: [
+          { ...option, label },
+          { ...other, label: otherLabel },
+        ],
+      },
+    });
+    const change = (label: string, otherLabel: string) => ({
+      operations: [named(label, otherLabel)],
+      expectedRevision: revision,
+      idempotencyKey: randomUUID(),
+    });
+    const preview = (label: string, otherLabel: string) =>
+      inBrowser(browser, () => di.getPreviewRecordConfigurationInteractor().invoke(change(label, otherLabel)));
+    const apply = (label: string, otherLabel: string) =>
+      inBrowser(browser, () => di.getApplyRecordConfigurationInteractor().invoke(change(label, otherLabel)));
+    await configure(browser, [named("Approved", "Draft")]);
     const rule = await inBrowser(browser, () =>
       di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
     );
     if (!rule.ok) throw new Error(JSON.stringify(rule));
-    const stored = async () =>
-      (await client.query('SELECT 1 FROM "RecordConfirmationRule" WHERE "fieldId" = $1', [fieldId])).rowCount;
 
-    const { trashBatchId } = await configure(browser, [
-      { operation: "delete", target: { kind: "field", id: fieldId } },
-    ]);
-    expect(await stored()).toBe(1);
+    for (const [label, otherLabel] of [
+      ["Approved to send", "Draft"],
+      ["approved", "Draft"],
+      ["Draft", "Approved"],
+    ]) {
+      expect(await preview(label, otherLabel)).toMatchObject(refusedWith("recordConfirmationProtectsChoice"));
+      expect(await apply(label, otherLabel)).toMatchObject(refusedWith("recordConfirmationProtectsChoice"));
+    }
+    for (const taken of ["Approved", "APPROVED", " approved "]) {
+      expect(await preview("Approved", taken)).toMatchObject({
+        ok: true,
+        data: { valid: false, issues: [{ code: "duplicate_option_label" }] },
+      });
+      expect(await apply("Approved", taken)).toMatchObject({ ok: false });
+    }
+    await configure(browser, [named("Approved", "In review")]);
 
-    const { rows } = await client.query<{ id: string }>('SELECT "id" FROM "TrashItem" WHERE "batchId" = $1', [
-      trashBatchId,
-    ]);
-    const itemIds = rows.map((item) => item.id);
+    await confirm(browser, passkey);
+    expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
+    await configure(browser, [named("Approved to send", "Approved")]);
+  });
+
+  async function trashItemIds(batchId: string | undefined): Promise<string[]> {
+    const { rows } = await client.query<{ id: string }>('SELECT "id" FROM "TrashItem" WHERE "batchId" = $1', [batchId]);
+    return rows.map((item) => item.id);
+  }
+
+  async function restore(browser: Browser, batchId: string | undefined) {
+    const restored = await inBrowser(browser, () => di.getRestoreTrashInteractor().invoke({ batchId: batchId ?? "" }));
+    expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
+    revision = await readRevision(browser);
+  }
+
+  async function expectKeptInTrash(browser: Browser, batchId: string | undefined, fieldId: string) {
+    const itemIds = await trashItemIds(batchId);
+    expect(itemIds).toHaveLength(1);
+
+    expect(await inBrowser(browser, () => di.getPreviewTrashDeletionInteractor().invoke({ itemIds }))).toMatchObject(
+      refusedWith("recordConfirmationProtectsTrash"),
+    );
+
+    const emptied = await inBrowser(browser, async () => {
+      const preview = await di.getPreviewTrashDeletionInteractor().invoke({ all: true });
+      if (!preview.ok) throw new Error(JSON.stringify(preview));
+      return di.getEmptyTrashInteractor().invoke({ expectedImpactHash: preview.data.impactHash });
+    });
+    expect(emptied).toMatchObject({ ok: true, data: { failedItemIds: itemIds } });
+
+    const purged = await di.getPurgeCompanyTrashInteractor().invoke({
+      companyId: tenant.companyId,
+      now: new Date(Date.now() + (TRASH_RETENTION_DAYS + 1) * DAY_MS).toISOString(),
+      after: null,
+    });
+    expect(purged).toMatchObject({ deleted: 0, failed: 1 });
+
+    expect(await trashItemIds(batchId)).toEqual(itemIds);
+    const { rowCount } = await client.query('SELECT 1 FROM "RecordConfirmationRule" WHERE "fieldId" = $1', [fieldId]);
+    expect(rowCount).toBe(1);
+    revision = await readRevision(browser);
+  }
+
+  async function deleteForGood(browser: Browser, target: { kind: "field" | "type"; id: string }) {
+    const { trashBatchId } = await configure(browser, [{ operation: "delete", target }]);
+    const itemIds = await trashItemIds(trashBatchId);
     const deleted = await inBrowser(browser, async () => {
       const preview = await di.getPreviewTrashDeletionInteractor().invoke({ itemIds });
       if (!preview.ok) throw new Error(JSON.stringify(preview));
@@ -598,7 +669,66 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     });
     expect(deleted).toMatchObject({ ok: true, data: { deletedItemIds: itemIds } });
     revision = await readRevision(browser);
-    expect(await stored()).toBe(0);
+  }
+
+  it("keeps a field with a protected choice in the trash, and creates it again only after the protection was removed", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const [fieldId, optionId] = [randomUUID(), randomUUID()];
+    const field = approvalField(fieldId, optionId);
+    await configure(browser, [field]);
+    const rule = await inBrowser(browser, () =>
+      di.getAddRecordConfirmationRuleInteractor().invoke({ typeId: id("deal"), fieldId, optionId }),
+    );
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    const { trashBatchId } = await configure(browser, [
+      { operation: "delete", target: { kind: "field", id: fieldId } },
+    ]);
+
+    await expectKeptInTrash(browser, trashBatchId, fieldId);
+    await configure(browser, [field]);
+    expect(await trashItemIds(trashBatchId)).toHaveLength(1);
+
+    await restore(browser, trashBatchId);
+    expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
+
+    await confirm(browser, passkey);
+    expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
+    await deleteForGood(browser, { kind: "field", id: fieldId });
+    await configure(browser, [field]);
+    expect(await protectedValues(browser)).not.toContain(rule.data.id);
+    const secondBrowser = await signIn(owner);
+    expect(await inBrowser(secondBrowser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
+  });
+
+  it("keeps a list with a protected choice in the trash until the protection is removed", async () => {
+    const { browser, passkey } = await protectedBrowser();
+    const [typeId, fieldId, optionId] = [randomUUID(), randomUUID(), randomUUID()];
+    const { operation, field } = approvalField(fieldId, optionId);
+    await configure(browser, [
+      {
+        operation: "createType",
+        reference: typeId,
+        label: "Contract",
+        pluralLabel: "Contracts",
+        description: "",
+        icon: "list",
+        embedded: false,
+        accessPresetId: null,
+      },
+      { operation, field: { ...field, typeId } },
+    ]);
+    const rule = await inBrowser(browser, () =>
+      di.getAddRecordConfirmationRuleInteractor().invoke({ typeId, fieldId, optionId }),
+    );
+    if (!rule.ok) throw new Error(JSON.stringify(rule));
+    const { trashBatchId } = await configure(browser, [{ operation: "delete", target: { kind: "type", id: typeId } }]);
+
+    await expectKeptInTrash(browser, trashBatchId, fieldId);
+
+    await restore(browser, trashBatchId);
+    await confirm(browser, passkey);
+    expect(await removeRule(browser, rule.data.id)).toMatchObject({ ok: true });
+    await deleteForGood(browser, { kind: "type", id: typeId });
   });
 
   it("does not ask for a new record while the protected field, whose value it would start with, is in the trash", async () => {
@@ -619,11 +749,7 @@ describeDatabase("confirming a chosen value with a passkey on PostgreSQL", { tim
     ]);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject({ ok: true });
 
-    const restored = await inBrowser(browser, () =>
-      di.getRestoreTrashInteractor().invoke({ batchId: trashBatchId ?? "" }),
-    );
-    expect(restored).toMatchObject({ ok: true, data: { status: "completed", blocked: [] } });
-    revision = await readRevision(browser);
+    await restore(browser, trashBatchId);
     expect(await inBrowser(browser, () => mutateRecordAction(createDeal()))).toMatchObject(asksForPasskey);
   });
 

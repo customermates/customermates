@@ -64,8 +64,8 @@ export function canConfigureRecords(input: ConfigurationChange, policy: RecordAc
   );
 }
 
-function selectableOptionIds(field: RecordField | undefined): string[] {
-  return field?.valueType === "select" && field.behavior.kind === "input" ? field.options.map(({ id }) => id) : [];
+function selectableOptions(field: RecordField | undefined): RecordField["options"] {
+  return field?.valueType === "select" && field.behavior.kind === "input" ? field.options : [];
 }
 
 export class RecordConfigurationService extends UserAccessor {
@@ -102,7 +102,6 @@ export class RecordConfigurationService extends UserAccessor {
       previousGrants,
       validRoles: (roleIds) => this.records.validRecordRolesCompanyWide(roleIds),
     });
-    await this.keepProtectedChoices(current, model);
     const addedTypes = model.types.filter((type) => !current.types.some((candidate) => candidate.id === type.id));
     if (addedTypes.length) {
       const deletedLists = await this.records.getDeletedLists();
@@ -142,6 +141,7 @@ export class RecordConfigurationService extends UserAccessor {
       throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
     if (lifecycle?.removed?.channelTypeIds.some((typeId) => !policy.isAdmin && !policy.allowed(typeId, "readAll")))
       throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
+    await this.keepProtectedChoices(current, model);
     const deletedTypeIds = new Set(
       lifecycle?.deletedTargets.filter((target) => target.kind === "type").map((target) => target.id),
     );
@@ -393,22 +393,27 @@ export class RecordConfigurationService extends UserAccessor {
   }
 
   private async keepProtectedChoices(current: RecordModel, model: RecordModel) {
-    const dropped = current.fields.flatMap((field) => {
-      const kept = new Set(selectableOptionIds(model.fields.find((candidate) => candidate.id === field.id)));
-      return selectableOptionIds(field)
-        .filter((optionId) => !kept.has(optionId))
-        .map((optionId) => ({ field, optionId }));
+    const changed = current.fields.flatMap((field) => {
+      const next = model.fields.find((candidate) => candidate.id === field.id);
+      const labels = new Map(selectableOptions(next).map(({ id, label }) => [id, label]));
+      return selectableOptions(field)
+        .filter((option) => labels.get(option.id) !== option.label)
+        .map((option) => ({ field, option }));
     });
-    if (!dropped.length || !this.confirmations) return;
+    if (!changed.length || !this.confirmations) return;
 
     const rules = await this.confirmations.findConfirmationRules();
-    const refused = dropped.find(({ field, optionId }) =>
-      rules.some((rule) => rule.fieldId === field.id && rule.optionId === optionId),
+    const refused = changed.find(({ field, option }) =>
+      rules.some((rule) => rule.fieldId === field.id && rule.optionId === option.id),
     );
     if (!refused) return;
-    throw unwindFailure(CustomErrorCode.recordConfirmationProtectsChoice, "conflict", [], {
-      field: refused.field.label,
-      value: refused.field.options.find((option) => option.id === refused.optionId)?.label ?? "",
-    });
+    const { field, option } = refused;
+    const inTrash = field.archived || current.types.some((type) => type.id === field.typeId && type.archived);
+    throw unwindFailure(
+      inTrash ? CustomErrorCode.recordConfirmationProtectsTrash : CustomErrorCode.recordConfirmationProtectsChoice,
+      "conflict",
+      [],
+      { field: field.label, value: option.label },
+    );
   }
 }
