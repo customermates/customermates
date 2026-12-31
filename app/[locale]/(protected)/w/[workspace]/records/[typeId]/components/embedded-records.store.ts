@@ -67,6 +67,7 @@ export class EmbeddedRecordsStore extends RecordsStore {
   private choiceChanges = 0;
   private savedColumnChoice: string[] | null = null;
   private fetchedLinkColumns = new Set<string>();
+  private readonly linkColumnsOfResult = new WeakMap<GetResult<RecordRow>, Set<string>>();
   constructor(
     rootStore: RootStore,
     presentation: RecordPresentationResult,
@@ -287,8 +288,13 @@ export class EmbeddedRecordsStore extends RecordsStore {
         : loaded;
     if (notifyIfWorkspaceChanged(rows) || notifyIfWorkspaceChanged(totals)) throw new WorkspaceChangedError();
     if (!rows.ok) throw new Error("The sub-list could not be loaded.");
-    this.fetchedLinkColumns = new Set(linkedColumnIds(shown));
     this.setTotals(embeddedTotals(totals?.ok ? totals.data : null), rows.data.total);
-    return this.rowsResult(rows.data, pageSize, sort);
+    const result = this.rowsResult(rows.data, pageSize, sort);
+    this.linkColumnsOfResult.set(result, new Set(linkedColumnIds(shown)));
+    return result;
+  }
+  protected override onRefreshAccepted(result: GetResult<RecordRow>) {
+    super.onRefreshAccepted(result);
+    this.fetchedLinkColumns = this.linkColumnsOfResult.get(result) ?? this.fetchedLinkColumns;
   }
 }

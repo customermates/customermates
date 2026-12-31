@@ -269,6 +269,25 @@ describe("sub-list columns", () => {
     expect(asksForServices()).toBe(true);
   });
 
+  it("fetches the values of a linked list again when the answer that held them arrived too late", async () => {
+    const quantity = id("lineItem.quantity");
+    const rows = { records: [], total: 0, page: 1, pageSize: 5, schemaRevision: 1 };
+    const store = createStore();
+    store.hydrate({ columns: [quantity], rows, totals: [] });
+    const answers: ((answer: unknown) => void)[] = [];
+    mocks.queryRecordsAction.mockImplementation(() => new Promise((resolve) => answers.push(resolve)));
+    const shown = store.setColumnChoice([quantity, serviceColumnId]);
+    await vi.waitFor(() => expect(answers).not.toHaveLength(0));
+
+    store.hydrate({ columns: [quantity], rows, totals: [] });
+    for (const answer of answers) answer({ ok: true, data: rows });
+    await shown;
+    mocks.queryRecordsAction.mockReset().mockResolvedValue({ ok: true, data: rows });
+    await store.setColumnChoice([quantity, serviceColumnId]);
+
+    expect(mocks.queryRecordsAction).toHaveBeenCalled();
+  });
+
   it("keeps a saved choice when the values cannot be fetched afterwards", async () => {
     p13n.getP13nAction.mockResolvedValue({
       ok: true,
