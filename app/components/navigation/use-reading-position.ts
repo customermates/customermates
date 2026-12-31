@@ -20,6 +20,14 @@ function linkedSection(): HTMLElement | null {
   }
 }
 
+function showLinkedSection() {
+  const section = linkedSection();
+  if (!section) return;
+
+  for (let box = section.closest("details"); box; box = box.parentElement?.closest("details") ?? null) box.open = true;
+  section.scrollIntoView({ behavior: "instant" });
+}
+
 export function useReadingPosition(pathname: string, findScrollport: () => HTMLElement | null) {
   const shownPathname = useRef<string | null>(null);
   const shownVisit = useRef<string | undefined>(undefined);
@@ -34,7 +42,7 @@ export function useReadingPosition(pathname: string, findScrollport: () => HTMLE
     if (leftAt !== undefined || shownPathname.current !== null)
       scrollport.scrollTo({ behavior: "instant", top: leftAt ?? 0 });
     shownPathname.current = pathname;
-    if (leftAt === undefined && scrollport.scrollTop === 0) linkedSection()?.scrollIntoView({ behavior: "instant" });
+    if (leftAt === undefined && scrollport.scrollTop === 0) showLinkedSection();
     if (shownVisit.current) positionByVisit.set(shownVisit.current, scrollport.scrollTop);
   }, [pathname, findScrollport]);
 

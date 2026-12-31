@@ -66,7 +66,7 @@ const LANDING_SECTIONS = [
   [
     "Comparison table",
     "comparison",
-    "ResponsiveComparisonTable: the Customermates column carries the mk-card-featured ink ring on a wash, checks are ink, and phones get one card per row.",
+    "ResponsiveComparisonTable: the Customermates column carries the mk-card-featured ink ring on a wash, checks are ink, and phones get one card per row. A table with only our own column has no ring.",
   ],
   [
     "How to switch",

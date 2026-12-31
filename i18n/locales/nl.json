@@ -1864,6 +1864,7 @@
       "breadcrumb": "Kruimelpad",
       "explainField": "Over {field}",
       "hidePassword": "Wachtwoord verbergen",
+      "no": "Nee",
       "notifications": "Meldingen",
       "selectOption": "Selecteer een optie",
       "showPassword": "Wachtwoord tonen",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Deze lijst heeft geen datumveld voor een agenda",
       "themeSwitcher": "Thema wisselen",
       "tooltipFields": "Uiterlijk",
-      "tooltipFilters": "Filters"
+      "tooltipFilters": "Filters",
+      "yes": "Ja"
     },
     "avatarUrlDescription": "Voeg optioneel een link naar een afbeelding toe die als je avatar wordt gebruikt. De afbeelding moet openbaar toegankelijk zijn.",
     "colors": {
@@ -3558,6 +3560,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "API doorzoeken",
+    "searchCount": "{count, plural, one {# pagina gevonden} other {# pagina's gevonden}}",
+    "searchEmpty": "Geen pagina komt overeen met je zoekopdracht.",
+    "searchFailed": "De zoekfunctie kon niet worden geladen. Probeer het opnieuw.",
+    "searchLabel": "Documentatie doorzoeken",
     "selfHosting": "Zelf hosten",
     "webhooks": "Webhooks"
   },

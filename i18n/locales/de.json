@@ -1864,6 +1864,7 @@
       "breadcrumb": "Brotkrümelnavigation",
       "explainField": "Informationen zu {field}",
       "hidePassword": "Passwort ausblenden",
+      "no": "Nein",
       "notifications": "Benachrichtigungen",
       "selectOption": "Option auswählen",
       "showPassword": "Passwort anzeigen",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Diese Liste hat kein Datumsfeld für einen Kalender",
       "themeSwitcher": "Darstellungsmodus-Umschalter",
       "tooltipFields": "Darstellung",
-      "tooltipFilters": "Filter"
+      "tooltipFilters": "Filter",
+      "yes": "Ja"
     },
     "avatarUrlDescription": "Gib optional einen Link zu einem Bild ein, das als dein Avatar verwendet wird. Das Bild sollte öffentlich zugänglich sein.",
     "colors": {
@@ -3558,6 +3560,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "API durchsuchen",
+    "searchCount": "{count, plural, one {# Seite gefunden} other {# Seiten gefunden}}",
+    "searchEmpty": "Keine Seite passt zu Ihrer Suche.",
+    "searchFailed": "Die Suche konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "searchLabel": "Doku durchsuchen",
     "selfHosting": "Self-Hosting",
     "webhooks": "Webhooks"
   },

@@ -1864,6 +1864,7 @@
       "breadcrumb": "Ścieżka nawigacji",
       "explainField": "Informacje o: {field}",
       "hidePassword": "Ukryj hasło",
+      "no": "Nie",
       "notifications": "Powiadomienia",
       "selectOption": "Wybierz opcję",
       "showPassword": "Pokaż hasło",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Ta lista nie ma pola daty potrzebnego do kalendarza",
       "themeSwitcher": "Przełącznik motywu",
       "tooltipFields": "Wygląd",
-      "tooltipFilters": "Filtry"
+      "tooltipFilters": "Filtry",
+      "yes": "Tak"
     },
     "avatarUrlDescription": "Opcjonalnie podaj link do obrazu, który będzie używany jako Twój awatar. Obraz musi być publicznie dostępny.",
     "colors": {
@@ -3558,6 +3560,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Szybki start",
     "releases": "Wydania",
+    "searchApiLabel": "Szukaj w API",
+    "searchCount": "{count, plural, one {Znaleziono # stronę} few {Znaleziono # strony} many {Znaleziono # stron} other {Znaleziono # strony}}",
+    "searchEmpty": "Żadna strona nie pasuje do wyszukiwania.",
+    "searchFailed": "Nie udało się wczytać wyszukiwarki. Spróbuj ponownie.",
+    "searchLabel": "Szukaj w dokumentacji",
     "selfHosting": "Samodzielny hosting",
     "webhooks": "Webhooki"
   },

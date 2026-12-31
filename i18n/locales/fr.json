@@ -1864,6 +1864,7 @@
       "breadcrumb": "Fil d’Ariane",
       "explainField": "À propos de {field}",
       "hidePassword": "Masquer le mot de passe",
+      "no": "Non",
       "notifications": "Notifications reçues",
       "selectOption": "Sélectionner une option",
       "showPassword": "Afficher le mot de passe",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "Cette liste ne contient aucun champ de date pour un calendrier",
       "themeSwitcher": "Sélecteur de thème",
       "tooltipFields": "Apparence",
-      "tooltipFilters": "Filtres"
+      "tooltipFilters": "Filtres",
+      "yes": "Oui"
     },
     "avatarUrlDescription": "Vous pouvez indiquer le lien d’une image qui servira d’avatar. L’image doit être accessible publiquement.",
     "colors": {
@@ -3558,6 +3560,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Démarrage rapide",
     "releases": "Versions",
+    "searchApiLabel": "Rechercher dans l’API",
+    "searchCount": "{count, plural, one {# page trouvée} other {# pages trouvées}}",
+    "searchEmpty": "Aucune page ne correspond à votre recherche.",
+    "searchFailed": "La recherche n’a pas pu être chargée. Veuillez réessayer.",
+    "searchLabel": "Rechercher dans la documentation",
     "selfHosting": "Auto-hébergement",
     "webhooks": "Webhooks"
   },

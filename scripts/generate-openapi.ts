@@ -41,9 +41,20 @@ await generateFiles({
 
 const files = readdirSync(apiSourceDir).filter((file) => file.endsWith(".mdx"));
 
+const operationByPage = new Map<string, { route: string; tag: string }>(
+  [...Object.entries(spec.paths ?? {}), ...Object.entries(spec.webhooks ?? {})].flatMap(([route, item]) =>
+    Object.values(item).flatMap(({ operationId, tags }) =>
+      operationId && tags?.[0] ? [[`${operationId}.mdx`, { route, tag: tags[0] }] as const] : [],
+    ),
+  ),
+);
+
 for (const file of files) {
   const filePath = join(apiSourceDir, file);
   let content = readFileSync(filePath, "utf-8");
+  const operation = operationByPage.get(file);
+  if (!operation) throw new Error(`${file} has no tag in the API description, so the overview of the API has no group for it`);
+  content = content.replace("\n_openapi:\n", `\n_openapi:\n  route: ${operation.route}\n  tag: ${operation.tag}\n`);
   content = content.replace(
     /document=\{"[^"]*\/public\/v1\/openapi\.json"\}/g,
     `document={"${OPENAPI_DOCUMENT_ID}"}`,

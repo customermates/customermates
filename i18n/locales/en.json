@@ -1864,6 +1864,7 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
+      "no": "No",
       "notifications": "Notifications",
       "selectOption": "Choose an option",
       "showPassword": "Show password",
@@ -1872,7 +1873,8 @@
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
       "themeSwitcher": "Theme switcher",
       "tooltipFields": "Appearance",
-      "tooltipFilters": "Filters"
+      "tooltipFilters": "Filters",
+      "yes": "Yes"
     },
     "avatarUrlDescription": "Optionally provide a link to an image that will be used as your avatar. The image should be publicly accessible.",
     "colors": {
@@ -3558,6 +3560,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "Search the API",
+    "searchCount": "{count, plural, one {# page found} other {# pages found}}",
+    "searchEmpty": "No page matches your search.",
+    "searchFailed": "The search could not be loaded. Please try again.",
+    "searchLabel": "Search the docs",
     "selfHosting": "Self-hosting",
     "webhooks": "Webhooks"
   },

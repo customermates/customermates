@@ -7,7 +7,7 @@ import { MarketingSection } from "@/components/marketing/marketing-section";
 import { SectionHeader } from "@/components/marketing/section-header";
 
 export type ComparisonFeature = {
-  competitor: string | boolean;
+  competitor?: string | boolean;
   competitor2?: string | boolean;
   name: string;
   source: string | boolean;
@@ -20,16 +20,22 @@ export type ComparisonSection = {
 
 export type ComparisonTableProps = {
   competitor2Name?: string;
-  competitorName: string;
+  competitorName?: string;
   eyebrow?: string;
   sections: ComparisonSection[];
   title: string;
 };
 
 export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sections, title }: ComparisonTableProps) {
+  const competitors = [
+    { key: "competitor", name: competitorName },
+    { key: "competitor2", name: competitor2Name },
+  ] as const;
+  const comparedColumns = competitors.flatMap(({ key, name }) => (name ? [{ key, header: name }] : []));
+
   const columns: ComparisonColumn[] = [
     {
-      featured: true,
+      featured: comparedColumns.length > 0,
       key: "source",
       label: BRAND_NAME,
       header: (
@@ -42,17 +48,22 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
         />
       ),
     },
-    { key: "competitor", header: competitorName },
-    ...(competitor2Name ? [{ key: "competitor2", header: competitor2Name }] : []),
+    ...comparedColumns,
   ];
 
   const mappedSections = sections.map((section) => ({
     title: section.title,
     rows: section.features.map((feature) => ({
       label: feature.name,
-      values: competitor2Name
-        ? [feature.source, feature.competitor, feature.competitor2 ?? ""]
-        : [feature.source, feature.competitor],
+      values: [
+        feature.source,
+        ...comparedColumns.map(({ key, header }) => {
+          const value = feature[key];
+          if (value === undefined) throw new Error(`The row "${feature.name}" has no value for ${header}.`);
+
+          return value;
+        }),
+      ],
     })),
   }));
 
