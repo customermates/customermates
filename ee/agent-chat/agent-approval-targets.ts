@@ -8,6 +8,7 @@ import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { AgentActivityContextSchema } from "./agent-activity-context";
 import { describeAgentTool, type AgentActivityDescriptor } from "./agent-activity";
 import { resolveConnectionRequestPerson } from "./agent-external-approval-context";
+import { isConnectionRequest } from "./gated-tools";
 import { internalToolIdentity } from "./tool-identity";
 
 export type ResolvedAgentApprovalTarget = {
@@ -28,10 +29,10 @@ export async function resolvedAgentApprovalActivity(
   toolName: string,
   input: unknown,
 ): Promise<ResolvedAgentApprovalTarget> {
-  const activity = describeAgentTool(internalToolIdentity(toolName), input);
+  const identity = internalToolIdentity(toolName);
+  const activity = describeAgentTool(identity, input);
   const data = jsonObjectOrEmpty(input);
-  if (toolName === "manage_social_relations" && data.action === "invite") {
-    const identity = internalToolIdentity(toolName);
+  if (isConnectionRequest(identity, input)) {
     const person = await resolveConnectionRequestPerson(data);
     const named = describeAgentTool(identity, { ...data, targetLabel: person ?? undefined });
     return named.consequence?.target && named.consequence.target === person

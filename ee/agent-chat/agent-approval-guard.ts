@@ -2,6 +2,9 @@ import type { AgentActivityDescriptor } from "./agent-activity";
 
 import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
+import { isConnectionRequest } from "./gated-tools";
+import { internalToolIdentity } from "./tool-identity";
+
 type ApprovalTargetRequest = { toolName: string; input: unknown };
 
 function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean {
@@ -10,10 +13,6 @@ function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean
   if (request.toolName === "manage_trash") return input.action === "delete_permanently" || input.action === "empty";
   if (request.toolName !== "mutate_crm_record") return false;
   return ["delete", "deleteMany"].includes(String(jsonObjectOrEmpty(input.mutation).action));
-}
-
-function isConnectionRequest(request: ApprovalTargetRequest): boolean {
-  return request.toolName === "manage_social_relations" && jsonObjectOrEmpty(request.input).action === "invite";
 }
 
 function destructiveApprovalTargetKey(request: ApprovalTargetRequest): string | null {
@@ -45,10 +44,10 @@ export function approvalTargetRefusal(
   seen: Set<string>,
   latestUserText: string | null,
 ): string | null {
-  if (isConnectionRequest(request)) {
+  if (isConnectionRequest(internalToolIdentity(request.toolName), request.input)) {
     return activity?.consequence?.target && jsonObjectOrEmpty(request.input).targetLabel === undefined
       ? null
-      : "The person this connection request would go to could not be read from the provider, so the request cannot be shown for confirmation. Nothing was sent. Look the person up again and use the provider person ID from that result.";
+      : "The person this connection request would go to could not be read from the provider, so the request cannot be shown for confirmation. Nothing was sent. Look the person up again and use the person ID from that result as the identifier. If the request is refused again, tell the user to send it themselves on the provider's site.";
   }
   if (!requiresResolvedApprovalTarget(request)) return null;
   if (!activity?.context || resolvedNames.length === 0)

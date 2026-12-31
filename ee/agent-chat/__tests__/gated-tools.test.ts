@@ -16,15 +16,18 @@ import {
   AGENT_APPROVAL_POLICY_TOOL_NAMES,
   approvalFreeActionsForTool,
   readOnlyActionsForTool,
-  holdsOutboundSend,
+  heldOutboundAction,
   isConnectionRequest,
   isOutboundSend,
   isReadOnlyAgentToolCall,
   isReadOnlyTool,
   requiresApproval,
   requiresApprovalOnSurface,
+  startsRoutineWork,
   AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES,
   OUTBOUND_SEND_HELD,
+  ROUTINE_FIELDS_THAT_KEEP_ITS_WORK,
+  ROUTINE_START_HELD,
 } from "../gated-tools";
 import { agentToolIdentityKey, internalToolIdentity, parseAgentToolIdentityKey } from "../tool-identity";
 
@@ -590,22 +593,78 @@ describe("Knowledge Base proposals on the routine surface", () => {
       const identity = internalToolIdentity(name);
 
       expect(isOutboundSend(identity), name).toBe(true);
-      expect(holdsOutboundSend(identity, "chat", { holdOutbound: true }), name).toBe(true);
-      expect(holdsOutboundSend(identity, "chat"), name).toBe(false);
-      expect(holdsOutboundSend(identity, "chat", { holdOutbound: false }), name).toBe(false);
-      expect(holdsOutboundSend(identity, "routine", { holdOutbound: true }), name).toBe(false);
-      expect(holdsOutboundSend(identity, undefined, { holdOutbound: true }), name).toBe(false);
+      expect(heldOutboundAction(identity, send, "chat", { holdOutbound: true }), name).toBe(OUTBOUND_SEND_HELD);
+      expect(heldOutboundAction(identity, send, "chat"), name).toBeNull();
+      expect(heldOutboundAction(identity, send, "chat", { holdOutbound: false }), name).toBeNull();
+      expect(heldOutboundAction(identity, send, "routine", { holdOutbound: true }), name).toBeNull();
+      expect(heldOutboundAction(identity, send, undefined, { holdOutbound: true }), name).toBeNull();
       expect(requiresApprovalOnSurface(identity, tool, send, "chat", { holdOutbound: true }), name).toBe(false);
     }
     for (const name of ["save_message_draft", "discard_message_draft", "manage_social_relations"])
-      expect(holdsOutboundSend(internalToolIdentity(name), "chat", { holdOutbound: true }), name).toBe(false);
+      expect(heldOutboundAction(internalToolIdentity(name), {}, "chat", { holdOutbound: true }), name).toBeNull();
     expect(
-      holdsOutboundSend({ source: "external-mcp", serverId: "acme", name: "send_email" }, "chat", {
+      heldOutboundAction({ source: "external-mcp", serverId: "acme", name: "send_email" }, send, "chat", {
         holdOutbound: true,
       }),
-    ).toBe(false);
+    ).toBeNull();
     expect(OUTBOUND_SEND_HELD).toMatch(/Nothing was sent/);
     expect(OUTBOUND_SEND_HELD).toMatch(/save_message_draft/);
+  });
+
+  it("holds back what would make a routine run or change its work, in a chat whose model holds outbound messages", () => {
+    const identity = internalToolIdentity("manage_routines");
+    const id = "00000000-0000-4000-8000-000000000001";
+    const held = (input: Record<string, unknown>) =>
+      heldOutboundAction(identity, input, "chat", { holdOutbound: true });
+
+    for (const input of [
+      { action: "run_now", id },
+      { action: "create", name: "Digest", prompt: "Send the digest", triggerKind: "schedule", enabled: true },
+      { action: "update", id, enabled: true },
+      { action: "update", id, prompt: "Send the offer to every lead" },
+      { action: "update", id, triggerKind: "event", triggerEvents: ["record.created"] },
+      { action: "update", id, recordTrigger: null },
+      { action: "update", id, recordSources: [] },
+      { action: "update", id, name: "Digest", somethingNew: 1 },
+    ]) {
+      expect(startsRoutineWork(identity, input), JSON.stringify(input)).toBe(true);
+      expect(held(input), JSON.stringify(input)).toBe(ROUTINE_START_HELD);
+      expect(heldOutboundAction(identity, input, "chat"), JSON.stringify(input)).toBeNull();
+      expect(heldOutboundAction(identity, input, "routine", { holdOutbound: true }), JSON.stringify(input)).toBeNull();
+    }
+    for (const input of [
+      { action: "list", owner: "all", includePrompts: false, page: 1, pageSize: 25 },
+      { action: "runs", id, cursor: null },
+      { action: "pause", id },
+      { action: "delete", id },
+      { action: "create", name: "Digest", prompt: "Send the digest", triggerKind: "schedule" },
+      { action: "create", name: "Digest", prompt: "Send the digest", triggerKind: "schedule", enabled: false },
+      { action: "update", id, enabled: false, prompt: "Send the offer to every lead" },
+      { action: "update", id, name: "Weekly digest", owner: "all", includePrompts: false, page: 1, pageSize: 25 },
+      { action: "update", id, cronExpression: "0 8 * * 1", timezone: "Europe/Berlin", debounceSeconds: 60 },
+      { action: "update", id, prompt: undefined },
+    ])
+      expect(held(input), JSON.stringify(input)).toBeNull();
+    expect(
+      startsRoutineWork({ source: "external-mcp", serverId: "acme", name: "manage_routines" }, { action: "run_now" }),
+    ).toBe(false);
+    expect(ROUTINE_START_HELD).toMatch(/Nothing was started or changed/);
+    expect(ROUTINE_START_HELD).toMatch(/enabled false/);
+  });
+
+  it("decides for every field of a routine whether changing it changes the routine's work", () => {
+    const routines = ALL_MCP_TOOLS.find((candidate) => candidate.name === "manage_routines");
+    if (!routines) throw new Error("manage_routines is not registered");
+    const fields = Object.keys((routines.inputSchema as unknown as { shape: Record<string, unknown> }).shape);
+
+    expect(fields.filter((field) => !ROUTINE_FIELDS_THAT_KEEP_ITS_WORK.has(field)).sort()).toEqual([
+      "prompt",
+      "recordSources",
+      "recordTrigger",
+      "triggerEvents",
+      "triggerKind",
+    ]);
+    expect([...ROUTINE_FIELDS_THAT_KEEP_ITS_WORK].filter((field) => !fields.includes(field))).toEqual([]);
   });
 
   it("leaves every other tool's approval rule as it is when outbound messages are held", () => {

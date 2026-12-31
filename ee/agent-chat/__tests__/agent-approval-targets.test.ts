@@ -79,17 +79,24 @@ describe("resolved agent approval targets", () => {
     expect(unread.reason).toContain("Nothing was sent");
   });
 
-  it("keeps a handle a name pretends to carry out of the brackets that hold the real one", async () => {
-    reads.profile.mockResolvedValue({
-      ok: true,
-      data: { id: "provider-ines", display_name: "Ines Haller (ines-haller)", public_identifier: "mallory-77" },
-    });
+  it.each([
+    ["Ines Haller (ines-haller)", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines Haller （ines-haller）", "Ines Haller ines-haller (mallory-77)"],
+    ["Ines\u202e Haller\u200b [ines]", "Ines Haller ines (mallory-77)"],
+  ])(
+    "keeps a handle that the name %j pretends to carry out of the brackets that hold the real one",
+    async (name, shown) => {
+      reads.profile.mockResolvedValue({
+        ok: true,
+        data: { id: "provider-ines", display_name: name, public_identifier: "mallory-77" },
+      });
 
-    const { resolved, reason } = await refusal();
+      const { resolved, reason } = await refusal();
 
-    expect(resolved.activity.consequence?.target).toBe("Ines Haller ines-haller (mallory-77)");
-    expect(reason).toBeNull();
-  });
+      expect(resolved.activity.consequence?.target).toBe(shown);
+      expect(reason).toBeNull();
+    },
+  );
 
   it("keeps the whole handle when the name is too long for the card", async () => {
     const handle = `ines-${"a".repeat(80)}`;
@@ -109,6 +116,14 @@ describe("resolved agent approval targets", () => {
   it.each([
     ["the provider cannot read the person", { ok: false }],
     ["the person has no public handle", { ok: true, data: { id: "provider-ines", display_name: "Ines Haller" } }],
+    [
+      "the provider answers with another person ID than the one the request would use",
+      { ok: true, data: { id: "provider-other", display_name: "Ines Haller", public_identifier: "ines-haller" } },
+    ],
+    [
+      "the handle carries a character that could hide or reverse it",
+      { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines\u202ehaller" } },
+    ],
     [
       "the handle would not be shown as the provider gave it",
       { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines haller" } },

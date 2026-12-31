@@ -173,8 +173,30 @@ const OUTBOUND_MESSAGE_TOOL_KEYS: ReadonlySet<string> = new Set(
 
 const SOCIAL_RELATIONS_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_social_relations"));
 
+const ROUTINES_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_routines"));
+
+export const ROUTINE_FIELDS_THAT_KEEP_ITS_WORK: ReadonlySet<string> = new Set([
+  "action",
+  "id",
+  "name",
+  "enabled",
+  "cronExpression",
+  "timezone",
+  "debounceSeconds",
+  "expectedSchemaRevision",
+  "cursor",
+  "page",
+  "pageSize",
+  "searchTerm",
+  "owner",
+  "includePrompts",
+]);
+
 export const OUTBOUND_SEND_HELD =
   "Sending is not available in this answer. Nothing was sent. Save the message with save_message_draft instead and tell the user that the draft waits in their inbox, where they send it themselves.";
+
+export const ROUTINE_START_HELD =
+  "Running a routine, switching one on and changing what a routine that is switched on does are not available in this answer. Nothing was started or changed. Save the routine with enabled false and tell the user that they switch it on or run it themselves on the Routines page.";
 
 export function isOutboundSend(identity: AgentToolIdentity) {
   return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
@@ -185,12 +207,27 @@ export function isConnectionRequest(identity: AgentToolIdentity, input: unknown)
   return agentToolIdentityKey(identity) === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
 }
 
-export function holdsOutboundSend(
+export function startsRoutineWork(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity) || agentToolIdentityKey(identity) !== ROUTINES_TOOL_KEY) return false;
+  const fields = jsonObjectOrEmpty(input);
+  if (fields.action === "run_now") return true;
+  if (fields.action === "create") return fields.enabled === true;
+  if (fields.action !== "update" || fields.enabled === false) return false;
+  return (
+    fields.enabled === true ||
+    Object.keys(fields).some((key) => fields[key] !== undefined && !ROUTINE_FIELDS_THAT_KEEP_ITS_WORK.has(key))
+  );
+}
+
+export function heldOutboundAction(
   identity: AgentToolIdentity,
+  input: unknown,
   surface: AgentSurface | undefined,
   options: { holdOutbound?: boolean } = {},
-) {
-  return Boolean(options.holdOutbound) && surface === "chat" && isOutboundSend(identity);
+): string | null {
+  if (!options.holdOutbound || surface !== "chat") return null;
+  if (isOutboundSend(identity)) return OUTBOUND_SEND_HELD;
+  return startsRoutineWork(identity, input) ? ROUTINE_START_HELD : null;
 }
 
 export function requiresApprovalOnSurface(

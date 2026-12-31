@@ -70,6 +70,7 @@ const state = vi.hoisted(() => ({
   runTools: null as null | ((options: StreamOptions) => Promise<unknown>),
   createApproval: vi.fn(),
   readApproval: vi.fn(),
+  socialProfile: vi.fn(),
   takeUiResult: vi.fn(),
   readCancellation: vi.fn(),
   dispatch: vi.fn(),
@@ -336,6 +337,7 @@ vi.mock("@/core/di", () => ({
   getWikiWebsiteCrawlRepo: () => ({
     findLatestCrawl: () => Promise.resolve(state.latestCrawl),
   }),
+  getGetSocialProfileInteractor: () => ({ invoke: state.socialProfile }),
 }));
 
 vi.mock("@/ee/agent-chat/agent-tools", () => ({
@@ -364,6 +366,7 @@ vi.mock("@/ee/agent-chat/agent-tools", () => ({
 vi.mock("@/features/mcp-tools/tool-registry", () => ({
   ALL_MCP_TOOLS: [
     { name: "list_users", annotations: { readOnlyHint: true } },
+    { name: "manage_social_relations", annotations: { readOnlyHint: false } },
     { name: "manage_widgets", annotations: { readOnlyHint: false } },
     { name: "manage_wiki_pages", annotations: { readOnlyHint: false } },
     { name: "mutate_crm_record", annotations: { readOnlyHint: false } },
@@ -507,6 +510,7 @@ beforeEach(() => {
   state.execute.mockReset().mockResolvedValue({ ok: true, result: "done" });
   state.createApproval.mockReset().mockResolvedValue(undefined);
   state.readApproval.mockReset();
+  state.socialProfile.mockReset().mockResolvedValue({ ok: false });
   state.takeUiResult.mockReset().mockResolvedValue({ ok: true, result: "shown" });
   state.readCancellation.mockReset().mockResolvedValue(false);
   state.dispatch.mockReset().mockResolvedValue(undefined);
@@ -3712,6 +3716,96 @@ describe("agent-turn authoritative tool inputs", () => {
       expect(state.execute).not.toHaveBeenCalled();
     },
   );
+
+  describe("a connection request", () => {
+    const advanced: AgentTurnWorkflowPayload = {
+      ...payload,
+      turnBudget: { ...payload.turnBudget, modelSpec: AGENT_MODELS.chatAdvanced.modelId },
+    };
+    const invite = {
+      action: "invite",
+      connectedAccountId: "00000000-0000-4000-8000-000000000005",
+      identifier: "provider-ines",
+      message: "Hello Ines",
+    };
+    const ines = {
+      ok: true,
+      data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines-haller" },
+    };
+
+    async function offer(turn: AgentTurnWorkflowPayload) {
+      define("manage_social_relations");
+      state.normalize.mockImplementation((_name, input) => Promise.resolve({ ok: true, input }));
+      const seen = { asked: null as boolean | null, resumed: "" };
+      let round = 0;
+      state.runTools = async ({ tools, messages }) => {
+        if (round++ > 0) {
+          seen.resumed = JSON.stringify(messages);
+          return finish();
+        }
+        seen.asked = await tools.manage_social_relations.needsApproval(invite, { toolCallId: "call-1" });
+        if (seen.asked) {
+          return {
+            finishReason: "tool-calls",
+            messages: [pendingMessage("manage_social_relations", invite)],
+            steps: [],
+          };
+        }
+        await executeTool(tools.manage_social_relations, invite);
+        return finish();
+      };
+      await runAgentTurn(turn);
+      return seen;
+    }
+
+    it("asks in an advanced chat turn and shows the person the provider returns", async () => {
+      state.socialProfile.mockResolvedValue(ines);
+      state.readApproval.mockResolvedValue({ toolName: "manage_social_relations", decision: "reject" });
+
+      const seen = await offer(advanced);
+
+      expect(seen.asked).toBe(true);
+      expect(state.toolDeps.every((deps) => deps.holdOutbound === true)).toBe(true);
+      expect(state.createApproval).toHaveBeenCalledWith(
+        expect.objectContaining({ requestId: "turn-1:call-1", toolName: "manage_social_relations" }),
+      );
+      expect(JSON.stringify(state.writes)).toContain("Ines Haller (ines-haller)");
+      expect(seen.resumed).toContain(JSON.stringify(approvalDenialReason("reject")));
+      expect(state.execute).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["cannot read the person", () => state.socialProfile.mockResolvedValue({ ok: false })],
+      ["fails", () => state.socialProfile.mockRejectedValue(new Error("provider unavailable"))],
+      [
+        "returns another person for the identifier",
+        () => state.socialProfile.mockResolvedValue({ ...ines, data: { ...ines.data, id: "provider-mallory" } }),
+      ],
+    ])("refuses before any card when the provider %s", async (_case, arrange) => {
+      arrange();
+
+      const seen = await offer(advanced);
+
+      expect(seen.asked).toBe(true);
+      expect(state.createApproval).not.toHaveBeenCalled();
+      expect(seen.resumed).toContain("could not be read from the provider");
+      expect(seen.resumed).toContain("Nothing was sent");
+      expect(state.execute).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["a standard chat turn", payload],
+      ["a routine on the advanced model", { ...advanced, surface: "routine" as const }],
+    ])("does not ask in %s", async (_case, turn) => {
+      const seen = await offer(turn);
+
+      expect(seen.asked).toBe(false);
+      expect(state.toolDeps.some((deps) => deps.holdOutbound === true)).toBe(turn !== payload);
+      expect(state.createApproval).not.toHaveBeenCalled();
+      expect(state.socialProfile).not.toHaveBeenCalled();
+      expect(state.execute).toHaveBeenCalledTimes(1);
+    });
+  });
 
   it("tells the model an unattended run declined the approval automatically", async () => {
     define("mutate_crm_record");

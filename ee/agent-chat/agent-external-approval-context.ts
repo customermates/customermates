@@ -41,10 +41,10 @@ function personLabel(value: PersonFields | null | undefined): string | null {
 }
 
 function personWithHandle(value: PersonFields): string | null {
-  const handle = requiredString(value.public_identifier)?.trim();
-  if (!handle || handle.length > PERSON_HANDLE_MAX || /\s/.test(handle)) return null;
+  const handle = requiredString(value.public_identifier);
+  if (!handle || handle.length > PERSON_HANDLE_MAX || !/^[\p{L}\p{N}._~%-]+$/u.test(handle)) return null;
   const name = (personLabel({ ...value, public_identifier: null }) ?? "")
-    .replace(/[()[\]{}]/g, " ")
+    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!name || name === handle) return handle;
@@ -62,7 +62,7 @@ export async function resolveConnectionRequestPerson(input: unknown): Promise<st
     identifier,
     profileType: "person",
   });
-  return result.ok ? personWithHandle(result.data) : null;
+  return result.ok && result.data.id === identifier ? personWithHandle(result.data) : null;
 }
 
 async function resolveProfileLabel(connectedAccountId: string, identifier: string, profileType: "person" | "company") {
