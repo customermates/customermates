@@ -40,16 +40,26 @@ function personLabel(value: PersonFields | null | undefined): string | null {
   return fullName || requiredString(value.public_identifier);
 }
 
+function cutWithinLength(value: string, max: number): string {
+  let cut = "";
+  for (const symbol of value) {
+    if (cut.length + symbol.length > max) break;
+    cut += symbol;
+  }
+  return cut;
+}
+
 function personWithHandle(value: PersonFields): string | null {
   const handle = requiredString(value.public_identifier);
-  if (!handle || handle.length > PERSON_HANDLE_MAX || !/^[\p{L}\p{N}._~%-]+$/u.test(handle)) return null;
+  if (!handle || handle.length > PERSON_HANDLE_MAX) return null;
+  if (!/^[\p{L}\p{N}._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
   const name = (personLabel({ ...value, public_identifier: null }) ?? "")
-    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}]/gu, " ")
+    .replace(/[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!name || name === handle) return handle;
   const room = PERSON_LABEL_MAX - handle.length - 3;
-  return `${name.length > room ? `${name.slice(0, room - 1)}…` : name} (${handle})`;
+  return `${name.length > room ? `${cutWithinLength(name, room - 1)}…` : name} (${handle})`;
 }
 
 export async function resolveConnectionRequestPerson(input: unknown): Promise<string | null> {

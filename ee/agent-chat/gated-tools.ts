@@ -175,14 +175,13 @@ const SOCIAL_RELATIONS_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("man
 
 const ROUTINES_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_routines"));
 
+const TRASH_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_trash"));
+
 export const ROUTINE_FIELDS_THAT_KEEP_ITS_WORK: ReadonlySet<string> = new Set([
   "action",
   "id",
   "name",
   "enabled",
-  "cronExpression",
-  "timezone",
-  "debounceSeconds",
   "expectedSchemaRevision",
   "cursor",
   "page",
@@ -196,7 +195,10 @@ export const OUTBOUND_SEND_HELD =
   "Sending is not available in this answer. Nothing was sent. Save the message with save_message_draft instead and tell the user that the draft waits in their inbox, where they send it themselves.";
 
 export const ROUTINE_START_HELD =
-  "Running a routine, switching one on and changing what a routine that is switched on does are not available in this answer. Nothing was started or changed. Save the routine with enabled false and tell the user that they switch it on or run it themselves on the Routines page.";
+  "Running a routine, switching one on and changing the work or the schedule of a routine that is switched on are not available in this answer. Nothing was started or changed. Save a new routine, or one that is already off, with enabled false. Leave a routine that is on as it is, and tell the user what to change or run on the Routines page.";
+
+export const ROUTINE_RESTORE_HELD =
+  "Restoring a routine from Trash is not available in this answer, because a routine that was on comes back on. Nothing was restored. Restore the other items without the routine, and tell the user that they restore the routine themselves in Trash.";
 
 export function isOutboundSend(identity: AgentToolIdentity) {
   return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
@@ -205,6 +207,11 @@ export function isOutboundSend(identity: AgentToolIdentity) {
 export function isConnectionRequest(identity: AgentToolIdentity, input: unknown) {
   if (!isInternalToolIdentity(identity)) return false;
   return agentToolIdentityKey(identity) === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
+}
+
+export function isTrashRestore(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity)) return false;
+  return agentToolIdentityKey(identity) === TRASH_TOOL_KEY && jsonObjectOrEmpty(input).action === "restore";
 }
 
 export function startsRoutineWork(identity: AgentToolIdentity, input: unknown) {

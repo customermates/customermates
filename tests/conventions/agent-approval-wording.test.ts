@@ -60,7 +60,7 @@ describe("agent approval wording matches runtime behaviour", () => {
     expect(workflow).toMatch(/requiresApprovalOnSurface\([^;]*?surface,\s*\{ holdOutbound \},\s*\)/);
     expect(tools).toMatch(/requiresApprovalOnSurface\([^;]*?surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\)/);
     expect(tools).toMatch(
-      /const held = heldOutboundAction\([^;]*?input, surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\);\s*if \(held\) return \{ ok: false, result: held \};\s*const approvalContext/,
+      /const held = await heldAgentAction\([^;]*?input, surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\);\s*if \(held\) return \{ ok: false, result: held \};\s*const approvalContext/,
     );
   });
 

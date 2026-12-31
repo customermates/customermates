@@ -48,7 +48,8 @@ import { orderAgentToolsForCache } from "./agent-prompt-cache";
 
 import { AgentTourSchema } from "./agent-tours";
 import { AGENT_UI_TOOL_NAMES, toAgentUiCommandInput } from "./agent-ui-command";
-import { heldOutboundAction, isReadOnlyTool, requiresApprovalOnSurface } from "./gated-tools";
+import { heldAgentAction } from "./agent-held-actions";
+import { isReadOnlyTool, requiresApprovalOnSurface } from "./gated-tools";
 import { importWebsiteTool } from "@/ee/wiki-crawl/wiki-import-tool";
 import { recordToolRisk } from "./record-tool-risk";
 import { shareRepeatedSubschemas } from "./shared-subschemas";
@@ -659,7 +660,7 @@ function crmTool(
       return runSafely(async () => {
         const mismatch = agentViewToolMismatch(deps.pageRoute, mcp.name, input);
         if (mismatch) return { ok: false, result: mismatch };
-        const held = heldOutboundAction(internalToolIdentity(mcp.name), input, surface, {
+        const held = await heldAgentAction(internalToolIdentity(mcp.name), input, surface, {
           holdOutbound: deps.holdOutbound,
         });
         if (held) return { ok: false, result: held };

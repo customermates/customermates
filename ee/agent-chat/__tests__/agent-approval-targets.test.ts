@@ -83,6 +83,7 @@ describe("resolved agent approval targets", () => {
     ["Ines Haller (ines-haller)", "Ines Haller ines-haller (mallory-77)"],
     ["Ines Haller （ines-haller）", "Ines Haller ines-haller (mallory-77)"],
     ["Ines\u202e Haller\u200b [ines]", "Ines Haller ines (mallory-77)"],
+    ["Ines\u3164Haller\u115f", "Ines Haller (mallory-77)"],
   ])(
     "keeps a handle that the name %j pretends to carry out of the brackets that hold the real one",
     async (name, shown) => {
@@ -113,6 +114,21 @@ describe("resolved agent approval targets", () => {
     expect(reason).toBeNull();
   });
 
+  it("cuts a long name between characters, never inside one", async () => {
+    const handle = `ines-${"a".repeat(95)}`;
+    reads.profile.mockResolvedValue({
+      ok: true,
+      data: { id: "provider-ines", display_name: `Ines ${"𠀋".repeat(40)}`, public_identifier: handle },
+    });
+
+    const { resolved, reason } = await refusal();
+    const target = resolved.activity.consequence?.target ?? "";
+
+    expect(target).toBe(`Ines ${"𠀋".repeat(5)}… (${handle})`);
+    expect(target.length).toBeLessThanOrEqual(120);
+    expect(reason).toBeNull();
+  });
+
   it.each([
     ["the provider cannot read the person", { ok: false }],
     ["the person has no public handle", { ok: true, data: { id: "provider-ines", display_name: "Ines Haller" } }],
@@ -123,6 +139,10 @@ describe("resolved agent approval targets", () => {
     [
       "the handle carries a character that could hide or reverse it",
       { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines\u202ehaller" } },
+    ],
+    [
+      "the handle carries a letter that shows as a blank",
+      { ok: true, data: { id: "provider-ines", display_name: "Ines Haller", public_identifier: "ines\u3164haller" } },
     ],
     [
       "the handle would not be shown as the provider gave it",
