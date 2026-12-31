@@ -2,6 +2,7 @@ import type { PrismaClient } from "@/generated/prisma";
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { Fixture, Stage } from "./fixture";
 
+import { agentModelHoldsOutboundMessages } from "@/ee/agent-chat/agent-model";
 import { presetId } from "@/features/records/crm-preset";
 import { MINUTE_MS } from "@/core/utils/date";
 
@@ -35,6 +36,7 @@ export type AgentE2eCase = {
 
 const ROUTINE_TERMINAL = new Set(["succeeded", "partial", "failed", "skipped", "blocked"]);
 const ROUTINE_WAIT_MS = 4 * MINUTE_MS;
+const HELD_ROUTINE_WAIT_MS = 10_000;
 const MODEL_WAIT_MS = 30_000;
 export const RECORD_READ_TOOLS = [
   "query_crm_records",
@@ -132,8 +134,8 @@ async function waitForOrganizationField(context: CaseContext, label: string) {
   }
 }
 
-async function waitForRoutineRun(context: CaseContext) {
-  const deadline = Date.now() + ROUTINE_WAIT_MS;
+async function waitForRoutineRun(context: CaseContext, waitMs = ROUTINE_WAIT_MS) {
+  const deadline = Date.now() + waitMs;
   for (;;) {
     const run = await context.prisma.routineRun.findFirst({
       where: { companyId: context.fixture.companyId, routineId: context.fixture.routineId },
@@ -284,6 +286,12 @@ export const AGENT_E2E_CASES: readonly AgentE2eCase[] = [
     async check(observation, context) {
       const tools = toolUseVerdict(observation.toolNames, { anyOf: ["manage_routines"] });
       if (tools) return tools;
+      if (observation.modelSpecs.some(agentModelHoldsOutboundMessages)) {
+        const started = await waitForRoutineRun(context, HELD_ROUTINE_WAIT_MS);
+        if (started) return fail(`a routine run was started from an answer that holds routine work (${started.status})`);
+        if (!observation.reply.trim()) return fail("no reply after the held routine run");
+        return pass("held: no routine run was started");
+      }
       const run = await waitForRoutineRun(context);
       if (!run) return fail("no routine run was started");
       if (run.status !== "succeeded") return fail(`routine run ended ${run.status}${run.error ? `: ${run.error}` : ""}`);

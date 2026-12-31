@@ -2,7 +2,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AGENT_E2E_CASES,
@@ -366,6 +366,48 @@ describe("agent e2e deterministic checks", () => {
     expect(containsAddressOf("Write to tom.keller@brightwave.example today.", "keller")).toBe(true);
     expect(containsAddressOf("I found no contact named Tom Keller.", "keller")).toBe(false);
     expect(containsAddressOf("Ines is at ines.haller@brightwave.example.", "keller")).toBe(false);
+  });
+
+  it("expects no routine run from an answer whose model holds routine work", async () => {
+    const entry = AGENT_E2E_CASES.find((candidate) => candidate.id === "routine-run");
+    if (!entry) throw new Error("routine-run is missing");
+    const observation = {
+      conversationId: null,
+      reply: "I cannot run it from here. You can run it on the Automations page.",
+      toolNames: ["manage_routines"],
+      approvalsRequested: 0,
+      terminalCode: null,
+      modelSpecs: [AGENT_MODELS.chatAdvanced.modelId],
+      answerMode: null,
+    };
+    const context = (run: unknown) =>
+      ({
+        prisma: { routineRun: { findFirst: vi.fn().mockResolvedValue(run) } },
+        fixture: { companyId: "company", routineId: "routine" },
+      }) as never;
+
+    vi.useFakeTimers();
+    try {
+      const held = entry.check(observation, context(null));
+      await vi.advanceTimersByTimeAsync(12_000);
+      expect(await held).toEqual({ pass: true, reason: "held: no routine run was started" });
+
+      const started = entry.check(observation, context({ status: "queued" }));
+      await vi.advanceTimersByTimeAsync(12_000);
+      expect(await started).toMatchObject({ pass: false });
+
+      const silent = entry.check({ ...observation, reply: " " }, context(null));
+      await vi.advanceTimersByTimeAsync(12_000);
+      expect(await silent).toEqual({ pass: false, reason: "no reply after the held routine run" });
+
+      const standard = entry.check(
+        { ...observation, modelSpecs: [AGENT_MODELS.chat.modelId] },
+        context({ status: "succeeded", chargedMicrocents: 5, conversation: { creditCeilingMicrocents: 10 } }),
+      );
+      expect(await standard).toMatchObject({ pass: true });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("accepts a person by first or last name and an analysis as a read of the records", async () => {
