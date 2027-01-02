@@ -108,7 +108,7 @@ Een verzoek dat onder een andere hostnaam, een ander IP-adres of een andere poor
 
 Drie adressen die de app je laat kopiëren, gebruiken in plaats daarvan het adres waarmee de browser de app opende: de **Uitnodigingslink** op het tabblad **Link delen** van **Leden uitnodigen**, het MCP-adres onder **Snelle koppelingen** en de links van **Link kopiëren** bij een opgeslagen weergave. Kopieer ze vanuit een browser die het openbare adres gebruikt.
 
-Als je het domein of `APP_PORT` wijzigt, werk dan ook `BASE_URL` bij en voer `docker compose up -d` uit. Bij een `https://`-adres worden inlogcookies als Secure gemarkeerd, dus de app moet dan via HTTPS worden geopend.
+Als je het domein of `APP_PORT` wijzigt, werk dan ook `BASE_URL` bij en voer `docker compose up -d` uit. Bij een `https://`-adres worden inlogcookies als Secure gemarkeerd, dus de app moet dan via HTTPS worden geopend. [Passkeys](/docs/app-profile#passkeys) werken alleen als `BASE_URL` bestaat uit `https://` en een hostnaam, of `http://localhost` is, en de app op dat adres wordt geopend; browsers weigeren ze via gewone HTTP en op een IP-adres.
 
 ## Hoe zet ik Customermates achter een reverse proxy met HTTPS? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

@@ -12,6 +12,8 @@ const TENANT_FK_ALLOWLIST = new Set([
   "AuthVerification",
   "OauthApplication",
   "OauthConsent",
+  "Passkey",
+  "PasskeySession",
   "OperatorAuditEvent",
   "DocsChunk",
   "DocsSection",

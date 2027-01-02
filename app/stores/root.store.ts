@@ -51,6 +51,7 @@ import { McpConsentStore } from "@/app/[locale]/(public)/auth/mcp-consent/mcp-co
 import { ResetPasswordStore } from "@/app/[locale]/(public)/auth/reset-password/reset-password.store";
 import { GlobalSearchModalStore } from "@/app/components/command-palette/global-search-modal.store";
 import { LayoutStore } from "@/components/layout/layout.store";
+import { PasskeyConfirmationStore } from "@/app/components/passkeys/passkey-confirmation.store";
 import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
 import { LoadingOverlayStore } from "@/components/shared/loading-overlay.store";
 import { IntlStore } from "@/core/stores/intl.store";
@@ -272,6 +273,7 @@ export class RootStore {
   private _createApiKeyModalStore?: ApiKeyModalStore;
   private _agentKeyModalStore?: AgentKeyModalStore;
   private _deleteConfirmationModalStore?: DeleteConfirmationModalStore;
+  private _passkeyConfirmationStore?: PasskeyConfirmationStore;
   private _globalSearchModalStore?: GlobalSearchModalStore;
   private _recordWorkspaceStore?: RecordWorkspaceStore;
   private _userModalStore?: UserModalStore;
@@ -480,6 +482,10 @@ export class RootStore {
 
   get deleteConfirmationModalStore() {
     return (this._deleteConfirmationModalStore ??= new DeleteConfirmationModalStore(this));
+  }
+
+  get passkeyConfirmationStore() {
+    return (this._passkeyConfirmationStore ??= new PasskeyConfirmationStore(this));
   }
 
   get globalSearchModalStore() {

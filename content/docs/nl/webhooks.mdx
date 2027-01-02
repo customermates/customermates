@@ -128,7 +128,7 @@ Een echte recordwijziging bevat ook toewijzingen, identiteiten, koppelingswijzig
 
 ## Gewijzigde velden in `data.record.fields` [#the-changes-object]
 
-`data.record.fields` toont gewijzigde velden met `before`- en `after`-waarden; `data.record.links`, `data.record.assignments` en `data.record.identities` beschrijven andere gewijzigde verbindingen. `data.record.beforeVersion` en `data.record.afterVersion` identificeren de recordversies. Een ontbrekend of beperkt veld is niet hetzelfde als nul.
+`data.record.fields` toont gewijzigde velden met `before`- en `after`-waarden; `data.record.links`, `data.record.assignments` en `data.record.identities` beschrijven andere gewijzigde verbindingen. `data.record.beforeVersion` en `data.record.afterVersion` identificeren de recordversies. Een ontbrekend of beperkt veld is niet hetzelfde als nul. `data.record.confirmation` staat er alleen als iemand [de wijziging in de app met een passkey heeft bevestigd](/docs/app-company#confirm-with-a-passkey) en bevat `at`, `userId`, `passkeyId` en `fieldIds`.
 
 Updates die niets wijzigen, leveren geen `record.updated`-gebeurtenis op. Wijzigingen in het datamodel kunnen opgeslagen waarden op veel records herberekenen; die configuratie-backfills blijven in de recordgeschiedenis staan maar leveren geen bezorgingen per record op en starten geen geplande automatiseringen. Een latere bewerking van een gebruiker of via de API op een record levert de gebruikelijke gebeurtenis op. De payload wordt op het moment van bezorgen gemaskeerd met de actuele record- en berekende-veldtoegang van de webhookeigenaar.
 

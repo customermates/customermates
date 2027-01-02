@@ -107,6 +107,10 @@ export type DomainEventMap = {
   [DomainEvent.PUBLIC_LINK_REVOKED]: EventOf<{ name: string; viewId: string }>;
   [DomainEvent.PUBLIC_LINKS_ALLOWED]: EventOf<{ activeLinkCount: number }>;
   [DomainEvent.PUBLIC_LINKS_BLOCKED]: EventOf<{ activeLinkCount: number }>;
+  [DomainEvent.PASSKEY_CREATED]: EventOf<{ name: string }>;
+  [DomainEvent.PASSKEY_DELETED]: EventOf<{ name: string }>;
+  [DomainEvent.RECORD_CONFIRMATION_CREATED]: EventOf<{ name: string }>;
+  [DomainEvent.RECORD_CONFIRMATION_DELETED]: EventOf<{ name: string }>;
   [DomainEvent.FORM_SUBMITTED]: EventOf<FormSubmittedPayload, null>;
   [DomainEvent.WEBHOOK_RECEIVED]: EventOf<WebhookReceivedPayload, null>;
   [DomainEvent.BOOKING_CHANGED]: EventOf<BookingChangedPayload, null>;

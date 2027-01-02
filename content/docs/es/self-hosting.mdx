@@ -108,7 +108,7 @@ Una solicitud que llega con otro nombre de host, otra dirección IP u otro puert
 
 Tres direcciones que la aplicación te muestra para copiar usan, en cambio, la dirección con la que el navegador abrió la aplicación: el **Enlace de invitación** de la pestaña **Compartir el enlace** de **Invitar miembros**, la dirección MCP de **Conexiones rápidas** y los enlaces de **Copiar enlace** de una vista guardada. Cópialas desde un navegador que use la dirección pública.
 
-Cuando cambies el dominio o `APP_PORT`, actualiza también `BASE_URL` y ejecuta `docker compose up -d`. Con una dirección `https://`, las cookies de inicio de sesión se marcan como Secure, así que la aplicación debe abrirse entonces por HTTPS.
+Cuando cambies el dominio o `APP_PORT`, actualiza también `BASE_URL` y ejecuta `docker compose up -d`. Con una dirección `https://`, las cookies de inicio de sesión se marcan como Secure, así que la aplicación debe abrirse entonces por HTTPS. Las [llaves de acceso](/docs/app-profile#passkeys) solo funcionan si `BASE_URL` lleva `https://` y un nombre de host, o es `http://localhost`, y la aplicación se abre en esa dirección; los navegadores las rechazan por HTTP simple y en una dirección IP.
 
 ## ¿Cómo pongo Customermates detrás de un proxy inverso con HTTPS? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

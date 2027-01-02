@@ -26,7 +26,8 @@ import { recordSummaryFields } from "@/features/records/record-grouping";
 import { MANUAL_ORDER_SORT_KEY } from "@/features/records/record-column.schema";
 import { recordColumnPresentation, recordDefaults } from "@/features/records/record-presentation";
 import { keepRowPlaces, type RowPlaces, sameRowPlaces } from "./record-row-places";
-import { getRecordAction, getRecordPresentationAction, mutateRecordAction, resetRecordViewAction } from "../../actions";
+import { mutateRecordConfirmed } from "@/app/components/passkeys/mutate-record-confirmed";
+import { getRecordAction, getRecordPresentationAction, resetRecordViewAction } from "../../actions";
 import { movedToTrashOr, movingToTrash } from "@/features/trash/moved-to-trash";
 import { focusHref } from "@/components/focus/focus-href";
 import { actionData } from "@/core/utils/action-data";
@@ -313,7 +314,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     this.bulkRequest = { signature, input };
     this.setBulkState(true);
     try {
-      const result = await mutateRecordAction(input);
+      const result = await mutateRecordConfirmed(this.rootStore, input);
       this.bulkRequest = null;
       if (!result.ok) {
         toastZodErrorTree(result.error);
@@ -396,7 +397,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     const row = (latest && this.listedRow(record.id)) || record;
     return this.inTurn(row.id, async () => {
       const expectedVersion = this.versionAfterOwnChanges(row);
-      const result = await mutateRecordAction({
+      const result = await mutateRecordConfirmed(this.rootStore, {
         expectedRevision: this.presentation.model.revision,
         idempotencyKey: crypto.randomUUID(),
         mutation: {
@@ -590,7 +591,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       const previous = this.boardRequests.get(params.item.id);
       if (previous?.signature === signature) input = previous.input;
       else this.boardRequests.set(params.item.id, { signature, input });
-      const result = await mutateRecordAction(input);
+      const result = await mutateRecordConfirmed(this.rootStore, input);
       this.boardRequests.delete(params.item.id);
       if (!result.ok) {
         if (snapshot) this.restoreGrouping(snapshot);

@@ -36,6 +36,10 @@ export function WorkspaceGeneralPageSkeleton({ animated = true }: { animated?: b
       </SettingsPanelSkeleton>
 
       <SettingsPanelSkeleton animated={animated}>
+        <SettingsRowSkeleton animated={animated} motionPhase={3} />
+      </SettingsPanelSkeleton>
+
+      <SettingsPanelSkeleton animated={animated}>
         <SettingsRowSkeleton action animated={animated} motionPhase={3} />
 
         <SettingsRowSkeleton action animated={animated} motionPhase={3} />

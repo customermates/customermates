@@ -108,7 +108,7 @@ Une requête qui arrive sous un autre nom d’hôte, une autre adresse IP ou un 
 
 Trois adresses que l’application vous montre à copier utilisent à la place l’adresse avec laquelle le navigateur a ouvert l’application : le **Lien d’invitation** de l’onglet **Partager un lien** de **Inviter des membres**, l’adresse MCP sous **Connexions rapides** et les liens de **Copier le lien** sur une vue enregistrée. Copiez-les depuis un navigateur qui utilise l’adresse publique.
 
-Quand vous changez le domaine ou `APP_PORT`, mettez aussi à jour `BASE_URL` et exécutez `docker compose up -d`. Avec une adresse `https://`, les cookies de connexion sont marqués Secure : l’application doit alors être ouverte en HTTPS.
+Quand vous changez le domaine ou `APP_PORT`, mettez aussi à jour `BASE_URL` et exécutez `docker compose up -d`. Avec une adresse `https://`, les cookies de connexion sont marqués Secure : l’application doit alors être ouverte en HTTPS. Les [clés d’accès](/docs/app-profile#passkeys) ne fonctionnent que si `BASE_URL` comporte `https://` et un nom d’hôte, ou est `http://localhost`, et que l’application est ouverte à cette adresse ; les navigateurs les refusent en HTTP simple et à une adresse IP.
 
 ## Comment placer Customermates derrière un proxy inverse avec HTTPS ? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

@@ -10,9 +10,10 @@ import { action, computed, makeObservable, observable, runInAction, toJS } from 
 
 import { channelClass } from "@/features/records/record-identity-provider";
 import { normalizeChannelValue } from "@/features/records/channel-value";
-import { getRecordAction, mutateRecordAction } from "../../records/actions";
+import { getRecordAction } from "../../records/actions";
 import { getIdentityRecordChoicesAction } from "../actions";
 
+import { mutateRecordConfirmed } from "@/app/components/passkeys/mutate-record-confirmed";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer } from "@/core/utils/debounce";
@@ -292,7 +293,7 @@ export class ThreadParticipantsStore extends BaseStore {
       this.retryMutation = request;
     }
     if (session !== this.sessionGeneration) return { ok: false };
-    const result = await mutateRecordAction(toJS(request.input));
+    const result = await mutateRecordConfirmed(this.rootStore, toJS(request.input));
     if (session === this.sessionGeneration && this.retryMutation === request) this.retryMutation = null;
     if (notifyIfWorkspaceChanged(result)) return { ok: false };
     return result.ok ? this.acceptOperation(result.data, session) : { ok: false };

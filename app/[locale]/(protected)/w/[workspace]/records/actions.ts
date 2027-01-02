@@ -26,7 +26,7 @@ import {
   getApplyRecordConfigurationInteractor,
   getPreviewRecordConfigurationInteractor,
   getPreviewCalculationInteractor,
-  getMutateRecordInteractor,
+  getMutateRecordInAppInteractor,
   getGetRecordInteractor,
   getGetRecordEditorInteractor,
   getGetRecordOperationInteractor,
@@ -122,7 +122,7 @@ export async function applyRecordConfigurationAction(change: ConfigurationChange
   return serializeResultWithFailure(getApplyRecordConfigurationInteractor().invoke(change));
 }
 export async function mutateRecordAction(input: MutateRecordInput) {
-  return serializeResultWithFailure(getMutateRecordInteractor().invoke(input));
+  return serializeResultWithFailure(getMutateRecordInAppInteractor().invoke(input));
 }
 export async function previewRecordDeletionAction(input: PreviewRecordDeletionInput) {
   return serializeResult(getPreviewRecordDeletionInteractor().invoke(input));

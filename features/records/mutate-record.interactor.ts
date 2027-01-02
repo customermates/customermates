@@ -1,8 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import type { RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess, RecordAccessPolicy } from "./record-access";
+import type { RecordOperationCause } from "./record-event.schema";
+import type { RecordModel } from "./record-model.schema";
 import type { MutateRecordInput, RecordOperationResult } from "./record-query.schema";
+import type { RecordConfirmationService } from "@/features/record-confirmation/record-confirmation.service";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 
@@ -31,6 +34,7 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
     private background: Pick<BackgroundTaskService, "dispatch">,
     private trash: RecordTrashService,
     private identitiesSaved?: (companyId: string, identities: RecordIdentityInput[]) => Promise<void>,
+    private confirmations?: Pick<RecordConfirmationService, "confirm">,
   ) {
     super();
   }
@@ -56,7 +60,7 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
         const model = await this.records.getModel();
         if (model.revision !== input.expectedRevision) return failConflict(CustomErrorCode.recordSchemaChanged);
         const journal = new RecordJournal(this.records, model);
-        const cause = recordCauseBy(this.user, { kind: "mutation" });
+        const cause = await this.causeOf(input, model, policy);
         const changed = await this.writer
           .withRepository(journal.repository)
           .apply(input.mutation, model, policy, undefined, {
@@ -124,6 +128,7 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
       if (state?.activeOperationId) return failConflict(CustomErrorCode.recordWritePaused);
       await this.writer.validateAccess(input.mutation, policy);
       const operationId = randomUUID();
+      const cause = await this.causeOf(input, await this.records.getModel(), policy, operationId);
       await this.records.createOperation({
         id: operationId,
         userId: this.userId,
@@ -131,12 +136,7 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
         expectedRevision: input.expectedRevision,
         request: input,
       });
-      await this.records.stageRow(
-        operationId,
-        "context",
-        "cause",
-        recordCauseBy(this.user, { kind: "mutation", operationId }),
-      );
+      await this.records.stageRow(operationId, "context", "cause", cause);
       const data: RecordOperationResult = {
         status: "pending",
         operationId,
@@ -149,5 +149,18 @@ export class MutateRecordInteractor extends AuthenticatedInteractor<MutateRecord
       });
       return { ok: true, data };
     }).catch(unwoundFailure);
+  }
+
+  private async causeOf(
+    input: MutateRecordInput,
+    model: RecordModel,
+    policy: RecordAccess,
+    operationId?: string,
+  ): Promise<RecordOperationCause> {
+    const confirmation = await this.confirmations?.confirm(input.mutation, model, () =>
+      this.writer.validateAccess(input.mutation, policy),
+    );
+    const cause = recordCauseBy(this.user, { kind: "mutation", ...(operationId ? { operationId } : {}) });
+    return confirmation ? { ...cause, confirmation } : cause;
   }
 }

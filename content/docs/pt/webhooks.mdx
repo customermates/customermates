@@ -128,7 +128,7 @@ Uma alteração real de registro também traz atribuições, identidades, mudan�
 
 ## Campos alterados em `data.record.fields` [#the-changes-object]
 
-`data.record.fields` lista os campos alterados com os valores `before` e `after`; `data.record.links`, `data.record.assignments` e `data.record.identities` descrevem outras conexões alteradas. `data.record.beforeVersion` e `data.record.afterVersion` identificam as versões do registro. Um campo ausente ou restrito não é o mesmo que zero.
+`data.record.fields` lista os campos alterados com os valores `before` e `after`; `data.record.links`, `data.record.assignments` e `data.record.identities` descrevem outras conexões alteradas. `data.record.beforeVersion` e `data.record.afterVersion` identificam as versões do registro. Um campo ausente ou restrito não é o mesmo que zero. `data.record.confirmation` só aparece quando uma pessoa [confirmou a alteração no app com uma chave de acesso](/docs/app-company#confirm-with-a-passkey) e traz `at`, `userId`, `passkeyId` e `fieldIds`.
 
 Atualizações que não mudam nada não geram evento `record.updated`. As alterações do modelo de dados podem recalcular valores guardados em muitos registros; esses preenchimentos de configuração permanecem no histórico dos registros, mas não geram entregas de webhook por registro nem iniciam automações agendadas. Uma edição posterior de um usuário ou da API em um registro gera o evento de sempre. O payload é redigido conforme o acesso atual do proprietário do webhook aos registros e aos campos calculados no momento da entrega.
 

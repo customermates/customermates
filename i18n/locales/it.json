@@ -2099,6 +2099,11 @@
       "operatorCreditPrecision": "Usa al massimo una cifra decimale per la rettifica dei crediti.",
       "operatorTrialEndRequired": "La data di fine prova non può essere rimossa, solo spostata. Cancellarla lascerebbe lo spazio di lavoro su una prova che non scade mai.",
       "operatorUnavailable": "La correzione richiesta non è disponibile per la configurazione corrente dell’account.",
+      "passkeyFreshSignInRequired": "Prima accedi di nuovo. Puoi aggiungere o rimuovere passkey solo nei 15 minuti successivi all’accesso.",
+      "passkeyLimitReached": "Puoi avere al massimo {limit} passkey. Rimuovine una che non usi più.",
+      "passkeyNotAccepted": "La passkey non è stata accettata. Riprova.",
+      "passkeyNotFound": "Questa passkey non esiste più. Ricarica la pagina.",
+      "passkeyWrongAddress": "Le passkey non funzionano a questo indirizzo. Richiedono HTTPS e il nome host con cui è configurata l’app; un indirizzo IP non basta.",
       "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo e-mail.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
       "passwordMismatch": "Le password devono coincidere.",
@@ -2120,6 +2125,11 @@
       "recordAddressRegionInvalid": "In {field}, {region} non è una regione del paese scelto.",
       "recordCalculationBudget": "Questa modifica richiede un ricalcolo in background.",
       "recordConfigurationInvalid": "Controlla i campi e le relazioni di questa configurazione.",
+      "recordConfirmationChoiceNotFound": "Questo valore non è disponibile. Ricarica la pagina e sceglilo di nuovo.",
+      "recordConfirmationExists": "Questo valore richiede già una passkey.",
+      "recordConfirmationLimitReached": "Uno spazio di lavoro può proteggere al massimo {limit} valori con una passkey.",
+      "recordConfirmationRequired": "Non salvato: devi confermare questo valore con una passkey.",
+      "recordConfirmationTwoPasskeys": "Prima aggiungi due passkey nel tuo profilo, meglio se su due dispositivi. Così puoi confermare le modifiche anche se ne perdi uno.",
       "recordDateInvalid": "Inserisci una data valida.",
       "recordDateRangeInvalid": "Inserisci un intervallo valido la cui fine non preceda l’inizio.",
       "recordDependencies": "Aggiorna prima i campi, le viste, i widget o le associazioni dipendenti.",
@@ -2349,6 +2359,10 @@
           "read": "Spazio di lavoro consultato"
         }
       },
+      "passkey": {
+        "created": "Passkey aggiunta",
+        "deleted": "Passkey rimossa"
+      },
       "public_link": {
         "allowed": "Link pubblici consentiti",
         "blocked": "Link pubblici disattivati",
@@ -2361,6 +2375,10 @@
         "deletedPermanently": "Record eliminato definitivamente",
         "restored": "Record ripristinato",
         "updated": "Record aggiornato"
+      },
+      "record_confirmation": {
+        "created": "Conferma con passkey attivata",
+        "deleted": "Conferma con passkey disattivata"
       },
       "record_grants": {
         "updated": "Accesso ai record modificato"
@@ -3654,6 +3672,9 @@
     "unpinField": "Togli {field} dalla panoramica"
   },
   "EntityTimeline": {
+    "confirmation": "Conferma",
+    "confirmationDetail": "Confermato con una passkey da {name}, {time}",
+    "confirmedWithPasskey": "confermato con passkey",
     "detailDescription": "Dettagli dell’attività e contesto dei record collegati.",
     "error": "Non è stato possibile caricare le attività.",
     "loadOlder": "Carica elementi precedenti",
@@ -4961,6 +4982,35 @@
   "PageState": {
     "loading": "Caricamento della pagina"
   },
+  "Passkeys": {
+    "add": "Aggiungi una passkey",
+    "addConfirm": "Continua",
+    "addDescription": "Il dispositivo ti chiede l’impronta, il volto o il suo PIN. Niente di tutto questo lascia il dispositivo.",
+    "added": "Passkey aggiunta",
+    "addHint": "Su questo dispositivo, sul telefono o su una chiave di sicurezza",
+    "confirmation": {
+      "confirm": "Conferma con passkey",
+      "description": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore. La tua conferma vale 15 minuti in questo browser.",
+      "noPasskey": "Questo spazio di lavoro chiede una passkey prima che un record assuma questo valore, e tu non ne hai ancora una. Aggiungila nel tuo profilo, poi scegli di nuovo il valore.",
+      "openProfile": "Apri il profilo",
+      "title": "Conferma questa modifica"
+    },
+    "description": "Conferma le modifiche importanti con l’impronta, il volto o il PIN del dispositivo. Accedi come prima.",
+    "detail": "aggiunta il {since}",
+    "detailUsed": "aggiunta il {since} · ultimo uso {used}",
+    "empty": "Non hai ancora una passkey. Aggiungine due, così puoi confermare le modifiche anche se perdi un dispositivo.",
+    "freshSignIn": "Accedi di nuovo per aggiungere o rimuovere una passkey. Così il tuo account è protetto se qualcun altro usa il tuo browser.",
+    "nameHint": "Per esempio il dispositivo che la conserva",
+    "nameLabel": "Nome",
+    "notUsed": "La passkey non è stata usata. Riprova.",
+    "removed": "Passkey rimossa",
+    "removeDescription": "Non potrai più confermare modifiche con {name}.",
+    "removeNamed": "Rimuovi {name}",
+    "removeTitle": "Rimuovere questa passkey?",
+    "signInAgain": "Accedi di nuovo",
+    "title": "Passkey",
+    "unsupported": "Questo browser non supporta le passkey. Usa una versione recente di Chrome, Edge, Firefox o Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Hai effettuato l’accesso. La password della tua registrazione non è più valida, perché l’indirizzo non era ancora confermato.",
     "setPassword": "Scegli una nuova password"
@@ -5363,6 +5413,24 @@
     "sumOf": "Somma di {field}",
     "truncated": "Vengono mostrati i primi {count} record. Restringi i filtri per vederli tutti.",
     "unavailable": "Questo calendario non è disponibile. Controlla configurazione e accesso."
+  },
+  "RecordConfirmation": {
+    "add": "Proteggi un valore",
+    "addConfirm": "Proteggi il valore",
+    "added": "Valore protetto",
+    "addHint": "Per questo ti servono due passkey nel tuo profilo",
+    "choose": "Scegli",
+    "description": "Nell’app, un record assume questi valori solo dopo che la persona ha confermato con una passkey, al massimo una volta ogni 15 minuti. La cronologia del record mostra la conferma. L’API, le app di IA, le importazioni e le automazioni possono ancora impostare i valori, ma senza una conferma nella cronologia.",
+    "empty": "Nessun valore richiede ancora una conferma.",
+    "field": "Campo",
+    "list": "Elenco",
+    "removed": "Protezione rimossa",
+    "removeDescription": "I record assumeranno questo valore senza passkey: {name}",
+    "removeNamed": "Rimuovi la protezione: {name}",
+    "removeTitle": "Rimuovere questa protezione?",
+    "title": "Conferma con una passkey",
+    "value": "Valore",
+    "valueHint": "Si possono proteggere i valori dei campi a scelta singola."
   },
   "RecordMapWidgets": {
     "addressField": "Campo indirizzo",

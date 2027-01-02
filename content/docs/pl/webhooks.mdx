@@ -128,7 +128,7 @@ Rzeczywista zmiana rekordu zawiera też przypisania, tożsamości, zmiany powią
 
 ## Zmienione pola w `data.record.fields` [#the-changes-object]
 
-`data.record.fields` wyświetla zmienione pola z wartościami `before` i `after`; `data.record.links`, `data.record.assignments` i `data.record.identities` opisują inne zmienione powiązania. `data.record.beforeVersion` i `data.record.afterVersion` identyfikują wersje rekordu. Brakujące lub ograniczone pole to nie to samo co zero.
+`data.record.fields` wyświetla zmienione pola z wartościami `before` i `after`; `data.record.links`, `data.record.assignments` i `data.record.identities` opisują inne zmienione powiązania. `data.record.beforeVersion` i `data.record.afterVersion` identyfikują wersje rekordu. Brakujące lub ograniczone pole to nie to samo co zero. `data.record.confirmation` pojawia się tylko wtedy, gdy ktoś [potwierdził zmianę w aplikacji kluczem dostępu](/docs/app-company#confirm-with-a-passkey), i zawiera `at`, `userId`, `passkeyId` i `fieldIds`.
 
 Aktualizacje, które niczego nie zmieniają, nie generują zdarzenia `record.updated`. Zmiany modelu danych mogą przeliczać zapisane wartości w wielu rekordach; takie uzupełnienia konfiguracji pozostają w historii rekordu, ale nie generują dostaw webhooków dla poszczególnych rekordów ani nie uruchamiają zaplanowanych automatyzacji. Późniejsza edycja rekordu przez użytkownika lub API generuje zwykłe zdarzenie. Ładunek jest redagowany według bieżącego dostępu właściciela webhooka do rekordów i pól obliczanych w chwili dostawy.
 

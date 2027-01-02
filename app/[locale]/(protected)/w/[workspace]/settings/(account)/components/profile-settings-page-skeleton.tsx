@@ -61,6 +61,10 @@ export function ProfileSettingsPageSkeleton({ animated = true }: { animated?: bo
           <SettingsRowSkeleton key={row} action animated={animated} motionPhase={2} />
         ))}
       </SettingsPanelSkeleton>
+
+      <SettingsPanelSkeleton animated={animated}>
+        <SettingsRowSkeleton action animated={animated} motionPhase={3} />
+      </SettingsPanelSkeleton>
     </SettingsFormSkeleton>
   );
 }

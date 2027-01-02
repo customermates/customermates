@@ -238,7 +238,9 @@ export const ActivitiesList = observer(({ hasMore, items, loading, onLoadOlder }
                 subtitle={fields || eventLabel(t, entry.event)}
                 time={time}
                 title={actorName}
-                titleSuffix={actorViaLabel(entry.actor)}
+                titleSuffix={
+                  changes?.confirmation ? t("EntityTimeline.confirmedWithPasskey") : actorViaLabel(entry.actor)
+                }
                 onClick={() => timelineDetailModalStore.openWith({ entry })}
               />
             );

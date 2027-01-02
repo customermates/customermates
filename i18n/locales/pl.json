@@ -2099,6 +2099,11 @@
       "operatorCreditPrecision": "Użyj w korekcie kredytów najwyżej jednego miejsca po przecinku.",
       "operatorTrialEndRequired": "Daty zakończenia okresu próbnego nie można usunąć, można ją tylko przesunąć. Usunięcie jej zostawiłoby przestrzeń roboczą w okresie próbnym, który nigdy nie wygasa.",
       "operatorUnavailable": "Żądana korekta nie jest dostępna dla bieżącej konfiguracji konta.",
+      "passkeyFreshSignInRequired": "Najpierw zaloguj się ponownie. Klucze dostępu można dodawać i usuwać tylko w ciągu 15 minut od zalogowania.",
+      "passkeyLimitReached": "Możesz mieć najwyżej {limit} kluczy dostępu. Usuń ten, którego już nie używasz.",
+      "passkeyNotAccepted": "Klucz dostępu nie został przyjęty. Spróbuj ponownie.",
+      "passkeyNotFound": "Ten klucz dostępu już nie istnieje. Odśwież stronę.",
+      "passkeyWrongAddress": "Klucze dostępu nie działają pod tym adresem. Wymagają HTTPS i nazwy hosta, dla której skonfigurowano aplikację; adres IP nie wystarczy.",
       "passwordGuessable": "To hasło łatwo odgadnąć. Wybierz takie, które nie jest popularnym hasłem i nie zawiera Twojego adresu e-mail.",
       "passwordInvalid": "Hasło musi mieć od 8 do 128 znaków i zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny.",
       "passwordMismatch": "Hasła muszą być takie same.",
@@ -2120,6 +2125,11 @@
       "recordAddressRegionInvalid": "W polu {field} wartość {region} nie jest regionem wybranego kraju.",
       "recordCalculationBudget": "Ta zmiana wymaga ponownego obliczenia w tle.",
       "recordConfigurationInvalid": "Sprawdź pola i relacje w tej konfiguracji.",
+      "recordConfirmationChoiceNotFound": "Ta wartość jest niedostępna. Odśwież stronę i wybierz ją ponownie.",
+      "recordConfirmationExists": "Ta wartość już wymaga klucza dostępu.",
+      "recordConfirmationLimitReached": "Przestrzeń robocza może chronić kluczem dostępu najwyżej {limit} wartości.",
+      "recordConfirmationRequired": "Nie zapisano: tę wartość trzeba potwierdzić kluczem dostępu.",
+      "recordConfirmationTwoPasskeys": "Najpierw dodaj w swoim profilu dwa klucze dostępu, najlepiej na dwóch urządzeniach. Dzięki temu nadal potwierdzisz zmiany, gdy stracisz jedno z nich.",
       "recordDateInvalid": "Wpisz prawidłową datę.",
       "recordDateRangeInvalid": "Wpisz prawidłowy zakres, w którym koniec nie jest przed początkiem.",
       "recordDependencies": "Najpierw zaktualizuj zależne pola, widoki, widżety lub powiązania.",
@@ -2349,6 +2359,10 @@
           "read": "Wyświetlono przestrzeń roboczą"
         }
       },
+      "passkey": {
+        "created": "Dodano klucz dostępu",
+        "deleted": "Usunięto klucz dostępu"
+      },
       "public_link": {
         "allowed": "Linki publiczne dozwolone",
         "blocked": "Linki publiczne wyłączone",
@@ -2361,6 +2375,10 @@
         "deletedPermanently": "Rekord usunięty trwale",
         "restored": "Rekord przywrócony",
         "updated": "Rekord zaktualizowany"
+      },
+      "record_confirmation": {
+        "created": "Włączono potwierdzanie kluczem dostępu",
+        "deleted": "Wyłączono potwierdzanie kluczem dostępu"
       },
       "record_grants": {
         "updated": "Zmieniono dostęp do rekordu"
@@ -3654,6 +3672,9 @@
     "unpinField": "Odepnij pole {field} od przeglądu"
   },
   "EntityTimeline": {
+    "confirmation": "Potwierdzenie",
+    "confirmationDetail": "Potwierdzenie kluczem dostępu: {name}, {time}",
+    "confirmedWithPasskey": "potwierdzono kluczem dostępu",
     "detailDescription": "Szczegóły aktywności i kontekst powiązanego rekordu.",
     "error": "Nie udało się wczytać aktywności.",
     "loadOlder": "Wczytaj starsze",
@@ -4961,6 +4982,35 @@
   "PageState": {
     "loading": "Wczytywanie strony"
   },
+  "Passkeys": {
+    "add": "Dodaj klucz dostępu",
+    "addConfirm": "Dalej",
+    "addDescription": "Urządzenie poprosi o odcisk palca, twarz lub swój kod PIN. Żadna z tych danych nie opuszcza urządzenia.",
+    "added": "Dodano klucz dostępu",
+    "addHint": "Na tym urządzeniu, telefonie lub kluczu bezpieczeństwa",
+    "confirmation": {
+      "confirm": "Potwierdź kluczem dostępu",
+      "description": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość. Twoje potwierdzenie jest ważne przez 15 minut w tej przeglądarce.",
+      "noPasskey": "Ta przestrzeń robocza wymaga klucza dostępu, zanim rekord przyjmie tę wartość, a Ty nie masz jeszcze żadnego. Dodaj go w swoim profilu, a potem wybierz wartość ponownie.",
+      "openProfile": "Otwórz profil",
+      "title": "Potwierdź tę zmianę"
+    },
+    "description": "Potwierdzaj ważne zmiany odciskiem palca, twarzą lub kodem PIN urządzenia. Logowanie działa tak jak dotąd.",
+    "detail": "dodano {since}",
+    "detailUsed": "dodano {since} · ostatnie użycie {used}",
+    "empty": "Nie masz jeszcze klucza dostępu. Dodaj dwa, aby móc potwierdzać zmiany także po utracie urządzenia.",
+    "freshSignIn": "Zaloguj się ponownie, aby dodać lub usunąć klucz dostępu. Chroni to Twoje konto, gdy ktoś inny korzysta z Twojej przeglądarki.",
+    "nameHint": "Na przykład urządzenie, na którym jest zapisany",
+    "nameLabel": "Nazwa",
+    "notUsed": "Klucz dostępu nie został użyty. Spróbuj ponownie.",
+    "removed": "Usunięto klucz dostępu",
+    "removeDescription": "Tym kluczem nie potwierdzisz już zmian: {name}.",
+    "removeNamed": "Usuń: {name}",
+    "removeTitle": "Usunąć ten klucz dostępu?",
+    "signInAgain": "Zaloguj się ponownie",
+    "title": "Klucze dostępu",
+    "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu. Użyj aktualnej wersji Chrome, Edge, Firefox lub Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Logowanie powiodło się. Hasło z rejestracji już nie działa, ponieważ adres nie był jeszcze potwierdzony.",
     "setPassword": "Ustaw nowe hasło"
@@ -5363,6 +5413,24 @@
     "sumOf": "Suma pola {field}",
     "truncated": "Wyświetlono pierwsze {count} rekordów. Zawęź filtry, aby zobaczyć wszystkie.",
     "unavailable": "Ten kalendarz jest niedostępny. Sprawdź jego konfigurację lub dostęp."
+  },
+  "RecordConfirmation": {
+    "add": "Chroń wartość",
+    "addConfirm": "Chroń wartość",
+    "added": "Wartość jest chroniona",
+    "addHint": "Potrzebujesz do tego dwóch kluczy dostępu w swoim profilu",
+    "choose": "Wybierz",
+    "description": "W aplikacji rekord przyjmuje te wartości dopiero po potwierdzeniu kluczem dostępu, najwyżej raz na 15 minut. Historia rekordu pokazuje potwierdzenie. API, aplikacje AI, importy i automatyzacje nadal mogą ustawiać te wartości, ale bez potwierdzenia w historii.",
+    "empty": "Żadna wartość nie wymaga jeszcze potwierdzenia.",
+    "field": "Pole",
+    "list": "Lista",
+    "removed": "Usunięto ochronę",
+    "removeDescription": "Rekordy będą przyjmować tę wartość bez klucza dostępu: {name}",
+    "removeNamed": "Usuń ochronę: {name}",
+    "removeTitle": "Usunąć tę ochronę?",
+    "title": "Potwierdzanie kluczem dostępu",
+    "value": "Wartość",
+    "valueHint": "Chronić można wartości pól pojedynczego wyboru."
   },
   "RecordMapWidgets": {
     "addressField": "Pole adresu",

@@ -2099,6 +2099,11 @@
       "operatorCreditPrecision": "Gebruik maximaal één decimaal voor de creditcorrectie.",
       "operatorTrialEndRequired": "Een einddatum van de proefperiode kan niet worden verwijderd, alleen worden verschoven. Als je deze wist, blijft de werkruimte in een proefperiode die nooit verloopt.",
       "operatorUnavailable": "De gevraagde correctie is niet beschikbaar voor de huidige accountconfiguratie.",
+      "passkeyFreshSignInRequired": "Log eerst opnieuw in. Je kunt passkeys alleen toevoegen of verwijderen binnen 15 minuten na het inloggen.",
+      "passkeyLimitReached": "Je kunt maximaal {limit} passkeys hebben. Verwijder er een die je niet meer gebruikt.",
+      "passkeyNotAccepted": "De passkey is niet geaccepteerd. Probeer het opnieuw.",
+      "passkeyNotFound": "Deze passkey bestaat niet meer. Laad de pagina opnieuw.",
+      "passkeyWrongAddress": "Passkeys werken niet op dit adres. Ze hebben HTTPS nodig en de hostnaam waarmee de app is ingesteld; een IP-adres werkt niet.",
       "passwordGuessable": "Dit wachtwoord is makkelijk te raden. Kies er een dat geen veelgebruikt wachtwoord is en je e-mailadres niet bevat.",
       "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",
@@ -2120,6 +2125,11 @@
       "recordAddressRegionInvalid": "In {field} is {region} geen regio van het gekozen land.",
       "recordCalculationBudget": "Deze wijziging vereist een herberekening op de achtergrond.",
       "recordConfigurationInvalid": "Controleer de velden en relaties in deze configuratie.",
+      "recordConfirmationChoiceNotFound": "Deze waarde is niet beschikbaar. Laad de pagina opnieuw en kies de waarde nog een keer.",
+      "recordConfirmationExists": "Voor deze waarde is al een passkey nodig.",
+      "recordConfirmationLimitReached": "Een werkruimte kan maximaal {limit} waarden met een passkey beveiligen.",
+      "recordConfirmationRequired": "Niet opgeslagen: deze waarde moet je met een passkey bevestigen.",
+      "recordConfirmationTwoPasskeys": "Voeg eerst twee passkeys toe in je profiel, het liefst op twee apparaten. Dan kun je wijzigingen nog bevestigen als je er een verliest.",
       "recordDateInvalid": "Voer een geldige datum in.",
       "recordDateRangeInvalid": "Voer een geldige periode in waarvan het einde niet vóór het begin ligt.",
       "recordDependencies": "Werk eerst de afhankelijke velden, weergaven, widgets of koppelingen bij.",
@@ -2349,6 +2359,10 @@
           "read": "Werkruimte bekeken"
         }
       },
+      "passkey": {
+        "created": "Passkey toegevoegd",
+        "deleted": "Passkey verwijderd"
+      },
       "public_link": {
         "allowed": "Openbare links toegestaan",
         "blocked": "Openbare links uitgeschakeld",
@@ -2361,6 +2375,10 @@
         "deletedPermanently": "Record definitief verwijderd",
         "restored": "Record hersteld",
         "updated": "Record bijgewerkt"
+      },
+      "record_confirmation": {
+        "created": "Bevestiging met passkey ingeschakeld",
+        "deleted": "Bevestiging met passkey uitgeschakeld"
       },
       "record_grants": {
         "updated": "Recordtoegang gewijzigd"
@@ -3654,6 +3672,9 @@
     "unpinField": "{field} losmaken van het overzicht"
   },
   "EntityTimeline": {
+    "confirmation": "Bevestiging",
+    "confirmationDetail": "Bevestigd met een passkey door {name}, {time}",
+    "confirmedWithPasskey": "bevestigd met passkey",
     "detailDescription": "Details van de activiteit en de context van gerelateerde records.",
     "error": "De activiteit kon niet worden geladen.",
     "loadOlder": "Oudere laden",
@@ -4961,6 +4982,35 @@
   "PageState": {
     "loading": "Pagina wordt geladen"
   },
+  "Passkeys": {
+    "add": "Passkey toevoegen",
+    "addConfirm": "Doorgaan",
+    "addDescription": "Je apparaat vraagt om je vingerafdruk, je gezicht of de pincode. Niets daarvan verlaat het apparaat.",
+    "added": "Passkey toegevoegd",
+    "addHint": "Op dit apparaat, je telefoon of een beveiligingssleutel",
+    "confirmation": {
+      "confirm": "Bevestigen met passkey",
+      "description": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt. Je bevestiging geldt 15 minuten in deze browser.",
+      "noPasskey": "Deze werkruimte vraagt om een passkey voordat een record deze waarde krijgt, en je hebt er nog geen. Voeg er een toe in je profiel en kies de waarde daarna opnieuw.",
+      "openProfile": "Profiel openen",
+      "title": "Bevestig deze wijziging"
+    },
+    "description": "Bevestig belangrijke wijzigingen met je vingerafdruk, je gezicht of de pincode van je apparaat. Je logt in zoals voorheen.",
+    "detail": "toegevoegd op {since}",
+    "detailUsed": "toegevoegd op {since} · laatst gebruikt {used}",
+    "empty": "Je hebt nog geen passkey. Voeg er twee toe, zodat je wijzigingen ook kunt bevestigen als je een apparaat verliest.",
+    "freshSignIn": "Log opnieuw in om een passkey toe te voegen of te verwijderen. Zo is je account beschermd als iemand anders je browser gebruikt.",
+    "nameHint": "Bijvoorbeeld het apparaat waarop de passkey staat",
+    "nameLabel": "Naam",
+    "notUsed": "De passkey is niet gebruikt. Probeer het opnieuw.",
+    "removed": "Passkey verwijderd",
+    "removeDescription": "Je kunt dan geen wijzigingen meer bevestigen met {name}.",
+    "removeNamed": "{name} verwijderen",
+    "removeTitle": "Deze passkey verwijderen?",
+    "signInAgain": "Opnieuw inloggen",
+    "title": "Passkeys",
+    "unsupported": "Deze browser ondersteunt geen passkeys. Gebruik een recente versie van Chrome, Edge, Firefox of Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Je bent ingelogd. Het wachtwoord van je registratie werkt niet meer, omdat het adres nog niet was bevestigd.",
     "setPassword": "Nieuw wachtwoord instellen"
@@ -5363,6 +5413,24 @@
     "sumOf": "Som van {field}",
     "truncated": "De eerste {count} records worden getoond. Verfijn de filters om ze allemaal te zien.",
     "unavailable": "Deze agenda is niet beschikbaar. Controleer de configuratie of de toegang."
+  },
+  "RecordConfirmation": {
+    "add": "Waarde beveiligen",
+    "addConfirm": "Waarde beveiligen",
+    "added": "Waarde beveiligd",
+    "addHint": "Hiervoor heb je twee passkeys in je profiel nodig",
+    "choose": "Kiezen",
+    "description": "In de app krijgt een record deze waarden pas nadat de persoon met een passkey heeft bevestigd, hooguit één keer per 15 minuten. De geschiedenis van het record toont de bevestiging. De API, AI-apps, imports en automatiseringen kunnen de waarden nog steeds instellen, maar zonder bevestiging in de geschiedenis.",
+    "empty": "Nog geen enkele waarde vraagt om bevestiging.",
+    "field": "Veld",
+    "list": "Lijst",
+    "removed": "Beveiliging verwijderd",
+    "removeDescription": "Records krijgen deze waarde dan zonder passkey: {name}",
+    "removeNamed": "Beveiliging verwijderen: {name}",
+    "removeTitle": "Deze beveiliging verwijderen?",
+    "title": "Bevestigen met een passkey",
+    "value": "Waarde",
+    "valueHint": "Je kunt waarden van velden met enkele keuze beveiligen."
   },
   "RecordMapWidgets": {
     "addressField": "Adresveld",

@@ -31,7 +31,8 @@ import {
 import { recordChannelsEnabled } from "@/features/records/record-channels";
 import { RecordScalarSchema } from "@/features/records/record-model.schema";
 import { recordFieldErrors, recordValuesErrorTree } from "@/features/records/record-mutation-failure";
-import { mutateRecordAction, getRecordEditorAction } from "../../actions";
+import { mutateRecordConfirmed } from "@/app/components/passkeys/mutate-record-confirmed";
+import { getRecordEditorAction } from "../../actions";
 import { recordValueIssueMessage } from "./record-value-issue-message";
 
 export type RecordDraft = {
@@ -581,7 +582,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
         (!this.record || JSON.stringify(this.form.identities) !== JSON.stringify(this.savedState.identities))
           ? { identities: toJS(this.form.identities) }
           : {};
-      const result = await mutateRecordAction({
+      const result = await mutateRecordConfirmed(this.rootStore, {
         expectedRevision: this.presentation.model.revision,
         idempotencyKey: (this.requestKey ??= crypto.randomUUID()),
         mutation: this.record

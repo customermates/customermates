@@ -1,5 +1,6 @@
 "use client";
 
+import { ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import { AppCard } from "@/components/card/app-card";
@@ -40,7 +41,7 @@ export function RecordAuditDetail({ entry }: { entry: Entry }) {
   const intl = useHydratedIntlStore();
   const category = auditCategory(entry.event);
   const kind = auditChangeKind(entry.event);
-  const identities = entry.changes.identities;
+  const { confirmation, identities } = entry.changes;
   const unlistedLinks =
     entry.changes.links.length -
     entry.changes.related.reduce((count, relation) => count + relation.before.length + relation.after.length, 0);
@@ -84,6 +85,19 @@ export function RecordAuditDetail({ entry }: { entry: Entry }) {
       />
 
       <AppCardBody className="flex flex-col gap-4">
+        {confirmation && (
+          <ChangeRow label={t("EntityTimeline.confirmation")}>
+            <span className="flex items-start gap-2" data-passkey-confirmation="">
+              <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success-soft-foreground" />
+
+              {t("EntityTimeline.confirmationDetail", {
+                name: actorDisplayName(entry.actor, systemActorLabel),
+                time: intl.formatDescriptiveShortDateTime(new Date(confirmation.at)),
+              })}
+            </span>
+          </ChangeRow>
+        )}
+
         {entry.changes.fields.map((change) => {
           const label = change.after?.label ?? change.before?.label ?? "";
           const sides = [change.before, change.after];

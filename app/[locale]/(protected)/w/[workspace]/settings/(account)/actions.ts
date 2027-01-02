@@ -9,6 +9,11 @@ import type {
   SetNotificationPauseData,
   SetNotificationPreferencesData,
 } from "@/features/notifications/notification.schema";
+import type {
+  FinishPasskeyConfirmationData,
+  FinishPasskeyRegistrationData,
+  RemovePasskeyData,
+} from "@/features/passkey/passkey.schema";
 
 import {
   getUpdateUserDetailsInteractor,
@@ -19,8 +24,15 @@ import {
   getGetConnectedAppsInteractor,
   getSetNotificationPauseInteractor,
   getSetNotificationPreferencesInteractor,
+  getStartPasskeyRegistrationInteractor,
+  getFinishPasskeyRegistrationInteractor,
+  getRemovePasskeyInteractor,
+  getStartPasskeyConfirmationInteractor,
+  getFinishPasskeyConfirmationInteractor,
+  getSignOutInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
+import { appRedirectHref } from "@/features/auth/next/app-redirect";
 
 export async function updateUserAction(data: UpdateUserDetailsData) {
   return serializeResult(getUpdateUserDetailsInteractor().invoke(data));
@@ -52,4 +64,29 @@ export async function setNotificationPreferencesAction(data: SetNotificationPref
 
 export async function setNotificationPauseAction(data: SetNotificationPauseData) {
   return serializeResult(getSetNotificationPauseInteractor().invoke(data));
+}
+
+export async function startPasskeyRegistrationAction() {
+  return serializeResult(getStartPasskeyRegistrationInteractor().invoke());
+}
+
+export async function finishPasskeyRegistrationAction(data: FinishPasskeyRegistrationData) {
+  return serializeResult(getFinishPasskeyRegistrationInteractor().invoke(data));
+}
+
+export async function removePasskeyAction(data: RemovePasskeyData) {
+  return serializeResult(getRemovePasskeyInteractor().invoke(data));
+}
+
+export async function startPasskeyConfirmationAction() {
+  return serializeResult(getStartPasskeyConfirmationInteractor().invoke());
+}
+
+export async function finishPasskeyConfirmationAction(data: FinishPasskeyConfirmationData) {
+  return serializeResult(getFinishPasskeyConfirmationInteractor().invoke(data));
+}
+
+export async function signInAgainForPasskeysAction() {
+  const wayBack = await appRedirectHref("/settings/profile");
+  return serializeResult(getSignOutInteractor().invoke({ wayBack }));
 }

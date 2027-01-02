@@ -29,6 +29,7 @@ model AuthUser {
   oauthapplications  OauthApplication[]
   oauthaccesstokens  OauthAccessToken[]
   oauthconsents      OauthConsent[]
+  passkeys           Passkey[]
 
   @@unique([email])
   @@index([email])
@@ -45,10 +46,42 @@ model AuthSession {
   userId          String
   authuser        AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
   activeCompanyId String?
+  passkeySession  PasskeySession?
 
   @@unique([token])
   @@index([userId])
   @@index([token])
+}
+
+/// A passkey confirms changes in the app. It belongs to the login and never signs anybody in.
+model Passkey {
+  id           String           @id @default(uuid())
+  authUserId   String
+  credentialId String           @unique
+  publicKey    Bytes
+  counter      BigInt           @default(0)
+  transports   String[]
+  name         String           @db.VarChar(100)
+  createdAt    DateTime         @default(now())
+  lastUsedAt   DateTime?
+  authUser     AuthUser         @relation(fields: [authUserId], references: [id], onDelete: Cascade)
+  sessions     PasskeySession[]
+
+  @@index([authUserId])
+}
+
+/// What one signed-in browser has open with its passkeys: the challenge to sign and the last confirmation.
+model PasskeySession {
+  sessionId          String      @id
+  challenge          String?
+  challengePurpose   String?
+  challengeExpiresAt DateTime?
+  confirmedAt        DateTime?
+  passkeyId          String?
+  session            AuthSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  passkey            Passkey?    @relation(fields: [passkeyId], references: [id], onDelete: Cascade)
+
+  @@index([passkeyId])
 }
 
 model AuthAccount {
@@ -332,6 +365,7 @@ model Company {
   recordTypeGrants            RecordTypeGrant[]
   deletedRecordLists          DeletedRecordList[]
   deletedRecordReaders        DeletedRecordReader[]
+  recordConfirmationRules     RecordConfirmationRule[]
   recordSchemaState           RecordSchemaState?
   recordSchemaRevisions       RecordSchemaRevision[]
   recordOperations            RecordOperation[]
@@ -3060,6 +3094,20 @@ model RecordTypeGrant {
 
   @@id([companyId, typeId, roleId])
   @@index([companyId, roleId])
+}
+
+/// A choice that a record takes in the app only after its person confirmed the change with a passkey.
+model RecordConfirmationRule {
+  companyId String
+  id        String   @default(uuid())
+  typeId    String
+  fieldId   String
+  optionId  String
+  createdAt DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@id([companyId, id])
+  @@unique([companyId, fieldId, optionId])
 }
 
 /// Who could read a list that was deleted permanently, for the values that were saved from its records.
