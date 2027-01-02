@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
+import { cloudOnly, expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { openItemContextMenu } from "./item-actions";
 import { requestEnd } from "./page-refreshes";
 import { openSidebar } from "./sidebar";
@@ -366,6 +366,66 @@ test("keeps the phone order of the widgets after one of them was resized on a co
   expect(errors).toEqual([]);
 });
 
+/** Opens the dashboard from the page that is shown and holds its data back, so that the loading view stands a moment. */
+async function openDashboardSlowly(page: Page, database: Client, whileLoading?: () => Promise<void>) {
+  const loadingViewFetched = requestEnd(page, (request) => {
+    const headers = request.headers();
+    return (
+      new URL(request.url()).pathname.endsWith("/dashboard") &&
+      headers["next-router-prefetch"] === "1" &&
+      headers["next-router-segment-prefetch"] === undefined
+    );
+  });
+  await openSidebar(page);
+  await page.locator("#nav-dashboard").hover();
+  await loadingViewFetched;
+  await page.evaluate(() => {
+    const tops = { loading: [] as number[], page: [] as number[], pageWidths: [] as number[], watched: 0 };
+    let shownAt: number | undefined;
+    Object.assign(window, { cardTops: tops });
+    const look = () => {
+      const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
+      const seen = document.querySelector("#global-data-views") ? tops.page : tops.loading;
+      const top = card?.getBoundingClientRect().top;
+      if (top !== undefined && seen.at(-1) !== top) seen.push(top);
+      const width = card?.matches("[data-focus-target]") ? card.getBoundingClientRect().width : undefined;
+      if (width !== undefined) {
+        shownAt ??= performance.now();
+        tops.watched = performance.now() - shownAt;
+        if (tops.pageWidths.at(-1) !== width) tops.pageWidths.push(width);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await database.query("BEGIN");
+  try {
+    await database.query('LOCK TABLE "Widget" IN ACCESS EXCLUSIVE MODE');
+    await page.locator("#nav-dashboard").click();
+    await expect(page.locator("[data-dashboard-page-skeleton]")).toBeVisible();
+    await expect(page.locator("#global-data-views")).toHaveCount(0);
+    await page.waitForFunction(
+      () => (window as unknown as { cardTops: { loading: number[] } }).cardTops.loading.length > 0,
+    );
+    await whileLoading?.();
+  } finally {
+    await database.query("COMMIT");
+  }
+}
+
+async function expectOnePlaceOfTheFirstCard(page: Page, when: string) {
+  await page.waitForLoadState("networkidle");
+  // A card that moves to its place takes 200 ms.
+  await page.waitForFunction(() => (window as unknown as { cardTops: { watched: number } }).cardTops.watched > 500);
+  const tops = await page.evaluate(
+    () =>
+      (window as unknown as { cardTops: { loading: number[]; page: number[]; pageWidths: number[] } }).cardTops,
+  );
+  expect(tops.loading, `one place in the loading view ${when}`).toHaveLength(1);
+  expect(tops.page, `the same place on the page ${when}`).toEqual(tops.loading);
+  expect(tops.pageWidths, `one width on the page ${when}`).toHaveLength(1);
+}
+
 test("keeps the widgets where the loading view showed them once the dashboard is there", async ({
   page,
   database,
@@ -381,48 +441,60 @@ test("keeps the widgets where the loading view showed them once the dashboard is
     await page.setViewportSize({ width, height: 900 });
     await page.goto(pagePath(page, "/notifications"));
     await page.waitForLoadState("networkidle");
-    const loadingViewFetched = requestEnd(page, (request) => {
-      const headers = request.headers();
-      return (
-        new URL(request.url()).pathname.endsWith("/dashboard") &&
-        headers["next-router-prefetch"] === "1" &&
-        headers["next-router-segment-prefetch"] === undefined
-      );
-    });
-    await openSidebar(page);
-    await page.locator("#nav-dashboard").hover();
-    await loadingViewFetched;
-    await page.evaluate(() => {
-      const tops = { loading: [] as number[], page: [] as number[] };
-      Object.assign(window, { cardTops: tops });
-      const look = () => {
-        const card = document.querySelector('[data-dashboard-card="0"], [data-focus-target^="widget:"]');
-        const seen = document.querySelector("#global-data-views") ? tops.page : tops.loading;
-        const top = card?.getBoundingClientRect().top;
-        if (top !== undefined && seen.at(-1) !== top) seen.push(top);
-        requestAnimationFrame(look);
-      };
-      look();
-    });
-    await database.query("BEGIN");
-    try {
-      await database.query('LOCK TABLE "Widget" IN ACCESS EXCLUSIVE MODE');
-      await page.locator("#nav-dashboard").click();
-      await expect(page.locator("[data-dashboard-page-skeleton]")).toBeVisible();
-      await expect(page.locator("#global-data-views")).toHaveCount(0);
-      await page.waitForFunction(
-        () => (window as unknown as { cardTops: { loading: number[] } }).cardTops.loading.length > 0,
-      );
-    } finally {
-      await database.query("COMMIT");
-    }
+    await openDashboardSlowly(page, database);
     await expect(page.locator(`[data-focus-target="widget:${first}"]`)).toBeVisible();
-    await page.waitForLoadState("networkidle");
-    const tops = await page.evaluate(
-      () => (window as unknown as { cardTops: { loading: number[]; page: number[] } }).cardTops,
+    await expectOnePlaceOfTheFirstCard(page, `at ${width} px`);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("shows as many cards in a row while it loads as the dashboard then has, alone and beside Mate", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  cloudOnly("Mate is part of the cloud service only");
+  desktopOnly("Mate stands beside the page only in a wide window");
+  test.setTimeout(120000);
+  const errors = collectPageErrors(page);
+  const ids = await addStackedNumbers(database, companyId, workspace.userId, 4);
+  for (const [index, id] of ids.entries())
+    await database.query('UPDATE "Widget" SET layout=$1 WHERE id=$2', [
+      JSON.stringify({ lg: { i: id, x: index * 3, y: 0, w: 3, h: 2 } }),
+      id,
+    ]);
+  const places = (cards: Locator[]) =>
+    Promise.all(
+      cards.map(async (card) => {
+        const { x, width } = (await card.boundingBox())!;
+        return { left: Math.round(x), right: Math.round(x + width) };
+      }),
     );
-    expect(tops.loading, `one place in the loading view at ${width} px`).toHaveLength(1);
-    expect(tops.page, `the same place on the page at ${width} px`).toEqual(tops.loading);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  for (const besideMate of [false, true]) {
+    // Resting on the link, the mouse would fetch the loading view before `openDashboardSlowly` waits for it.
+    await page.mouse.move(720, 450);
+    await page.goto(pagePath(page, "/notifications"));
+    await page.waitForLoadState("networkidle");
+    if (besideMate) {
+      await page.locator("#nav-assistant").click();
+      await expect(page.getByTestId("agent-panel")).toBeVisible();
+    }
+    let loading: { left: number; right: number }[] = [];
+    await openDashboardSlowly(page, database, async () => {
+      loading = await places(ids.map((_, index) => page.locator(`[data-dashboard-card="${index}"]`)));
+    });
+    expect(new Set(loading.map(({ left }) => left)).size).toBe(besideMate ? 2 : 4);
+    const cards = ids.map((id) => page.locator(`[data-focus-target="widget:${id}"]`));
+    for (const card of cards) await expect(card).toBeVisible();
+    await expectOnePlaceOfTheFirstCard(page, besideMate ? "beside Mate" : "alone");
+    const shown = await places(cards);
+    for (const [index, { left, right }] of shown.entries()) {
+      expect(Math.abs(left - loading[index].left), `left edge of card ${index + 1}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(right - loading[index].right), `right edge of card ${index + 1}`).toBeLessThanOrEqual(1);
+    }
   }
   expect(errors).toEqual([]);
 });

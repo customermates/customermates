@@ -91,7 +91,13 @@ async function readAgain(updated: RecordWidgetDto) {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   widgetsStore = observable(
-    { dataRequest: { status: "ready" }, items: [widget(CONTACTS, 1)], layouts: {}, setItems: () => undefined },
+    {
+      dataRequest: { status: "ready" },
+      items: [widget(CONTACTS, 1)],
+      layouts: {},
+      setBreakpoint: () => undefined,
+      setItems: () => undefined,
+    },
     {},
     { deep: false },
   );

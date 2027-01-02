@@ -9,6 +9,7 @@ import {
   saveGeneral,
 } from "./configure";
 import { companyPath, companyUrlPattern } from "./app-paths";
+import { changeColumnWidth, columnEdge, columnHead, openColumnMenu } from "./column-head";
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openRecordDetails, recordItem } from "./record-rows";
@@ -286,11 +287,8 @@ test("resizes table columns with keyboard controls, restores saved widths and re
   const fieldId = presetId(companyId, "organization.name");
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   await expect(recordItem(page, "Example organization")).toBeVisible();
-  const handle = page.getByRole("button", {
-    name: englishMessages.DataView.resizeColumn.replace("{column}", "Name"),
-    exact: true,
-  });
-  const header = page.getByRole("columnheader").filter({ has: handle });
+  const handle = columnEdge(page, "Name");
+  const header = columnHead(page, "Name");
   const inlineWidth = () => header.evaluate((node) => (node as HTMLElement).style.width);
   const stored = async () =>
     (
@@ -300,10 +298,7 @@ test("resizes table columns with keyboard controls, restores saved widths and re
         `records:${typeId}`,
       ])
     ).rows[0]?.columnWidths?.[fieldId];
-  await expectHydrated(handle);
-  await handle.focus();
-  await expect(handle).toBeFocused();
-  await handle.press("Home");
+  await changeColumnWidth(page, "Name", ["Home"]);
   await expect.poll(inlineWidth).toBe("80px");
   await expect.poll(stored).toBe(80);
   for (const [key, delta] of [
@@ -314,7 +309,7 @@ test("resizes table columns with keyboard controls, restores saved widths and re
     const bounds = await header.boundingBox();
     if (!bounds) throw new Error("The resizable table header is missing");
     const expected = Math.round(Math.max(80, bounds.width + delta) * 100) / 100;
-    await handle.press(key);
+    await changeColumnWidth(page, "Name", [key]);
     await expect.poll(stored).toBe(expected);
     await expect.poll(inlineWidth).toBe(`${expected}px`);
   }
@@ -324,7 +319,7 @@ test("resizes table columns with keyboard controls, restores saved widths and re
   await expect.poll(inlineWidth).toBe(`${saved}px`);
   expect(await stored()).toBe(saved);
   if (!isMobile) {
-    await handle.focus();
+    await header.hover();
     const handleBounds = await handle.boundingBox();
     const headerBounds = await header.boundingBox();
     if (!handleBounds || !headerBounds) throw new Error("The desktop column resize handle is missing");
@@ -349,12 +344,12 @@ test("resizes table columns with keyboard controls, restores saved widths and re
     await expect.poll(inlineWidth).toBe(`${draggedWidth}px`);
     expect(await stored()).toBe(draggedWidth);
   }
-  await handle.focus();
-  await handle.press("Enter");
+  const menu = await openColumnMenu(page, "Name");
+  await menu.getByRole("menuitem", { name: englishMessages.DataView.resetWidth, exact: true }).press("Enter");
   await expect.poll(stored).toBeUndefined();
   await expect.poll(inlineWidth).toBe("");
   await page.reload();
-  await expect(handle).toBeVisible();
+  await expect(header).toBeVisible();
   await expect.poll(inlineWidth).toBe("");
   expect(await stored()).toBeUndefined();
   await page.screenshot({ path: testInfo.outputPath("table-column-width-reset.png"), animations: "disabled" });

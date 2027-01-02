@@ -15,6 +15,7 @@ import {
   test,
 } from "./demo-seed";
 import { appPath } from "./app-paths";
+import { expectConfigureOverview } from "./configure";
 import { openSidebar } from "./sidebar";
 
 /**
@@ -46,10 +47,10 @@ async function expectSidebarLists(page: Page, visible: string[]) {
   await expect(items.filter({ has: page.getByText("Data model", { exact: true }) })).toHaveCount(0);
 }
 
-/** Configure opens as a read-only map for members: no list or field can be added and no list has actions. */
+/** Configure opens read-only for members, as a map or on a phone as a list: nothing can be added or deleted. */
 async function expectReadOnlyConfigure(page: Page) {
   await page.goto(appPath(DEMO_SLUG, "/configure"));
-  await expect(page.getByRole("button", { name: "Zoom in", exact: true })).toBeVisible();
+  await expectConfigureOverview(page);
   await expect(page.getByRole("button", { name: "New list", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Add to / })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Data model actions", exact: true })).toHaveCount(0);
@@ -202,7 +203,7 @@ test("office and operations keep the price list and tasks without customer or de
   }
 });
 
-test("the admin sees every list and can change the configuration", async ({ page, errors }) => {
+test("the admin sees every list and can change the configuration", async ({ page, errors, isMobile }) => {
   await page.goto(appPath(DEMO_SLUG, "/dashboard"));
   await openSidebar(page);
   for (const list of LISTS)
@@ -210,6 +211,7 @@ test("the admin sees every list and can change the configuration", async ({ page
   await expect(page.locator("[data-sidebar-item]").getByText("Data model", { exact: true })).toBeVisible();
   await page.waitForLoadState("networkidle");
   await page.goto(appPath(DEMO_SLUG, "/configure"));
-  await expect(page.getByRole("button", { name: "Add to Deals", exact: true })).toBeVisible();
+  const add = isMobile ? "New list" : "Add to Deals";
+  await expect(page.getByRole("button", { name: add, exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });

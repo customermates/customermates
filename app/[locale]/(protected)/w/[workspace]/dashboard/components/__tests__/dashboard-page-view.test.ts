@@ -84,6 +84,7 @@ vi.mock("../widget-modal.store", () => ({
 }));
 
 import { DashboardPageView } from "../dashboard-page-view";
+import { GRID_BREAKPOINTS } from "../grid.constants";
 
 type RequestStatus = "uninitialized" | "ready" | "refresh-error";
 
@@ -165,6 +166,14 @@ describe("DashboardPageView", () => {
     expect(html).toContain("data-loading-shape");
     expect(html).not.toContain("data-page-skeleton-loading");
     expect(html).not.toContain("data-page-skeleton-empty");
+  });
+
+  it("changes the columns of the placeholders at the widths where the grid changes its own", () => {
+    const html = renderToStaticMarkup(createElement(harness.gridLoading));
+
+    expect(html).toContain("grid-cols-1");
+    expect(html).toContain(`@min-[${GRID_BREAKPOINTS.sm + 1}px]:grid-cols-2`);
+    expect(html).toContain(`@min-[${GRID_BREAKPOINTS.lg + 1}px]:grid-cols-12`);
   });
 
   it("renders an actionable error branch and keeps the modal mounted", () => {

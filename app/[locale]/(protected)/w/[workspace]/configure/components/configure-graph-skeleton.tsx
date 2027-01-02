@@ -90,13 +90,42 @@ function SkeletonEdge({ from, to }: { from?: SkeletonNode; to?: SkeletonNode }) 
   );
 }
 
+function SkeletonPhoneRows({ animated }: { animated: boolean }) {
+  return (
+    <div className="px-2 py-3 sm:hidden">
+      {[...ROW_WIDTHS, ...ROW_WIDTHS].map((width, index) => (
+        <div
+          key={`${width}-${index}`}
+          className="flex gap-2.5 p-2"
+          data-configure-graph-skeleton-row=""
+          data-skeleton-group={index % 4}
+        >
+          <Shape animated={animated} className="mt-0.5 size-4 shrink-0 rounded-sm" />
+
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <div className="flex h-5 items-center">
+              <Shape breathe animated={animated} className={cn("h-3.5", width)} motionPhase={1} />
+
+              <Shape animated={animated} className="ms-auto h-3 w-12" motionPhase={2} />
+            </div>
+
+            <div className="flex h-4 items-center">
+              <Shape animated={animated} className="h-2.5 w-40" motionPhase={3} />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ConfigureGraphSkeleton({ animated = true, className }: { animated?: boolean; className?: string }) {
   const nodes = CONFIGURE_GRAPH_SKELETON_NODES;
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "relative size-full min-h-0 overflow-hidden bg-background bg-[radial-gradient(circle,var(--border)_0.75px,transparent_1px)] bg-size-[18px_18px]",
+        "@container relative size-full min-h-0 overflow-hidden bg-background sm:bg-[radial-gradient(circle,var(--border)_0.75px,transparent_1px)] sm:bg-size-[18px_18px]",
         className,
       )}
       data-configure-graph-skeleton=""
@@ -112,7 +141,7 @@ export function ConfigureGraphSkeleton({ animated = true, className }: { animate
           <SkeletonNodeCard
             key={`${node.x}-${node.y}`}
             animated={animated}
-            className="absolute -translate-1/2 scale-[0.6] xl:scale-[0.7] 2xl:scale-[0.85]"
+            className="absolute -translate-1/2 scale-[0.6] @min-[63rem]:scale-[0.7] @min-[79rem]:scale-[0.85]"
             group={index}
             rows={node.rows}
             style={{ left: `${node.x}%`, top: `${node.y}%` }}
@@ -120,7 +149,9 @@ export function ConfigureGraphSkeleton({ animated = true, className }: { animate
         ))}
       </div>
 
-      <div className="flex flex-col items-center px-4 py-6 lg:hidden">
+      <SkeletonPhoneRows animated={animated} />
+
+      <div className="flex flex-col items-center px-4 py-6 max-sm:hidden lg:hidden">
         {nodes.slice(0, STACKED_NODES).map((node, index) => (
           <Fragment key={`${node.x}-${node.y}`}>
             {index > 0 && <span className="h-6 w-px bg-muted-foreground/30" />}

@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Je aanbieder heeft dit e-mailadres niet bevestigd, dus we konden het niet koppelen aan je bestaande account. Log in plaats daarvan in met je wachtwoord.",
     "accountNotLinkedAction": "Wachtwoord opnieuw instellen",
     "addressNotConfirmed": "Je aanbieder heeft dit e-mailadres niet bevestigd, en het hoort al bij een werkruimte. Log in plaats daarvan in met een magic link naar dit adres.",
+    "addressNotConfirmedServerLog": "Je aanbieder heeft dit e-mailadres niet bevestigd, en het hoort al bij een werkruimte. Maak in plaats daarvan een account aan met dit adres en een wachtwoord. Degene die de server beheert, vindt de bevestigingscode in het applog.",
     "emailDoesNotMatch": "Het e-mailadres van de aanbieder komt niet overeen met het e-mailadres van je account.",
     "emailIsMissing": "De aanbieder heeft geen e-mailadres teruggegeven.",
     "emailNotFound": "Voor dit socialemedia-account is geen e-mailadres gevonden.",
@@ -1864,6 +1865,7 @@
       "breadcrumb": "Kruimelpad",
       "explainField": "Over {field}",
       "hidePassword": "Wachtwoord verbergen",
+      "no": "Nee",
       "notifications": "Meldingen",
       "selectOption": "Selecteer een optie",
       "showPassword": "Wachtwoord tonen",
@@ -1872,7 +1874,8 @@
       "switchToCalendarViewDisabled": "Deze lijst heeft geen datumveld voor een agenda",
       "themeSwitcher": "Thema wisselen",
       "tooltipFields": "Uiterlijk",
-      "tooltipFilters": "Filters"
+      "tooltipFilters": "Filters",
+      "yes": "Ja"
     },
     "avatarUrlDescription": "Voeg optioneel een link naar een afbeelding toe die als je avatar wordt gebruikt. De afbeelding moet openbaar toegankelijk zijn.",
     "colors": {
@@ -3177,6 +3180,16 @@
         "title": "Beginnen met een sjabloon"
       }
     },
+    "widgetGrid": {
+      "column": "kolom {column} van {columns}",
+      "moveDown": "Omlaag verplaatsen",
+      "moveUp": "Omhoog verplaatsen",
+      "narrower": "Smaller maken",
+      "shorter": "Lager maken",
+      "size": "{name}: {width} van {columns} kolommen breed, {height, plural, one {# rij} other {# rijen}} hoog.",
+      "taller": "Hoger maken",
+      "wider": "Breder maken"
+    },
     "widgetKinds": {
       "activityTimeline": "Activiteitentijdlijn"
     }
@@ -3345,8 +3358,11 @@
       "previousWeek": "Vorige week",
       "truncated": "{shown} van {total} records in deze periode worden getoond. Verfijn de filters om de rest te zien."
     },
+    "changeWidth": "Breedte wijzigen",
+    "changeWidthHint": "← → wijzigen de breedte, Enter behoudt de wijziging, Esc maakt die ongedaan",
     "collapseColumn": "Kolom samenvouwen",
     "collapseGroup": "Groep {group} samenvouwen",
+    "columnWidth": "{width} px",
     "dragToReorderNamed": "Sleep om de volgorde te wijzigen: {name}",
     "editOption": "Optie bewerken",
     "expandColumn": "{name} uitvouwen",
@@ -3357,8 +3373,8 @@
     "hideEmptyColumns": "Lege kolommen verbergen",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Geen waarde",
+    "resetWidth": "Breedte herstellen",
     "resizeColumn": "Formaat van kolom {column} wijzigen",
-    "resizeColumnHelp": "Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbeltik of druk op Enter om te resetten.",
     "resizeHint": "Sleep om het formaat te wijzigen. Dubbelklik om te resetten.",
     "rowActions": "Rijacties",
     "selectAllRows": "Alle rijen selecteren",
@@ -3545,6 +3561,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "API doorzoeken",
+    "searchCount": "{count, plural, one {# pagina gevonden} other {# pagina's gevonden}}",
+    "searchEmpty": "Geen pagina komt overeen met je zoekopdracht.",
+    "searchFailed": "De zoekfunctie kon niet worden geladen. Probeer het opnieuw.",
+    "searchLabel": "Documentatie doorzoeken",
     "selfHosting": "Zelf hosten",
     "webhooks": "Webhooks"
   },
@@ -4064,6 +4085,7 @@
       "goSettings": "Instellingen",
       "goWorkspaces": "Van werkruimte wisselen",
       "openFilters": "Filters van een lijst openen",
+      "openItemMenu": "Het menu van een kolom of rij openen",
       "save": "Het geopende formulier opslaan of het bericht versturen",
       "search": "Zoeken",
       "searchAlias": "Zoeken",
@@ -5743,6 +5765,7 @@
     "empty": "Nog geen records",
     "emptyDescription": "Maak je eerste record aan om aan de slag te gaan.",
     "enabled": "Aan",
+    "fieldCount": "{count, plural, one {# veld} other {# velden}}",
     "fields": "Velden",
     "fieldSource": {
       "formula": "Formule",

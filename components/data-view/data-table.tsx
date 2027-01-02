@@ -6,10 +6,10 @@ import type { ReactNode } from "react";
 import type { RecordGroupSummaryResult } from "@/features/records/record-grouping.schema";
 
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronsUpDown, Plus } from "lucide-react";
+import { ChevronDown, ChevronRight, Plus } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
@@ -20,15 +20,17 @@ import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/core/utils/cn";
-import type { Prisma } from "@/generated/prisma";
 
-import { columnResizeLabel, MIN_COLUMN_WIDTH, withoutColumnWidth, type ColumnResizeSession } from "./data-table-resize";
-import { ColumnResizeHandle } from "./column-resize-handle";
+import { fixedWidthStyle, type DataTableColumnStyle } from "./data-table-column-style";
+import { DataTableHead } from "./data-table-head";
 import { DataViewItemLayout } from "./data-view-item-layout";
 import { useGroupLabel, visibleGroups } from "./group-label";
 import { GroupSummaries } from "./group-summaries";
 import { isInteractiveClick } from "./is-interactive-click";
 import { SelectAllCheckbox, SelectRowCheckbox } from "./selection-checkbox";
+import { useColumnArrangement } from "./use-column-arrangement";
+
+import type { LiveColumnWidth } from "./data-table-resize";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
@@ -43,18 +45,7 @@ type Props<E extends HasId> = {
   footer?: ReactNode;
 };
 
-export type DataTableColumnStyle = { align?: "end"; emphasis?: boolean; flexible?: boolean; minWidth?: number };
-
-const FLEXIBLE_COLUMN_MIN_WIDTH = 160;
-
-const leastColumnWidth = (style?: DataTableColumnStyle) =>
-  style?.minWidth ?? (style?.flexible ? FLEXIBLE_COLUMN_MIN_WIDTH : MIN_COLUMN_WIDTH);
-
-const fixedWidthStyle = (width: number) => ({
-  width,
-  minWidth: width,
-  maxWidth: width,
-});
+const isOwnColumn = (columnId: string) => columnId === "__select" || columnId === "__actions";
 
 export const DataTable = observer(function DataTable<E extends HasId>({
   store,
@@ -71,16 +62,11 @@ export const DataTable = observer(function DataTable<E extends HasId>({
   const t = useTranslations();
   const navigateToHref = useNavigateToHref();
   const groupLabel = useGroupLabel(store.groupingResult);
-  const [resizeSession, setResizeSession] = useState<ColumnResizeSession>();
-
-  function resetColumnWidth(columnId: string) {
-    store.setViewOptions({
-      columnWidths: withoutColumnWidth(store.columnWidths, columnId),
-    });
-  }
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [liveColumn, setLiveColumn] = useState<LiveColumnWidth>();
 
   const getColumnWidth = (columnId: string) =>
-    resizeSession?.columnId === columnId ? resizeSession.currentWidth : store.columnWidths[columnId];
+    liveColumn?.columnId === columnId ? liveColumn.currentWidth : store.columnWidths[columnId];
 
   const sorting: SortingState = useMemo(
     () =>
@@ -142,6 +128,12 @@ export const DataTable = observer(function DataTable<E extends HasId>({
     manualPagination: true,
   });
 
+  const shownColumnIds = table
+    .getVisibleLeafColumns()
+    .map((column) => column.id)
+    .filter((columnId) => !isOwnColumn(columnId));
+  const arrangement = useColumnArrangement(store, shownColumnIds, tableRef);
+
   function renderRow(row: Row<E>): ReactNode {
     return (
       <ItemActions key={row.id} href={onRowHref?.(row.original)}>
@@ -173,7 +165,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
         >
           {row.getVisibleCells().map((cell) => {
             const columnId = cell.column.id;
-            const isSelectionCell = columnId === "__select" || columnId === "__actions";
+            const isSelectionCell = isOwnColumn(columnId);
             const isNameCell = columnId === store.primaryColumnId;
             const liveWidth = getColumnWidth(columnId);
             const content =
@@ -260,112 +252,38 @@ export const DataTable = observer(function DataTable<E extends HasId>({
 
   const rowsById = new Map(table.getRowModel().rows.map((row) => [row.original.id, row]));
   const leafColumnCount = table.getVisibleLeafColumns().length;
-  const lastResizableColumnId = table
-    .getVisibleLeafColumns()
-    .findLast((column) => column.getCanResize() && column.id !== "__select" && column.id !== "__actions")?.id;
   const groups = visibleGroups(store.groupingResult);
 
   const overflow = store.groupingResult?.overflow;
 
-  return (
-    <Table aria-busy={store.isRefreshing || undefined} className={className} footer={footer}>
+  const grid = (
+    <Table ref={tableRef} aria-busy={store.isRefreshing || undefined} className={className} footer={footer}>
       <TableHeader className="sticky top-0 z-10 bg-[var(--row-surface,var(--background))]">
         {table.getHeaderGroups().map((headerGroup) => (
-          <TableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => {
-              const columnId = header.column.id;
-              const isSelectionCol = columnId === "__select" || columnId === "__actions";
-              const canSort = header.column.getCanSort() && !isSelectionCol;
-              const canResize = header.column.getCanResize() && !isSelectionCol;
-              const sorted = header.column.getIsSorted();
-              const isResizing = resizeSession?.columnId === columnId;
-              const liveWidth = getColumnWidth(columnId);
-              const accessibleColumnLabel = columnResizeLabel(
-                columnId,
-                header.column.columnDef.header,
-                store.columnsDefinition.find((column) => column.uid === columnId)?.label,
-              );
-              return (
+          <TableRow key={headerGroup.id} className="has-aria-expanded:bg-transparent">
+            {headerGroup.headers.map((header) =>
+              isOwnColumn(header.column.id) ? (
                 <TableHead
                   key={header.id}
-                  aria-label={canResize ? accessibleColumnLabel : undefined}
-                  aria-sort={
-                    canSort ? (sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none") : undefined
-                  }
-                  className={cn(
-                    "relative",
-                    columnStyle?.(columnId)?.align === "end" && "text-right [&_button]:ml-auto",
-                    columnStyle?.(columnId)?.flexible && "w-full",
-                    canResize && "group/resize-header",
-                    canSort && "cursor-pointer select-none",
-                    columnId === "__select" && "w-10",
-                    columnId === "__actions" && "w-0 p-0",
-                  )}
-                  style={
-                    liveWidth != null
-                      ? fixedWidthStyle(liveWidth)
-                      : canResize
-                        ? { minWidth: leastColumnWidth(columnStyle?.(columnId)) }
-                        : undefined
-                  }
+                  className={cn("relative", header.column.id === "__select" ? "w-10" : "w-0 p-0")}
                 >
-                  {header.isPlaceholder ? null : (
-                    <div
-                      className={cn("-ml-2 flex min-w-0 items-center gap-1 pl-2", !isSelectionCol && "overflow-hidden")}
-                    >
-                      {canSort ? (
-                        <Button
-                          className="-ml-2 h-8 min-w-0 shrink justify-start !px-2 font-medium uppercase tracking-wide text-muted-foreground"
-                          size="xs"
-                          variant="ghost"
-                          onClick={() => {
-                            const currentField = store.sortDescriptor?.field;
-                            const currentDir = store.sortDescriptor?.direction;
-                            const nextDirection: Prisma.SortOrder =
-                              currentField === columnId && currentDir === "asc" ? "desc" : "asc";
-                            store.setQueryOptions({
-                              sortDescriptor: {
-                                field: columnId,
-                                direction: nextDirection,
-                              },
-                            });
-                          }}
-                        >
-                          <span className="min-w-0 truncate">
-                            {flexRender(header.column.columnDef.header, header.getContext())}
-                          </span>
-
-                          {sorted === "asc" ? (
-                            <ArrowUp aria-hidden className="size-3 shrink-0" />
-                          ) : sorted === "desc" ? (
-                            <ArrowDown aria-hidden className="size-3 shrink-0" />
-                          ) : (
-                            <ChevronsUpDown aria-hidden className="size-3 shrink-0 opacity-50" />
-                          )}
-                        </Button>
-                      ) : (
-                        <span className={cn("min-w-0", !isSelectionCol && "truncate")}>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {canResize && (
-                    <ColumnResizeHandle
-                      className={columnId === lastResizableColumnId ? "translate-x-0" : undefined}
-                      columnId={columnId}
-                      label={t("DataView.resizeColumn", { column: accessibleColumnLabel })}
-                      measure={(handle) => handle.closest("th")?.getBoundingClientRect().width}
-                      resizing={isResizing}
-                      onCommit={(width) => store.setViewOptions({ columnWidth: { uid: columnId, width } })}
-                      onLiveWidth={setResizeSession}
-                      onReset={() => resetColumnWidth(columnId)}
-                    />
-                  )}
+                  <div className="-ml-2 flex min-w-0 items-center gap-1 pl-2">
+                    <span className="min-w-0">{flexRender(header.column.columnDef.header, header.getContext())}</span>
+                  </div>
                 </TableHead>
-              );
-            })}
+              ) : (
+                <DataTableHead
+                  key={header.id}
+                  arrangement={arrangement}
+                  columnStyle={columnStyle?.(header.column.id)}
+                  header={header}
+                  live={liveColumn}
+                  shown={shownColumnIds}
+                  store={store}
+                  onLiveWidth={setLiveColumn}
+                />
+              ),
+            )}
           </TableRow>
         ))}
       </TableHeader>
@@ -489,5 +407,15 @@ export const DataTable = observer(function DataTable<E extends HasId>({
         </TableFooter>
       ) : null}
     </Table>
+  );
+
+  return (
+    <>
+      {grid}
+
+      <span aria-live="polite" className="sr-only" data-column-status="" role="status">
+        {arrangement.announcement}
+      </span>
+    </>
   );
 });

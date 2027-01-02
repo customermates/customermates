@@ -65,6 +65,26 @@ describe("grid geometry", () => {
     ]);
   });
 
+  it("resolves overlapping saved widgets in reading order, not in the order they were created", () => {
+    const stored = [
+      chart("a", { x: 0, y: 0, w: 4, h: 2 }),
+      chart("c", { x: 0, y: 7, w: 4, h: 2 }),
+      chart("d", { x: 4, y: 0, w: 8, h: 9 }),
+      chart("n", { x: 0, y: 4, w: 4, h: 5 }),
+    ];
+    const places = Object.fromEntries(occupiedGrid(stored).map(({ id, y }) => [id, y]));
+    expect(places).toEqual({ a: 0, d: 0, n: 2, c: 7 });
+    expect(
+      placeWidgets({
+        widgets: stored,
+        requested: [
+          { id: "d", kind: "chart", placement: { x: 4, y: 0, w: 8, h: 10 } },
+          { id: "n", kind: "chart", placement: { x: 0, y: 2, w: 4, h: 5 } },
+        ],
+      }),
+    ).toEqual({ ok: true });
+  });
+
   it("sizes new widgets for their display type", () => {
     expect(widgetDefaultSize("chart", DisplayType.number)).toEqual({ w: 3, h: 2 });
     expect(widgetDefaultSize("chart", DisplayType.areaChart)).toEqual({ w: 6, h: 5 });

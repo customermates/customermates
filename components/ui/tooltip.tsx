@@ -4,7 +4,7 @@ import * as React from "react";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
-import { OVERLAY_COLLISION_PADDING } from "./overlay-contract";
+import { useOverlayCollisionPadding } from "./overlay-collision";
 
 const eventsClaimedByTooltip = new WeakSet<Event>();
 
@@ -168,10 +168,11 @@ function TooltipText({ children }: { children: React.ReactNode }) {
 function TooltipContent({
   className,
   sideOffset = 0,
-  collisionPadding = OVERLAY_COLLISION_PADDING,
+  collisionPadding: ownPadding,
   children,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+  const collisionPadding = useOverlayCollisionPadding(ownPadding);
   const { isScrollingToFocus } = React.useContext(TooltipRootContext);
   if (isScrollingToFocus) return null;
   return (

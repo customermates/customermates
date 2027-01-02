@@ -25,6 +25,7 @@ export type ShortcutId =
   | "goList"
   | "switchView"
   | "openFilters"
+  | "openItemMenu"
   | "save"
   | "close";
 
@@ -75,6 +76,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { id: "goList", group: "listsAndViews", sequence: [GO_PREFIX, LIST_POSITION_CHORDS[0]] },
   { id: "switchView", group: "listsAndViews", sequence: [letter("v")] },
   { id: "openFilters", group: "listsAndViews", sequence: [letter("f")] },
+  { id: "openItemMenu", group: "listsAndViews", sequence: [{ key: "F10", codes: ["F10"], shift: true }] },
   { id: "save", group: "forms", sequence: [{ key: "Enter", codes: ["Enter", "NumpadEnter"], mod: true }] },
   { id: "close", group: "forms", sequence: [{ key: "Escape", codes: ["Escape"] }] },
 ];

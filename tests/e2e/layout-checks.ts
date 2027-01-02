@@ -166,11 +166,8 @@ export async function brokenWords(parts: Locator): Promise<string[]> {
 /** The least width and height a pointer has to hit, in CSS pixels (WCAG 2.5.8). */
 const LEAST_TARGET = 24;
 
-/**
- * A line between two columns can only be as wide as the space between them, and the name of a record is a shortcut to
- * what a click anywhere else on its row does.
- */
-const REACHED_OTHERWISE = '[data-slot="column-resize-handle"], a[data-row-open]';
+/** The name of a record is a shortcut to what a click anywhere else on its row does. */
+const REACHED_OTHERWISE = "a[data-row-open]";
 
 /**
  * Counts the links, buttons and boxes in view and names those that take a click in less than 24 by 24 px, the invisible

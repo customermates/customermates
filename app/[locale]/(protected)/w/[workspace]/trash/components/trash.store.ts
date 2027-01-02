@@ -94,6 +94,10 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
     return true;
   }
 
+  override get canArrangeColumns() {
+    return false;
+  }
+
   override itemName(item: TrashItemDto) {
     return item.label.trim() || null;
   }

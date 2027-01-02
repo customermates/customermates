@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Tu proveedor no confirmó esta dirección de correo, así que no pudimos vincularla a tu cuenta existente. Inicia sesión con tu contraseña.",
     "accountNotLinkedAction": "Restablecer contraseña",
     "addressNotConfirmed": "Tu proveedor no confirmó esta dirección de correo, y ya pertenece a un espacio de trabajo. Inicia sesión con un enlace mágico enviado a esta dirección.",
+    "addressNotConfirmedServerLog": "Tu proveedor no confirmó esta dirección de correo, y ya pertenece a un espacio de trabajo. Crea en su lugar una cuenta con esta dirección y una contraseña. Quien administra el servidor encuentra el código de confirmación en el registro de la aplicación.",
     "emailDoesNotMatch": "El correo devuelto por el proveedor no coincide con el de tu cuenta.",
     "emailIsMissing": "El proveedor no devolvió ninguna dirección de correo.",
     "emailNotFound": "No se encontró ninguna dirección de correo para esta cuenta social.",
@@ -1864,6 +1865,7 @@
       "breadcrumb": "Ruta de navegación",
       "explainField": "Acerca de {field}",
       "hidePassword": "Ocultar contraseña",
+      "no": "No",
       "notifications": "Notificaciones",
       "selectOption": "Selecciona una opción",
       "showPassword": "Mostrar contraseña",
@@ -1872,7 +1874,8 @@
       "switchToCalendarViewDisabled": "Esta lista no tiene ningún campo de fecha para un calendario",
       "themeSwitcher": "Selector de tema",
       "tooltipFields": "Apariencia",
-      "tooltipFilters": "Filtros"
+      "tooltipFilters": "Filtros",
+      "yes": "Sí"
     },
     "avatarUrlDescription": "Puedes indicar el enlace de una imagen que se usará como avatar. La imagen debe ser de acceso público.",
     "colors": {
@@ -3177,6 +3180,16 @@
         "title": "Empezar con una plantilla"
       }
     },
+    "widgetGrid": {
+      "column": "columna {column} de {columns}",
+      "moveDown": "Bajar",
+      "moveUp": "Subir",
+      "narrower": "Estrechar",
+      "shorter": "Reducir la altura",
+      "size": "{name}: {width} de {columns} columnas de ancho, {height, plural, one {# fila} other {# filas}} de alto.",
+      "taller": "Aumentar la altura",
+      "wider": "Ensanchar"
+    },
     "widgetKinds": {
       "activityTimeline": "Cronología de actividad"
     }
@@ -3345,8 +3358,11 @@
       "previousWeek": "Semana anterior",
       "truncated": "Se muestran {shown} de {total} registros de este periodo. Acota los filtros para ver el resto."
     },
+    "changeWidth": "Cambiar ancho",
+    "changeWidthHint": "← → cambian el ancho, Intro lo conserva, Esc lo deshace",
     "collapseColumn": "Contraer columna",
     "collapseGroup": "Contraer el grupo {group}",
+    "columnWidth": "{width} px",
     "dragToReorderNamed": "Arrastrar para reordenar: {name}",
     "editOption": "Editar opción",
     "expandColumn": "Expandir {name}",
@@ -3357,8 +3373,8 @@
     "hideEmptyColumns": "Ocultar columnas vacías",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Sin valor",
+    "resetWidth": "Restablecer ancho",
     "resizeColumn": "Redimensiona la columna {column}",
-    "resizeColumnHelp": "Arrastra o usa las teclas de flecha; toca dos veces o pulsa Intro para restablecer.",
     "resizeHint": "Arrastra para redimensionar. Haz doble clic para restablecer.",
     "rowActions": "Acciones de fila",
     "selectAllRows": "Seleccionar todas las filas",
@@ -3545,6 +3561,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Inicio rápido",
     "releases": "Versiones",
+    "searchApiLabel": "Buscar en la API",
+    "searchCount": "{count, plural, one {# página encontrada} other {# páginas encontradas}}",
+    "searchEmpty": "Ninguna página coincide con tu búsqueda.",
+    "searchFailed": "No se ha podido cargar la búsqueda. Inténtalo de nuevo.",
+    "searchLabel": "Buscar en la documentación",
     "selfHosting": "Autoalojamiento",
     "webhooks": "Webhooks"
   },
@@ -4064,6 +4085,7 @@
       "goSettings": "Ajustes",
       "goWorkspaces": "Cambiar de espacio de trabajo",
       "openFilters": "Abrir los filtros de una lista",
+      "openItemMenu": "Abrir el menú de una columna o fila",
       "save": "Guardar el formulario abierto o enviar el mensaje",
       "search": "Buscar",
       "searchAlias": "Buscar",
@@ -5743,6 +5765,7 @@
     "empty": "Todavía no hay registros",
     "emptyDescription": "Crea tu primer registro para empezar.",
     "enabled": "Activado",
+    "fieldCount": "{count, plural, one {# campo} other {# campos}}",
     "fields": "Campos",
     "fieldSource": {
       "formula": "Fórmula",

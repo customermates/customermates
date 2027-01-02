@@ -30,6 +30,7 @@ import {
 } from "@/core/di";
 import { env } from "@/env";
 import { demoWorkspacesForUiLocale } from "@/core/solutions/demo-workspace-filter";
+import { agentChatOpenCookieName } from "@/app/components/agent-chat/agent-chat-open";
 import { PasswordRemovedNotice } from "@/app/components/auth/password-removed-notice";
 import { PASSWORD_REMOVED_COOKIE_NAME, isPasswordRemovedMarkOf } from "@/features/auth/password-removed-mark";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
@@ -43,10 +44,10 @@ import { type PermissionRole, rolePermits } from "@/core/base/permission.service
 import { SIDEBAR_P13N_ID } from "@/features/p13n/sidebar-layout.schema";
 import { KEYBOARD_P13N_ID } from "@/features/p13n/keyboard-preferences.schema";
 import { readP13nSettings } from "@/features/p13n/p13n-settings.schema";
+import { parseOpenCookie } from "@/core/utils/parse-open-cookie";
 import {
   SIDEBAR_OPEN_COOKIE_NAME,
   SIDEBAR_WIDTH_COOKIE_NAME,
-  parseSidebarOpen,
   parseSidebarWidth,
 } from "@/components/layout/sidebar-width";
 
@@ -149,10 +150,13 @@ export async function AppShell({ children, displayLanguage }: Props) {
     },
   });
 
-  const initialSidebarOpen = parseSidebarOpen(cookiesStore.get(SIDEBAR_OPEN_COOKIE_NAME)?.value);
+  const initialSidebarOpen = parseOpenCookie(cookiesStore.get(SIDEBAR_OPEN_COOKIE_NAME)?.value);
   const initialSidebarWidth = parseSidebarWidth(cookiesStore.get(SIDEBAR_WIDTH_COOKIE_NAME)?.value);
   const accountAllowed = account.state === "allowed";
   const appUser = accountAllowed ? account.user : null;
+  const initialAssistantOpen = appUser
+    ? parseOpenCookie(cookiesStore.get(agentChatOpenCookieName(appUser.companyId))?.value)
+    : undefined;
   const passwordRemoved = isPasswordRemovedMarkOf(
     cookiesStore.get(PASSWORD_REMOVED_COOKIE_NAME)?.value,
     account.sessionUser?.id,
@@ -177,6 +181,7 @@ export async function AppShell({ children, displayLanguage }: Props) {
           accountState={account.state}
           appUser={appUser}
           channelsNeedingActionCount={navigation.channelsNeedingActionCount}
+          defaultAssistantOpen={initialAssistantOpen}
           defaultSidebarOpen={initialSidebarOpen}
           defaultSidebarWidth={initialSidebarWidth}
           emailVerified={accountAllowed ? account.emailVerified : null}

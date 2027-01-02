@@ -16,6 +16,7 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+import { AgentPanelRoom } from "../agent-chat/agent-panel-room";
 import { TopBarActionsProvider } from "../topbar-actions-context";
 
 import { isCanonicalInactiveErrorType } from "@/features/auth/account-state";
@@ -64,6 +65,7 @@ type NavigationSwitchProps = {
   emailVerified: boolean | null;
   defaultSidebarOpen?: boolean;
   defaultSidebarWidth?: number;
+  defaultAssistantOpen?: boolean;
   legalStatus: LegalUpdateStatus | null;
   operatorConsoleVisible: boolean;
   workspaces?: WorkspaceSummary[];
@@ -88,6 +90,7 @@ export function NavigationSwitch({
   emailVerified,
   defaultSidebarOpen = true,
   defaultSidebarWidth,
+  defaultAssistantOpen,
   legalStatus,
   operatorConsoleVisible,
   workspaces = NO_WORKSPACES,
@@ -190,8 +193,16 @@ export function NavigationSwitch({
     );
   } else {
     shell = (
-      <SidebarProvider defaultOpen={defaultSidebarOpen} defaultWidth={defaultSidebarWidth}>
+      <SidebarProvider
+        className="pr-(--assistant-clearance)"
+        defaultOpen={defaultSidebarOpen}
+        defaultWidth={defaultSidebarWidth}
+      >
         <SkipLink />
+
+        {rootStore.agentChatEnabled && protectedEnhancementsAllowed ? (
+          <AgentPanelRoom defaultOpen={defaultAssistantOpen} />
+        ) : null}
 
         <AppSidebar
           channelsNeedingActionCount={channelsNeedingActionCount}

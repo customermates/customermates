@@ -4,6 +4,7 @@ import { recordInvariant } from "@/features/records/record-invariant";
 import { ConfigurationChangeSchema } from "@/features/records/configuration.schema";
 import {
   canTrashConfigureList,
+  configureConnectedLists,
   configureCounts,
   configureFieldOrder,
   configureFieldSource,
@@ -64,6 +65,20 @@ describe("configure list details", () => {
       model.relationships.filter((relation) => [relation.sourceTypeId, relation.targetTypeId].includes(id("deal")))
         .length + (deal?.relationshipPaths?.length ?? 0),
     );
+  });
+
+  it("names every connected list once, from both ends of a relationship and never the list itself", () => {
+    const preset = createCrmPreset(company);
+    const [relation] = preset.relationships.filter((candidate) => candidate.sourceTypeId === id("lineItem"));
+    if (!relation) throw new Error("the preset has no relationship from the line items");
+    const loop = { ...relation, id: id("loop"), targetTypeId: id("lineItem") };
+    const twice = { ...relation, id: id("twice") };
+    const model = { ...preset, relationships: [...preset.relationships, loop, twice] };
+    const names = (key: string) => configureConnectedLists(model, id(key)).map((type) => type.pluralLabel);
+
+    expect(names("lineItem")).toEqual(["Deals", "Services"]);
+    expect(names("deal").filter((name) => name === "Line items")).toHaveLength(1);
+    expect(names("deal")).not.toContain("Deals");
   });
 
   it("describes calculated fields by their source list", () => {

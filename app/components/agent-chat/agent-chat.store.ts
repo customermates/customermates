@@ -60,6 +60,7 @@ import {
   isAgentFileContext,
   type AgentContextAttachment,
 } from "@/ee/agent-chat/agent-context";
+import { parseAgentChatOpenOverride } from "./agent-chat-open";
 import { AgentViewContext, type AgentViewChange } from "./agent-view-context";
 import { AgentContextRegistry } from "./agent-context-registry";
 import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.schema";
@@ -174,12 +175,7 @@ function readAgentChatOpenPreference(storageKey: string | null): boolean | null 
 }
 
 function readAgentChatOpenOverride(): boolean | null {
-  if (typeof window === "undefined") return null;
-  const values = new URLSearchParams(window.location.search).getAll("agentChat");
-  if (values.length !== 1) return null;
-  if (values[0] === "open") return true;
-  if (values[0] === "closed") return false;
-  return null;
+  return typeof window === "undefined" ? null : parseAgentChatOpenOverride(new URLSearchParams(window.location.search));
 }
 
 function writeAgentChatOpenPreference(storageKey: string | null, isOpen: boolean) {
@@ -280,6 +276,7 @@ export class AgentChatStore extends BaseStore {
   isOpen = false;
   isExpanded = false;
   enabled: boolean | null = null;
+  private configFailed = false;
   upgradePlan: PurchasablePlanId | null = null;
   usage: AgentUsageView | null = null;
   counts: AgentDataCounts | null = null;
@@ -367,10 +364,16 @@ export class AgentChatStore extends BaseStore {
       | "activeTurnStopRequested"
       | "beginActiveTurnMutationTracking"
       | "consumedRouteRefreshRevision"
+      | "configFailed"
+      | "demoOpeningDecided"
+      | "openPreference"
     >(this, {
       isOpen: observable,
       isExpanded: observable,
       enabled: observable,
+      configFailed: observable,
+      demoOpeningDecided: observable,
+      openPreference: observable,
       upgradePlan: observable,
       usage: observable.ref,
       counts: observable.ref,
@@ -602,6 +605,26 @@ export class AgentChatStore extends BaseStore {
     this.composerContextPageRoute = null;
     this.composerUploadQueue.clear();
     this.isHistoryOpen = false;
+  }
+
+  get remembersOpenState() {
+    return this.persistOpenState && this.openOverride === null;
+  }
+
+  get takesRoom() {
+    if (this.enabled === false) return this.isOpen && this.upgradePlan !== null;
+    if (this.enabled === null && this.configFailed) return false;
+    return this.isOpen || this.opensByItself;
+  }
+
+  private get opensByItself() {
+    return (
+      this.openOverride === null &&
+      this.rootStore.appMode === "demo" &&
+      !this.isOpen &&
+      this.openPreference !== false &&
+      !this.demoOpeningDecided
+    );
   }
 
   private setOpenState(isOpen: boolean) {
@@ -1291,9 +1314,14 @@ export class AgentChatStore extends BaseStore {
   loadConfig = () => {
     if (this.configRequest) return this.configRequest;
 
-    const request = this.loadConfigOnce().finally(() => {
-      if (this.configRequest === request) this.configRequest = null;
-    });
+    const request = this.loadConfigOnce()
+      .then((status) => {
+        runInAction(() => (this.configFailed = status === "retry"));
+        return status;
+      })
+      .finally(() => {
+        if (this.configRequest === request) this.configRequest = null;
+      });
     this.configRequest = request;
     return request;
   };
@@ -1307,6 +1335,7 @@ export class AgentChatStore extends BaseStore {
         runInAction(() => {
           this.enabled = false;
           this.upgradePlan = ("upgradePlan" in response.data ? response.data.upgradePlan : null) ?? null;
+          if (!this.upgradePlan) this.setOpenState(false);
         });
         return "disabled";
       }
@@ -1349,15 +1378,11 @@ export class AgentChatStore extends BaseStore {
       });
       if (!this.conversationId && !this.isDraftConversationSelected && config.conversationId)
         await this.loadConversation(config.conversationId);
-      if (
-        this.openOverride === null &&
-        this.rootStore.appMode === "demo" &&
-        !this.isOpen &&
-        this.openPreference !== false &&
-        !this.demoOpeningDecided
-      ) {
-        this.demoOpeningDecided = true;
-        if (window.matchMedia(BREAKPOINT_QUERY.lg).matches) runInAction(() => this.setOpenState(true));
+      if (this.opensByItself) {
+        runInAction(() => {
+          this.demoOpeningDecided = true;
+          if (window.matchMedia(BREAKPOINT_QUERY.lg).matches) this.setOpenState(true);
+        });
       }
       return "ready";
     } catch (error) {

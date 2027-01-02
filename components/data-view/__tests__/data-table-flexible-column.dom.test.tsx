@@ -30,7 +30,9 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   }),
 }));
 
-import { DataTable, type DataTableColumnStyle } from "../data-table";
+import type { DataTableColumnStyle } from "../data-table-column-style";
+
+import { DataTable } from "../data-table";
 
 type Item = { id: string; name: string };
 
@@ -42,6 +44,7 @@ const columns: ColumnDef<Item>[] = [
 
 function store(): BaseDataViewStore<Item> {
   return {
+    canArrangeColumns: true,
     primaryColumnId: "name",
     columnsDefinition: [{ uid: "name" }, { uid: "trigger" }, { uid: "created" }],
     columnWidths: {},
@@ -124,11 +127,12 @@ describe("the resize handle of the last column", () => {
 });
 
 describe("the name of a column head", () => {
-  it("is the column alone, without the words of the resize handle", () => {
+  it("is the column alone, and the edge says nothing until its width is changed", () => {
     const head = render().querySelector("thead th");
     expect(head?.getAttribute("aria-label")).toBe("Name");
     expect(head?.textContent).toBe("Name");
     const handle = head?.querySelector('[data-slot="column-resize-handle"]');
-    expect(handle?.getAttribute("aria-label")).toBe("DataView.resizeColumn");
+    expect(handle?.getAttribute("aria-hidden")).toBe("true");
+    expect(handle?.hasAttribute("aria-label")).toBe(false);
   });
 });

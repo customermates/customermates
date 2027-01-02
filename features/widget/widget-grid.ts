@@ -141,11 +141,20 @@ function pushBelowCollisions(rect: GridRect, placed: GridRect[]): { x: number; y
   return { x: rect.x, y };
 }
 
+export function inReadingOrder<T extends GridRect>(rects: readonly T[]): T[] {
+  return [...rects].sort((left, right) => left.y - right.y || left.x - right.x);
+}
+
 function compactGrid<T extends GridRect>(rects: T[]): T[] {
   const placed: T[] = [];
-  for (const rect of [...rects].sort((left, right) => left.y - right.y || left.x - right.x))
-    placed.push(floatUp(rect, placed));
+  for (const rect of inReadingOrder(rects)) placed.push(floatUp(rect, placed));
   return placed;
+}
+
+export function settleGrid<T extends GridRect>(kept: readonly T[], others: readonly T[]): T[] {
+  const placed = [...kept];
+  for (const rect of inReadingOrder(others)) placed.push({ ...rect, ...pushBelowCollisions(rect, placed) });
+  return compactGrid(placed);
 }
 
 export function occupiedGrid(widgets: StoredWidget[]): PlacedRect[] {
@@ -155,11 +164,11 @@ export function occupiedGrid(widgets: StoredWidget[]): PlacedRect[] {
     const { w, h } = widgetLayoutGeometry(widget.kind, WIDGET_GRID_COLUMNS, saved);
     const spot =
       saved && saved.y !== null && saved.y !== undefined
-        ? pushBelowCollisions({ x: Math.min(saved.x, WIDGET_GRID_COLUMNS - w), y: saved.y, w, h }, placed)
+        ? { x: Math.min(saved.x, WIDGET_GRID_COLUMNS - w), y: saved.y }
         : firstFreeSpot(placed, WIDGET_GRID_COLUMNS, w, h);
     placed.push({ id: widget.id, ...spot, w, h });
   }
-  return compactGrid(placed);
+  return settleGrid([], placed);
 }
 
 type PlacementResult =

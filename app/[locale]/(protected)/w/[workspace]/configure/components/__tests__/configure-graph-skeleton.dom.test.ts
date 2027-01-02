@@ -45,6 +45,15 @@ describe("ConfigureGraphSkeleton", () => {
     });
   });
 
+  it("draws rows on a phone, where the page opens with a list, and cards only from the next width on", () => {
+    const skeleton = render();
+    const rows = skeleton.querySelector(".sm\\:hidden");
+
+    expect(rows?.querySelectorAll("[data-configure-graph-skeleton-row]").length).toBeGreaterThan(5);
+    for (const card of skeleton.querySelectorAll("[data-configure-graph-skeleton-node]"))
+      expect(card.closest(".max-sm\\:hidden, .hidden")).not.toBeNull();
+  });
+
   it("renders a still empty variant without motion", () => {
     const skeleton = render(false).querySelector("[data-configure-graph-skeleton]");
 

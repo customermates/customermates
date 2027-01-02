@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Dein Anbieter hat diese E-Mail-Adresse nicht bestätigt, deshalb konnten wir sie nicht mit deinem bestehenden Konto verbinden. Melde dich stattdessen mit deinem Passwort an.",
     "accountNotLinkedAction": "Passwort zurücksetzen",
     "addressNotConfirmed": "Dein Anbieter hat diese E-Mail-Adresse nicht bestätigt, und sie gehört bereits zu einem Workspace. Melde dich stattdessen mit einem Magic Link an diese Adresse an.",
+    "addressNotConfirmedServerLog": "Dein Anbieter hat diese E-Mail-Adresse nicht bestätigt, und sie gehört bereits zu einem Workspace. Erstelle stattdessen ein Konto mit dieser Adresse und einem Passwort. Den Code zur Bestätigung findet die Person, die den Server betreibt, im Log der App.",
     "emailDoesNotMatch": "Die E-Mail-Adresse vom Anbieter stimmt nicht mit der E-Mail deines Kontos überein.",
     "emailIsMissing": "Der Anbieter hat keine E-Mail-Adresse zurückgegeben.",
     "emailNotFound": "Für dieses Social-Konto wurde keine E-Mail-Adresse gefunden.",
@@ -1864,6 +1865,7 @@
       "breadcrumb": "Brotkrümelnavigation",
       "explainField": "Informationen zu {field}",
       "hidePassword": "Passwort ausblenden",
+      "no": "Nein",
       "notifications": "Benachrichtigungen",
       "selectOption": "Option auswählen",
       "showPassword": "Passwort anzeigen",
@@ -1872,7 +1874,8 @@
       "switchToCalendarViewDisabled": "Diese Liste hat kein Datumsfeld für einen Kalender",
       "themeSwitcher": "Darstellungsmodus-Umschalter",
       "tooltipFields": "Darstellung",
-      "tooltipFilters": "Filter"
+      "tooltipFilters": "Filter",
+      "yes": "Ja"
     },
     "avatarUrlDescription": "Gib optional einen Link zu einem Bild ein, das als dein Avatar verwendet wird. Das Bild sollte öffentlich zugänglich sein.",
     "colors": {
@@ -3177,6 +3180,16 @@
         "title": "Mit einer Vorlage starten"
       }
     },
+    "widgetGrid": {
+      "column": "Spalte {column} von {columns}",
+      "moveDown": "Nach unten",
+      "moveUp": "Nach oben",
+      "narrower": "Schmaler",
+      "shorter": "Niedriger",
+      "size": "{name}: {width} von {columns} Spalten breit, {height, plural, one {# Zeile} other {# Zeilen}} hoch.",
+      "taller": "Höher",
+      "wider": "Breiter"
+    },
     "widgetKinds": {
       "activityTimeline": "Aktivitätsverlauf"
     }
@@ -3345,8 +3358,11 @@
       "previousWeek": "Vorherige Woche",
       "truncated": "{shown} von {total} Datensätzen in diesem Zeitraum werden angezeigt. Grenze die Filter ein, um den Rest zu sehen."
     },
+    "changeWidth": "Breite ändern",
+    "changeWidthHint": "← → ändern die Breite, Enter behält sie, Esc nimmt sie zurück",
     "collapseColumn": "Spalte einklappen",
     "collapseGroup": "Gruppe {group} einklappen",
+    "columnWidth": "{width} px",
     "dragToReorderNamed": "Zum Neuanordnen ziehen: {name}",
     "editOption": "Option bearbeiten",
     "expandColumn": "{name} ausklappen",
@@ -3357,8 +3373,8 @@
     "hideEmptyColumns": "Leere Spalten ausblenden",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Kein Wert",
+    "resetWidth": "Breite zurücksetzen",
     "resizeColumn": "Größe der Spalte „{column}“ ändern",
-    "resizeColumnHelp": "Ziehe oder verwende die Pfeiltasten; doppeltippe oder drücke zum Zurücksetzen die Eingabetaste.",
     "resizeHint": "Zum Ändern der Größe ziehen. Zum Zurücksetzen doppelklicken.",
     "rowActions": "Zeilenaktionen",
     "selectAllRows": "Alle Zeilen auswählen",
@@ -3455,8 +3471,8 @@
       "linkCopied": "Link kopiert",
       "menu": "Ansichtsaktionen",
       "modified": "Ungespeicherte Änderungen",
-      "moveLeft": "Nach links verschieben",
-      "moveRight": "Nach rechts verschieben",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
       "myFilters": "Meine Filter",
       "name": "Name",
       "namePlaceholder": "Name der Ansicht",
@@ -3545,6 +3561,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "API durchsuchen",
+    "searchCount": "{count, plural, one {# Seite gefunden} other {# Seiten gefunden}}",
+    "searchEmpty": "Keine Seite passt zu Ihrer Suche.",
+    "searchFailed": "Die Suche konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "searchLabel": "Doku durchsuchen",
     "selfHosting": "Self-Hosting",
     "webhooks": "Webhooks"
   },
@@ -4064,6 +4085,7 @@
       "goSettings": "Einstellungen",
       "goWorkspaces": "Workspace wechseln",
       "openFilters": "Filter einer Liste öffnen",
+      "openItemMenu": "Menü einer Spalte oder Zeile öffnen",
       "save": "Offenes Formular speichern oder Nachricht senden",
       "search": "Suchen",
       "searchAlias": "Suchen",
@@ -5743,6 +5765,7 @@
     "empty": "Noch keine Datensätze",
     "emptyDescription": "Lege deinen ersten Datensatz an.",
     "enabled": "An",
+    "fieldCount": "{count, plural, one {# Feld} other {# Felder}}",
     "fields": "Felder",
     "fieldSource": {
       "formula": "Formel",

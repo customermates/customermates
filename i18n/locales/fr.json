@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Votre fournisseur n’a pas confirmé cette adresse e-mail, nous n’avons donc pas pu la relier à votre compte existant. Connectez-vous plutôt avec votre mot de passe.",
     "accountNotLinkedAction": "Réinitialiser le mot de passe",
     "addressNotConfirmed": "Votre fournisseur n’a pas confirmé cette adresse e-mail, et elle appartient déjà à un espace de travail. Connectez-vous plutôt avec un lien magique envoyé à cette adresse.",
+    "addressNotConfirmedServerLog": "Votre fournisseur n’a pas confirmé cette adresse e-mail, et elle appartient déjà à un espace de travail. Créez plutôt un compte avec cette adresse et un mot de passe. La personne qui gère le serveur trouve le code de confirmation dans le journal de l’application.",
     "emailDoesNotMatch": "L’adresse e-mail renvoyée par le fournisseur ne correspond pas à celle de votre compte.",
     "emailIsMissing": "Le fournisseur n’a renvoyé aucune adresse e-mail.",
     "emailNotFound": "Aucune adresse e-mail n’a été trouvée pour ce compte social.",
@@ -1864,6 +1865,7 @@
       "breadcrumb": "Fil d’Ariane",
       "explainField": "À propos de {field}",
       "hidePassword": "Masquer le mot de passe",
+      "no": "Non",
       "notifications": "Notifications reçues",
       "selectOption": "Sélectionner une option",
       "showPassword": "Afficher le mot de passe",
@@ -1872,7 +1874,8 @@
       "switchToCalendarViewDisabled": "Cette liste ne contient aucun champ de date pour un calendrier",
       "themeSwitcher": "Sélecteur de thème",
       "tooltipFields": "Apparence",
-      "tooltipFilters": "Filtres"
+      "tooltipFilters": "Filtres",
+      "yes": "Oui"
     },
     "avatarUrlDescription": "Vous pouvez indiquer le lien d’une image qui servira d’avatar. L’image doit être accessible publiquement.",
     "colors": {
@@ -3177,6 +3180,16 @@
         "title": "Partir d’un modèle"
       }
     },
+    "widgetGrid": {
+      "column": "colonne {column} sur {columns}",
+      "moveDown": "Descendre",
+      "moveUp": "Monter",
+      "narrower": "Rétrécir",
+      "shorter": "Réduire la hauteur",
+      "size": "{name}\u00a0: largeur {width} sur {columns} colonnes, hauteur {height, plural, one {# ligne} other {# lignes}}.",
+      "taller": "Augmenter la hauteur",
+      "wider": "Élargir"
+    },
     "widgetKinds": {
       "activityTimeline": "Chronologie des activités"
     }
@@ -3345,8 +3358,11 @@
       "previousWeek": "Semaine précédente",
       "truncated": "{shown} enregistrements sur {total} affichés pour cette période. Affinez les filtres pour voir le reste."
     },
+    "changeWidth": "Modifier la largeur",
+    "changeWidthHint": "← → modifient la largeur, Entrée la conserve, Échap annule la modification",
     "collapseColumn": "Réduire la colonne",
     "collapseGroup": "Réduire le groupe {group}",
+    "columnWidth": "{width} px",
     "dragToReorderNamed": "Faire glisser pour réorganiser : {name}",
     "editOption": "Modifier l’option",
     "expandColumn": "Développer {name}",
@@ -3357,8 +3373,8 @@
     "hideEmptyColumns": "Masquer les colonnes vides",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "Aucune valeur",
+    "resetWidth": "Réinitialiser la largeur",
     "resizeColumn": "Redimensionnez la colonne « {column} »",
-    "resizeColumnHelp": "Faites glisser ou utilisez les touches fléchées ; touchez deux fois ou appuyez sur Entrée pour réinitialiser.",
     "resizeHint": "Faites glisser pour redimensionner. Double-cliquez pour réinitialiser.",
     "rowActions": "Actions de ligne",
     "selectAllRows": "Sélectionner toutes les lignes",
@@ -3545,6 +3561,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Démarrage rapide",
     "releases": "Versions",
+    "searchApiLabel": "Rechercher dans l’API",
+    "searchCount": "{count, plural, one {# page trouvée} other {# pages trouvées}}",
+    "searchEmpty": "Aucune page ne correspond à votre recherche.",
+    "searchFailed": "La recherche n’a pas pu être chargée. Veuillez réessayer.",
+    "searchLabel": "Rechercher dans la documentation",
     "selfHosting": "Auto-hébergement",
     "webhooks": "Webhooks"
   },
@@ -4064,6 +4085,7 @@
       "goSettings": "Paramètres",
       "goWorkspaces": "Changer d’espace de travail",
       "openFilters": "Ouvrir les filtres d’une liste",
+      "openItemMenu": "Ouvrir le menu d’une colonne ou d’une ligne",
       "save": "Enregistrer le formulaire ouvert ou envoyer le message",
       "search": "Rechercher",
       "searchAlias": "Rechercher",
@@ -5743,6 +5765,7 @@
     "empty": "Aucun enregistrement pour le moment",
     "emptyDescription": "Créez votre premier enregistrement pour commencer.",
     "enabled": "Activé",
+    "fieldCount": "{count, plural, one {# champ} other {# champs}}",
     "fields": "Champs",
     "fieldSource": {
       "formula": "Formule",

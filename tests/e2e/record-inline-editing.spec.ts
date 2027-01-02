@@ -8,6 +8,7 @@ import { RecordOperationResultSchema } from "../../features/records/record-query
 import { anyWorkspaceUrlPattern, companyPath, companyUrlPattern, pagePath, publicPath } from "./app-paths";
 import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { createRecord, postOk } from "./api";
+import { changeColumnWidth, columnHead } from "./column-head";
 import { holdServerActions, invokesServerAction, serverActionIds } from "./server-actions";
 import { openItemMenu } from "./item-actions";
 import { openSidebar } from "./sidebar";
@@ -1501,12 +1502,8 @@ test("short chips stay readable and long chips truncate across table, card and p
       }
       const target = page.locator(`[data-inline-edit="${choice.id}"]:visible`).filter({ hasText: longLabel }).first();
       if (mode === "row" && width >= 820) {
-        const resize = page.getByRole("button", { name: "Resize Choice column", exact: true });
-        await resize.press("Home");
-        for (let step = 0; step < 3; step++) await resize.press("Shift+ArrowRight");
-        await expect
-          .poll(async () => resize.evaluate((element) => element.closest("th")!.getBoundingClientRect().width))
-          .toBe(170);
+        await changeColumnWidth(page, "Choice", ["Home", ...Array<string>(3).fill("Shift+ArrowRight")]);
+        await expect.poll(async () => (await columnHead(page, "Choice").boundingBox())?.width).toBe(170);
       }
       const chip = target.locator('[data-slot="badge"]:visible').filter({ hasText: longLabel }).first();
       await expect(chip).toBeVisible();

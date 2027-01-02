@@ -95,5 +95,11 @@ export function emailFrameThemeCss(tone: EmailFrameTone, scheme: EmailFrameSchem
     `${own} :is(hr, td) { border-color: ${palette.border} !important; }`,
     `[data-customermates-signature] { color: ${palette.muted} !important; }`,
     `body > :last-child, ${own} > :last-child, ${own} p:last-child { margin-bottom: 0 !important; }`,
+    emailFramePaperCss(scheme),
   ].join("\n");
+}
+
+export function emailFramePaperCss(scheme: EmailFrameScheme): string {
+  if (scheme === "light") return "";
+  return `@media print { html { color-scheme: light; } html, body { background: transparent; } :root body, :root body * { color: CanvasText !important; } }`;
 }

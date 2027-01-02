@@ -853,6 +853,57 @@ describe("AgentChatStore", () => {
     expect(new AgentChatStore(demoRoot() as never).isOpen).toBe(true);
   });
 
+  it("asks for room beside the page as soon as it is known to open, and gives it back when nothing comes", async () => {
+    const values = new Map([["customermates:agentChat:open:v2:company-1:user-1", "true"]]);
+    stubBrowser("/en/dashboard", { values });
+    actionsMock.getAgentConfigAction
+      .mockRejectedValueOnce(new Error("temporary"))
+      .mockResolvedValueOnce({ ok: true, data: CONFIG })
+      .mockResolvedValueOnce({ ok: true, data: { enabled: false, upgradePlan: "pro" } });
+    const store = new AgentChatStore(root() as never);
+
+    expect(store.takesRoom).toBe(true);
+    await store.loadConfig();
+    expect(store.takesRoom).toBe(false);
+    expect([...values.values()]).toEqual(["true"]);
+    await store.loadConfig();
+    expect(store.takesRoom).toBe(true);
+    await store.loadConfig();
+    expect(store.takesRoom).toBe(true);
+    store.close();
+    expect(store.takesRoom).toBe(false);
+  });
+
+  it("asks for no room on the next page either once the workspace has lost the assistant", async () => {
+    const values = new Map([["customermates:agentChat:open:v2:company-1:user-1", "true"]]);
+    stubBrowser("/en/dashboard", { values });
+    actionsMock.getAgentConfigAction.mockResolvedValueOnce({ ok: true, data: { enabled: false } });
+    const store = new AgentChatStore(root() as never);
+
+    expect(store.takesRoom).toBe(true);
+    await store.loadConfig();
+    expect(store.takesRoom).toBe(false);
+
+    expect(new AgentChatStore(root() as never).takesRoom).toBe(false);
+  });
+
+  it("asks for room in the demo before the panel opens by itself, not once a visitor closed it", async () => {
+    const values = stubBrowser("/en/dashboard");
+    const store = new AgentChatStore(demoRoot() as never);
+
+    expect([store.isOpen, store.takesRoom]).toEqual([false, true]);
+    await store.loadConfig();
+    expect([store.isOpen, store.takesRoom]).toEqual([true, true]);
+    store.close();
+    expect(store.takesRoom).toBe(false);
+    expect(new AgentChatStore(demoRoot() as never).takesRoom).toBe(false);
+
+    stubBrowser("/en/dashboard", { search: "?agentChat=closed", values: new Map() });
+    const embedded = new AgentChatStore(demoRoot() as never);
+    expect([embedded.takesRoom, embedded.remembersOpenState]).toEqual([false, false]);
+    expect(values.size).toBe(1);
+  });
+
   it("says that the assistant does not answer in the shared demo and gives the typed text back", async () => {
     stubBrowser("/en/dashboard");
     const fetchMock = vi

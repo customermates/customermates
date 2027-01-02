@@ -7,7 +7,8 @@ import { useTheme } from "next-themes";
 import DOMPurify from "dompurify";
 
 import { sanitizeEmailFrameResources } from "./email-frame-resources";
-import { emailFrameThemeCss, emailFrameTone, readEmailFramePalette } from "./email-frame-theme";
+import { emailFramePaperCss, emailFrameThemeCss, emailFrameTone, readEmailFramePalette } from "./email-frame-theme";
+import { LIGHT_PAPER_ATTRIBUTE } from "@/hooks/use-light-paper";
 import { cn } from "@/core/utils/cn";
 import { useClientReady } from "@/core/utils/use-client-ready";
 import { HTML_QUOTE_HIDE_CSS, htmlContainsQuote } from "@/ee/messaging/email-quote";
@@ -59,7 +60,9 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
   const foreground = palette?.foreground ?? "#1a1a1a";
 
   useEffect(() => {
-    const updatePalette = () => setPalette(readEmailFramePalette());
+    const updatePalette = () => {
+      if (!document.documentElement.hasAttribute(LIGHT_PAPER_ATTRIBUTE)) setPalette(readEmailFramePalette());
+    };
     updatePalette();
     const observer = new MutationObserver(updatePalette);
     observer.observe(document.documentElement, {
@@ -87,7 +90,7 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
     const csp = `default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:${showRemoteImages ? " https:" : ""};`;
     const quoteCss = containsQuote && !showQuoted ? `<style>${HTML_QUOTE_HIDE_CSS}</style>` : "";
     const composerCss = isComposer
-      ? `<style>html { color-scheme: ${scheme}; background: transparent; } body { padding: 0; background: transparent; } body, table, td, [data-customermates-email-markdown] { color: ${foreground} !important; } body > :last-child { margin-bottom: 0 !important; }</style>`
+      ? `<style>html { color-scheme: ${scheme}; background: transparent; } body { padding: 0; background: transparent; } body, table, td, [data-customermates-email-markdown] { color: ${foreground} !important; } body > :last-child { margin-bottom: 0 !important; } ${emailFramePaperCss(scheme)}</style>`
       : "";
     const toneHead = themeCss ? `${tone === "adaptive" ? ADAPTIVE_SCHEME_META : ""}<style>${themeCss}</style>` : "";
     const headContent = `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><base target="_blank"><style>${FRAME_CSS}</style>${toneHead}${composerCss}${quoteCss}`;
@@ -130,7 +133,7 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
     <iframe
       key={srcDoc}
       ref={frameRef}
-      className={cn("block w-full", onPaper ? "bg-white" : "text-foreground bg-transparent")}
+      className={cn("block w-full print:scheme-light!", onPaper ? "bg-white" : "text-foreground bg-transparent")}
       data-email-tone={isComposer ? undefined : tone}
       sandbox={EMAIL_FRAME_SANDBOX}
       srcDoc={srcDoc}

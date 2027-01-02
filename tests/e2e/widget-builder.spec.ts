@@ -427,7 +427,7 @@ test("previews a full-width number widget as a scaled miniature and keeps the da
   await expect(page.locator(`[data-focus-target="widget:${widget.id}"]`)).toBeVisible();
   const gap = await page.evaluate(() => {
     const grid = document.querySelector<HTMLElement>(".react-grid-layout");
-    const host = grid?.parentElement;
+    const host = grid?.parentElement?.parentElement;
     if (!grid || !host) return null;
     let scroller: HTMLElement | null = host;
     while (
@@ -445,6 +445,7 @@ test("previews a full-width number widget as a scaled miniature and keeps the da
   });
   expect(gap).not.toBeNull();
   expect(gap?.scrolled).toBe(true);
+  expect(gap?.side).toBeGreaterThan(0);
   expect(Math.abs((gap?.bottom ?? 0) - (gap?.side ?? 0))).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
 });

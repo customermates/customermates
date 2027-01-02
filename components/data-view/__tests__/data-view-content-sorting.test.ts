@@ -63,7 +63,9 @@ function sortButtonLabels(sortable: string[]): string[] {
   );
   const head = html.slice(html.indexOf("<thead"), html.indexOf("</thead>"));
 
-  return [...head.matchAll(/<button[^>]*><span class="min-w-0 truncate">([^<]+)<\/span>/g)].map((match) => match[1]);
+  return [...head.matchAll(/<button[^>]*><span class="min-w-0 truncate">([^<]+)<\/span><svg/g)].map(
+    (match) => match[1],
+  );
 }
 
 describe("data view header sorting", () => {

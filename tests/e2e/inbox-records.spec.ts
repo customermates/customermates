@@ -73,7 +73,7 @@ test("creates, unlinks and relinks a generic person from the inbox", async ({
   await page.keyboard.press("Escape");
   await expect(messageDetail).not.toBeVisible();
   await expect(drawer).toBeVisible();
-  await drawer.getByText("Browser Administrator", { exact: true }).click();
+  await drawer.getByRole("tabpanel").getByText("Browser Administrator", { exact: true }).click();
   const historyDetail = page.getByRole("dialog", { name: /^Record created at / });
   await expect(historyDetail).toBeVisible();
   await expect(historyDetail.getByText("Inbox Person", { exact: true }).first()).toBeVisible();

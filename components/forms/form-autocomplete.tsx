@@ -387,7 +387,7 @@ export const FormAutocomplete = observer(
     );
     const selectionContent = (
       <span className="flex flex-wrap items-center gap-1 text-left flex-1 min-w-0">
-        {selectedKeys.length ? renderedSelection : resolvedPlaceholder}
+        {selectedKeys.length ? renderedSelection : <span className="print:invisible">{resolvedPlaceholder}</span>}
       </span>
     );
     const hasReadOnlyChipActions = isReadOnly && selectedKeys.length > 0 && (Boolean(onChipClick) || Boolean(chipHref));

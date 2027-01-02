@@ -1048,6 +1048,7 @@
     "accountNotLinked": "Your provider did not confirm this email address, so we could not connect it to your existing account. Sign in with your password instead.",
     "accountNotLinkedAction": "Reset password",
     "addressNotConfirmed": "Your provider did not confirm this email address, and it already belongs to a workspace. Sign in with a magic link to this address instead.",
+    "addressNotConfirmedServerLog": "Your provider did not confirm this email address, and it already belongs to a workspace. Create an account with this address and a password instead. The person who runs this server finds the code to confirm it in the app log.",
     "emailDoesNotMatch": "The email returned by the provider does not match the email of your account.",
     "emailIsMissing": "The provider did not return an email address.",
     "emailNotFound": "No email address was found for this social account.",
@@ -1864,6 +1865,7 @@
       "breadcrumb": "Breadcrumb",
       "explainField": "About {field}",
       "hidePassword": "Hide password",
+      "no": "No",
       "notifications": "Notifications",
       "selectOption": "Choose an option",
       "showPassword": "Show password",
@@ -1872,7 +1874,8 @@
       "switchToCalendarViewDisabled": "This list has no date field for a calendar",
       "themeSwitcher": "Theme switcher",
       "tooltipFields": "Appearance",
-      "tooltipFilters": "Filters"
+      "tooltipFilters": "Filters",
+      "yes": "Yes"
     },
     "avatarUrlDescription": "Optionally provide a link to an image that will be used as your avatar. The image should be publicly accessible.",
     "colors": {
@@ -3177,6 +3180,16 @@
         "title": "Start from a template"
       }
     },
+    "widgetGrid": {
+      "column": "column {column} of {columns}",
+      "moveDown": "Move down",
+      "moveUp": "Move up",
+      "narrower": "Narrower",
+      "shorter": "Shorter",
+      "size": "{name}: {width} of {columns} columns wide, {height, plural, one {# row} other {# rows}} high.",
+      "taller": "Taller",
+      "wider": "Wider"
+    },
     "widgetKinds": {
       "activityTimeline": "Activity timeline"
     }
@@ -3345,8 +3358,11 @@
       "previousWeek": "Previous week",
       "truncated": "Showing {shown} of {total} records in this period. Narrow the filters to see the rest."
     },
+    "changeWidth": "Change width",
+    "changeWidthHint": "← → change the width, Enter keeps it, Esc takes it back",
     "collapseColumn": "Collapse column",
     "collapseGroup": "Collapse group {group}",
+    "columnWidth": "{width} px",
     "dragToReorderNamed": "Drag to reorder: {name}",
     "editOption": "Edit option",
     "expandColumn": "Expand {name}",
@@ -3357,8 +3373,8 @@
     "hideEmptyColumns": "Hide empty columns",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
     "noValue": "No value",
+    "resetWidth": "Reset width",
     "resizeColumn": "Resize {column} column",
-    "resizeColumnHelp": "Drag or use arrow keys to resize; double-tap or press Enter to reset.",
     "resizeHint": "Drag to resize. Double-click to reset.",
     "rowActions": "Row actions",
     "selectAllRows": "Select all rows",
@@ -3545,6 +3561,11 @@
     "openapi": "OpenAPI 3.1.0",
     "quickstart": "Quickstart",
     "releases": "Releases",
+    "searchApiLabel": "Search the API",
+    "searchCount": "{count, plural, one {# page found} other {# pages found}}",
+    "searchEmpty": "No page matches your search.",
+    "searchFailed": "The search could not be loaded. Please try again.",
+    "searchLabel": "Search the docs",
     "selfHosting": "Self-hosting",
     "webhooks": "Webhooks"
   },
@@ -4064,6 +4085,7 @@
       "goSettings": "Settings",
       "goWorkspaces": "Switch workspace",
       "openFilters": "Open filters on a list",
+      "openItemMenu": "Open the menu of a column or row",
       "save": "Save the open form or send the message",
       "search": "Search",
       "searchAlias": "Search",
@@ -5743,6 +5765,7 @@
     "empty": "No records yet",
     "emptyDescription": "Create your first record to get started.",
     "enabled": "On",
+    "fieldCount": "{count, plural, one {# field} other {# fields}}",
     "fields": "Fields",
     "fieldSource": {
       "formula": "Formula",

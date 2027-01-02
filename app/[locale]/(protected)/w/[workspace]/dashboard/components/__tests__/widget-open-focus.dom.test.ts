@@ -78,6 +78,7 @@ vi.mock("@/core/stores/root-store.provider", () => {
     layouts: {},
     onLayoutChange: vi.fn(),
     refreshQuery: vi.fn(),
+    setBreakpoint: vi.fn(),
     setItems: vi.fn(),
   };
   const windows = { registerModalStore: vi.fn(), unregisterModalStore: vi.fn() };

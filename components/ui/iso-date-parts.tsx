@@ -86,7 +86,7 @@ export function IsoDatePopover({
         >
           <CalendarIcon className="mr-2 size-4 shrink-0" />
 
-          <span className="truncate flex-1">{text ?? placeholder}</span>
+          <span className={cn("truncate flex-1", text === undefined && "print:invisible")}>{text ?? placeholder}</span>
 
           {onClear && !readOnly && !disabled ? <InputClearButton onClear={onClear} /> : null}
         </Button>

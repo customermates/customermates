@@ -3,7 +3,7 @@ import type { Client } from "pg";
 import { restoreFromTrash, deleteFromTrashPermanently } from "./trash";
 import { presetId } from "../../features/records/crm-preset";
 import { recordChannelsField } from "../../features/records/record-channels";
-import { addChannelsField, addFromConfigure, configureListCard, configureRow, configureTopBar, deleteFromDrawer, deleteSelectedList, followConfigureLink, openConfigure, openConfigureRow, openConfigureTab, openDrawerTab, saveDrawer, saveGeneral, selectConfigureList } from "./configure";
+import { addChannelsField, addFromConfigure, configureListCard, configureRow, configureTopBar, deleteFromDrawer, deleteSelectedList, expectConfigureOverview, followConfigureLink, openConfigure, openConfigureRow, openConfigureTab, openDrawerTab, saveDrawer, saveGeneral, selectConfigureList } from "./configure";
 import { calculationChip, calculationFlow, chooseValueSource, pickFixedValue, pickOption } from "./calculation-flow";
 import { anyWorkspaceUrlPattern, companyPath, companyUrlPattern } from "./app-paths";
 import { expect, test, collectPageErrors } from "./fixtures";
@@ -53,10 +53,12 @@ test("adds contact details as a field, keeps its settings, deletes, restores and
   if (!(await configure.isVisible())) await page.locator("#sidebar-trigger").click();
   await configure.click();
   await expect(page).toHaveURL(companyUrlPattern(companyId, "/configure$"));
-  await expect(
-    page.locator(`[data-configure-graph-field="${presetId(companyId, "capability.identity")}"]`),
-  ).toContainText("Contact details");
-  await page.locator("[data-configure-graph]").getByRole("button", { name: "Contacts", exact: true }).click();
+  await expectConfigureOverview(page);
+  if (!testInfo.project.use.isMobile)
+    await expect(
+      page.locator(`[data-configure-graph-field="${presetId(companyId, "capability.identity")}"]`),
+    ).toContainText("Contact details");
+  await configureListCard(page, "Contacts").click();
   await expect(page.getByRole("heading", { level: 1, name: "Contacts", exact: true })).toBeVisible();
   const general = page.getByRole("region", { name: "General", exact: true });
   await expect(general.getByRole("switch", { name: "Enable channels", exact: true })).toHaveCount(0);

@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 import {
   RecordDetailLayoutStatus,
   RecordDetailPersonalization,
@@ -28,6 +29,7 @@ import { EntityDetailPanels, type EntityDetailPanelLayout } from "@/components/e
 import { useRecordEditorDeletion } from "./use-record-deletion";
 import { RecordActivitiesPanel } from "@/components/activities/record-activities-panel";
 import { recordDisplayName } from "@/features/records/record-display-name";
+import { useLightPaper } from "@/hooks/use-light-paper";
 
 const RecordEditorRecovery = observer(function RecordEditorRecovery({ store }: { store: RecordEditorStore }) {
   const t = useTranslations();
@@ -42,7 +44,7 @@ const RecordEditorRecovery = observer(function RecordEditorRecovery({ store }: {
           ? t("RecordModel.relationships")
           : key);
   return (
-    <div className="px-6 pb-3">
+    <div className="px-6 pb-3 print:hidden">
       <div className="space-y-2 rounded-md border border-border bg-muted/50 p-3 text-sm" role="status">
         {store.refreshRequired && !store.staleChange ? (
           <Button
@@ -133,6 +135,8 @@ const RecordEditorBody = observer(function RecordEditorBody({
     store.setWithUnsavedChangesGuard(true);
   };
   const type = store.type;
+  const onPaper = store.record ? "" : undefined;
+  useLightPaper(store.isOpen && store.record !== null);
 
   const name = store.record
     ? recordDisplayName(store.titleResult, type?.label, t)
@@ -141,7 +145,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
   const notices = (
     <>
       {store.pendingOperationId && (
-        <div className="px-6 pb-3">
+        <div className="px-6 pb-3 print:hidden">
           <RecordOperationProgress
             operationId={store.pendingOperationId}
             onCompleted={store.operationCompleted}
@@ -160,7 +164,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
 
         {notices}
 
-        <div className="relative flex min-h-0 w-full flex-1 flex-col">
+        <div className="relative flex min-h-0 w-full flex-1 flex-col print:block" data-record-paper={onPaper}>
           <EntityDetailPanels
             activities={
               store.record ? (
@@ -175,7 +179,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
               ) : undefined
             }
             details={
-              <div className="p-4 pb-[calc(1rem+var(--unsaved-changes-bar-space,0px))]">
+              <div className="p-4 pb-[calc(1rem+var(--unsaved-changes-bar-space,0px))] print:pb-0">
                 <RecordNameHeading className="mb-4" name={name} placeholder={newName} store={store} />
 
                 <RecordDetailOverview renderEditor={renderEditor} store={store} />
@@ -194,20 +198,24 @@ const RecordEditorBody = observer(function RecordEditorBody({
   return (
     <AppForm id={id} store={store}>
       <AppCard
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none print:block print:overflow-visible"
+        data-record-paper={onPaper}
         data-record-window=""
       >
-        <div className="flex shrink-0 items-start pr-12">
+        <div className="flex shrink-0 items-start pr-12 print:pr-0">
           <AppCardHeader className="min-w-0 flex-1 pr-4! pb-4">
             <RecordNameHeading name={name} placeholder={newName} store={store} />
           </AppCardHeader>
 
           {detailLayout && (
-            <RecordDetailLayoutStatus {...detailLayout} className="mt-5.5 mr-2 min-h-8 min-w-0 justify-end" />
+            <RecordDetailLayoutStatus
+              {...detailLayout}
+              className="mt-5.5 mr-2 min-h-8 min-w-0 justify-end print:hidden"
+            />
           )}
 
           <RecordHeaderActions
-            className="mt-5.5"
+            className="mt-5.5 print:hidden"
             deletion={deletion}
             layout={detailLayout}
             name={name}
@@ -229,10 +237,11 @@ const RecordEditorBody = observer(function RecordEditorBody({
           segments={[
             {
               value: "details",
+              prints: true,
               label: t("EntityDetail.overview"),
               fields: [...store.fields.map((field) => `values.${field.id}`), "assignedUserIds", "identities"],
               content: (
-                <AppCardBody className="space-y-4 overflow-y-auto overscroll-contain pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
+                <AppCardBody className="space-y-4 overflow-y-auto overscroll-contain pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))] print:space-y-0 print:overflow-visible print:pb-0">
                   <RecordDetailOverview renderEditor={renderEditor} store={store} />
                 </AppCardBody>
               ),
@@ -266,7 +275,13 @@ const RecordEditorBody = observer(function RecordEditorBody({
 
 const DRAWER_SEGMENT_KEY = "editor-tab:record-drawer";
 
-type DrawerSegment = { value: string; label: ReactNode; fields?: readonly string[]; content: ReactNode };
+type DrawerSegment = {
+  value: string;
+  label: ReactNode;
+  fields?: readonly string[];
+  prints?: boolean;
+  content: ReactNode;
+};
 
 function readDrawerSegment() {
   try {
@@ -297,7 +312,7 @@ const RecordDrawerSegments = observer(function RecordDrawerSegments({
   if (segments.length < 2) return <div className="flex min-h-0 flex-1 flex-col">{segments[0]?.content}</div>;
   return (
     <SegmentedControl
-      className="min-h-0 flex-1 gap-0"
+      className="min-h-0 flex-1 gap-0 print:block"
       items={segments.map((segment) => ({
         value: segment.value,
         label: segment.label,
@@ -305,7 +320,7 @@ const RecordDrawerSegments = observer(function RecordDrawerSegments({
         invalidLabel: t("EditorTabs.invalid"),
       }))}
       label={label}
-      listClassName="mx-6 mt-4 mb-2 w-auto"
+      listClassName="mx-6 mt-4 mb-2 w-auto print:hidden"
       value={active}
       onValueChange={(next) =>
         store.runAfterChannelDraft(() => {
@@ -315,7 +330,15 @@ const RecordDrawerSegments = observer(function RecordDrawerSegments({
       }
     >
       {segments.map((segment) => (
-        <SegmentedControlPanel key={segment.value} className="m-0 flex min-h-0 flex-1 flex-col" value={segment.value}>
+        <SegmentedControlPanel
+          key={segment.value}
+          className={cn(
+            "m-0 flex min-h-0 flex-1 flex-col",
+            segment.prints ? "print:block print:data-[state=inactive]:block" : "print:hidden",
+          )}
+          forceMount={segment.prints}
+          value={segment.value}
+        >
           {segment.content}
         </SegmentedControlPanel>
       ))}

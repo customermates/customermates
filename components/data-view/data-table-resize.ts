@@ -41,6 +41,8 @@ export function beginColumnResize({
 
 export type ColumnResizeSession = ReturnType<typeof beginColumnResize>;
 
+export type LiveColumnWidth = Pick<ColumnResizeSession, "columnId" | "currentWidth">;
+
 export function updateColumnResize(session: ColumnResizeSession, clientX: number) {
   const delta = clientX - session.startClientX;
   const currentWidth = clampWidth(session.startWidth + delta, session.bounds);

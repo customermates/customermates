@@ -95,6 +95,7 @@ export function EntityDetailPanels({
           FOCUS_EDGE_CLASS,
           selectedPanel === panel.key ? "flex" : "hidden",
           "@6xl/detail:flex @6xl/detail:min-h-0 @6xl/detail:overflow-x-hidden @6xl/detail:overflow-y-auto",
+          panel.key === "details" ? "print:block" : "print:hidden",
         )}
         data-detail-panel={panel.key}
         id={`${id}-${panel.key}-panel`}
@@ -106,15 +107,15 @@ export function EntityDetailPanels({
     ),
   }));
   return (
-    <div className="@container/detail flex min-h-0 w-full flex-1 flex-col">
+    <div className="@container/detail flex min-h-0 w-full flex-1 flex-col print:block print:[container-type:normal]">
       {summary}
 
-      <div className="animate-page-result-in flex min-h-0 w-full flex-1 scroll-pt-12 scroll-pb-[var(--unsaved-changes-bar-space,0px)] flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible">
+      <div className="animate-page-result-in flex min-h-0 w-full flex-1 scroll-pt-12 scroll-pb-[var(--unsaved-changes-bar-space,0px)] flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible print:block print:overflow-visible">
         {hasTabs && (
           <div
             ref={switcherRef}
             data-detail-panel-switcher
-            className="sticky top-0 z-10 bg-background @6xl/detail:hidden"
+            className="sticky top-0 z-10 bg-background @6xl/detail:hidden print:hidden"
           >
             <SegmentedControl
               idPrefix={id}
@@ -133,7 +134,7 @@ export function EntityDetailPanels({
 
         <ResizablePanels
           data-detail-grid
-          className="grid grid-cols-1 contain-[layout] @6xl/detail:flex-1 @6xl/detail:min-h-0 @6xl/detail:grid-cols-[var(--panel-grid-template)]"
+          className="grid grid-cols-1 contain-[layout] @6xl/detail:flex-1 @6xl/detail:min-h-0 @6xl/detail:grid-cols-[var(--panel-grid-template)] print:block print:contain-none"
           defaultTemplate={defaultTemplate}
           handleClassName="hidden @6xl/detail:flex"
           initialSizes={initialPanelSizes}
