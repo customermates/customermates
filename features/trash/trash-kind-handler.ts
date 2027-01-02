@@ -1,3 +1,4 @@
+import type { InteractorFailure } from "@/core/validation/validation.utils";
 import type { Prisma } from "@/generated/prisma";
 import type { TrashItem } from "./trash.repo";
 import type { DroppedViewReferences, TrashKind, TrashRestoreBlocker } from "./trash.schema";
@@ -22,6 +23,7 @@ export interface TrashKindHandler {
   restore(items: TrashItem[]): Promise<TrashKindRestore>;
   restoreInBackground?(items: TrashItem[]): Promise<string>;
   impact(items: TrashItem[]): Promise<TrashKindImpact>;
+  refusal?(items: TrashItem[]): Promise<InteractorFailure | null>;
   dependents?(items: TrashItem[]): Promise<string[]>;
   purge(items: TrashItem[], actorId: string | null, companyId: string): Promise<void>;
 }

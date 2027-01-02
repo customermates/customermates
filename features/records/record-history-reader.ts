@@ -101,6 +101,7 @@ export class RecordHistoryReader {
       links: payload.links.filter((link) =>
         [link.source, link.target].every((ref) => accessible.has(recordReferenceKey(ref))),
       ),
+      ...(payload.confirmation ? { confirmation: payload.confirmation } : {}),
       related: [],
     };
   }

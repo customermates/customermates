@@ -40,11 +40,14 @@ const OPTIONS: MeetingOptions = {
   blockedReason: null,
 };
 
+const request = vi.fn();
+
 async function started() {
   const store = new ScheduleMeetingModalStore({
     appMode: "cloud",
     registerModalStore: vi.fn(),
     localeStore: { getTranslation: (key: string) => key },
+    passkeyConfirmationStore: { request },
     recordWorkspaceStore: { invalidate: vi.fn() },
   } as unknown as RootStore);
   store.start({ record: COMPANY, title: "Meeting with Example Ltd", date: "2026-11-26", timeZone: "Europe/Berlin" });
@@ -82,5 +85,27 @@ describe("a meeting started from a record", () => {
     expect(actions.scheduleMeetingAction).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ attendees: [{ email: "alan@example.com" }], sendInvites: true }),
     );
+  });
+
+  it("sends the same meeting again after the confirmation, and only once when the person cancels", async () => {
+    const asks = { ok: false, error: { errors: [] }, code: "recordConfirmationRequired" };
+    const store = await started();
+
+    actions.scheduleMeetingAction.mockResolvedValue(asks);
+    request.mockResolvedValue(false);
+    await store.onSubmit();
+    expect(actions.scheduleMeetingAction).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledExactlyOnceWith("createFollowUp");
+    expect(store.isOpen).toBe(true);
+
+    actions.scheduleMeetingAction.mockClear();
+    actions.scheduleMeetingAction
+      .mockResolvedValueOnce(asks)
+      .mockResolvedValueOnce({ ok: true, data: { warnings: [] } });
+    request.mockResolvedValue(true);
+    await store.onSubmit();
+    const [[first], [second]] = actions.scheduleMeetingAction.mock.calls;
+    expect(second).toEqual(first);
+    expect(store.isOpen).toBe(false);
   });
 });

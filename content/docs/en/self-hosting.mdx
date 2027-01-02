@@ -108,7 +108,7 @@ A request that arrives under another host name, IP address or port still gets ad
 
 Three addresses the app shows you to copy use the address the browser opened the app with instead: the **Invitation link** on the **Share link** tab of **Invite members**, the MCP address under **Quick connections**, and links from **Copy link** on a saved view. Copy them from a browser that uses the public address.
 
-When you change the domain or `APP_PORT`, update `BASE_URL` as well and run `docker compose up -d`. With an `https://` address, sign-in cookies are marked Secure, so the app must then be opened through HTTPS.
+When you change the domain or `APP_PORT`, update `BASE_URL` as well and run `docker compose up -d`. With an `https://` address, sign-in cookies are marked Secure, so the app must then be opened through HTTPS. [Passkeys](/docs/app-profile#passkeys) work only when `BASE_URL` has `https://` and a host name, or is `http://localhost`, and people open the app at that address; browsers refuse them over plain HTTP and at an IP address.
 
 ## How do I put Customermates behind a reverse proxy with HTTPS? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

@@ -128,7 +128,7 @@ Eine echte Datensatzänderung enthält außerdem Zuweisungen, Identitäten, Änd
 
 ## Geänderte Felder in `data.record.fields` [#the-changes-object]
 
-`data.record.fields` listet geänderte Felder mit Werten für `before` und `after`; `data.record.links`, `data.record.assignments` und `data.record.identities` beschreiben weitere geänderte Verbindungen. `data.record.beforeVersion` und `data.record.afterVersion` bezeichnen die Datensatzversionen. Ein fehlender oder eingeschränkter Wert ist nicht dasselbe wie 0.
+`data.record.fields` listet geänderte Felder mit Werten für `before` und `after`; `data.record.links`, `data.record.assignments` und `data.record.identities` beschreiben weitere geänderte Verbindungen. `data.record.beforeVersion` und `data.record.afterVersion` bezeichnen die Datensatzversionen. Ein fehlender oder eingeschränkter Wert ist nicht dasselbe wie 0. `data.record.confirmation` ist nur enthalten, wenn jemand [die Änderung in der App mit einem Passkey bestätigt hat](/docs/app-company#confirm-with-a-passkey), und trägt `at`, `userId`, `passkeyId` und `fieldIds`.
 
 Änderungen ohne Wirkung erzeugen kein `record.updated`-Ereignis. Änderungen am Datenmodell können gespeicherte Werte vieler Datensätze neu berechnen. Diese Konfigurationsänderungen bleiben im Datensatzverlauf, erzeugen aber keine Webhook-Zustellung je Datensatz und starten keine geplante Automatisierung. Eine spätere Änderung durch einen Benutzer oder die API erzeugt ihr übliches Ereignis. Der Payload wird bei der Zustellung gemäß den aktuellen Datensatz- und Berechnungsfeldrechten des Webhook-Eigentümers redigiert.
 

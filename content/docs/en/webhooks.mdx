@@ -128,7 +128,7 @@ A real record change also carries assignments, identities, link changes and rela
 
 ## Changed fields in `data.record.fields` [#the-changes-object]
 
-`data.record.fields` lists changed fields with `before` and `after` values; `data.record.links`, `data.record.assignments` and `data.record.identities` describe other changed connections. `data.record.beforeVersion` and `data.record.afterVersion` identify the record versions. A missing or restricted field is not the same as zero.
+`data.record.fields` lists changed fields with `before` and `after` values; `data.record.links`, `data.record.assignments` and `data.record.identities` describe other changed connections. `data.record.beforeVersion` and `data.record.afterVersion` identify the record versions. A missing or restricted field is not the same as zero. `data.record.confirmation` is there only when a person [confirmed the change in the app with a passkey](/docs/app-company#confirm-with-a-passkey); it carries `at`, `userId`, `passkeyId` and `fieldIds`.
 
 Updates that change nothing produce no `record.updated` event. Data model changes may recalculate stored values on many records; those configuration backfills remain in record history but do not produce per-record webhook deliveries or start scheduled automations. A later user or API edit to a record produces its usual event. The payload is redacted by the webhook owner's current record and calculated-field access at delivery time.
 

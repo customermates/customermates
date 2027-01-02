@@ -2,7 +2,8 @@ import { failureUnwindCause, unwindFailure } from "@/core/validation/failure-unw
 import type { RecordRevisionChange } from "./record-revision.schema";
 
 import type { ConfigurationChange, ConfigurationPreview } from "./configuration.schema";
-import type { RecordModel } from "./record-model.schema";
+import type { RecordField, RecordModel } from "./record-model.schema";
+import type { RecordConfirmationRepo } from "@/features/record-confirmation/record-confirmation.repo";
 import type { ConfigurationConsumerCleanup, RecordDefinitionDeletion, RecordRepo } from "./record.repo";
 import type { RecordAccess } from "./record-access";
 import type { DroppedViewReferences } from "@/features/trash/trash.schema";
@@ -63,8 +64,15 @@ export function canConfigureRecords(input: ConfigurationChange, policy: RecordAc
   );
 }
 
+function selectableOptions(field: RecordField | undefined): RecordField["options"] {
+  return field?.valueType === "select" && field.behavior.kind === "input" ? field.options : [];
+}
+
 export class RecordConfigurationService extends UserAccessor {
-  constructor(private records: RecordRepo) {
+  constructor(
+    private records: RecordRepo,
+    private confirmations?: Pick<RecordConfirmationRepo, "findConfirmationRules">,
+  ) {
     super();
   }
 
@@ -133,6 +141,7 @@ export class RecordConfigurationService extends UserAccessor {
       throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
     if (lifecycle?.removed?.channelTypeIds.some((typeId) => !policy.isAdmin && !policy.allowed(typeId, "readAll")))
       throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");
+    await this.keepProtectedChoices(current, model);
     const deletedTypeIds = new Set(
       lifecycle?.deletedTargets.filter((target) => target.kind === "type").map((target) => target.id),
     );
@@ -381,5 +390,30 @@ export class RecordConfigurationService extends UserAccessor {
         ...(lifecycle ? { deletion: { blockers, cleaned, removed: deletion } } : {}),
       },
     };
+  }
+
+  private async keepProtectedChoices(current: RecordModel, model: RecordModel) {
+    const changed = current.fields.flatMap((field) => {
+      const next = model.fields.find((candidate) => candidate.id === field.id);
+      const labels = new Map(selectableOptions(next).map(({ id, label }) => [id, label]));
+      return selectableOptions(field)
+        .filter((option) => labels.get(option.id) !== option.label)
+        .map((option) => ({ field, option }));
+    });
+    if (!changed.length || !this.confirmations) return;
+
+    const rules = await this.confirmations.findConfirmationRules();
+    const refused = changed.find(({ field, option }) =>
+      rules.some((rule) => rule.fieldId === field.id && rule.optionId === option.id),
+    );
+    if (!refused) return;
+    const { field, option } = refused;
+    const inTrash = field.archived || current.types.some((type) => type.id === field.typeId && type.archived);
+    throw unwindFailure(
+      inTrash ? CustomErrorCode.recordConfirmationProtectsTrash : CustomErrorCode.recordConfirmationProtectsChoice,
+      "conflict",
+      [],
+      { field: field.label, value: option.label },
+    );
   }
 }

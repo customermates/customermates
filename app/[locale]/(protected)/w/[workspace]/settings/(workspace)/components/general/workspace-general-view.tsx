@@ -4,6 +4,7 @@ import type { WorkspaceLeaveRefusal } from "@/features/workspace/member-removal-
 import type { WorkspaceDeleteRefusal } from "@/features/workspace/workspace-deletion-refusal";
 import type { WorkspaceSummary } from "@/features/workspace/workspace.schema";
 import type { PublicLinkSettings } from "@/features/public-link/public-link-settings.schema";
+import type { RecordConfirmationSettings } from "@/features/record-confirmation/record-confirmation.schema";
 import type { WorkspaceBrand } from "@/features/workspace-brand/workspace-brand.schema";
 
 import { observer } from "mobx-react-lite";
@@ -26,17 +27,20 @@ import { workspaceDisplayName } from "@/features/workspace/workspace-display-nam
 import { BrandingSetting } from "./branding-setting";
 import { LeaveOrDeleteSetting } from "./leave-or-delete-setting";
 import { PublicLinksSetting } from "./public-links-setting";
+import { RecordConfirmationSetting } from "./record-confirmation-setting";
 
 type Props = {
   brand?: WorkspaceBrand | null;
+  confirmation?: RecordConfirmationSettings | null;
   deleteRefusal: WorkspaceDeleteRefusal | null;
   leaveRefusal: WorkspaceLeaveRefusal | null;
+  needsPasskeys?: boolean;
   publicLinks?: PublicLinkSettings | null;
   workspace: WorkspaceSummary;
 };
 
 const WorkspaceGeneralViewContent = observer((props: Props) => {
-  const { brand, deleteRefusal, leaveRefusal, publicLinks, workspace } = props;
+  const { brand, confirmation, deleteRefusal, leaveRefusal, needsPasskeys, publicLinks, workspace } = props;
   const t = useTranslations();
   const { appMode, workspaceGeneralStore: store, workspacesStore } = useRootStore();
 
@@ -131,6 +135,10 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
 
         <UnsavedChangesBar anchorScope="settings-general" editable={editable} placement="sticky" store={store} />
       </AppForm>
+
+      {confirmation && !demo ? (
+        <RecordConfirmationSetting editable={editable} initial={confirmation} needsPasskeys={needsPasskeys} />
+      ) : null}
 
       {demo ? null : (
         <LeaveOrDeleteSetting

@@ -200,6 +200,18 @@ Click [New webhook](app:settings/webhooks?focus=add), or a row to edit. The dial
 
 [Webhook log](app:settings/webhook-deliveries), below **Webhooks** and **Incoming webhooks** in the settings navigation, lists one row per delivery, newest first, with **URL**, **Event**, **Record**, **Status**, **Status code** and **Created at**. Click a row for **Event details**: status (**Pending**, **Sending**, **Delivered** or **Failed**), status code, response message and payload. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record. **Resend** (only for record events, once the delivery is delivered or failed and no further attempt is planned; **API & Webhooks** **Create**) creates a new delivery with the webhook's current URL, secret, headers and body template. The event is read again with the current access of the **Record access owner**, and only that member or an admin can resend it; other events are resent over MCP or REST, see [Webhooks](/docs/webhooks#how-do-i-resend-a-delivery).
 
+## How do I require a confirmation before a record takes a value? [#confirm-with-a-passkey]
+
+Some values start something you cannot take back, for example a status that says a quote or an email may be sent. For such a value, your workspace can ask for a passkey: under **Confirm with a passkey** in [General](app:settings/general), click **Protect a value** and choose the list, the single-choice field and the value. This needs **Company** **Edit** and two [passkeys in your own profile](/docs/app-profile#passkeys). It is off until you protect a first value.
+
+Whoever then sets this value in the app confirms with a passkey, at most once every 15 minutes in the same browser. This applies to a new record, a change and a change of several records at once. A record that already has the value is not asked about again. Members without a passkey are asked to add one first.
+
+To take the protection away again, click **Remove** next to the value. This needs **Company** **Edit** and the same confirmation; one passkey is enough. If you no longer have one, sign in again and [add a new one](/docs/app-profile#passkeys) first.
+
+Once a value has been confirmed, the history of the record shows **confirmed with a passkey** with the person and the time. Over the REST API and MCP, the same history entry carries `changes.confirmation` with `at`, `userId`, `passkeyId` and `fieldIds`.
+
+The API, connected AI apps, imports, forms, incoming webhooks and automations can still set the value, but they can neither confirm nor add this mark. So if a program acts on the value, let it check `changes.confirmation` first. Adding and removing a protected value is recorded in [Audit log](app:settings/activity).
+
 ## Where is the currency set? [#where-is-the-currency-set]
 
 There is no workspace currency: every money field carries its own. Open [Data model](app:configure), open the list and the money field, and pick **Currency**. The AI workspace setup creates money fields in the usual currency of your display language (USD for English, EUR for every other language); a money field you add yourself starts in EUR. Changing a field's currency does not convert stored amounts, and totals that mix currencies show a currency mismatch instead of a sum. Configuring fields needs **Data model** **Edit**.

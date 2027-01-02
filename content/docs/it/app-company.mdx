@@ -200,6 +200,18 @@ Clicca su [Nuovo webhook](app:settings/webhooks?focus=add), oppure su una riga p
 
 [Log dei webhook](app:settings/webhook-deliveries), sotto **Webhook** e **Webhook in entrata** nella navigazione delle impostazioni, elenca una riga per consegna, dalla più recente, con **URL**, **Evento**, **Record**, **Stato**, **Codice di stato** e **Creato il**. Un clic su una riga mostra **Dettagli dell'evento**: stato (**In attesa**, **Invio in corso**, **Consegnato** o **Non riuscito**), codice di stato, messaggio di risposta e payload. Il payload di un evento su un record viene riletto con l’accesso attuale: i valori che non puoi leggere compaiono come riservati, e il payload resta vuoto quando non puoi leggere il record. **Invia di nuovo** (solo per gli eventi sui record, quando la consegna è riuscita o non riuscita e non è previsto un altro tentativo; **Crea** su **API e webhook**) crea una nuova consegna con l’URL, il segreto, le intestazioni e il modello del corpo attuali del webhook. L’evento viene riletto con l’accesso attuale del **Membro di cui usare i permessi**, e solo quel membro o un amministratore può inviarlo di nuovo; gli altri eventi si inviano di nuovo via MCP o REST, vedi [Webhook](/docs/webhooks#how-do-i-resend-a-delivery).
 
+## Come richiedo una conferma prima che un record assuma un valore? [#confirm-with-a-passkey]
+
+Alcuni valori avviano qualcosa che non si può annullare, per esempio uno stato che indica che un preventivo o un’e-mail può essere inviata. Per un valore così, il tuo spazio di lavoro può chiedere una passkey: in **Conferma con una passkey** di [Generale](app:settings/general), fai clic su **Proteggi un valore** e scegli la lista, il campo a scelta singola e il valore. Servono **Modifica** su **Azienda** e due [passkey nel tuo profilo](/docs/app-profile#passkeys). La funzione è disattivata finché non proteggi un primo valore.
+
+Chi poi imposta questo valore nell’app lo conferma con una passkey, al massimo una volta ogni 15 minuti nello stesso browser. Vale per un nuovo record, per una modifica e per la modifica di più record insieme. Se un record ha già il valore, la domanda non viene ripetuta. Ai membri senza passkey viene chiesto di aggiungerne prima una.
+
+Per togliere di nuovo la protezione, fai clic su **Rimuovi** accanto al valore. Servono **Modifica** su **Azienda** e la stessa conferma; basta una passkey. Se non ne hai più nessuna, accedi di nuovo e [aggiungine prima una nuova](/docs/app-profile#passkeys).
+
+Quando un valore è stato confermato, la cronologia del record mostra **confermato con passkey** con la persona e l’ora. Con l’API REST e MCP, la stessa voce contiene `changes.confirmation` con `at`, `userId`, `passkeyId` e `fieldIds`.
+
+L’API, le app di IA collegate, le importazioni, i moduli, i webhook in entrata e le automazioni possono ancora impostare il valore, ma non possono confermare né aggiungere questo segno. Se quindi un programma reagisce al valore, fagli prima controllare `changes.confirmation`. L’aggiunta e la rimozione di un valore protetto si trovano nel [Registro attività](app:settings/activity).
+
 ## Dove si imposta la valuta? [#where-is-the-currency-set]
 
 Non esiste una valuta dello spazio di lavoro: ogni campo denaro ha la propria. Apri [Modello dati](app:configure), apri la lista e il campo denaro e scegli **Valuta**. La configurazione IA dello spazio di lavoro crea i campi denaro nella valuta abituale della tua lingua (USD per l’inglese, EUR per le altre lingue); un campo denaro aggiunto da te parte in EUR. Cambiare la valuta di un campo non converte gli importi salvati, e i totali che mescolano valute mostrano una discordanza di valuta invece di una somma. Configurare i campi richiede **Modifica** su **Modello dati**.

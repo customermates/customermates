@@ -1,7 +1,7 @@
 import { currentCausation } from "@/core/decorators/causation-context";
 import type { TenantUser } from "@/features/user/user.schema";
 import type { EventVia } from "@/core/types/event-via";
-import type { RecordEventPayload, RecordOperationCause } from "./record-event.schema";
+import type { RecordConfirmation, RecordEventPayload, RecordOperationCause } from "./record-event.schema";
 
 import { z } from "zod";
 
@@ -34,7 +34,8 @@ export function recordCauseBy(user: Pick<TenantUser, "via">, cause: RecordOperat
 export function splitRecordCause(cause: RecordOperationCause): {
   cause: RecordEventPayload["cause"];
   via: EventVia | null;
+  confirmation: RecordConfirmation | undefined;
 } {
-  const { via, ...stored } = cause;
-  return { cause: stored, via: via ?? null };
+  const { via, confirmation, ...stored } = cause;
+  return { cause: stored, via: via ?? null, confirmation };
 }

@@ -1,3 +1,4 @@
+import type { InteractorFailure } from "@/core/validation/validation.utils";
 import type { TrashItem } from "./trash.repo";
 import type { TrashKindHandler } from "./trash-kind-handler";
 import type { TrashDeletionPreview } from "./trash.schema";
@@ -17,6 +18,17 @@ export function itemsByHandler(handlers: TrashKindHandler[], items: TrashItem[])
     .sort((left, right) => left.restoreOrder - right.restoreOrder)
     .map((handler) => ({ handler, items: items.filter((item) => handler.kinds.includes(item.kind)) }))
     .filter((group) => group.items.length);
+}
+
+export async function trashDeletionRefusal(
+  handlers: TrashKindHandler[],
+  items: TrashItem[],
+): Promise<InteractorFailure | null> {
+  for (const group of itemsByHandler(handlers, items)) {
+    const refusal = await group.handler.refusal?.(group.items);
+    if (refusal) return refusal;
+  }
+  return null;
 }
 
 export async function trashDeletionPreview(

@@ -20,6 +20,7 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { MINUTE_MS } from "@/core/utils/date";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 import { zonedDate, zonedDayStart, zonedInstant, zonedParts } from "@/features/record-calendar/zoned-time";
 import { addCalendarDays } from "@/features/record-calendar/calendar-date";
 
@@ -360,7 +361,7 @@ export class ScheduleMeetingModalStore extends BaseModalStore<ScheduleMeetingFor
     let created = false;
     try {
       const { form } = this;
-      const result = await scheduleMeetingAction({
+      const input = {
         calendarId: form.calendarId || undefined,
         title: form.title,
         description: form.description || undefined,
@@ -375,7 +376,14 @@ export class ScheduleMeetingModalStore extends BaseModalStore<ScheduleMeetingFor
         ...(form.followUpTypeId && form.followUpDateFieldId
           ? { followUp: { typeId: form.followUpTypeId, dateFieldId: form.followUpDateFieldId } }
           : {}),
-      });
+      };
+      let result = await scheduleMeetingAction(input);
+      if (
+        !result.ok &&
+        result.code === CustomErrorCode.recordConfirmationRequired &&
+        (await this.rootStore.passkeyConfirmationStore.request("createFollowUp"))
+      )
+        result = await scheduleMeetingAction(input);
       if (!result.ok) {
         this.setError(result.error as never);
         return;

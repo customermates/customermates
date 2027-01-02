@@ -34,6 +34,10 @@ const SYSTEM_ACTIVITY_AUDIT_EVENTS = [
   DomainEvent.PUBLIC_LINK_REVOKED,
   DomainEvent.PUBLIC_LINKS_ALLOWED,
   DomainEvent.PUBLIC_LINKS_BLOCKED,
+  DomainEvent.PASSKEY_CREATED,
+  DomainEvent.PASSKEY_DELETED,
+  DomainEvent.RECORD_CONFIRMATION_CREATED,
+  DomainEvent.RECORD_CONFIRMATION_DELETED,
 ] as const;
 
 const WIKI_ACTIVITY_AUDIT_EVENTS = WIKI_PAGE_AUDIT_EVENTS;
@@ -65,6 +69,8 @@ const SUBJECT_LABELS: Record<(typeof NAMED_ACTIVITY_SUBJECT_KINDS)[number], z.Zo
   role: NamedSchema,
   routine: NamedSchema,
   public_link: NamedSchema,
+  passkey: NamedSchema,
+  record_confirmation: NamedSchema,
   webhook: z.object({ url: z.string() }).transform((webhook) => webhook.url),
   wiki_page: z.object({ title: z.string() }).transform((page) => page.title),
   connected_account: z

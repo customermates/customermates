@@ -73,6 +73,13 @@ describe("reporting a Trash item that could not be purged", () => {
     });
   });
 
+  it("reports nothing for an item that stays because a choice in it is protected", async () => {
+    const { trash, handler } = setup(unwindFailure(CustomErrorCode.recordConfirmationProtectsTrash, "conflict"));
+
+    expect(await purgeTrashItems(trash, [handler], [item], scope)).toMatchObject({ failedItemIds: ["item-1"] });
+    expect(captureException).not.toHaveBeenCalled();
+  });
+
   it("reports any other failure as an error without a reason", async () => {
     const failure = new Error("connection lost");
     const { trash, handler } = setup(failure);

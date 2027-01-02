@@ -762,8 +762,10 @@ async function revokeUnprovenAccess(
   const sessions = await prisma.authSession.deleteMany({
     where: { userId, ...(options.keepSessionId ? { id: { not: options.keepSessionId } } : {}) },
   });
+  const { getPasskeyRepo } = await import("@/core/di");
+  const passkeys = await getPasskeyRepo().deletePasskeysOfLogin(userId);
 
-  return accounts.count + sessions.count + (await revokeUnprovenIntegrations(userId));
+  return accounts.count + sessions.count + passkeys + (await revokeUnprovenIntegrations(userId));
 }
 
 async function revokeUnprovenIntegrations(userId: string): Promise<number> {

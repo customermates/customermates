@@ -5,6 +5,7 @@ import type { GetRecordModelInteractor } from "@/features/records/get-record-mod
 import type { MutateRecordInteractor } from "@/features/records/mutate-record.interactor";
 import type { PersonLookup, RecordLink } from "@/features/records/person-lookup";
 import type { RecordIdentityInput } from "@/features/records/record-identity.schema";
+import type { MutateRecordInput } from "@/features/records/record-query.schema";
 import type {
   CalculatedValue,
   RecordDto,
@@ -26,8 +27,16 @@ const LINKED_RECORD_READ_LIMIT = 20;
 export type RecordPorts = {
   model: Pick<GetRecordModelInteractor, "invoke">;
   read: Pick<GetRecordInteractor, "invoke">;
-  mutate: Pick<MutateRecordInteractor, "invoke">;
+  mutate: Pick<MutateRecordInteractor, "invoke" | "asksForConfirmation">;
   people: PersonLookup;
+};
+
+type MeetingAction = {
+  target: MeetingActionTarget;
+  title: string;
+  startsAt: Date;
+  timeZone: string;
+  links: RecordRef[];
 };
 
 function titleText(title: CalculatedValue | undefined): string | null {
@@ -59,6 +68,26 @@ function personLink(
   if (!person?.relationshipId) return [];
   const direction = linkDirection(model, { typeId: person.ref.typeId, relationshipId: person.relationshipId }, typeId);
   return direction ? [{ relationId: person.relationshipId, direction, record: person.ref }] : [];
+}
+
+function createChange(
+  model: RecordModelView,
+  typeId: string,
+  fields: AnswerAssignment[],
+  links: RecordLink[],
+  identities: RecordIdentityInput[] = [],
+): MutateRecordInput {
+  return {
+    expectedRevision: model.revision,
+    idempotencyKey: randomUUID(),
+    mutation: {
+      action: "create",
+      typeId,
+      fields,
+      ...(links.length ? { links } : {}),
+      ...(identities.length ? { identities } : {}),
+    },
+  };
 }
 
 export class MeetingRecordService {
@@ -150,13 +179,17 @@ export class MeetingRecordService {
       });
   }
 
-  async createAction(input: {
-    target: MeetingActionTarget;
-    title: string;
-    startsAt: Date;
-    timeZone: string;
-    links: RecordRef[];
-  }): Promise<RecordRef | null> {
+  async createAction(input: MeetingAction): Promise<RecordRef | null> {
+    const change = await this.actionChange(input);
+    return change && this.create(change);
+  }
+
+  async actionAsksForConfirmation(input: MeetingAction): Promise<boolean> {
+    const change = await this.actionChange(input);
+    return change !== null && this.ports.mutate.asksForConfirmation(change.mutation);
+  }
+
+  private async actionChange(input: MeetingAction): Promise<MutateRecordInput | null> {
     const model = await this.loadModel();
     const type = model?.types.find((item) => item.id === input.target.typeId && !item.archived);
     const date = model?.fields.find(
@@ -175,7 +208,7 @@ export class MeetingRecordService {
           : null;
     if (!dateValue) return null;
 
-    return this.create(
+    return createChange(
       model,
       input.target.typeId,
       [
@@ -237,7 +270,9 @@ export class MeetingRecordService {
     for (const answer of input.answers)
       if (!fields.some((entry) => entry.fieldId === answer.fieldId)) fields.push(answer);
 
-    return this.create(model, type.id, fields, personLink(model, type.id, input.person), input.identities);
+    return this.create(
+      createChange(model, type.id, fields, personLink(model, type.id, input.person), input.identities),
+    );
   }
 
   async moveBookingRecord(input: {
@@ -274,24 +309,8 @@ export class MeetingRecordService {
     return result.ok && result.data.status === "completed";
   }
 
-  private async create(
-    model: RecordModelView,
-    typeId: string,
-    fields: AnswerAssignment[],
-    links: RecordLink[],
-    identities: RecordIdentityInput[] = [],
-  ): Promise<RecordRef | null> {
-    const result = await this.ports.mutate.invoke({
-      expectedRevision: model.revision,
-      idempotencyKey: randomUUID(),
-      mutation: {
-        action: "create",
-        typeId,
-        fields,
-        ...(links.length ? { links } : {}),
-        ...(identities.length ? { identities } : {}),
-      },
-    });
+  private async create(change: MutateRecordInput): Promise<RecordRef | null> {
+    const result = await this.ports.mutate.invoke(change);
     return result.ok && result.data.status === "completed" ? (result.data.refs[0] ?? null) : null;
   }
 }

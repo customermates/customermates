@@ -108,7 +108,7 @@ Customermates buduje z `BASE_URL` te adresy:
 
 Trzy adresy, które aplikacja pokazuje do skopiowania, używają zamiast tego adresu, pod którym przeglądarka otworzyła aplikację: **Link zaproszenia** na karcie **Udostępnij link** w oknie **Zaproś członków**, adres MCP w sekcji **Szybkie połączenia** oraz linki z **Kopiuj link** w zapisanym widoku. Kopiuj je z przeglądarki, która używa adresu publicznego.
 
-Gdy zmieniasz domenę lub `APP_PORT`, zaktualizuj też `BASE_URL` i uruchom `docker compose up -d`. Przy adresie `https://` ciasteczka logowania są oznaczone jako Secure, więc aplikację trzeba wtedy otwierać przez HTTPS.
+Gdy zmieniasz domenę lub `APP_PORT`, zaktualizuj też `BASE_URL` i uruchom `docker compose up -d`. Przy adresie `https://` ciasteczka logowania są oznaczone jako Secure, więc aplikację trzeba wtedy otwierać przez HTTPS. [Klucze dostępu](/docs/app-profile#passkeys) działają tylko wtedy, gdy `BASE_URL` ma `https://` i nazwę hosta albo jest równy `http://localhost`, a aplikacja jest otwierana pod tym adresem; przez zwykłe HTTP i pod adresem IP przeglądarki je odrzucają.
 
 ## Jak umieścić Customermates za reverse proxy z HTTPS? [#how-do-i-put-customermates-behind-a-reverse-proxy-with-https]
 

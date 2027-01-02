@@ -24,6 +24,8 @@ const AUTH_MODELS = new Set([
   "OauthApplication",
   "OauthAccessToken",
   "OauthConsent",
+  "Passkey",
+  "PasskeySession",
 ]);
 
 type WhereScope = "unchecked" | "companyIdColumn" | "companyIdColumnOrCompoundKey";

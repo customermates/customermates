@@ -26,6 +26,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { useProtectedEnhancementsAllowed } from "@/app/components/navigation/protected-enhancements-context";
 import { GlobalKeyboardShortcuts } from "@/app/components/keyboard-shortcuts/global-keyboard-shortcuts";
 import { KeyboardShortcutsDialog } from "@/app/components/keyboard-shortcuts/keyboard-shortcuts-dialog";
+import { PasskeyConfirmationDialog } from "@/app/components/passkeys/passkey-confirmation-dialog";
 import { ViewPicker } from "@/components/data-view/views/view-picker";
 import { CreateWorkspaceModal } from "@/app/components/workspaces/create-workspace-modal";
 import { ScheduleMeetingModal } from "@/app/components/schedule-meeting/schedule-meeting-modal";
@@ -79,6 +80,8 @@ export function ProtectedShell({ children }: { children: React.ReactNode }) {
       {protectedEnhancementsAllowed ? (
         <>
           <DeleteConfirmationModal />
+
+          <PasskeyConfirmationDialog />
 
           <NavigationGuardModal />
 

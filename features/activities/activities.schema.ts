@@ -52,6 +52,8 @@ export const NAMED_ACTIVITY_SUBJECT_KINDS = [
   "connected_account",
   "wiki_page",
   "public_link",
+  "passkey",
+  "record_confirmation",
 ] as const;
 
 const ActivitySubjectSchema = z.union([

@@ -2099,6 +2099,11 @@
       "operatorCreditPrecision": "Use at most one decimal place for the credit adjustment.",
       "operatorTrialEndRequired": "A trial end date cannot be removed, only moved. Clearing it would leave the workspace on a trial that never expires.",
       "operatorUnavailable": "The requested correction is not available for the current account configuration.",
+      "passkeyFreshSignInRequired": "Sign in again first. You can add or remove passkeys only within 15 minutes of signing in.",
+      "passkeyLimitReached": "You can have at most {limit} passkeys. Remove one you no longer use.",
+      "passkeyNotAccepted": "The passkey was not accepted. Try again.",
+      "passkeyNotFound": "This passkey no longer exists. Reload the page.",
+      "passkeyWrongAddress": "Passkeys do not work at this address. They need HTTPS and the host name this app is set up with; an IP address does not work.",
       "passwordGuessable": "This password is easy to guess. Choose one that is not a common password and does not contain your email address.",
       "passwordInvalid": "Password must be between 8 and 128 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
       "passwordMismatch": "Passwords must match.",
@@ -2120,6 +2125,13 @@
       "recordAddressRegionInvalid": "In {field}, {region} is not a region of the chosen country.",
       "recordCalculationBudget": "This change requires a background recalculation.",
       "recordConfigurationInvalid": "Review the fields and relationships in this configuration.",
+      "recordConfirmationChoiceNotFound": "This value is not available. Reload the page and choose it again.",
+      "recordConfirmationExists": "This value already needs a passkey.",
+      "recordConfirmationLimitReached": "A workspace can protect at most {limit} values with a passkey.",
+      "recordConfirmationProtectsChoice": "Not changed: a passkey protects the value “{value}” of the field “{field}”. First remove this protection in the settings under General.",
+      "recordConfirmationProtectsTrash": "Stays in Trash: a passkey protects the value “{value}” of the field “{field}”. First remove this protection in the settings under General.",
+      "recordConfirmationRequired": "Not saved: confirm this with a passkey first.",
+      "recordConfirmationTwoPasskeys": "Add two passkeys to your profile first, ideally on two devices. Then you can still confirm changes if you lose one.",
       "recordDateInvalid": "Enter a valid date.",
       "recordDateRangeInvalid": "Enter a valid range whose end is not before its start.",
       "recordDependencies": "Update the dependent fields, views, widgets, or bindings first.",
@@ -2349,6 +2361,10 @@
           "read": "Workspace viewed"
         }
       },
+      "passkey": {
+        "created": "Passkey added",
+        "deleted": "Passkey removed"
+      },
       "public_link": {
         "allowed": "Public links allowed",
         "blocked": "Public links switched off",
@@ -2361,6 +2377,10 @@
         "deletedPermanently": "Record deleted permanently",
         "restored": "Record restored",
         "updated": "Record updated"
+      },
+      "record_confirmation": {
+        "created": "Confirmation with a passkey switched on",
+        "deleted": "Confirmation with a passkey switched off"
       },
       "record_grants": {
         "updated": "Record access changed"
@@ -3654,6 +3674,9 @@
     "unpinField": "Unpin {field} from the overview"
   },
   "EntityTimeline": {
+    "confirmation": "Confirmation",
+    "confirmationDetail": "Confirmed with a passkey by {name}, {time}",
+    "confirmedWithPasskey": "confirmed with a passkey",
     "detailDescription": "Activity details and related record context.",
     "error": "Activity could not be loaded.",
     "loadOlder": "Load older",
@@ -4961,6 +4984,38 @@
   "PageState": {
     "loading": "Loading page"
   },
+  "Passkeys": {
+    "add": "Add a passkey",
+    "addConfirm": "Continue",
+    "addDescription": "Your device asks for your fingerprint, your face or its PIN. None of that leaves the device.",
+    "added": "Passkey added",
+    "addHint": "On this device, your phone or a security key",
+    "confirmation": {
+      "confirm": "Confirm with passkey",
+      "description": "This workspace asks for a passkey before a record takes this value. Your confirmation counts for 15 minutes in this browser.",
+      "followUpDescription": "This workspace asks for a passkey before a follow-up is created in this list. Your confirmation counts for 15 minutes in this browser.",
+      "followUpNoPasskey": "This workspace asks for a passkey before a follow-up is created in this list, and you have none yet. Add one in your profile, then schedule the meeting again.",
+      "noPasskey": "This workspace asks for a passkey before a record takes this value, and you have none yet. Add one in your profile, then choose the value again.",
+      "openProfile": "Open Profile & preferences",
+      "removeDescription": "This workspace asks for a passkey before a protection is removed. Your confirmation counts for 15 minutes in this browser.",
+      "removeNoPasskey": "This workspace asks for a passkey before a protection is removed, and you have none yet. Add one in your profile, then remove the protection again.",
+      "title": "Confirm this change"
+    },
+    "description": "Confirm important changes with your fingerprint, your face or your device PIN. You sign in as before.",
+    "detail": "added {since}",
+    "detailUsed": "added {since} · last used {used}",
+    "empty": "You have no passkey yet. Add two, so you can still confirm changes if you lose a device.",
+    "freshSignIn": "Sign in again to add or remove a passkey. This protects your account if somebody else uses your browser.",
+    "nameHint": "For example the device that stores it",
+    "notUsed": "The passkey was not used. Try again.",
+    "removed": "Passkey removed",
+    "removeDescription": "You can no longer confirm changes with {name}.",
+    "removeNamed": "Remove {name}",
+    "removeTitle": "Remove this passkey?",
+    "signInAgain": "Sign in again",
+    "title": "Passkeys",
+    "unsupported": "This browser does not support passkeys. Use a current version of Chrome, Edge, Firefox or Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "You are signed in. The password from your sign-up no longer works, because the address was not confirmed yet.",
     "setPassword": "Set a new password"
@@ -5363,6 +5418,24 @@
     "sumOf": "Sum of {field}",
     "truncated": "Showing the first {count} records. Narrow the filters to see all of them.",
     "unavailable": "This calendar is unavailable. Review its configuration or access."
+  },
+  "RecordConfirmation": {
+    "add": "Protect a value",
+    "addConfirm": "Protect value",
+    "added": "Value protected",
+    "addHint": "For this you need two passkeys in your profile",
+    "choose": "Choose",
+    "description": "In the app, a record takes these values only after the person has confirmed with a passkey, at most once every 15 minutes. The record's history shows the confirmation. The API, AI apps, imports, forms, incoming webhooks and automations can still set the values, but without a confirmation in the history.",
+    "empty": "No value needs a confirmation yet.",
+    "field": "Field",
+    "list": "List",
+    "removed": "Protection removed",
+    "removeDescription": "Records then take this value without a passkey: {name}",
+    "removeNamed": "Remove protection: {name}",
+    "removeTitle": "Remove this protection?",
+    "title": "Confirm with a passkey",
+    "value": "Value",
+    "valueHint": "Values of single-choice fields can be protected."
   },
   "RecordMapWidgets": {
     "addressField": "Address field",

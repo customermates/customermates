@@ -1,10 +1,16 @@
 "use server";
 
 import {
+  getAddRecordConfirmationRuleInteractor,
+  getRemoveRecordConfirmationRuleInteractor,
   getResolveUserOptionsInteractor,
   getSaveWorkspaceBrandInteractor,
   getSetPublicLinksAllowedInteractor,
 } from "@/core/di";
+import type {
+  AddRecordConfirmationRuleData,
+  RemoveRecordConfirmationRuleData,
+} from "@/features/record-confirmation/record-confirmation.schema";
 import type { SetPublicLinksAllowedData } from "@/features/public-link/public-link-settings.schema";
 import type { SaveWorkspaceBrandData } from "@/features/workspace-brand/workspace-brand.schema";
 import type { ResolveUserOptionsInput } from "@/features/user/get/resolve-user-options.interactor";
@@ -189,6 +195,14 @@ export async function resolveUserOptionsAction(input: ResolveUserOptionsInput) {
 
 export async function setPublicLinksAllowedAction(data: SetPublicLinksAllowedData) {
   return serializeResult(getSetPublicLinksAllowedInteractor().invoke(data));
+}
+
+export async function addRecordConfirmationRuleAction(data: AddRecordConfirmationRuleData) {
+  return serializeResult(getAddRecordConfirmationRuleInteractor().invoke(data));
+}
+
+export async function removeRecordConfirmationRuleAction(data: RemoveRecordConfirmationRuleData) {
+  return serializeResult(getRemoveRecordConfirmationRuleInteractor().invoke(data));
 }
 
 export async function saveWorkspaceBrandAction(data: SaveWorkspaceBrandData) {

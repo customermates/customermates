@@ -2099,6 +2099,11 @@
       "operatorCreditPrecision": "Utilisez au maximum une décimale pour l’ajustement des crédits.",
       "operatorTrialEndRequired": "Une date de fin d’essai ne peut pas être supprimée, seulement déplacée. L’effacer laisserait l’espace de travail sur un essai qui n’expire jamais.",
       "operatorUnavailable": "La correction demandée n’est pas disponible pour la configuration actuelle du compte.",
+      "passkeyFreshSignInRequired": "Reconnectez-vous d’abord. Vous pouvez ajouter ou retirer des clés d’accès seulement dans les 15 minutes qui suivent la connexion.",
+      "passkeyLimitReached": "Vous pouvez avoir au maximum {limit} clés d’accès. Retirez-en une que vous n’utilisez plus.",
+      "passkeyNotAccepted": "La clé d’accès n’a pas été acceptée. Réessayez.",
+      "passkeyNotFound": "Cette clé d’accès n’existe plus. Actualisez la page.",
+      "passkeyWrongAddress": "Les clés d’accès ne fonctionnent pas à cette adresse. Elles ont besoin de HTTPS et du nom d’hôte configuré pour l’application ; une adresse IP ne suffit pas.",
       "passwordGuessable": "Ce mot de passe est facile à deviner. Choisissez-en un qui ne soit pas un mot de passe courant et qui ne contienne pas votre adresse e-mail.",
       "passwordInvalid": "Le mot de passe doit comporter entre 8 et 128 caractères et contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial.",
       "passwordMismatch": "Les mots de passe doivent correspondre.",
@@ -2120,6 +2125,13 @@
       "recordAddressRegionInvalid": "Dans {field}, {region} n’est pas une région du pays choisi.",
       "recordCalculationBudget": "Cette modification nécessite un recalcul en arrière-plan.",
       "recordConfigurationInvalid": "Vérifiez les champs et les relations de cette configuration.",
+      "recordConfirmationChoiceNotFound": "Cette valeur n’est pas disponible. Actualisez la page et choisissez-la de nouveau.",
+      "recordConfirmationExists": "Cette valeur demande déjà une clé d’accès.",
+      "recordConfirmationLimitReached": "Un espace de travail peut protéger au maximum {limit} valeurs par une clé d’accès.",
+      "recordConfirmationProtectsChoice": "Modification refusée. Une clé d’accès protège une valeur du champ {field} ({value}). Retirez d’abord cette protection dans les paramètres, sous Général.",
+      "recordConfirmationProtectsTrash": "L’élément reste dans la Corbeille. Une clé d’accès protège une valeur du champ {field} ({value}). Retirez d’abord cette protection dans les paramètres, sous Général.",
+      "recordConfirmationRequired": "Rien n’est enregistré. Confirmez d’abord avec une clé d’accès.",
+      "recordConfirmationTwoPasskeys": "Ajoutez d’abord deux clés d’accès dans votre profil, de préférence sur deux appareils. Vous pourrez ainsi confirmer des modifications même si vous en perdez un.",
       "recordDateInvalid": "Saisissez une date valide.",
       "recordDateRangeInvalid": "Saisissez une période valide dont la fin n’est pas antérieure au début.",
       "recordDependencies": "Mettez d’abord à jour les champs, vues, widgets ou associations dépendants.",
@@ -2349,6 +2361,10 @@
           "read": "Espace de travail consulté"
         }
       },
+      "passkey": {
+        "created": "Clé d’accès ajoutée",
+        "deleted": "Clé d’accès retirée"
+      },
       "public_link": {
         "allowed": "Liens publics autorisés",
         "blocked": "Liens publics désactivés",
@@ -2361,6 +2377,10 @@
         "deletedPermanently": "Enregistrement supprimé définitivement",
         "restored": "Enregistrement restauré",
         "updated": "Enregistrement mis à jour"
+      },
+      "record_confirmation": {
+        "created": "Confirmation par clé d’accès activée",
+        "deleted": "Confirmation par clé d’accès désactivée"
       },
       "record_grants": {
         "updated": "Accès aux enregistrements modifié"
@@ -3654,6 +3674,9 @@
     "unpinField": "Désépingler {field} de la vue d’ensemble"
   },
   "EntityTimeline": {
+    "confirmation": "Modification confirmée",
+    "confirmationDetail": "Confirmé avec une clé d’accès par {name}, {time}",
+    "confirmedWithPasskey": "confirmé avec une clé d’accès",
     "detailDescription": "Détails de l’activité et contexte de l’enregistrement lié.",
     "error": "Les activités n’ont pas pu être chargées.",
     "loadOlder": "Charger les plus anciens",
@@ -4961,6 +4984,38 @@
   "PageState": {
     "loading": "Chargement de la page"
   },
+  "Passkeys": {
+    "add": "Ajouter une clé d’accès",
+    "addConfirm": "Continuer",
+    "addDescription": "Votre appareil demande votre empreinte, votre visage ou son code PIN. Rien de tout cela ne quitte l’appareil.",
+    "added": "Clé d’accès ajoutée",
+    "addHint": "Sur cet appareil, votre téléphone ou une clé de sécurité",
+    "confirmation": {
+      "confirm": "Confirmer avec la clé d’accès",
+      "description": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "followUpDescription": "Cet espace de travail demande une clé d’accès avant qu’une tâche de suivi soit créée dans cette liste. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "followUpNoPasskey": "Cet espace de travail demande une clé d’accès avant qu’une tâche de suivi soit créée dans cette liste, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis planifiez de nouveau la réunion.",
+      "noPasskey": "Cet espace de travail demande une clé d’accès avant qu’un enregistrement prenne cette valeur, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis choisissez de nouveau la valeur.",
+      "openProfile": "Ouvrir Profil et préférences",
+      "removeDescription": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée. Votre confirmation vaut 15 minutes dans ce navigateur.",
+      "removeNoPasskey": "Cet espace de travail demande une clé d’accès avant qu’une protection soit retirée, et vous n’en avez pas encore. Ajoutez-en une dans votre profil, puis retirez de nouveau la protection.",
+      "title": "Confirmez cette modification"
+    },
+    "description": "Confirmez les modifications importantes avec votre empreinte, votre visage ou le code PIN de votre appareil. Vous vous connectez comme avant.",
+    "detail": "ajoutée le {since}",
+    "detailUsed": "ajoutée le {since} · dernière utilisation {used}",
+    "empty": "Vous n’avez pas encore de clé d’accès. Ajoutez-en deux pour pouvoir confirmer des modifications même si vous perdez un appareil.",
+    "freshSignIn": "Reconnectez-vous pour ajouter ou retirer une clé d’accès. Cela protège votre compte si quelqu’un d’autre utilise votre navigateur.",
+    "nameHint": "Par exemple l’appareil qui la conserve",
+    "notUsed": "La clé d’accès n’a pas été utilisée. Réessayez.",
+    "removed": "Clé d’accès retirée",
+    "removeDescription": "Vous ne pourrez plus confirmer de modifications avec {name}.",
+    "removeNamed": "Retirer {name}",
+    "removeTitle": "Retirer cette clé d’accès ?",
+    "signInAgain": "Se reconnecter",
+    "title": "Clés d’accès",
+    "unsupported": "Ce navigateur ne prend pas en charge les clés d’accès. Utilisez une version récente de Chrome, Edge, Firefox ou Safari."
+  },
   "PasswordRemovedNotice": {
     "body": "Vous êtes connecté. Le mot de passe choisi lors de votre inscription n’est plus valable, car l’adresse n’était pas encore confirmée.",
     "setPassword": "Choisir un nouveau mot de passe"
@@ -5363,6 +5418,24 @@
     "sumOf": "Somme de {field}",
     "truncated": "Affichage des {count} premiers enregistrements. Affinez les filtres pour tous les voir.",
     "unavailable": "Ce calendrier est indisponible. Vérifiez sa configuration ou vos accès."
+  },
+  "RecordConfirmation": {
+    "add": "Protéger une valeur",
+    "addConfirm": "Protéger la valeur",
+    "added": "Valeur protégée",
+    "addHint": "Il vous faut pour cela deux clés d’accès dans votre profil",
+    "choose": "Choisir",
+    "description": "Dans l’application, un enregistrement prend ces valeurs seulement après une confirmation par clé d’accès, au plus une fois toutes les 15 minutes. L’historique de l’enregistrement montre la confirmation. L’API, les applications d’IA, les importations, les formulaires, les webhooks entrants et les automatisations peuvent toujours définir ces valeurs, mais sans confirmation dans l’historique.",
+    "empty": "Aucune valeur ne demande encore de confirmation.",
+    "field": "Champ",
+    "list": "Liste",
+    "removed": "Protection retirée",
+    "removeDescription": "Les enregistrements prendront la valeur « {name} » sans clé d’accès.",
+    "removeNamed": "Retirer la protection de {name}",
+    "removeTitle": "Retirer cette protection ?",
+    "title": "Confirmer avec une clé d’accès",
+    "value": "Valeur",
+    "valueHint": "Vous pouvez protéger les valeurs des champs à choix unique."
   },
   "RecordMapWidgets": {
     "addressField": "Champ d’adresse",

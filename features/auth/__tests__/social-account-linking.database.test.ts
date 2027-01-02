@@ -63,6 +63,10 @@ async function seedUser(options: { emailVerified: boolean }) {
     data: { id: randomUUID(), key: `key-${id}`, referenceId: id, createdAt, updatedAt: createdAt },
   });
 
+  await prisma.passkey.create({
+    data: { authUserId: id, credentialId: `passkey-${id}`, publicKey: new Uint8Array([1]), name: "Phone", createdAt },
+  });
+
   await prisma.oauthApplication.create({
     data: { id: randomUUID(), name: "Linking client", clientId, redirectUrls: "", type: "public" },
   });
@@ -88,9 +92,10 @@ async function seedUser(options: { emailVerified: boolean }) {
 
 async function snapshot(userId: string) {
   const prisma = await db();
-  const [accounts, sessions, apiKeys, tokens, consents, user] = await Promise.all([
+  const [accounts, sessions, passkeys, apiKeys, tokens, consents, user] = await Promise.all([
     prisma.authAccount.findMany({ where: { userId }, orderBy: { providerId: "asc" } }),
     prisma.authSession.findMany({ where: { userId } }),
+    prisma.passkey.count({ where: { authUserId: userId } }),
     prisma.apikey.count({ where: { referenceId: userId } }),
     prisma.oauthAccessToken.count({ where: { userId } }),
     prisma.oauthConsent.count({ where: { userId } }),
@@ -101,6 +106,7 @@ async function snapshot(userId: string) {
     providers: accounts.map((account) => account.providerId),
     password: accounts.find((account) => account.providerId === "credential")?.password,
     sessionIds: sessions.map((session) => session.id),
+    passkeys,
     apiKeys,
     tokens,
     consents,
@@ -199,6 +205,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
       providers: ["google"],
       password: undefined,
       sessionIds: [result.data?.session.id],
+      passkeys: 0,
       apiKeys: 0,
       tokens: 0,
       consents: 0,
@@ -217,7 +224,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
     expect(after.password).toBe("hashed-password");
     expect(after.sessionIds).toContain(seeded.sessionId);
     expect(after.sessionIds).toHaveLength(2);
-    expect(after).toMatchObject({ apiKeys: 1, tokens: 1, consents: 1 });
+    expect(after).toMatchObject({ passkeys: 1, apiKeys: 1, tokens: 1, consents: 1 });
   });
 
   it("keeps refusing a provider that does not vouch even once the address is verified", async () => {
@@ -248,6 +255,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
       providers: ["credential", "microsoft"],
       password: "hashed-password",
       sessionIds: [seeded.sessionId],
+      passkeys: 1,
       apiKeys: 1,
       tokens: 1,
       consents: 1,
@@ -262,7 +270,32 @@ describeDatabase("unverified account access against the database", { timeout: 12
 
     const after = await snapshot(seeded.id);
     expect(after.password).not.toBe("hashed-password");
-    expect(after).toMatchObject({ sessionIds: [], apiKeys: 0, tokens: 0, consents: 0, emailVerified: false });
+    expect(after).toMatchObject({
+      sessionIds: [],
+      passkeys: 0,
+      apiKeys: 0,
+      tokens: 0,
+      consents: 0,
+      emailVerified: false,
+    });
+  });
+
+  it("deletes the sessions before the passkeys when it revokes unproven access", async () => {
+    const { PrismaPasskeyRepo } = await import("@/features/passkey/prisma-passkey.repository");
+    const seeded = await seedUser({ emailVerified: false });
+    const deletePasskeys = vi
+      .spyOn(PrismaPasskeyRepo.prototype, "deletePasskeysOfLogin")
+      .mockImplementationOnce(async (userId) => {
+        expect((await snapshot(userId)).sessionIds).toEqual([]);
+        return 0;
+      });
+
+    try {
+      await resetPassword(seeded.id);
+      expect(deletePasskeys).toHaveBeenCalledExactlyOnceWith(seeded.id);
+    } finally {
+      deletePasskeys.mockRestore();
+    }
   });
 
   it("leaves a sign-in provider in place when an unverified password is reset, so nobody loses single sign-on", async () => {
@@ -283,6 +316,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
     expect(after.password).not.toBe("hashed-password");
     expect(after).toMatchObject({
       sessionIds: [],
+      passkeys: 1,
       apiKeys: 1,
       tokens: 0,
       consents: 1,
@@ -351,7 +385,14 @@ describeDatabase("unverified account access against the database", { timeout: 12
     const told = await signInByLink(seeded.email);
 
     const after = await snapshot(seeded.id);
-    expect(after).toMatchObject({ emailVerified: true, providers: [], apiKeys: 0, tokens: 0, consents: 0 });
+    expect(after).toMatchObject({
+      emailVerified: true,
+      providers: [],
+      passkeys: 0,
+      apiKeys: 0,
+      tokens: 0,
+      consents: 0,
+    });
     expect(after.sessionIds).toEqual([expect.not.stringMatching(seeded.sessionId)]);
     expect(told).toEqual([seeded.email]);
   });
@@ -393,7 +434,13 @@ describeDatabase("unverified account access against the database", { timeout: 12
     const told = await signInByLink(seeded.email);
 
     const after = await snapshot(seeded.id);
-    expect(after).toMatchObject({ providers: ["credential", "microsoft"], apiKeys: 1, tokens: 1, consents: 1 });
+    expect(after).toMatchObject({
+      providers: ["credential", "microsoft"],
+      passkeys: 1,
+      apiKeys: 1,
+      tokens: 1,
+      consents: 1,
+    });
     expect(after.sessionIds).toHaveLength(2);
     expect(after.sessionIds).toContain(seeded.sessionId);
     expect(told).toEqual([]);

@@ -9,10 +9,12 @@ import type { TrashItem, TrashRepo } from "@/features/trash/trash.repo";
 import type { TrashKindHandler, TrashKindImpact, TrashKindRestore } from "@/features/trash/trash-kind-handler";
 import type { TrashRestoreBlocker } from "@/features/trash/trash.schema";
 import type { ConfigurationSystemPurge } from "./configuration-system-purge";
+import type { InteractorFailure } from "@/core/validation/validation.utils";
 
 import { Prisma } from "@/generated/prisma";
 import { runInSavepoint } from "@/core/decorators/transaction-runner";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { interactorFailureCodes } from "@/core/validation/validation.utils";
 import { sha256Hex } from "@/core/utils/hmac";
 import { DroppedViewReferencesSchema } from "@/features/trash/trash.schema";
 import { recordInvariant } from "./record-invariant";
@@ -185,6 +187,16 @@ export class ConfigurationTrashHandler implements TrashKindHandler {
       removedLinks = removedLinks === null || removed.links === null ? null : removedLinks + removed.links;
     }
     return { removedRecords, removedLinks };
+  }
+
+  async refusal(items: TrashItem[]): Promise<InteractorFailure | null> {
+    for (const item of items) {
+      const preview = await this.preview.run(await this.change([item], "deletePermanently"));
+      if (preview.ok) continue;
+      if (interactorFailureCodes(preview.error).includes(CustomErrorCode.recordConfirmationProtectsTrash))
+        return preview;
+    }
+    return null;
   }
 
   async purge(items: TrashItem[], actorId: string | null, companyId: string): Promise<void> {

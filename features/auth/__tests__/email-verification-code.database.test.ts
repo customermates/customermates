@@ -41,8 +41,10 @@ vi.mock("next/headers", () => ({
 }));
 vi.mock("@/core/di", async () => {
   const { AuthService } = await import("../auth.service");
+  const { PrismaPasskeyRepo } = await import("@/features/passkey/prisma-passkey.repository");
   const service = new AuthService({} as never);
   return {
+    getPasskeyRepo: () => new PrismaPasskeyRepo(),
     getAuthService: () => ({
       signInAttemptsExhausted: (email: string) => service.signInAttemptsExhausted(email),
       recordSignInFailure: (email: string) => service.recordSignInFailure(email),

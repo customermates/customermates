@@ -13,7 +13,7 @@ import {
   getGetCalendarEventByIdInteractor,
   getGetFreeSlotsInteractor,
   getGetMeetingOptionsInteractor,
-  getScheduleMeetingInteractor,
+  getScheduleMeetingInAppInteractor,
   getUpdateMeetingInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
@@ -27,7 +27,7 @@ export async function freeSlotsAction(input: Omit<FreeSlotsQuery, "days" | "buff
 }
 
 export async function scheduleMeetingAction(input: ScheduleMeetingInput) {
-  return serializeResult(getScheduleMeetingInteractor().invoke(input as never));
+  return serializeResult(getScheduleMeetingInAppInteractor().invoke(input as never));
 }
 
 export async function meetingEventAction(input: { id: string }) {

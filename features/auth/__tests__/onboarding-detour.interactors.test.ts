@@ -153,6 +153,22 @@ describe("onboarding authentication detours", () => {
     expect(clear.mock.invocationCallOrder[0]).toBeLessThan(signOut.mock.invocationCallOrder[0]);
   });
 
+  it("signs out and leads through the sign-in back to the page the person came from", async () => {
+    const signOut = vi.fn().mockResolvedValue(undefined);
+    const clear = vi.fn().mockResolvedValue(undefined);
+    const interactor = new SignOutInteractor(
+      { signOut } as unknown as AuthService,
+      onboardingIntentService as never,
+      { clear } as never,
+    );
+
+    await expect(interactor.invoke({ wayBack: "/en/w/acme/settings/profile" })).resolves.toEqual({
+      redirect: `/auth/signin?callbackURL=${encodeURIComponent("/en/w/acme/settings/profile")}`,
+    });
+    expect(onboardingIntentService.resolve).not.toHaveBeenCalled();
+    expect(clear.mock.invocationCallOrder[0]).toBeLessThan(signOut.mock.invocationCallOrder[0]);
+  });
+
   it("signs out without carrying a company-creation intent to another account", async () => {
     onboardingIntentService.resolve.mockResolvedValue({
       authUserId: "auth-user-one",

@@ -128,7 +128,7 @@ Una vera modifica di un record contiene anche assegnazioni, identità, modifiche
 
 ## Campi modificati in `data.record.fields` [#the-changes-object]
 
-`data.record.fields` elenca i campi modificati con i valori `before` e `after`; `data.record.links`, `data.record.assignments` e `data.record.identities` descrivono le altre connessioni modificate. `data.record.beforeVersion` e `data.record.afterVersion` identificano le versioni del record. Un campo mancante o riservato non equivale a zero.
+`data.record.fields` elenca i campi modificati con i valori `before` e `after`; `data.record.links`, `data.record.assignments` e `data.record.identities` descrivono le altre connessioni modificate. `data.record.beforeVersion` e `data.record.afterVersion` identificano le versioni del record. Un campo mancante o riservato non equivale a zero. `data.record.confirmation` è presente solo quando una persona [ha confermato la modifica nell’app con una passkey](/docs/app-company#confirm-with-a-passkey) e contiene `at`, `userId`, `passkeyId` e `fieldIds`.
 
 Gli aggiornamenti che non cambiano nulla non producono alcun evento `record.updated`. Le modifiche al modello dei dati possono ricalcolare valori memorizzati su molti record; questi ricalcoli di configurazione restano nella cronologia dei record ma non producono consegne webhook per singolo record né avviano automazioni pianificate. Una successiva modifica di un record da parte di un utente o tramite API produce il suo evento abituale. Il payload viene oscurato in base all’accesso corrente del proprietario del webhook ai record e ai campi calcolati al momento della consegna.
 

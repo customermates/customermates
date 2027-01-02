@@ -105,6 +105,9 @@ vi.mock("@/app/components/schedule-meeting/schedule-meeting-modal", () => ({
 vi.mock("../settings/(account)/components/booking-link-modal", () => ({
   BookingLinkModal: () => "booking-link-modal",
 }));
+vi.mock("@/app/components/passkeys/passkey-confirmation-dialog", () => ({
+  PasskeyConfirmationDialog: () => "passkey-confirmation-dialog",
+}));
 
 import { ProtectedShell as ProtectedLayout } from "../protected-shell";
 

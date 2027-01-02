@@ -812,8 +812,8 @@ export const getPurgeCompanyFileObjectsInteractor = () =>
   new PurgeCompanyFileObjectsInteractor(() =>
     env.FILE_STORAGE_DRIVER === "database" ? [] : [getFileStorageDriver(env.FILE_STORAGE_DRIVER)],
   );
-export const getRecordConfigurationService = (records: RecordRepo = getRecordRepo()) =>
-  new RecordConfigurationService(records);
+export const getRecordConfigurationService = (records: RecordRepo = getRecordRepo(), companyId?: string) =>
+  new RecordConfigurationService(records, getRecordConfirmationRepo(companyId));
 export const getRecordConfigurationWriter = (records: RecordRepo = getRecordRepo(), companyId?: string) =>
   new RecordConfigurationWriter(records, getRecordCalculationService(records), getWebhookPauseNotifier(companyId));
 export const getGetRecordModelInteractor = () => new GetRecordModelInteractor(getRecordRepo(), getRecordAccessPolicy());
@@ -854,7 +854,7 @@ export const getSaveRecordDetailLayoutInteractor = () =>
   );
 export const getGetRecordChoicesInteractor = () =>
   new GetRecordChoicesInteractor(getRecordRepo(), getRecordAccessPolicy(), getQueryRecordsInteractor());
-export const getMutateRecordInteractor = () =>
+export const getMutateRecordInteractor = (confirmations?: RecordConfirmationService) =>
   new MutateRecordInteractor(
     getRecordRepo(),
     getRecordAccessPolicy(),
@@ -863,6 +863,11 @@ export const getMutateRecordInteractor = () =>
     getRecordTrashService(),
     (companyId, identities) =>
       synchronizeKnownAvatars(getProviderAvatarService, getMessagingRepo(), companyId, identities),
+    confirmations,
+  );
+export const getMutateRecordInAppInteractor = () =>
+  getMutateRecordInteractor(
+    new RecordConfirmationService(getRecordConfirmationRepo(), getRecordRepo(), getPasskeyRepo(), getAuthService()),
   );
 export const getPreviewRecordConfigurationInteractor = () =>
   new PreviewRecordConfigurationInteractor(getRecordRepo(), getRecordAccessPolicy(), getRecordConfigurationService());
@@ -879,7 +884,7 @@ const getConfigurationSystemPurge = (companyId?: string) => {
   const records = createPrismaRecordRepo(companyId, getBackgroundTaskService());
   return new ConfigurationSystemPurge(
     records,
-    getRecordConfigurationService(records),
+    getRecordConfigurationService(records, companyId),
     getRecordConfigurationWriter(records, companyId),
     getTrashRepo(companyId),
     getBackgroundTaskService(),
@@ -1010,7 +1015,7 @@ export const getSystemRecordOperationService = (companyId: string) => {
   return new RecordOperationService(
     records,
     getRecordAccessPolicy(),
-    getRecordConfigurationService(records),
+    getRecordConfigurationService(records, companyId),
     getWebhookPauseNotifier(companyId),
     getRecordCalculationService(records),
     getRecordWriteService(records),
@@ -2028,24 +2033,26 @@ export const getRescheduleHostedBookingInteractor = () =>
     runAsBookingHost,
     getEntitlementService(),
   );
-const getMeetingRecordService = () =>
+const getMeetingRecordService = (mutate = getMutateRecordInteractor()) =>
   new MeetingRecordService({
     model: getGetRecordModelInteractor(),
     read: getGetRecordInteractor(),
-    mutate: getMutateRecordInteractor(),
+    mutate,
     people: getRecordRepo(),
   });
 export const getGetMeetingOptionsInteractor = () =>
   new GetMeetingOptionsInteractor(getCalendarWriteAccessRepo(), getMeetingRecordService(), getEntitlementService());
 export const getGetFreeSlotsInteractor = () => new GetFreeSlotsInteractor(getBusyTimeReader(), getEntitlementService());
-export const getScheduleMeetingInteractor = () =>
+export const getScheduleMeetingInteractor = (records = getMeetingRecordService()) =>
   new ScheduleMeetingInteractor(
     getCalendarWriteAccessRepo(),
     getCalendarEventWriter(),
     getCalendarEventLinkRepo(),
-    getMeetingRecordService(),
+    records,
     getEntitlementService(),
   );
+export const getScheduleMeetingInAppInteractor = () =>
+  getScheduleMeetingInteractor(getMeetingRecordService(getMutateRecordInAppInteractor()));
 export const getUpdateMeetingInteractor = () =>
   new UpdateMeetingInteractor(
     getCalendarWriteAccessRepo(),
@@ -3402,6 +3409,62 @@ export const getReadPublicListRecordsInteractor = () =>
 export const getGetPublicLinkSettingsInteractor = () => new GetPublicLinkSettingsInteractor(getCompanyRepo());
 export const getSetPublicLinksAllowedInteractor = () =>
   new SetPublicLinksAllowedInteractor(getCompanyRepo(), getEventService());
+
+import { PasskeyCeremonyService } from "@/features/passkey/passkey-ceremony.service";
+import { PrismaPasskeyRepo } from "@/features/passkey/prisma-passkey.repository";
+import { GetPasskeysInteractor } from "@/features/passkey/get-passkeys.interactor";
+import { StartPasskeyRegistrationInteractor } from "@/features/passkey/start-passkey-registration.interactor";
+import { FinishPasskeyRegistrationInteractor } from "@/features/passkey/finish-passkey-registration.interactor";
+import { RemovePasskeyInteractor } from "@/features/passkey/remove-passkey.interactor";
+import { StartPasskeyConfirmationInteractor } from "@/features/passkey/start-passkey-confirmation.interactor";
+import { FinishPasskeyConfirmationInteractor } from "@/features/passkey/finish-passkey-confirmation.interactor";
+import { PrismaRecordConfirmationRepo } from "@/features/record-confirmation/prisma-record-confirmation.repository";
+import { RecordConfirmationService } from "@/features/record-confirmation/record-confirmation.service";
+import { GetRecordConfirmationSettingsInteractor } from "@/features/record-confirmation/get-record-confirmation-settings.interactor";
+import { AddRecordConfirmationRuleInteractor } from "@/features/record-confirmation/add-record-confirmation-rule.interactor";
+import { RemoveRecordConfirmationRuleInteractor } from "@/features/record-confirmation/remove-record-confirmation-rule.interactor";
+
+export const getPasskeyRepo = () => new PrismaPasskeyRepo();
+const getPasskeyCeremonyService = () => new PasskeyCeremonyService(env.BASE_URL);
+const getRecordConfirmationRepo = (companyId?: string) => new PrismaRecordConfirmationRepo(companyId);
+
+export const getGetPasskeysInteractor = () => new GetPasskeysInteractor(getPasskeyRepo(), getAuthService());
+export const getStartPasskeyRegistrationInteractor = () =>
+  new StartPasskeyRegistrationInteractor(getPasskeyRepo(), getAuthService(), getPasskeyCeremonyService());
+export const getFinishPasskeyRegistrationInteractor = () =>
+  new FinishPasskeyRegistrationInteractor(
+    getPasskeyRepo(),
+    getAuthService(),
+    getPasskeyCeremonyService(),
+    getEventService(),
+  );
+export const getRemovePasskeyInteractor = () =>
+  new RemovePasskeyInteractor(getPasskeyRepo(), getAuthService(), getEventService());
+export const getStartPasskeyConfirmationInteractor = () =>
+  new StartPasskeyConfirmationInteractor(getPasskeyRepo(), getAuthService(), getPasskeyCeremonyService());
+export const getFinishPasskeyConfirmationInteractor = () =>
+  new FinishPasskeyConfirmationInteractor(getPasskeyRepo(), getAuthService(), getPasskeyCeremonyService());
+
+export const getGetRecordConfirmationSettingsInteractor = () =>
+  new GetRecordConfirmationSettingsInteractor(getRecordConfirmationRepo(), getRecordRepo(), getRecordAccessPolicy());
+export const getAddRecordConfirmationRuleInteractor = () =>
+  new AddRecordConfirmationRuleInteractor(
+    getRecordConfirmationRepo(),
+    getRecordRepo(),
+    getRecordAccessPolicy(),
+    getPasskeyRepo(),
+    getAuthService(),
+    getEventService(),
+  );
+export const getRemoveRecordConfirmationRuleInteractor = () =>
+  new RemoveRecordConfirmationRuleInteractor(
+    getRecordConfirmationRepo(),
+    getRecordRepo(),
+    getRecordAccessPolicy(),
+    getPasskeyRepo(),
+    getAuthService(),
+    getEventService(),
+  );
 
 import { PrismaWorkspaceBrandRepo } from "@/features/workspace-brand/prisma-workspace-brand.repository";
 import { GetWorkspaceBrandInteractor } from "@/features/workspace-brand/get-workspace-brand.interactor";
