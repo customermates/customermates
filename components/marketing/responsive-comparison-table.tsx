@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Disclosure } from "@/components/shared/disclosure";
 import { Icon } from "@/components/shared/icon";
@@ -37,17 +38,24 @@ export type ResponsiveComparisonTableProps = {
 };
 
 function CellValue({ align = "center", value }: { align?: "center" | "start"; value: string | boolean }) {
+  const t = useTranslations();
+
   if (typeof value === "boolean") {
     return (
-      <Icon
-        className={cn(
-          "size-4.5",
-          align === "center" ? "mx-auto" : "mt-0.75",
-          value ? "text-foreground" : "text-muted-foreground/70",
-        )}
-        icon={value ? Check : X}
-        strokeWidth={value ? 2.25 : 1.75}
-      />
+      <>
+        <Icon
+          aria-hidden
+          className={cn(
+            "size-4.5",
+            align === "center" ? "mx-auto" : "mt-0.75",
+            value ? "text-foreground" : "text-muted-foreground/70",
+          )}
+          icon={value ? Check : X}
+          strokeWidth={value ? 2.25 : 1.75}
+        />
+
+        <span className="sr-only">{value ? t("Common.ariaLabels.yes") : t("Common.ariaLabels.no")}</span>
+      </>
     );
   }
 
@@ -74,29 +82,37 @@ function MobileRows({ className, columns, rows }: MobileRowsProps) {
         <li key={rowIndex} className="p-4">
           <p className="text-sm font-medium text-foreground">{row.label}</p>
 
-          <dl className="mt-3 grid gap-2 max-[22.5rem]:-mx-2">
-            {row.values.map((value, valueIndex) => {
-              const column = columns[valueIndex];
+          {columns.length === 1 ? (
+            <div className="mt-1">
+              <CellValue align="start" value={row.values[0]} />
+            </div>
+          ) : (
+            <dl className="mt-3 grid gap-2 max-[22.5rem]:-mx-2">
+              {row.values.map((value, valueIndex) => {
+                const column = columns[valueIndex];
 
-              return (
-                <div
-                  key={column?.key ?? valueIndex}
-                  className={cn(
-                    "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2 max-[22.5rem]:grid-cols-[5.875rem_1fr] max-[22.5rem]:gap-2 max-[22.5rem]:px-2",
-                    column?.featured ? "bg-[var(--mk-wash)] ring-[1.5px] ring-foreground ring-inset" : "bg-transparent",
-                  )}
-                >
-                  <dt className="text-xs leading-6 font-medium text-muted-foreground">
-                    {column?.label ?? column?.header}
-                  </dt>
+                return (
+                  <div
+                    key={column?.key ?? valueIndex}
+                    className={cn(
+                      "grid grid-cols-[6.5rem_1fr] items-start gap-3 rounded-lg px-3 py-2 max-[22.5rem]:grid-cols-[5.875rem_1fr] max-[22.5rem]:gap-2 max-[22.5rem]:px-2",
+                      column?.featured
+                        ? "bg-[var(--mk-wash)] ring-[1.5px] ring-foreground ring-inset"
+                        : "bg-transparent",
+                    )}
+                  >
+                    <dt className="text-xs leading-6 font-medium text-muted-foreground">
+                      {column?.label ?? column?.header}
+                    </dt>
 
-                  <dd className="min-w-0">
-                    <CellValue align="start" value={value} />
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+                    <dd className="min-w-0">
+                      <CellValue align="start" value={value} />
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
         </li>
       ))}
     </ul>

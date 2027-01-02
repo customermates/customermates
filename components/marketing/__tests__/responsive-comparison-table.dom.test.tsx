@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ResponsiveComparisonTable } from "../responsive-comparison-table";
+
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
 const COLUMNS = [
   { key: "free", header: "Free" },
