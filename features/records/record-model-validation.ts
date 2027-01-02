@@ -5,6 +5,7 @@ import type {
   RecordField,
   RecordModel,
   RecordScalar,
+  RecordScalarInput,
   RecordValueType,
 } from "./record-model.schema";
 
@@ -109,11 +110,15 @@ export function recordPictureIssues(
   ];
 }
 
-export function selectedOptionIds(value: RecordScalar | null): string[] {
+export function selectedOptionIds(value: RecordScalarInput | null): string[] {
   if (!value) return [];
   if (value.kind === "select") return [value.value];
   if (value.kind === "selectList") return value.value;
   return [];
+}
+
+export function holdsOption(value: RecordScalarInput | null | undefined, optionId: string): boolean {
+  return selectedOptionIds(value ?? null).includes(optionId);
 }
 
 export function scalarMatchesType(value: RecordScalar, type: RecordValueType, multiple = false): boolean {
