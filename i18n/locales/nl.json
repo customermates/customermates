@@ -544,6 +544,7 @@
       "plan": "{plan}-abonnement",
       "planWithMultiplier": "{plan}-abonnement · {multiplier}x Mate-gebruik",
       "recentTurn": "Laatste verzoek gebruikte {used}",
+      "standardMode": "Standaardmodus: het resterende Mate-gebruik van deze maand dekt geen geavanceerd antwoord op dit verzoek. Het gebruik wordt gereset op {resetAt}.",
       "usage": "{used} van het maandelijkse Mate-gebruik verbruikt",
       "usedOfMonthly": "{used} van het maandelijkse Mate-gebruik verbruikt · reset {resetAt}",
       "viewPlans": "Abonnementen bekijken"

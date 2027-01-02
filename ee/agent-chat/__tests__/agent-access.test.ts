@@ -16,13 +16,16 @@ import { createMockUserWithPermissions } from "@/tests/helpers/mock-user";
 import { AGENT_MODELS } from "../model-catalog";
 
 const mockUser = createMockUserWithPermissions([]);
-const request = vi.hoisted(() => ({ origin: "http://127.0.0.1:4016" }));
+const request = vi.hoisted(() => ({ origin: "http://127.0.0.1:4016", advancedChat: false }));
 
 vi.mock("@/env", () => ({
   env: {
     ...MOCK_ENV_MODULE.env,
     APP_MODE: "cloud" as const,
     AUTH_ALLOWED_HOSTS: ["localhost:4000", "127.0.0.1:4016"],
+    get AGENT_ADVANCED_CHAT_ENABLED() {
+      return request.advancedChat;
+    },
   },
 }));
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
@@ -111,6 +114,7 @@ describe("agent access", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     request.origin = "http://127.0.0.1:4016";
+    request.advancedChat = false;
     expect(mockUser.role?.isSystemRole).toBe(false);
     expect(mockUser.role?.permissions).toEqual([]);
   });
@@ -288,6 +292,119 @@ describe("agent access", () => {
       "agent-turn",
       expect.objectContaining({ appBaseUrl: "http://127.0.0.1:4016", timeZone: "Pacific/Auckland" }),
     );
+  });
+
+  const admittingRepo = () => ({
+    normalizeExpiredAgentRunLease: vi.fn().mockResolvedValue(undefined),
+    findAgentTurnRequestForAdmission: vi.fn().mockResolvedValue(null),
+    claimAgentRunLease: vi.fn().mockResolvedValue("claimed"),
+    isAtAgentRunLimit: vi.fn().mockResolvedValue(false),
+    createAgentConversationForRun: vi.fn(),
+    deleteUnusedAgentConversation: vi.fn(),
+    recordAgentTurnExternalRun: vi.fn().mockResolvedValue(undefined),
+    admitAgentTurnOrThrow: vi.fn().mockImplementation((args) =>
+      Promise.resolve({
+        conversationId: CONVERSATION_ID,
+        userMessageId: args.turn.userMessageId,
+        recentMessages: [{ id: args.turn.userMessageId, role: "user", parts: [{ type: "text", text: "hello" }] }],
+      }),
+    ),
+  });
+
+  it("offers the advanced model for a chat turn only while its switch is on, next to the unchanged standard model", async () => {
+    for (const enabled of [false, true]) {
+      request.advancedChat = enabled;
+      const usage = usageService();
+
+      const result = await new SendAgentMessageInteractor(
+        admittingRepo() as never,
+        usage as never,
+        mockEntitlementService(),
+        backgroundTasks() as never,
+        mockRecordDiscovery(),
+        emptyWikiCatalog(),
+      ).invoke({ clientRequestId: CLIENT_REQUEST_ID, text: "hello", retry: false });
+
+      expect(result.ok).toBe(true);
+      const admission = usage.prepareTurn.mock.calls[0][2];
+      expect(admission.model).toBe(AGENT_MODELS.chat);
+      expect(admission.advancedModel).toBe(enabled ? AGENT_MODELS.chatAdvanced : undefined);
+      expect("advancedModel" in admission).toBe(enabled);
+    }
+  });
+
+  it("never offers the advanced model to a routine run, whatever the switch says", async () => {
+    request.advancedChat = true;
+    const usage = usageService();
+    const repo = {
+      normalizeExpiredAgentRunLease: vi.fn().mockResolvedValue(undefined),
+      findAgentTurnRequestForAdmission: vi.fn().mockResolvedValue(null),
+      claimAgentRunLease: vi.fn().mockResolvedValue("atUserLimit"),
+      isAtAgentRunLimit: vi.fn().mockResolvedValue(true),
+      findConversation: vi.fn().mockResolvedValue({
+        id: CONVERSATION_ID,
+        origin: "routine",
+        modelKey: null,
+        creditCeilingMicrocents: 10_000_000n,
+      }),
+    };
+
+    await runWithTenant(mockUser, () =>
+      new SendAgentMessageInteractor(
+        repo as never,
+        usage as never,
+        mockEntitlementService(),
+        backgroundTasks() as never,
+        mockRecordDiscovery(),
+        emptyWikiCatalog(),
+      ).invokeRoutine({
+        clientRequestId: CLIENT_REQUEST_ID,
+        conversationId: CONVERSATION_ID,
+        text: "Inspect the changed deal",
+        retry: false,
+      }),
+    );
+
+    const admission = usage.prepareTurn.mock.calls[0][2];
+    expect(admission.model).toBe(AGENT_MODELS.routine);
+    expect("advancedModel" in admission).toBe(false);
+    expect(admission.creditCeilingMicrocents).toBe(10_000_000);
+  });
+
+  it("runs the turn on the budget admission chose and reports when usage kept it on the standard model", async () => {
+    request.advancedChat = true;
+    for (const standardByUsage of [true, false, undefined]) {
+      const usage = usageService();
+      const prepared = await usage.prepareTurn();
+      usage.prepareTurn.mockClear();
+      usage.prepareTurn.mockResolvedValue({
+        ...prepared,
+        reservation: { ...prepared.reservation, ...(standardByUsage === undefined ? {} : { standardByUsage }) },
+      });
+      const background = backgroundTasks();
+
+      const result = await new SendAgentMessageInteractor(
+        admittingRepo() as never,
+        usage as never,
+        mockEntitlementService(),
+        background as never,
+        mockRecordDiscovery(),
+        emptyWikiCatalog(),
+      ).invoke({ clientRequestId: CLIENT_REQUEST_ID, text: "hello", retry: false });
+
+      expect(result).toMatchObject({
+        ok: true,
+        data: {
+          disposition: "run",
+          standardByUsage: standardByUsage === true,
+          turnBudget: prepared.reservation.budget,
+        },
+      });
+      expect(background.dispatchTracked).toHaveBeenCalledWith(
+        "agent-turn",
+        expect.objectContaining({ turnBudget: prepared.reservation.budget, surface: "chat" }),
+      );
+    }
   });
 
   it.each([
@@ -630,7 +747,8 @@ describe("agent access", () => {
       creditCeilingMicrocents: null,
       webSearchReserveMicrocents: 3_600_000,
     });
-    expect(usage.prepareTurn.mock.calls[0][2].model.reasoningEffort).toBe("low");
+    expect(usage.prepareTurn.mock.calls[0][2].model).toBe(AGENT_MODELS.chat);
+    expect(usage.prepareTurn.mock.calls[0][2].model).not.toBe(AGENT_MODELS.routine);
     expect(repo.admitAgentTurnOrThrow).toHaveBeenCalledWith(
       expect.not.objectContaining({ routineRunId: expect.anything() }),
     );

@@ -59,6 +59,7 @@ describe("commercial plan catalog", () => {
     });
     expect(getPlanDefinition("starter").entitlements).toEqual({
       agentChat: true,
+      agentChatAdvanced: false,
       agentOwnKey: true,
       messaging: false,
       includedAccountsPerUser: 0,
@@ -75,6 +76,7 @@ describe("commercial plan catalog", () => {
     });
     expect(getPlanDefinition("max").entitlements).toEqual({
       agentChat: true,
+      agentChatAdvanced: true,
       agentOwnKey: true,
       messaging: true,
       includedAccountsPerUser: 10,
@@ -136,6 +138,7 @@ describe("commercial plan catalog", () => {
     expect(getPlanDefinition("free")).toMatchObject({ availability: "free", offers: {} });
     expect(getPlanDefinition("free").entitlements).toEqual({
       agentChat: false,
+      agentChatAdvanced: false,
       agentOwnKey: false,
       messaging: false,
       includedAccountsPerUser: 0,

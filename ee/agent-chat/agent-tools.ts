@@ -48,6 +48,7 @@ import { orderAgentToolsForCache } from "./agent-prompt-cache";
 
 import { AgentTourSchema } from "./agent-tours";
 import { AGENT_UI_TOOL_NAMES, toAgentUiCommandInput } from "./agent-ui-command";
+import { heldAgentAction } from "./agent-held-actions";
 import { isReadOnlyTool, requiresApprovalOnSurface } from "./gated-tools";
 import { importWebsiteTool } from "@/ee/wiki-crawl/wiki-import-tool";
 import { recordToolRisk } from "./record-tool-risk";
@@ -114,6 +115,7 @@ export type AgentToolDeps = {
   pageRoute?: string | null;
   latestUserMessage?: string | null;
   conversationId?: string;
+  holdOutbound?: boolean;
 };
 
 function withCallerContext(tools: ToolSet, deps: AgentToolDeps): ToolSet {
@@ -658,9 +660,17 @@ function crmTool(
       return runSafely(async () => {
         const mismatch = agentViewToolMismatch(deps.pageRoute, mcp.name, input);
         if (mismatch) return { ok: false, result: mismatch };
+        const held = await heldAgentAction(internalToolIdentity(mcp.name), input, surface, {
+          holdOutbound: deps.holdOutbound,
+        });
+        if (held) return { ok: false, result: held };
         const approvalContext = await deps.resolveApprovalContext(mcp.name, input);
         if (!approvalContext.ok) return { ok: false, result: approvalContext.result };
-        if (!requiresApprovalOnSurface(internalToolIdentity(mcp.name), mcp, approvalContext.input, surface))
+        if (
+          !requiresApprovalOnSurface(internalToolIdentity(mcp.name), mcp, approvalContext.input, surface, {
+            holdOutbound: deps.holdOutbound,
+          })
+        )
           return complete();
         return runGated(deps, surface, toolCallId, mcp.name, approvalContext.input, complete);
       }, resultMaxChars);

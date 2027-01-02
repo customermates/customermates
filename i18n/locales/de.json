@@ -544,6 +544,7 @@
       "plan": "{plan}-Tarif",
       "planWithMultiplier": "{plan}-Tarif · {multiplier}x Mate-Nutzung",
       "recentTurn": "Letzte Anfrage: {used}",
+      "standardMode": "Standardmodus: Die restliche Mate-Nutzung dieses Monats reicht nicht für eine erweiterte Antwort auf diese Anfrage. Die Nutzung wird am {resetAt} zurückgesetzt.",
       "usage": "{used} der monatlichen Mate-Nutzung verbraucht",
       "usedOfMonthly": "{used} der monatlichen Mate-Nutzung verbraucht · Zurücksetzung am {resetAt}",
       "viewPlans": "Tarife ansehen"

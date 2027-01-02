@@ -146,7 +146,7 @@ describe("workspace setup schema compilation recovery", () => {
 });
 
 describe("generateStructuredObject", () => {
-  it("sends the entry's output ceiling without thinking, which would turn off constrained decoding", async () => {
+  it("sends the entry's output ceiling without thinking on a model that can stop", async () => {
     provider.generate.mockResolvedValue({
       output: { title: "Overview" },
       usage: { inputTokens: 10, outputTokens: 5 },
@@ -171,14 +171,14 @@ describe("generateStructuredObject", () => {
   });
 
   it.each([
-    ["wikiSynthesis", 16_384, 90_000],
-    ["wikiSummary", 512, 90_000],
-    ["setupDrafting", 8_192, 90_000],
-    ["setupPlanning", 16_384, 180_000],
-    ["chat", 8_192, 90_000],
+    ["wikiSynthesis", 16_384, 90_000, "none"],
+    ["wikiSummary", 512, 90_000, "none"],
+    ["setupDrafting", 8_192, 90_000, "none"],
+    ["setupPlanning", 16_384, 180_000, "low"],
+    ["chat", 8_192, 90_000, "none"],
   ] as const)(
-    "sends %s without thinking or Gateway caching, with its output ceiling and timeout",
-    async (purpose, maxOutputTokens, timeoutMs) => {
+    "sends %s without Gateway caching, with its output ceiling and timeout, and thinks only where the model cannot stop",
+    async (purpose, maxOutputTokens, timeoutMs, reasoning) => {
       const timeout = vi.spyOn(AbortSignal, "timeout");
       provider.generate.mockResolvedValue({ output: { title: "x" }, usage: { inputTokens: 1, outputTokens: 1 } });
       try {
@@ -190,7 +190,7 @@ describe("generateStructuredObject", () => {
           prompt: "prompt",
         });
         const [request] = provider.generate.mock.calls[0];
-        expect(request).toMatchObject({ model: AGENT_MODELS[purpose].modelId, maxOutputTokens, reasoning: "none" });
+        expect(request).toMatchObject({ model: AGENT_MODELS[purpose].modelId, maxOutputTokens, reasoning });
         expect(request.providerOptions).toEqual({
           gateway: {
             only: ["vertexAnthropic"],
@@ -306,12 +306,12 @@ describe("generateStructuredObject", () => {
 
 const NestedSchema = z.object({ recordModel: z.object({ lists: z.array(z.string()) }) });
 
-async function malformed(text: string, finishReason: "stop" | "length" = "stop") {
+async function answered(text: string, finishReason: "stop" | "length" | "other") {
   const actual = await vi.importActual<typeof ai>("ai");
   const model = new MockLanguageModelV4({
     doGenerate: () =>
       Promise.resolve({
-        content: [{ type: "text" as const, text }],
+        content: text ? [{ type: "text" as const, text }] : [],
         finishReason: { unified: finishReason, raw: finishReason },
         usage: {
           inputTokens: { total: 50, noCache: 50, cacheRead: undefined, cacheWrite: undefined },
@@ -320,8 +320,12 @@ async function malformed(text: string, finishReason: "stop" | "length" = "stop")
         warnings: [],
       }),
   });
+  return actual.generateText({ model, prompt: "x", output: actual.Output.object({ schema: NestedSchema }) });
+}
+
+async function malformed(text: string, finishReason: "stop" | "length" = "stop") {
   try {
-    await actual.generateText({ model, prompt: "x", output: actual.Output.object({ schema: NestedSchema }) });
+    await answered(text, finishReason);
   } catch (error) {
     return error as Error;
   }
@@ -339,7 +343,7 @@ function nestedCall() {
 }
 
 describe("structured output the provider did not constrain", () => {
-  it("never thinks, even for an entry whose turns do", async () => {
+  it("never thinks on a model that can stop, even for an entry whose turns do", async () => {
     provider.generate.mockResolvedValue({ output: { title: "x" }, usage: { inputTokens: 1, outputTokens: 1 } });
     await generateStructuredObject({
       label: "Workspace setup pre-fill",
@@ -393,6 +397,27 @@ describe("structured output the provider did not constrain", () => {
       rejection: "The answer was cut off at the output limit; keep it shorter.",
     });
   });
+
+  it.each([
+    ["length", "The answer was cut off at the output limit; keep it shorter."],
+    ["other", "The answer was not valid JSON of the required structure."],
+  ] as const)(
+    "scopes an answer that ended with %s and no text to the request and charges what it used",
+    async (finishReason, rejection) => {
+      provider.generate.mockResolvedValue(await answered("", finishReason));
+      const result = await nestedCall();
+      expect(result).toMatchObject({
+        output: null,
+        failureScope: "request",
+        rejection,
+        failure: `Workspace setup plan model call to anthropic/claude-sonnet-5.6 failed: AI_NoObjectGeneratedError, finish reason ${finishReason}.`,
+        charge: { inputTokens: 50, costSource: "estimated" },
+      });
+      expect(result.charge?.costMicrocents).toBeLessThan(
+        structuredCallWorstCaseMicrocents(AGENT_MODELS.setupPlanning, "system", "prompt"),
+      );
+    },
+  );
 
   it("sends a union-rooted schema with an object root and returns the unwrapped answer", async () => {
     provider.generate.mockResolvedValue({

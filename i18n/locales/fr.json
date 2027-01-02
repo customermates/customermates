@@ -544,6 +544,7 @@
       "plan": "Formule {plan}",
       "planWithMultiplier": "Formule {plan} · usage Mate {multiplier}x",
       "recentTurn": "Dernière demande : {used}",
+      "standardMode": "Mode standard, car l’usage Mate restant ce mois-ci ne couvre pas une réponse avancée à cette demande. L’usage est réinitialisé le {resetAt}.",
       "usage": "{used} de l’usage Mate mensuel utilisé",
       "usedOfMonthly": "{used} de l’usage Mate mensuel utilisé · réinitialisation le {resetAt}",
       "viewPlans": "Voir les formules"

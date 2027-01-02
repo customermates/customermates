@@ -2,7 +2,7 @@ import type { AgentModelEntry } from "./agent-model";
 
 import { MINUTE_MS } from "@/core/utils/date";
 
-import { assertServableEntry } from "./agent-model";
+import { assertSameAdmissionEnvelope, assertServableEntry } from "./agent-model";
 
 export {
   AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS,
@@ -26,11 +26,12 @@ const HAIKU = {
 
 const SONNET = {
   ...HAIKU,
-  modelId: "anthropic/claude-sonnet-5.5",
+  modelId: "anthropic/claude-sonnet-5.6",
 } as const satisfies Omit<AgentModelEntry, "reasoningEffort">;
 
 export const AGENT_MODELS = {
-  chat: { ...HAIKU, reasoningEffort: "low" },
+  chat: { ...HAIKU, reasoningEffort: "medium" },
+  chatAdvanced: { ...SONNET, reasoningEffort: "low" },
   routine: { ...HAIKU, reasoningEffort: "medium" },
   wikiSynthesis: {
     ...HAIKU,
@@ -39,13 +40,14 @@ export const AGENT_MODELS = {
   },
   wikiSummary: { ...HAIKU, maxOutputTokens: 512, reasoningEffort: "none" },
   setupDrafting: { ...HAIKU, reasoningEffort: "none" },
-  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "none", timeoutMs: 3 * MINUTE_MS },
+  setupPlanning: { ...SONNET, maxOutputTokens: 16_384, reasoningEffort: "low", timeoutMs: 3 * MINUTE_MS },
 } as const satisfies Record<string, AgentModelEntry>;
 
 type AgentModelPurpose = keyof typeof AGENT_MODELS;
 type AgentTurnModelPurpose = Extract<AgentModelPurpose, "chat" | "routine">;
 
 for (const [purpose, entry] of Object.entries(AGENT_MODELS)) assertServableEntry(purpose, entry);
+assertSameAdmissionEnvelope("chatAdvanced", AGENT_MODELS.chatAdvanced, AGENT_MODELS.chat);
 
 export function isAgentModelKey(value: string): boolean {
   return value === SHIPPED_AGENT_MODEL_KEY;
@@ -54,4 +56,12 @@ export function isAgentModelKey(value: string): boolean {
 export function resolveAgentModel(key?: string | null, purpose: AgentTurnModelPurpose = "chat"): AgentModelEntry {
   if (key == null || key === SHIPPED_AGENT_MODEL_KEY) return AGENT_MODELS[purpose];
   throw new Error(`Unknown agent model "${key}".`);
+}
+
+export function resolveAdvancedAgentModel(
+  key?: string | null,
+  purpose: AgentTurnModelPurpose = "chat",
+): AgentModelEntry | null {
+  if (key != null && key !== SHIPPED_AGENT_MODEL_KEY) throw new Error(`Unknown agent model "${key}".`);
+  return purpose === "chat" ? AGENT_MODELS.chatAdvanced : null;
 }

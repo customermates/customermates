@@ -19,17 +19,43 @@ function nonNegativeInteger(value: unknown): number | undefined {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 }
 
-function personLabel(
-  value:
-    | {
-        display_name?: string | null;
-        first_name?: string | null;
-        last_name?: string | null;
-        public_identifier?: string | null;
-      }
-    | null
-    | undefined,
-): string | null {
+type PersonFields = {
+  display_name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  public_identifier?: string | null;
+};
+
+const PERSON_LABEL_MAX = 120;
+const PERSON_HANDLE_MAX = 100;
+const LOOKALIKE_SCRIPTS = [
+  /\p{Script=Latin}/u,
+  /\p{Script=Cyrillic}/u,
+  /\p{Script=Greek}/u,
+  /\p{Script=Armenian}/u,
+] as const;
+const PERSON_NAME_BRACKETS_AND_BLANKS =
+  /[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}<>\u00AB\u00BB\u2039\u203A\u239B-\u23B1\u2800\uFFFC\uFFFD]/gu;
+
+const HANDLE_SUFFIX = /-[0-9a-f]*\d[0-9a-f]*$/u;
+const COMPATIBILITY_LETTERS_KEPT = /[\u0587\u0E33]/gu;
+const APOSTROPHE_LETTERS = /[\u02BB\u02BC]/u;
+
+function mixesLookalikeScripts(handle: string): boolean {
+  const letters = [...handle.replace(HANDLE_SUFFIX, "")].filter(
+    (symbol) => /\p{L}/u.test(symbol) && !APOSTROPHE_LETTERS.test(symbol),
+  );
+  return LOOKALIKE_SCRIPTS.some(
+    (script) => letters.some((letter) => script.test(letter)) && !letters.every((letter) => script.test(letter)),
+  );
+}
+
+function hasCompatibilityForm(handle: string): boolean {
+  const checked = handle.replace(COMPATIBILITY_LETTERS_KEPT, "");
+  return checked.normalize("NFKC") !== checked;
+}
+
+function personLabel(value: PersonFields | null | undefined): string | null {
   if (!value) return null;
   const displayName = requiredString(value.display_name);
   if (displayName) return displayName;
@@ -38,6 +64,44 @@ function personLabel(
     .join(" ")
     .trim();
   return fullName || requiredString(value.public_identifier);
+}
+
+function cutWithinLength(value: string, max: number): string {
+  let cut = "";
+  for (const symbol of value) {
+    if (cut.length + symbol.length > max) break;
+    cut += symbol;
+  }
+  return cut;
+}
+
+function personWithHandle(value: PersonFields): string | null {
+  const handle = requiredString(value.public_identifier);
+  if (!handle || handle.length > PERSON_HANDLE_MAX) return null;
+  if (!/^[\p{L}0-9._~%-]+$/u.test(handle) || /\p{Default_Ignorable_Code_Point}/u.test(handle)) return null;
+  if (hasCompatibilityForm(handle) || mixesLookalikeScripts(handle)) return null;
+  const name = (personLabel({ ...value, public_identifier: null }) ?? "")
+    .toWellFormed()
+    .normalize("NFKC")
+    .replace(PERSON_NAME_BRACKETS_AND_BLANKS, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!/[\p{L}\p{N}]/u.test(name) || name === handle) return handle;
+  const room = PERSON_LABEL_MAX - handle.length - 3;
+  return `${name.length > room ? `${cutWithinLength(name, room - 1)}…` : name} (${handle})`;
+}
+
+export async function resolveConnectionRequestPerson(input: unknown): Promise<string | null> {
+  const details = jsonObjectOrEmpty(input);
+  const connectedAccountId = requiredString(details.connectedAccountId);
+  const identifier = requiredString(details.identifier);
+  if (!connectedAccountId || !identifier) return null;
+  const result = await getGetSocialProfileInteractor().invoke({
+    connectedAccountId,
+    identifier,
+    profileType: "person",
+  });
+  return result.ok && result.data.id === identifier ? personWithHandle(result.data) : null;
 }
 
 async function resolveProfileLabel(connectedAccountId: string, identifier: string, profileType: "person" | "company") {

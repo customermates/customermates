@@ -28,6 +28,7 @@ import { AgentComposerTextInput } from "./agent-composer-text-input";
 import { AgentComposerUploadErrors, AgentComposerUploads } from "./agent-composer-uploads";
 import { AgentContextPicker } from "./agent-context-picker";
 import { CreditBlockedNotice } from "./credit-blocked-notice";
+import { StandardModeNotice } from "./standard-mode-notice";
 import { QueuedPrompt } from "./queued-prompt";
 import { UsageRing } from "./usage-ring";
 import { useAgentChatStore, useAgentChatUiTargets } from "./agent-chat-store-context";
@@ -144,6 +145,8 @@ export const AgentComposer = observer(function AgentComposer() {
         )}
       >
         {store.queuedPrompt && <QueuedPrompt />}
+
+        {!blocked && usage && store.standardModeByUsage && <StandardModeNotice usage={usage} />}
 
         {blocked && usage ? (
           <CreditBlockedNotice usage={usage} />

@@ -89,6 +89,14 @@ export function agentRoundWorstCaseMicrocentsForContextBytes(entry: AgentModelEn
   return stepWorstCaseMicrocents(entry, worstCasePromptTokens(contextBytes), entry.maxOutputTokens);
 }
 
+export function agentRoundExpectedSizeMicrocentsForContextBytes(entry: AgentModelEntry, contextBytes: number) {
+  return stepWorstCaseMicrocents(
+    entry,
+    agentContextBytesToTokens(contextBytes) + AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS,
+    entry.maxOutputTokens,
+  );
+}
+
 export function agentRoundWorstCaseMicrocents(entry: AgentModelEntry) {
   return agentRoundWorstCaseMicrocentsForContextBytes(entry, agentContextTokensToBytes(entry.maxContextTokens));
 }
@@ -158,11 +166,35 @@ export function agentWebSearchReserveMicrocents(remainingSearches: number): numb
   return remainingSearches * AGENT_WEB_SEARCH_WORST_CASE_MICROCENTS;
 }
 
+function agentFirstRoundReserveMicrocents(entry: AgentModelEntry, requiredContextBytes: number | undefined) {
+  const roundReserveMicrocents = agentRoundWorstCaseMicrocents(entry);
+  return requiredContextBytes === undefined
+    ? roundReserveMicrocents
+    : Math.min(roundReserveMicrocents, agentRoundWorstCaseMicrocentsForContextBytes(entry, requiredContextBytes));
+}
+
+export function agentSecondRoundAdmissionMicrocents(args: {
+  model: AgentModelEntry;
+  requiredContextBytes?: number;
+  webSearchReserveMicrocents?: number;
+}) {
+  const firstRoundMicrocents = agentFirstRoundReserveMicrocents(args.model, args.requiredContextBytes);
+  const secondRoundMicrocents = Math.min(
+    firstRoundMicrocents,
+    agentRoundExpectedSizeMicrocentsForContextBytes(
+      args.model,
+      args.requiredContextBytes ?? agentContextTokensToBytes(args.model.maxContextTokens),
+    ),
+  );
+  return firstRoundMicrocents + Math.max(secondRoundMicrocents, args.webSearchReserveMicrocents ?? 0);
+}
+
 export function resolveAgentTurnBudget(args: {
   model: AgentModelEntry;
   availableMicrocents: number;
   requiredContextBytes?: number;
   webSearchReserveMicrocents?: number;
+  requireSecondRound?: boolean;
 }): AgentTurnBudget | null {
   const entry = args.model;
   if (!Number.isSafeInteger(args.availableMicrocents) || args.availableMicrocents < 1) return null;
@@ -174,24 +206,20 @@ export function resolveAgentTurnBudget(args: {
   if (agentContextBytesToTokens(requiredContextBytes) > entry.maxContextTokens) return null;
 
   const roundReserveMicrocents = agentRoundWorstCaseMicrocents(entry);
-  const firstRoundReserveMicrocents =
-    args.requiredContextBytes === undefined
-      ? roundReserveMicrocents
-      : Math.min(roundReserveMicrocents, agentRoundWorstCaseMicrocentsForContextBytes(entry, requiredContextBytes));
+  const firstRoundReserveMicrocents = agentFirstRoundReserveMicrocents(entry, args.requiredContextBytes);
   if (!Number.isSafeInteger(firstRoundReserveMicrocents) || firstRoundReserveMicrocents < 1) return null;
   if (args.availableMicrocents < firstRoundReserveMicrocents) return null;
+  const fullReservationMicrocents = Math.max(
+    firstRoundReserveMicrocents * AGENT_RESERVATION_ROUNDS_AHEAD,
+    firstRoundReserveMicrocents + (args.webSearchReserveMicrocents ?? 0),
+  );
+  if (args.requireSecondRound && args.availableMicrocents < agentSecondRoundAdmissionMicrocents(args)) return null;
 
   return {
     modelSpec: entry.modelId,
     servingProvider: entry.servingProvider,
     inferenceRegion: entry.inferenceRegion,
-    reservedMicrocents: Math.min(
-      args.availableMicrocents,
-      Math.max(
-        firstRoundReserveMicrocents * AGENT_RESERVATION_ROUNDS_AHEAD,
-        firstRoundReserveMicrocents + (args.webSearchReserveMicrocents ?? 0),
-      ),
-    ),
+    reservedMicrocents: Math.min(args.availableMicrocents, fullReservationMicrocents),
     roundReserveMicrocents,
     maxOutputTokens: entry.maxOutputTokens,
     maxContextTokens: entry.maxContextTokens,

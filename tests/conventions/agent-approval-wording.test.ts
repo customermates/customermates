@@ -50,6 +50,20 @@ describe("agent approval wording matches runtime behaviour", () => {
     expect(gatedAtRuntime("send_chat_message")).toBe(false);
   });
 
+  it("gives a turn's hold on outbound messages both to the approval offer and to the tool that executes", () => {
+    const workflow = read("workflows/agent-turn.ts");
+    const tools = read("ee/agent-chat/agent-tools.ts");
+    const fromTurnModel = "agentModelHoldsOutboundMessages(payload.turnBudget.modelSpec)";
+
+    expect(workflow.split(fromTurnModel)).toHaveLength(3);
+    expect(workflow).toContain(`holdOutbound: ${fromTurnModel},`);
+    expect(workflow).toMatch(/requiresApprovalOnSurface\([^;]*?surface,\s*\{ holdOutbound \},\s*\)/);
+    expect(tools).toMatch(/requiresApprovalOnSurface\([^;]*?surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\)/);
+    expect(tools).toMatch(
+      /const held = await heldAgentAction\([^;]*?input, surface, \{\s*holdOutbound: deps\.holdOutbound,\s*\}\);\s*if \(held\) return \{ ok: false, result: held \};\s*const approvalContext/,
+    );
+  });
+
   it("tells the model that the send tools deliver on call", () => {
     expect(chatPrompt).toMatch(/send_email and send_chat_message deliver to a real recipient the moment you call them/);
     expect(chatPrompt).toMatch(/save_message_draft/);

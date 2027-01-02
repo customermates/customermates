@@ -230,6 +230,11 @@ function safeText(value: unknown, max: number) {
   return sanitized ? sanitized.slice(0, max) : undefined;
 }
 
+function cutText(value: unknown, max: number) {
+  const text = safeText(value, max + 1);
+  return text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
 function safeStringList(value: unknown, maxItems = 3) {
   if (!Array.isArray(value)) return undefined;
   const values = value
@@ -588,7 +593,7 @@ function describeAgentToolAction(
     return descriptor("generic", undefined, multiplexedRisk(toolName, details), [], {
       action: consequenceAction,
       target: safeText(details.targetLabel, 120),
-      preview: action === "invite" ? safeText(details.message, 240) : undefined,
+      preview: action === "invite" ? cutText(details.message, 240) : undefined,
     });
   }
   if (toolName === "publish_social_post") {

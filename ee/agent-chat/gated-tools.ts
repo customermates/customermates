@@ -167,12 +167,84 @@ export function requiresApproval(
   return !isApprovalFreeActionCall(identity, input);
 }
 
+const OUTBOUND_MESSAGE_TOOL_KEYS: ReadonlySet<string> = new Set(
+  ["send_chat_message", "send_email"].map((name) => agentToolIdentityKey(internalToolIdentity(name))),
+);
+
+const SOCIAL_RELATIONS_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_social_relations"));
+
+const ROUTINES_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_routines"));
+
+const TRASH_TOOL_KEY = agentToolIdentityKey(internalToolIdentity("manage_trash"));
+
+export const ROUTINE_FIELDS_THAT_KEEP_ITS_WORK: ReadonlySet<string> = new Set([
+  "action",
+  "id",
+  "name",
+  "enabled",
+  "expectedSchemaRevision",
+  "cursor",
+  "page",
+  "pageSize",
+  "searchTerm",
+  "owner",
+  "includePrompts",
+]);
+
+export const OUTBOUND_SEND_HELD =
+  "Sending is not available in this answer. Nothing was sent. Save the message with save_message_draft instead and tell the user that the draft waits in their inbox, where they send it themselves.";
+
+export const ROUTINE_START_HELD =
+  "Running a routine, switching one on and changing the work or the schedule of a routine that is switched on are not available in this answer. Nothing was started or changed. Save a new routine, or one that is already off, with enabled false. Leave a routine that is on as it is, and tell the user what to change or run on the Automations page.";
+
+export const ROUTINE_RESTORE_HELD =
+  "Restoring a routine from Trash is not available in this answer, because a routine that was on comes back on. Nothing was restored. Restore the other items without the routine, and tell the user that they restore the routine themselves in Trash.";
+
+export function isOutboundSend(identity: AgentToolIdentity) {
+  return isInternalToolIdentity(identity) && OUTBOUND_MESSAGE_TOOL_KEYS.has(agentToolIdentityKey(identity));
+}
+
+export function isConnectionRequest(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity)) return false;
+  return agentToolIdentityKey(identity) === SOCIAL_RELATIONS_TOOL_KEY && jsonObjectOrEmpty(input).action === "invite";
+}
+
+export function isTrashRestore(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity)) return false;
+  return agentToolIdentityKey(identity) === TRASH_TOOL_KEY && jsonObjectOrEmpty(input).action === "restore";
+}
+
+export function startsRoutineWork(identity: AgentToolIdentity, input: unknown) {
+  if (!isInternalToolIdentity(identity) || agentToolIdentityKey(identity) !== ROUTINES_TOOL_KEY) return false;
+  const fields = jsonObjectOrEmpty(input);
+  if (fields.action === "run_now") return true;
+  if (fields.action === "create") return fields.enabled === true;
+  if (fields.action !== "update" || fields.enabled === false) return false;
+  return (
+    fields.enabled === true ||
+    Object.keys(fields).some((key) => fields[key] !== undefined && !ROUTINE_FIELDS_THAT_KEEP_ITS_WORK.has(key))
+  );
+}
+
+export function heldOutboundAction(
+  identity: AgentToolIdentity,
+  input: unknown,
+  surface: AgentSurface | undefined,
+  options: { holdOutbound?: boolean } = {},
+): string | null {
+  if (!options.holdOutbound || surface !== "chat") return null;
+  if (isOutboundSend(identity)) return OUTBOUND_SEND_HELD;
+  return startsRoutineWork(identity, input) ? ROUTINE_START_HELD : null;
+}
+
 export function requiresApprovalOnSurface(
   identity: AgentToolIdentity,
   tool: { annotations?: Record<string, boolean> },
   input: unknown,
   surface: AgentSurface | undefined,
+  options: { holdOutbound?: boolean } = {},
 ) {
+  if (options.holdOutbound && surface === "chat" && isConnectionRequest(identity, input)) return true;
   if (isWikiProposalWrite(identity, input, surface)) return false;
   return requiresApproval(identity, tool, input);
 }

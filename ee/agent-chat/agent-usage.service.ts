@@ -13,6 +13,7 @@ import {
   type AgentCreditEntitlement,
   agentMicrocentsToCredits,
   agentUsageMultiplier,
+  hostedAdvancedChatEntitled,
   memberCreditHeadroomMicrocents,
   resolveAgentCreditEntitlement,
   workspaceIndexingShareMicrocents,
@@ -137,6 +138,7 @@ type AgentTurnCreditReservation = {
   periodStart: Date;
   periodEnd: Date;
   budget: AgentTurnBudget;
+  standardByUsage?: boolean;
 };
 
 type AgentUsageUser = NonNullable<Awaited<ReturnType<AgentUsageRepo["findUserForUsageUnscoped"]>>>;
@@ -296,6 +298,7 @@ export class AgentUsageService {
     now: Date,
     options: {
       model: AgentModelEntry;
+      advancedModel?: AgentModelEntry | null;
       requiredContextBytes?: number;
       creditCeilingMicrocents?: number | null;
       webSearchReserveMicrocents?: number;
@@ -321,12 +324,35 @@ export class AgentUsageService {
       options.creditCeilingMicrocents != null
         ? Math.min(state.remainingMicrocents, options.creditCeilingMicrocents)
         : state.remainingMicrocents;
-    const budget = resolveAgentTurnBudget({
-      model: options.model,
-      availableMicrocents,
-      requiredContextBytes: options.requiredContextBytes,
-      webSearchReserveMicrocents: options.webSearchReserveMicrocents,
-    });
+    const advancedModel =
+      options.advancedModel &&
+      hostedAdvancedChatEntitled({
+        appMode: env.APP_MODE,
+        plan: state.user.subscription.plan,
+        status: state.user.subscription.status,
+        trialEndDate: state.user.subscription.trialEndDate,
+        currentPeriodEnd: state.user.subscription.currentPeriodEnd,
+        now,
+      })
+        ? options.advancedModel
+        : null;
+    const advancedBudget = advancedModel
+      ? resolveAgentTurnBudget({
+          model: advancedModel,
+          availableMicrocents,
+          requiredContextBytes: options.requiredContextBytes,
+          webSearchReserveMicrocents: options.webSearchReserveMicrocents,
+          requireSecondRound: true,
+        })
+      : null;
+    const budget =
+      advancedBudget ??
+      resolveAgentTurnBudget({
+        model: options.model,
+        availableMicrocents,
+        requiredContextBytes: options.requiredContextBytes,
+        webSearchReserveMicrocents: options.webSearchReserveMicrocents,
+      });
     if (!budget) {
       return {
         summary: {
@@ -350,6 +376,7 @@ export class AgentUsageService {
         periodStart: state.summary.periodStart,
         periodEnd: state.summary.resetAt,
         budget,
+        standardByUsage: advancedModel !== null && advancedBudget === null,
       },
       ...(state.creditState ? { creditState: state.creditState } : {}),
     };

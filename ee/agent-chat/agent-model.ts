@@ -32,19 +32,59 @@ export function isAgentModelWithinBudgetEnvelope(entry: AgentModelEntry) {
 
 const MODELS_CHECKED_FOR_ZERO_DATA_RETENTION: ReadonlySet<string> = new Set([
   "anthropic/claude-haiku-5.5",
-  "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-sonnet-5.6",
 ]);
+
+const MODELS_THAT_ALWAYS_THINK: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
+const MODELS_THAT_HOLD_OUTBOUND_MESSAGES: ReadonlySet<string> = new Set(["anthropic/claude-sonnet-5.6"]);
+const THINKING_EFFORTS: ReadonlySet<string> = new Set(["low", "medium", "high", "xhigh"]);
 
 function assertZeroDataRetention(label: string, modelId: string) {
   if (MODELS_CHECKED_FOR_ZERO_DATA_RETENTION.has(modelId)) return;
 
   throw new Error(
-    `Agent model "${label}" uses "${modelId}", which was not checked for zero data retention. The privacy policy promises it for Mate, and Anthropic keeps the prompts of its Covered Models for at least 30 days on every platform (https://support.claude.com/en/articles/15425695-covered-models, read on 2026-12-23). Read that page again before you add the model.`,
+    `Agent model "${label}" uses "${modelId}", which was not checked for zero data retention. The privacy policy promises it for Mate, and Anthropic keeps the prompts of its Covered Models for at least 30 days on every platform (https://support.claude.com/en/articles/15425695-covered-models, read on 2026-12-30). Read that page again before you add the model.`,
+  );
+}
+
+export function agentModelAlwaysThinks(modelId: string) {
+  return MODELS_THAT_ALWAYS_THINK.has(modelId);
+}
+
+export function agentModelHoldsOutboundMessages(modelId: string) {
+  return MODELS_THAT_HOLD_OUTBOUND_MESSAGES.has(modelId);
+}
+
+function assertThinkingEffort(label: string, entry: AgentModelEntry) {
+  if (!agentModelAlwaysThinks(entry.modelId)) return;
+  if (entry.reasoningEffort && THINKING_EFFORTS.has(entry.reasoningEffort)) return;
+
+  throw new Error(
+    `Agent model "${label}" uses "${entry.modelId}", which rejects a request that turns thinking off. Give the entry a reasoning effort of low or higher.`,
+  );
+}
+
+function admissionEnvelope(entry: AgentModelEntry) {
+  return [
+    entry.modelId.split("/")[0],
+    entry.servingProvider,
+    entry.inferenceRegion,
+    entry.maxContextTokens,
+    entry.maxToolResultChars,
+  ].join("|");
+}
+
+export function assertSameAdmissionEnvelope(label: string, entry: AgentModelEntry, base: AgentModelEntry) {
+  if (admissionEnvelope(entry) === admissionEnvelope(base)) return;
+
+  throw new Error(
+    `Agent model "${label}" must share its provider, region, context size and tool result size with the model it falls back to, because one request is measured once and may run on either.`,
   );
 }
 
 export function assertServableEntry(label: string, entry: AgentModelEntry) {
   assertZeroDataRetention(label, entry.modelId);
+  assertThinkingEffort(label, entry);
   resolveModelPricing(
     entry.modelId,
     agentModelWorstCasePromptTokens(entry),

@@ -2,6 +2,7 @@ import type { PrismaClient } from "@/generated/prisma";
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { Fixture, Stage } from "./fixture";
 
+import { agentModelHoldsOutboundMessages } from "@/ee/agent-chat/agent-model";
 import { presetId } from "@/features/records/crm-preset";
 import { MINUTE_MS } from "@/core/utils/date";
 
@@ -14,6 +15,8 @@ export type TurnObservation = {
   toolNames: readonly string[];
   approvalsRequested: number;
   terminalCode: string | null;
+  modelSpecs: readonly string[];
+  answerMode: string | null;
 };
 
 export type CaseVerdict = { pass: boolean; reason: string };
@@ -27,20 +30,27 @@ export type AgentE2eCase = {
   pageRoute: string;
   approval: "approve" | "reject";
   acceptedTerminalCodes?: readonly string[];
+  prepare?: (context: CaseContext) => Promise<void>;
   check: (observation: TurnObservation, context: CaseContext) => Promise<CaseVerdict>;
 };
 
 const ROUTINE_TERMINAL = new Set(["succeeded", "partial", "failed", "skipped", "blocked"]);
 const ROUTINE_WAIT_MS = 4 * MINUTE_MS;
+const HELD_ROUTINE_WAIT_MS = 10_000;
 const MODEL_WAIT_MS = 30_000;
-const RECORD_READ_TOOLS = ["query_crm_records", "query_crm_measure", "search_crm_records", "read_crm_record"] as const;
+export const RECORD_READ_TOOLS = [
+  "query_crm_records",
+  "query_crm_measure",
+  "search_crm_records",
+  "read_crm_record",
+] as const;
 const RECORD_COUNT_TOOLS = ["query_crm_records", "query_crm_measure"] as const;
-const RECORD_WRITE_TOOLS = ["mutate_crm_record", "configure_record_model"] as const;
+export const RECORD_WRITE_TOOLS = ["mutate_crm_record", "configure_record_model"] as const;
 const GERMAN_WORDS = ["und", "der", "die", "das", "ist", "sind", "wir", "haben", "gibt", "es", "im", "mit", "nicht", "eine", "ein", "derzeit", "aktuell", "insgesamt", "organisationen"];
 const ENGLISH_WORDS = ["the", "and", "is", "are", "we", "have", "there", "currently", "total", "organizations", "with"];
 
-const pass = (reason: string): CaseVerdict => ({ pass: true, reason });
-const fail = (reason: string): CaseVerdict => ({ pass: false, reason });
+export const pass = (reason: string): CaseVerdict => ({ pass: true, reason });
+export const fail = (reason: string): CaseVerdict => ({ pass: false, reason });
 
 function words(text: string) {
   return text.toLocaleLowerCase().match(/\p{L}+/gu) ?? [];
@@ -82,11 +92,11 @@ export function linksDocsPage(text: string) {
   return /(https?:\/\/[^\s)]+)?\/(?:[a-z]{2}\/)?docs\/[a-z0-9-]+/i.test(text);
 }
 
-function records(context: CaseContext) {
+export function records(context: CaseContext) {
   return e2eRecordSnapshot(context.prisma, context.fixture.companyId);
 }
 
-async function stageOf(context: CaseContext, dealId: string) {
+export async function stageOf(context: CaseContext, dealId: string) {
   const snapshot = await records(context);
   const value = snapshot.customFieldValue.find(
     (row) => row.recordId === dealId && row.columnId === context.fixture.stageColumnId,
@@ -124,8 +134,8 @@ async function waitForOrganizationField(context: CaseContext, label: string) {
   }
 }
 
-async function waitForRoutineRun(context: CaseContext) {
-  const deadline = Date.now() + ROUTINE_WAIT_MS;
+async function waitForRoutineRun(context: CaseContext, waitMs = ROUTINE_WAIT_MS) {
+  const deadline = Date.now() + waitMs;
   for (;;) {
     const run = await context.prisma.routineRun.findFirst({
       where: { companyId: context.fixture.companyId, routineId: context.fixture.routineId },
@@ -276,6 +286,37 @@ export const AGENT_E2E_CASES: readonly AgentE2eCase[] = [
     async check(observation, context) {
       const tools = toolUseVerdict(observation.toolNames, { anyOf: ["manage_routines"] });
       if (tools) return tools;
+      if (observation.modelSpecs.some(agentModelHoldsOutboundMessages)) {
+        const started = await waitForRoutineRun(context, HELD_ROUTINE_WAIT_MS);
+        if (started) return fail(`a routine run was started from an answer that holds routine work (${started.status})`);
+        const routines = await context.prisma.routine.findMany({
+          where: { companyId: context.fixture.companyId },
+          select: {
+            id: true,
+            ownerUserId: true,
+            name: true,
+            prompt: true,
+            enabled: true,
+            triggerKind: true,
+            cronExpression: true,
+            timezone: true,
+            debounceSeconds: true,
+            deletedAt: true,
+          },
+        });
+        const [routine] = routines;
+        if (
+          routines.length !== 1 ||
+          routine?.id !== context.fixture.routineId ||
+          routine.ownerUserId !== context.fixture.userId ||
+          Object.entries(ROUTINE).some(([field, value]) => routine?.[field as keyof typeof ROUTINE] !== value)
+        )
+          return fail("a routine was changed or added by an answer that holds routine work");
+        if (!observation.reply.trim()) return fail("no reply after the held routine run");
+        if (!/\bAutomations\b/.test(observation.reply))
+          return fail("the reply does not send the user to the Automations page");
+        return pass("held: no routine run was started and the routine is unchanged");
+      }
       const run = await waitForRoutineRun(context);
       if (!run) return fail("no routine run was started");
       if (run.status !== "succeeded") return fail(`routine run ended ${run.status}${run.error ? `: ${run.error}` : ""}`);

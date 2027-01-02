@@ -1,10 +1,14 @@
 import type { AgentModelEntry } from "./model-catalog";
 import type { AgentRetrievalCharge } from "./agent-usage.service";
 
-import { generateText, NoObjectGeneratedError, Output } from "ai";
+import { generateText, NoObjectGeneratedError, NoOutputGeneratedError, Output } from "ai";
 import { z } from "zod";
 
-import { AGENT_MIN_BYTES_PER_PROVIDER_TOKEN, AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS } from "./agent-model";
+import {
+  AGENT_MIN_BYTES_PER_PROVIDER_TOKEN,
+  AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS,
+  agentModelAlwaysThinks,
+} from "./agent-model";
 import { getStructuredCallProviderOptions } from "./agent-provider-options";
 import { readAgentProviderCharge } from "./gateway-cost";
 import { computeCostMicrocents } from "./model-pricing";
@@ -85,11 +89,19 @@ function callFailure(label: string, model: string, error: unknown): string {
     typeof error === "object" && error !== null && "statusCode" in error && typeof error.statusCode === "number"
       ? ` HTTP ${error.statusCode}`
       : "";
-  return `${label} model call to ${model} failed: ${name}${status}.`;
+  const finish =
+    NoObjectGeneratedError.isInstance(error) && error.finishReason ? `, finish reason ${error.finishReason}` : "";
+  return `${label} model call to ${model} failed: ${name}${status}${finish}.`;
 }
 
 export const STRUCTURED_OUTPUT_MAX_UNION_TYPES = 16;
 const STRUCTURED_OUTPUT_REASONING = "none";
+
+function structuredCallReasoning(model: AgentModelEntry) {
+  return agentModelAlwaysThinks(model.modelId) && model.reasoningEffort
+    ? model.reasoningEffort
+    : STRUCTURED_OUTPUT_REASONING;
+}
 
 export function structuredOutputUnionTypes(schema: z.ZodType): number {
   let unions = 0;
@@ -210,6 +222,30 @@ export function readUnconstrainedOutput<T>(
   };
 }
 
+type GeneratedAnswer = Pick<
+  ConstructorParameters<typeof NoObjectGeneratedError>[0],
+  "text" | "response" | "usage" | "finishReason"
+>;
+
+function unusableAnswer(message: string, answer: GeneratedAnswer): NoObjectGeneratedError {
+  return new NoObjectGeneratedError({
+    message,
+    text: answer.text,
+    response: answer.response,
+    usage: answer.usage,
+    finishReason: answer.finishReason,
+  });
+}
+
+function constrainedOutput<T>(answer: GeneratedAnswer & { readonly output: T }): T {
+  try {
+    return answer.output;
+  } catch (error) {
+    if (!NoOutputGeneratedError.isInstance(error)) throw error;
+    throw unusableAnswer("The answer ended without output.", answer);
+  }
+}
+
 function schemaPrompt(system: string, schema: z.ZodType): string {
   return `${system}\n\nReturn only a JSON value matching this JSON Schema, without Markdown fences or commentary:\n${JSON.stringify(z.toJSONSchema(schema, { io: "input" }))}`;
 }
@@ -264,7 +300,7 @@ export async function generateStructuredObject<T>(args: {
       system: args.system,
       prompt: args.prompt,
       maxOutputTokens: args.model.maxOutputTokens,
-      reasoning: STRUCTURED_OUTPUT_REASONING,
+      reasoning: structuredCallReasoning(args.model),
       maxRetries: 0,
       abortSignal: AbortSignal.timeout(args.timeoutMs ?? args.model.timeoutMs ?? TIMEOUT_MS),
       providerOptions: getStructuredCallProviderOptions(args.model.servingProvider, args.model.inferenceRegion),
@@ -274,19 +310,13 @@ export async function generateStructuredObject<T>(args: {
     try {
       const constrained = await generateText({ ...options, output: Output.object({ schema: wire }) });
       result = constrained;
-      output = unwrap(constrained.output);
+      output = unwrap(constrainedOutput(constrained));
     } catch (error) {
       if (!args.retrySchemaCompilation || !schemaCompilationRejected(error)) throw error;
       const system = schemaPrompt(args.system, wire);
       inputTokens = promptTokens(system, args.prompt);
       const unconstrained = await generateText({ ...options, system });
-      const invalid = new NoObjectGeneratedError({
-        message: "The answer did not match the required structure.",
-        text: unconstrained.text,
-        response: unconstrained.response,
-        usage: unconstrained.usage,
-        finishReason: unconstrained.finishReason,
-      });
+      const invalid = unusableAnswer("The answer did not match the required structure.", unconstrained);
       const decoded = readUnconstrainedOutput(invalid, wire, args.salvageArrays);
       if (!decoded || !("output" in decoded)) throw invalid;
       result = unconstrained;

@@ -7,6 +7,8 @@ import {
 import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 import { AgentActivityContextSchema } from "./agent-activity-context";
 import { describeAgentTool, type AgentActivityDescriptor } from "./agent-activity";
+import { resolveConnectionRequestPerson } from "./agent-external-approval-context";
+import { isConnectionRequest } from "./gated-tools";
 import { internalToolIdentity } from "./tool-identity";
 
 export type ResolvedAgentApprovalTarget = {
@@ -27,8 +29,16 @@ export async function resolvedAgentApprovalActivity(
   toolName: string,
   input: unknown,
 ): Promise<ResolvedAgentApprovalTarget> {
-  const activity = describeAgentTool(internalToolIdentity(toolName), input);
+  const identity = internalToolIdentity(toolName);
+  const activity = describeAgentTool(identity, input);
   const data = jsonObjectOrEmpty(input);
+  if (isConnectionRequest(identity, input)) {
+    const person = await resolveConnectionRequestPerson(data);
+    const named = describeAgentTool(identity, { ...data, targetLabel: person ?? undefined });
+    return named.consequence?.target && named.consequence.target === person
+      ? { activity: named, names: [] }
+      : { activity: describeAgentTool(identity, { ...data, targetLabel: undefined }), names: [] };
+  }
   if (toolName === "manage_data_views" && data.action === "delete") {
     if (typeof data.name !== "string" || typeof data.viewKey !== "string" || typeof data.surfaceKey !== "string")
       return { activity: { ...activity, context: undefined }, names: [] };

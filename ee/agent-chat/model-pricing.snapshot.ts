@@ -1,6 +1,6 @@
 export const MODEL_PRICING_SNAPSHOT = {
   source: "https://ai-gateway.vercel.sh/v1/models and https://ai-gateway.vercel.sh/v1/models/{model}/endpoints",
-  fetchedAt: "2026-10-11T14:16:52Z",
+  fetchedAt: "2026-12-30T11:17:18Z",
   endpoints: [
     {
       modelId: "anthropic/claude-haiku-5.5",
@@ -68,8 +68,8 @@ export const MODEL_PRICING_SNAPSHOT = {
       ],
     },
     {
-      modelId: "anthropic/claude-sonnet-5.5",
-      providerNativeModelId: "claude-sonnet-5.5",
+      modelId: "anthropic/claude-sonnet-5.6",
+      providerNativeModelId: "claude-sonnet-5.6",
       provider: "vertexAnthropic",
       inferenceRegion: "eu",
       contextLength: 1000000,
@@ -105,7 +105,7 @@ export const MODEL_PRICING_SNAPSHOT = {
     {
       modelId: "typesafe-ai/jev",
       providerNativeModelId: "jev",
-      provider: "digitalocean",
+      provider: "typesafe-ai",
       inferenceRegion: null,
       contextLength: 32000,
       maxCompletionTokens: null,

@@ -9,6 +9,7 @@ import { agentTurnSseStream } from "@/ee/agent-chat/agent-turn-stream";
 import { SSE_HEADERS, sse } from "@/ee/agent-chat/agent-stream-utils";
 import type { SendAgentMessageResult } from "@/ee/agent-chat/send-agent-message.interactor";
 import { isAgentTurnTerminalError } from "@/ee/agent-chat/agent-turn-request";
+import { AGENT_ANSWER_MODE_HEADER, AGENT_ANSWER_MODE_STANDARD_BY_USAGE } from "@/ee/agent-chat/agent-answer-mode";
 import {
   clientSafeAgentMessageParts,
   hasSuccessfulAgentMutation,
@@ -95,6 +96,8 @@ export async function POST(request: NextRequest) {
       "x-user-message-id": result.data.userMessageId,
       "x-client-request-id": result.data.clientRequestId,
     });
+    if (result.data.disposition === "run" && result.data.standardByUsage)
+      headers.set(AGENT_ANSWER_MODE_HEADER, AGENT_ANSWER_MODE_STANDARD_BY_USAGE);
     return new Response(stream, { status: 200, headers });
   } catch (error) {
     return handleError(error);

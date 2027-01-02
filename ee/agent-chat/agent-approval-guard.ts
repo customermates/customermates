@@ -2,6 +2,9 @@ import type { AgentActivityDescriptor } from "./agent-activity";
 
 import { jsonObjectOrEmpty } from "@/core/utils/json-object";
 
+import { isConnectionRequest } from "./gated-tools";
+import { internalToolIdentity } from "./tool-identity";
+
 type ApprovalTargetRequest = { toolName: string; input: unknown };
 
 function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean {
@@ -41,6 +44,11 @@ export function approvalTargetRefusal(
   seen: Set<string>,
   latestUserText: string | null,
 ): string | null {
+  if (isConnectionRequest(internalToolIdentity(request.toolName), request.input)) {
+    return activity?.consequence?.target && jsonObjectOrEmpty(request.input).targetLabel === undefined
+      ? null
+      : "The person this connection request would go to could not be read from the provider, so the request cannot be shown for confirmation. Nothing was sent. Look the person up again and use the person ID from that result as the identifier. If the request is refused again, tell the user to send it themselves on the provider's site.";
+  }
   if (!requiresResolvedApprovalTarget(request)) return null;
   if (!activity?.context || resolvedNames.length === 0)
     return "The exact deletion target could not be found in the current records or Trash. Nothing was changed. Read the target again and use its exact name and ID.";

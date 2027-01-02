@@ -98,6 +98,7 @@ import { isReadOnlyAgentToolCall, requiresApprovalOnSurface } from "@/ee/agent-c
 import { isAgentToolCancellation } from "@/ee/agent-chat/agent-tool-cancellation";
 import { createAgentToolInputResolver, type AgentToolInputResult } from "@/ee/agent-chat/agent-tool-input";
 import { resolveAgentApprovalContext } from "@/ee/agent-chat/agent-external-approval-context";
+import { agentModelHoldsOutboundMessages } from "@/ee/agent-chat/agent-model";
 import {
   agentFundedRetryCount,
   agentNextRoundContextBytes,
@@ -336,6 +337,7 @@ function backgroundToolDeps(payload: AgentTurnWorkflowPayload, grant: ToolApprov
     pageRoute: payload.pageRoute,
     conversationId: payload.conversationId,
     latestUserMessage: payload.messages.findLast((message) => message.role === "user")?.text ?? null,
+    holdOutbound: agentModelHoldsOutboundMessages(payload.turnBudget.modelSpec),
     runInCallerContext: (run) =>
       runAsBackgroundTenant(payload.userId, () => {
         if (getTenantUser().companyId !== payload.companyId)
@@ -1144,6 +1146,7 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
     let stepContextBytes = payload.turnBudget.maxContextBytes;
     let roundReserveMicrocents = payload.turnBudget.roundReserveMicrocents;
     let streamSegment = 0;
+    const holdOutbound = agentModelHoldsOutboundMessages(payload.turnBudget.modelSpec);
     let measuredContext = null as (AgentMeasuredContext & { segment: number }) | null;
     const measuredInSegment = () => (measuredContext?.segment === streamSegment ? measuredContext : null);
     let roundFailure: WorkflowFailure | null = null;
@@ -1749,6 +1752,7 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
                         { annotations: shell.annotations },
                         prepared.input,
                         surface,
+                        { holdOutbound },
                       )
                     );
                   },
