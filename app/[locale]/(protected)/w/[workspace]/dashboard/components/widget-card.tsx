@@ -2,6 +2,7 @@
 
 import type { RecordContributionGroup } from "@/features/records/record-contribution.schema";
 import type { CalendarWidgetWindow } from "@/features/widget/record-calendar-widget.schema";
+import type { WidgetGridStep } from "@/features/widget/widget-grid-steps";
 import type { WidgetDto } from "@/features/widget/widget.schema";
 import type { CalendarDaySelect } from "./calendar-widget-month";
 
@@ -29,12 +30,14 @@ import { recordPageHref } from "./widget-card-frame";
 import { RecordMapWidgetCard } from "./record-map-widget-card";
 import { RecordWidgetCard } from "./record-widget-card";
 import { WIDGET_INTERACTIVE_ATTRIBUTE } from "./widget-interaction";
+import { WidgetStepItems } from "./widget-step-items";
 
 type Props = {
   widget: WidgetDto;
   onEdit: () => void;
   onInspect?: (group: RecordContributionGroup | null, label: string | null) => void;
   onInspectDay?: CalendarDaySelect;
+  onStep: (step: WidgetGridStep) => void;
   readOnly?: boolean;
 };
 
@@ -46,7 +49,7 @@ export async function readCalendarWindow(id: string, window: CalendarWidgetWindo
   return { data: result.data.data, fields: result.data.fields };
 }
 
-export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, readOnly = false }: Props) => {
+export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, onStep, readOnly = false }: Props) => {
   const t = useTranslations();
   const { recordWorkspaceStore } = useRootStore();
   const listLabels = (typeId: string) => recordWorkspaceStore.navigation?.types.find((type) => type.id === typeId);
@@ -97,6 +100,8 @@ export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, r
           {t("Dashboard.widgetEditor.editTitle", { name: widget.name })}
         </DropdownMenuItem>
       )}
+
+      {!readOnly && <WidgetStepItems widgetId={widget.id} onStep={onStep} />}
     </>
   );
   return (
@@ -104,6 +109,7 @@ export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, r
       <div className={cn(ITEM_REVEAL_GROUP_CLASS, "relative h-full [&_[data-slot=card-header]]:pr-10")}>
         {onInspect && (
           <button
+            aria-keyshortcuts="Shift+F10"
             aria-label={t("RecordWidgets.dataTitle", { name: widget.name })}
             className={cn(
               "pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 focus-visible:opacity-100",
@@ -127,6 +133,7 @@ export const WidgetCard = observer(({ widget, onEdit, onInspect, onInspectDay, r
               className={cn("size-7", ITEM_REVEAL_CLASS)}
               icon={Pencil}
               iconClassName="size-3.5"
+              keyShortcuts="Shift+F10"
               label={t("Dashboard.widgetEditor.editTitle", { name: widget.name })}
               onClick={onEdit}
             />

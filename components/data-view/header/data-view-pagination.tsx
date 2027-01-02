@@ -47,7 +47,7 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
     <div className={cn(DATA_VIEW_PAGINATION_RAIL_CLASS_NAME, className)}>
       <div className="text-muted-foreground truncate text-sm">{summary}</div>
 
-      <div className="flex shrink-0 items-center gap-0.5">
+      <div className="flex shrink-0 items-center gap-0.5 print:hidden">
         <Select value={String(pageSize)} onValueChange={(v) => setPageSize(Number(v))}>
           <SelectTrigger
             aria-label={t("Common.table.rowsPerPage")}

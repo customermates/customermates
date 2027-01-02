@@ -2,12 +2,13 @@ import type { ReactElement } from "react";
 import type { PermissionRole } from "@/core/base/permission.service";
 
 import { NextIntlClientProvider } from "next-intl";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   accountState: "unauthenticated" as "unauthenticated" | "unregistered" | "allowed",
   appMode: "cloud" as "cloud" | "demo" | "self-hosted",
   cookies: [] as string[],
+  cookieValues: {} as Record<string, string>,
   user: null as null | { companyId: string; role: PermissionRole },
   messages: { SignInForm: { signInTitle: "Sign in" }, Common: { actions: { save: "Save" } } },
   loaders: null as null | {
@@ -25,7 +26,11 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("next/headers", () => ({
-  cookies: () => Promise.resolve({ get: () => undefined, has: (name: string) => state.cookies.includes(name) }),
+  cookies: () =>
+    Promise.resolve({
+      get: (name: string) => (name in state.cookieValues ? { value: state.cookieValues[name] } : undefined),
+      has: (name: string) => state.cookies.includes(name),
+    }),
 }));
 vi.mock("next-intl/server", () => ({ getMessages: () => Promise.resolve(state.messages) }));
 vi.mock("@/features/auth/next/resolve-account-state", () => ({
@@ -93,6 +98,29 @@ describe("AppShell message scope", () => {
       expect(shell.props).toMatchObject({ locale: "en", messages: state.messages, timeZone: "UTC" });
     },
   );
+});
+
+describe("AppShell room for Mate", () => {
+  async function shownBeside(user: typeof state.user, cookieValues: Record<string, string>) {
+    Object.assign(state, { accountState: "allowed", cookieValues, user });
+    const html = await renderShell();
+    const provider = (html.props as unknown as { children: ReactElement<{ children: ReactElement[] }> }).children;
+    const navigation = provider.props.children[0] as ReactElement<{ defaultAssistantOpen?: boolean }>;
+    return navigation.props.defaultAssistantOpen;
+  }
+
+  afterEach(() => {
+    Object.assign(state, { cookieValues: {}, user: null });
+  });
+
+  it("knows from the cookie of this workspace whether the panel was left open", async () => {
+    const user = { companyId: "company-1", role: { isSystemRole: true, permissions: [] } };
+
+    await expect(shownBeside(user, { "assistant_open_company-1": "true" })).resolves.toBe(true);
+    await expect(shownBeside(user, { "assistant_open_company-1": "false" })).resolves.toBe(false);
+    await expect(shownBeside(user, { "assistant_open_company-2": "true" })).resolves.toBeUndefined();
+    await expect(shownBeside(null, { "assistant_open_company-1": "true" })).resolves.toBeUndefined();
+  });
 });
 
 describe("AppShell pending members badge", () => {

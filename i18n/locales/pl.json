@@ -3177,6 +3177,18 @@
         "title": "Zacznij od szablonu"
       }
     },
+    "widgetGrid": {
+      "column": "kolumna {column} z {columns}",
+      "moveDown": "Przesuń w dół",
+      "moveLeft": "Przesuń w lewo",
+      "moveRight": "Przesuń w prawo",
+      "moveUp": "Przesuń w górę",
+      "narrower": "Zwęź",
+      "shorter": "Zmniejsz wysokość",
+      "size": "{name}: szerokość {width} z {columns} kolumn, wysokość {height, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}.",
+      "taller": "Zwiększ wysokość",
+      "wider": "Poszerz"
+    },
     "widgetKinds": {
       "activityTimeline": "Oś czasu aktywności"
     }
@@ -5743,6 +5755,7 @@
     "empty": "Brak rekordów",
     "emptyDescription": "Utwórz pierwszy rekord, aby zacząć.",
     "enabled": "Włączone",
+    "fieldCount": "{count, plural, one {# pole} few {# pola} many {# pól} other {# pola}}",
     "fields": "Pola",
     "fieldSource": {
       "formula": "Formuła",

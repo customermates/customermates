@@ -463,12 +463,7 @@ const SHOTS: Shot[] = [
     route: route("configure"),
     viewport: DESKTOP,
   },
-  {
-    name: "homepage-configure-mobile",
-    prepare: (page, locale) => zoomToDealGraph(locale)(page),
-    route: route("configure"),
-    viewport: PHONE,
-  },
+  { name: "homepage-configure-mobile", route: route("configure"), viewport: PHONE },
   {
     // the unified inbox section: the whole inbox panel (list and thread), sidebar collapsed
     clip: async (page) => [page.locator("[data-slot='sidebar-inset']").first()],

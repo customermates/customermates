@@ -24,16 +24,31 @@ export async function openConfigure(page: Page, typeId?: string) {
   await page.goto(pagePath(page, typeId ? `/configure?typeId=${typeId}` : "/configure"));
   await expect(page.locator("[data-configure-page]")).toBeVisible();
   if (typeId) await expect(page.locator("[data-configure-list-pane]")).toBeVisible();
-  else await expect(page.locator("[data-configure-graph] [data-configure-node]").first()).toBeAttached();
+  else await expectConfigureOverview(page);
+}
+
+/** What the data model opens with: the map, or on a phone the lists one below the other. */
+export async function expectConfigureOverview(page: Page) {
+  await expect(
+    page.locator("[data-configure-graph] [data-configure-node], [data-configure-lists] [data-configure-list]").first(),
+  ).toBeAttached();
+}
+
+/** Makes the window of a phone as wide as that of a tablet, where the data model is a map. */
+export async function widenForConfigureMap(page: Page) {
+  if ((page.viewportSize()?.width ?? 0) < 640) await page.setViewportSize({ width: 768, height: 1024 });
 }
 
 export function configureListCard(page: Page, label: string) {
-  return page.locator("[data-configure-graph]").getByRole("button", { name: label, exact: true });
+  const row = page
+    .locator("[data-configure-lists] a")
+    .filter({ has: page.locator("[data-configure-list-name]", { hasText: new RegExp(`^${escapePattern(label)}$`) }) });
+  return page.locator("[data-configure-graph]").getByRole("button", { name: label, exact: true }).or(row);
 }
 
 export async function backToConfigureGraph(page: Page) {
   await configureTopBar(page).getByRole("link", { name: "Data model", exact: true }).click();
-  await expect(page.locator("[data-configure-graph] [data-configure-node]").first()).toBeAttached();
+  await expectConfigureOverview(page);
 }
 
 export async function selectConfigureList(page: Page, label: string) {
@@ -152,7 +167,7 @@ export async function deleteSelectedList(page: Page) {
   await configureTopBar(page).getByRole("button", { name: "List actions", exact: true }).click();
   await page.getByRole("menuitem", { name: "Delete list", exact: true }).click();
   await confirmDeletion(page);
-  await expect(page.locator("[data-configure-graph] [data-configure-node]").first()).toBeAttached();
+  await expectConfigureOverview(page);
 }
 
 export async function createConfiguredList(page: Page, name: string, { channels = false } = {}) {

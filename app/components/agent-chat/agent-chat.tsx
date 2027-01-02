@@ -14,6 +14,7 @@ import { MateOrb } from "@/components/mate/mate-orb";
 import { useFileDrop } from "@/components/shared/use-file-drop";
 import { assistantSurfaceProps, claimEscapeForAssistant } from "@/components/modal/assistant-surface";
 import { focusLost } from "@/components/ui/late-focus";
+import { InsideAssistantContext } from "@/components/ui/overlay-collision";
 import { OVERLAY_RAISED_PANEL_LAYER_CLASS, OVERLAY_SCROLL_REGION } from "@/components/ui/overlay-contract";
 import {
   captureOverlayFocusTarget,
@@ -30,6 +31,7 @@ import { AgentProgressStatus, AgentStatusAnnouncer } from "./agent-status-announ
 import { ArchiveUndo, ConversationHistory } from "./conversation-history";
 import { AgentStarterActions } from "./suggested-questions";
 import { AgentRouteReloadBridge } from "./agent-route-reload";
+import { AGENT_PANEL_BESIDE_CLASS, AGENT_PANEL_EXPANDED_BESIDE_CLASS } from "./agent-panel-place";
 import { useAgentChatConfig } from "./use-agent-chat-config";
 import { AgentUpgradePanel } from "./agent-upgrade-panel";
 
@@ -135,7 +137,11 @@ export const AgentChat = observer(function AgentChat() {
     <>
       <AgentRouteReloadBridge />
 
-      {store.isOpen && <AgentChatPanel onFocusEnter={rememberPageFocus} />}
+      {store.isOpen && (
+        <InsideAssistantContext.Provider value={true}>
+          <AgentChatPanel onFocusEnter={rememberPageFocus} />
+        </InsideAssistantContext.Provider>
+      )}
 
       <AgentStatusAnnouncer />
 
@@ -187,8 +193,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
         OVERLAY_RAISED_PANEL_LAYER_CLASS,
         "shadow-2xl shadow-scrim/25 dark:shadow-scrim/80 dark:ring-1 dark:ring-border",
         store.isExpanded
-          ? "h-[85dvh] w-180 max-w-[calc(100dvw-2rem)]"
-          : "h-140 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100dvw-2rem)]",
+          ? cn("h-[85dvh] w-180 max-w-[calc(100dvw-2rem)]", AGENT_PANEL_EXPANDED_BESIDE_CLASS)
+          : cn("h-140 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100dvw-2rem)]", AGENT_PANEL_BESIDE_CLASS),
       )}
       data-dragging={fileDrop.dragging || undefined}
       data-testid="agent-panel"

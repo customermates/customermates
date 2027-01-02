@@ -3177,6 +3177,18 @@
         "title": "Parti da un modello"
       }
     },
+    "widgetGrid": {
+      "column": "colonna {column} di {columns}",
+      "moveDown": "Sposta giù",
+      "moveLeft": "Sposta a sinistra",
+      "moveRight": "Sposta a destra",
+      "moveUp": "Sposta su",
+      "narrower": "Restringi",
+      "shorter": "Riduci l’altezza",
+      "size": "{name}: larghezza {width} di {columns} colonne, altezza {height, plural, one {# riga} other {# righe}}.",
+      "taller": "Aumenta l’altezza",
+      "wider": "Allarga"
+    },
     "widgetKinds": {
       "activityTimeline": "Cronologia attività"
     }
@@ -5743,6 +5755,7 @@
     "empty": "Nessun record presente",
     "emptyDescription": "Crea il tuo primo record per iniziare.",
     "enabled": "Attivo",
+    "fieldCount": "{count, plural, one {# campo} other {# campi}}",
     "fields": "Campi",
     "fieldSource": {
       "formula": "Formula",

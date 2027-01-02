@@ -50,8 +50,18 @@ export const RecordNameHeading = observer(function RecordNameHeading({
   const headingRef = useRef<HTMLDivElement>(null);
   const [fullNameShown, setFullNameShown] = useState(false);
   const result = store.record?.fields.find((value) => value.fieldId === field?.id)?.result;
-  if (!field || result?.state === "restricted" || !isRecordFieldWritable(field))
-    return <h2 className={cn("min-w-0 flex-1 truncate text-lg font-semibold", className)}>{name}</h2>;
+  if (!field || result?.state === "restricted" || !isRecordFieldWritable(field)) {
+    return (
+      <h2
+        className={cn(
+          "min-w-0 flex-1 truncate text-lg font-semibold print:overflow-visible print:wrap-anywhere print:whitespace-normal",
+          className,
+        )}
+      >
+        {name}
+      </h2>
+    );
+  }
 
   const value = String(store.getValue(`values.${field.id}`) ?? "");
   const showFullName = (open: boolean) => {
@@ -66,7 +76,12 @@ export const RecordNameHeading = observer(function RecordNameHeading({
         <div
           ref={headingRef}
           aria-level={2}
-          className={cn(RECORD_NAME_HEADING_CLASS, className)}
+          className={cn(
+            RECORD_NAME_HEADING_CLASS,
+            "print:px-2 print:text-lg print:font-semibold print:wrap-anywhere print:*:hidden print:after:content-[attr(data-name)]",
+            className,
+          )}
+          data-name={value}
           data-record-name-heading={field.id}
           role="heading"
           onFocusCapture={() => setFullNameShown(false)}

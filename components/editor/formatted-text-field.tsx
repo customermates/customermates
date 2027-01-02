@@ -151,8 +151,8 @@ export function FormattedTextField({
           autoFocus={isEditing}
           contentClassName={cn(
             "min-h-18 wrap-anywhere",
-            collapsed && "max-h-24 overflow-hidden",
-            collapsed && overflowing && "mask-b-from-75% mask-b-to-100%",
+            collapsed && "max-h-24 overflow-hidden print:max-h-none print:overflow-visible",
+            collapsed && overflowing && "mask-b-from-75% mask-b-to-100% print:mask-none",
             showPrompt && "hidden",
           )}
           data={data}
@@ -166,7 +166,9 @@ export function FormattedTextField({
         />
 
         {showPrompt && (
-          <p className="min-h-18 py-0.5 text-sm text-muted-foreground">{t("RecordModel.addValue", { field: label })}</p>
+          <p className="min-h-18 py-0.5 text-sm text-muted-foreground print:invisible">
+            {t("RecordModel.addValue", { field: label })}
+          </p>
         )}
 
         {!readOnly && !isEditing && (
@@ -192,7 +194,7 @@ export function FormattedTextField({
           aria-controls={contentId}
           aria-expanded={expanded}
           className={cn(
-            "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180",
+            "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180 print:hidden",
             FOCUS_LINE_CLASS,
           )}
           size="xs"

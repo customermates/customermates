@@ -108,10 +108,11 @@ export const FormTextarea = observer(
               inert
               className={cn(
                 "pointer-events-none absolute inset-x-0 top-0 -z-10 border border-transparent px-3 py-1.5 text-base leading-5 opacity-0 md:text-sm",
+                "print:static print:min-h-9 print:rounded-md print:border-input print:opacity-100",
                 endContent && "pr-14",
               )}
             >
-              <span ref={measured} className="line-clamp-4 whitespace-pre-wrap wrap-anywhere">
+              <span ref={measured} className="line-clamp-4 whitespace-pre-wrap wrap-anywhere print:line-clamp-none">
                 {value || "\u00a0"}
               </span>
             </div>
@@ -125,7 +126,7 @@ export const FormTextarea = observer(
               })}
               className={cn(
                 TEXTAREA_CLASS_NAME,
-                "min-h-9 cursor-text py-1.5 text-left leading-5",
+                "min-h-9 cursor-text py-1.5 text-left leading-5 print:hidden",
                 flush && FLUSH_CONTROL_CLASS,
                 endContent && "pr-14",
                 className,
@@ -144,7 +145,8 @@ export const FormTextarea = observer(
               aria-invalid={hasError}
               aria-label={ariaLabel}
               className={cn(
-                collapsible && "min-h-9 max-h-80 resize-none overflow-y-auto py-1.5 leading-5 wrap-anywhere",
+                collapsible &&
+                  "min-h-9 max-h-80 resize-none overflow-y-auto py-1.5 leading-5 wrap-anywhere print:hidden",
                 flush && FLUSH_CONTROL_CLASS,
                 endContent && "pr-14",
                 className,
@@ -184,7 +186,7 @@ export const FormTextarea = observer(
             aria-controls={domId}
             aria-expanded={expanded}
             className={cn(
-              "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180",
+              "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180 print:hidden",
               FOCUS_LINE_CLASS,
             )}
             size="xs"

@@ -3177,6 +3177,18 @@
         "title": "Beginnen met een sjabloon"
       }
     },
+    "widgetGrid": {
+      "column": "kolom {column} van {columns}",
+      "moveDown": "Omlaag verplaatsen",
+      "moveLeft": "Naar links verplaatsen",
+      "moveRight": "Naar rechts verplaatsen",
+      "moveUp": "Omhoog verplaatsen",
+      "narrower": "Smaller maken",
+      "shorter": "Lager maken",
+      "size": "{name}: {width} van {columns} kolommen breed, {height, plural, one {# rij} other {# rijen}} hoog.",
+      "taller": "Hoger maken",
+      "wider": "Breder maken"
+    },
     "widgetKinds": {
       "activityTimeline": "Activiteitentijdlijn"
     }
@@ -5743,6 +5755,7 @@
     "empty": "Nog geen records",
     "emptyDescription": "Maak je eerste record aan om aan de slag te gaan.",
     "enabled": "Aan",
+    "fieldCount": "{count, plural, one {# veld} other {# velden}}",
     "fields": "Velden",
     "fieldSource": {
       "formula": "Formule",

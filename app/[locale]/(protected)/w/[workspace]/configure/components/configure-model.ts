@@ -70,6 +70,15 @@ export function configureCounts(model: RecordModelView, typeId: string) {
   };
 }
 
+export function configureConnectedLists(model: RecordModelView, typeId: string): RecordType[] {
+  const connected = new Set(
+    model.relationships.flatMap(({ sourceTypeId, targetTypeId }) =>
+      sourceTypeId === typeId ? [targetTypeId] : targetTypeId === typeId ? [sourceTypeId] : [],
+    ),
+  );
+  return configureLists(model).filter((type) => type.id !== typeId && connected.has(type.id));
+}
+
 export function configureFieldOrder(model: RecordModelView, typeId: string): string[] {
   return model.fields.filter((field) => field.typeId === typeId).map((field) => field.id);
 }

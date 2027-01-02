@@ -21,6 +21,7 @@ vi.mock("@/ee/messaging/email-quote", () => ({
 
 import { EmailFrame } from "../email-frame";
 import { sanitizeEmailCss, sanitizeEmailFrameResources } from "../email-frame-resources";
+import { useLightPaper } from "@/hooks/use-light-paper";
 
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
@@ -375,6 +376,46 @@ describe("EmailFrame", () => {
     });
     expect(container?.querySelector("iframe")?.srcdoc).toContain("color: #000000 !important");
     document.documentElement.classList.remove("light");
+  });
+
+  it.each([
+    ["a message of ours", "email", '<p data-customermates-email-body="">Our email</p>'],
+    ["a signature", "composer", "<p>Regards</p>"],
+  ] as const)("keeps %s loaded and readable while a dark page prints", async (_message, kind, html) => {
+    const page = document.documentElement;
+    theme.resolvedTheme = "dark";
+    page.className = "dark";
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      () =>
+        ({
+          getPropertyValue: () => (page.classList.contains("dark") ? "#fafafa" : "#000000"),
+        }) as unknown as CSSStyleDeclaration,
+    );
+    const iframe = render(html, false, kind);
+    const announce = (event: "beforeprint" | "afterprint") =>
+      act(async () => {
+        window.dispatchEvent(new Event(event));
+        await Promise.resolve();
+      });
+    const paper = createRoot(document.createElement("div"));
+    const Paper = () => {
+      useLightPaper(true);
+      return null;
+    };
+    act(() => paper.render(createElement(Paper)));
+    for (const [event, dark] of [
+      ["beforeprint", false],
+      ["afterprint", true],
+    ] as const) {
+      await announce(event);
+      expect(page.classList.contains("dark")).toBe(dark);
+      expect(container?.querySelector("iframe")).toBe(iframe);
+    }
+    expect(iframe.srcdoc).toContain("color: #fafafa");
+    expect(iframe.srcdoc).toMatch(/@media print \{ html \{ color-scheme: light; \}.*color: CanvasText !important/u);
+    act(() => paper.unmount());
+    page.className = "";
+    page.style.colorScheme = "";
   });
 
   it("fits a short composer signature without a reserved footer-sized area", () => {
